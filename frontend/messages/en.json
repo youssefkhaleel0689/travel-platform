@@ -23,7 +23,8 @@
     "closeMenu": "Close menu",
     "notifications": "Notifications",
     "language": "Language",
-    "mainMenu": "Main menu"
+    "mainMenu": "Main menu",
+    "quickNav": "Quick navigation"
   },
   "Footer": {
     "explore": "Explore",

@@ -49,6 +49,11 @@ export function getNavItems(role: Role, where: "side" | "menu"): NavItem[] {
   );
 }
 
+/** Whether a nav href is the current page: "/" matches exactly, other hrefs also match their sub-paths. */
+export function isNavItemActive(pathname: string, href: string): boolean {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
 type FooterKey = keyof Messages["Footer"];
 
 export type FooterGroup = {

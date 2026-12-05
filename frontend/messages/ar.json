@@ -23,7 +23,8 @@
     "closeMenu": "إغلاق القائمة",
     "notifications": "الإشعارات",
     "language": "اللغة",
-    "mainMenu": "القائمة الرئيسية"
+    "mainMenu": "القائمة الرئيسية",
+    "quickNav": "تنقل سريع"
   },
   "Footer": {
     "explore": "استكشف",

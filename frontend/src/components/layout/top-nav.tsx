@@ -11,7 +11,7 @@ import gsap from "gsap";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
-import { getNavItems, type NavItem, type Role } from "@/lib/navigation";
+import { getNavItems, isNavItemActive, type Role } from "@/lib/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { useFocusTrap } from "./use-focus-trap";
 
@@ -209,9 +209,6 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
     onEscape: closeMenu,
   });
 
-  const isActive = (item: NavItem) =>
-    item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
-
   return (
     <div ref={rootRef}>
       <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-border bg-background">
@@ -279,7 +276,7 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
         >
           <ul className="flex flex-col items-start gap-2">
             {items.map((item) => {
-              const active = isActive(item);
+              const active = isNavItemActive(pathname, item.href);
               const label = t(item.key);
               return (
                 <li key={item.key} data-menu-reveal>
