@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Travel Platform frontend
 
-## Getting Started
+Next.js 16 frontend of the Travel Planning & Booking Platform (GIU Software Project I).
 
-First, run the development server:
+- Design system: [DESIGN.md](DESIGN.md)
+- Rules for Claude Code sessions: [CLAUDE.md](CLAUDE.md)
+
+## Requirements
+
+- Node.js 20 or newer (`package.json` sets no `engines`; developed with Node 24).
+- The backend running on http://localhost:3000 (see `../backend`).
+
+## Setup
 
 ```bash
+cd frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs on http://localhost:3001; `/` redirects to `/en`, `/ar` or `/de` based on the browser language (English by default). The backend's default CORS origin is `http://localhost:3001`, so keep this port.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server on port 3001 |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build on port 3001 |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Type check |
+| `npx next typegen` | Regenerate route types (after moving route folders) |
 
-## Learn More
+Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before every commit.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Package | Version |
+|---|---|
+| Next.js (App Router, Turbopack, Cache Components) | 16.5.0 |
+| React | 19.3.1 |
+| Tailwind CSS | 4.3.3 |
+| shadcn/ui (style `radix-nova`, Radix UI, Lucide icons) | shadcn 4.24.1, radix-ui 1.8.2, lucide-react 1.88.0 |
+| next-intl | 4.16.3 |
+| next-themes | 0.4.6 |
+| GSAP | 3.15.1 |
+| Sonner (toasts) | 2.0.8 |
+| TypeScript | 5 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Folder structure
 
-## Deploy on Vercel
+```
+src/
+  app/
+    globals.css            design tokens (see DESIGN.md)
+    [locale]/
+      layout.tsx           root layout: fonts, lang/dir, providers
+      (site)/              app shell: TopNav, SideNav, Footer
+        layout.tsx
+        page.tsx           home
+        flights/  hotels/  itineraries/  blog/   placeholder pages
+      ui/                  component showcase (development only)
+  components/
+    ui/                    shadcn/ui components
+    layout/                TopNav, SideNav, Footer, LocaleSwitcher
+    providers.tsx          theme, direction, tooltips, toasts
+  i18n/                    next-intl routing, request config, navigation
+  lib/
+    navigation.ts          nav links by role, footer links
+    site.ts                site constants
+    utils.ts               cn()
+  proxy.ts                 locale redirects (next-intl middleware)
+  global.d.ts              typed message keys and locales
+messages/                  en.json, ar.json, de.json
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Languages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- English (`/en`), Arabic (`/ar`, right to left), German (`/de`).
+- Strings live in `messages/*.json`. `en.json` defines the types, so every key must exist in all three files.
+
+## License note
+
+GSAP is used under GSAP's "Standard 'no charge' license" (https://gsap.com/standard-license). It is free, including for commercial use, but it is not MIT.
