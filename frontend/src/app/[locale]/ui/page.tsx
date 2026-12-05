@@ -4,7 +4,7 @@
 
 import { notFound } from "next/navigation";
 import { InboxIcon, PlaneIcon, PlusIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { BookingStatusBadge } from "@/components/common/booking-status-badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -50,6 +50,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
+import { BOOKING_STATUSES } from "@/lib/booking-status";
 import { OverlaysDemo, ToastDemo } from "./showcase-client";
 
 const buttonVariantNames = [
@@ -63,14 +64,6 @@ const buttonVariantNames = [
 ] as const;
 
 const buttonSizeNames = ["sm", "default", "lg"] as const;
-
-const bookingStatuses = [
-  { status: "PENDING_PAYMENT", className: "text-warning" },
-  { status: "CONFIRMED", className: "text-success" },
-  { status: "COMPLETED", className: "text-info" },
-  { status: "CANCELLED", className: "text-destructive" },
-  { status: "EXPIRED", className: "text-muted-foreground" },
-] as const;
 
 function Section({
   title,
@@ -203,12 +196,13 @@ export default function UiShowcasePage() {
         <Separator />
 
         {/* 3. Status badges */}
-        <Section title="Status badges" description="Booking states as outline badges.">
+        <Section
+          title="Status badges"
+          description="Every booking state through BookingStatusBadge, translated per locale."
+        >
           <div className="flex flex-wrap items-center gap-3">
-            {bookingStatuses.map(({ status, className }) => (
-              <Badge key={status} variant="outline" className={className}>
-                {status}
-              </Badge>
+            {BOOKING_STATUSES.map((status) => (
+              <BookingStatusBadge key={status} status={status} />
             ))}
           </div>
         </Section>

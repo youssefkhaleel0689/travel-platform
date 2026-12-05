@@ -50,5 +50,12 @@
   "Placeholder": {
     "title": "قريبًا",
     "description": "يعمل فريقنا على بناء هذه الصفحة."
+  },
+  "BookingStatus": {
+    "PENDING_PAYMENT": "بانتظار الدفع",
+    "CONFIRMED": "مؤكد",
+    "COMPLETED": "مكتمل",
+    "EXPIRED": "منتهي الصلاحية",
+    "CANCELLED": "ملغى"
   }
 }
