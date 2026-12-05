@@ -57,5 +57,9 @@
     "COMPLETED": "Abgeschlossen",
     "EXPIRED": "Abgelaufen",
     "CANCELLED": "Storniert"
+  },
+  "ConfirmDialog": {
+    "back": "Zurück",
+    "working": "Bitte warten…"
   }
 }

@@ -3,20 +3,11 @@
 // Developer-only UI showcase (interactive parts). Hard-coded English text is allowed ONLY
 // in this showcase; real pages must use next-intl messages.
 
+import { useState } from "react";
 import { toast } from "sonner";
 import { InfoIcon, MoreHorizontalIcon, Trash2Icon } from "lucide-react";
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 import {
   Dialog,
   DialogContent,
@@ -59,6 +50,9 @@ export function ToastDemo() {
 }
 
 export function OverlaysDemo() {
+  const [menuConfirmOpen, setMenuConfirmOpen] = useState(false);
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Dialog>
@@ -78,27 +72,23 @@ export function OverlaysDemo() {
         </DialogContent>
       </Dialog>
 
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
+      {/* Trigger mode: succeeds after 1.5 s and closes. */}
+      <ConfirmDialog
+        trigger={
           <Button variant="destructive">
             <Trash2Icon data-icon="inline-start" />
             Cancel booking
           </Button>
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Cancel booking?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This cancels booking TP-48213. Refunds follow the fare rules and can take up to 14
-              days.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Keep booking</AlertDialogCancel>
-            <AlertDialogAction variant="destructive">Cancel booking</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        }
+        title="Cancel booking?"
+        description="This cancels booking TP-48213. Refunds follow the fare rules and can take up to 14 days."
+        cancelLabel="Keep booking"
+        confirmLabel="Cancel booking"
+        onConfirm={async () => {
+          await wait(1500);
+          toast.success("Booking cancelled");
+        }}
+      />
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -113,9 +103,28 @@ export function OverlaysDemo() {
           <DropdownMenuItem>View itinerary</DropdownMenuItem>
           <DropdownMenuItem>Download receipt</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Cancel booking</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" onSelect={() => setMenuConfirmOpen(true)}>
+            Cancel booking
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+      {/* Controlled mode, opened from the menu item: fails after 1.5 s and stays open. */}
+      <ConfirmDialog
+        open={menuConfirmOpen}
+        onOpenChange={setMenuConfirmOpen}
+        title="Cancel booking?"
+        description="This cancels booking TP-48213. Refunds follow the fare rules and can take up to 14 days."
+        cancelLabel="Keep booking"
+        confirmLabel="Cancel booking"
+        onConfirm={async () => {
+          await wait(1500);
+          toast.error("Cancellation failed", {
+            description: "The dialog stays open so you can try again.",
+          });
+          throw new Error("Showcase: simulated cancellation failure");
+        }}
+      />
 
       <Tooltip>
         <TooltipTrigger asChild>

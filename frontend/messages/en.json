@@ -57,5 +57,9 @@
     "COMPLETED": "Completed",
     "EXPIRED": "Expired",
     "CANCELLED": "Cancelled"
+  },
+  "ConfirmDialog": {
+    "back": "Go back",
+    "working": "Please wait…"
   }
 }

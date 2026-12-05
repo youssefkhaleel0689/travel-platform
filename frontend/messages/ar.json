@@ -57,5 +57,9 @@
     "COMPLETED": "مكتمل",
     "EXPIRED": "منتهي الصلاحية",
     "CANCELLED": "ملغى"
+  },
+  "ConfirmDialog": {
+    "back": "رجوع",
+    "working": "يرجى الانتظار…"
   }
 }

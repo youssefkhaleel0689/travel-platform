@@ -88,6 +88,7 @@ All in `src/components/ui` (shadcn/ui, style `radix-nova`, `rtl: true`). Do not 
 | `alert-dialog.tsx` | Confirmation before a destructive or irreversible action | GEN-03 |
 | `badge.tsx` | Status labels | GEN-11 (see below) |
 | `../common/booking-status-badge.tsx` | Booking state badge, translated (`BookingStatusBadge`) | GEN-11 (see below) |
+| `../common/confirm-dialog.tsx` | Confirmation that waits for the action (`ConfirmDialog`) | GEN-03 (see below) |
 | `button.tsx` | Buttons (see above) | |
 | `card.tsx` | Card with header, content, footer | |
 | `checkbox.tsx` | Checkbox | |
@@ -103,7 +104,7 @@ All in `src/components/ui` (shadcn/ui, style `radix-nova`, `rtl: true`). Do not 
 | `sonner.tsx` | Toasts (`toast.success`, `toast.error`, `toast`); `<Toaster>` is already in Providers | GEN-16 |
 | `tooltip.tsx` | Tooltips; `TooltipProvider` is already in Providers | |
 
-There is no separate `ConfirmDialog` component: build confirmations with `AlertDialog` and `<AlertDialogAction variant="destructive">`.
+Confirmations (GEN-03): use `<ConfirmDialog>` from `@/components/common/confirm-dialog` for every destructive or irreversible action. It keeps the dialog open and disables both buttons until `onConfirm` finishes, closes on success and stays open on failure. `onConfirm` must show its own error (for example `toast.error`) before it throws or rejects. Pass `trigger` for a button, or `open` and `onOpenChange` (controlled mode) to open it from a menu item. Do not build confirmations from `AlertDialog` by hand.
 
 Booking states (GEN-11): render `<BookingStatusBadge status={...} />` from `@/components/common/booking-status-badge`. It draws an outline badge with a dot and the translated label (`BookingStatus` namespace in `messages/*.json`) and sets `data-status`. Never build status badges by hand. Status strings from the API are plain `string`: narrow them with `isBookingStatus` from `@/lib/booking-status` before passing them in. That file mirrors the backend enum and must stay in sync with it. The colours, for reference:
 
