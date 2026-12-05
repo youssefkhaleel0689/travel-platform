@@ -158,4 +158,7 @@
   html {
     @apply font-sans;
   }
+  html:lang(ar) {
+    font-size: 109.375%;
+  }
 }
