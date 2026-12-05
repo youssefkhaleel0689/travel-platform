@@ -1271,3 +1271,21 @@ Close the last two gaps from the review: a FAILED refund has no route to retry i
 How the output was used:
 Claude added POST /api/refunds/:id/retry for admins, recorded in the audit log as REFUND_RETRIED. While doing it, it found that retryFailed sent the same idempotency key again, and Stripe only replays its stored answer for a key it has seen, so a retry could never succeed; the refund now counts retryCount and each try sends <key>:retry:<n>. The move from FAILED to PENDING is one conditional update, so two retries at once send the refund once and the other gets 409; the PAY-01 resend of a failed full refund uses the same path. StripeService.createPaymentIntent now refuses amounts under 0.50 USD with 400 AMOUNT_TOO_SMALL before calling Stripe, which covers both POST /api/payments and FLT-27 fare differences. Added 6 unit tests and README notes. Verified in the cloud: tsc clean, lint 0 errors, 1819 unit tests.
 ================================================
+Date: 2026-12-05
+Student: Youssef Khaleel
+Tool: Claude (chat in the claude.ai project)
+Related Requirement: GEN-17, GEN-14, GEN-15, GEN-16 (Milestone 2 frontend foundation)
+Prompt:
+Plan the Milestone 2 frontend foundation: compare the UI libraries and tools our instructor suggested (shadcn/ui, Chakra UI, Material UI, 21st.dev, Refero, UIDrop, ui-ux-pro-max, Tailwind), design a professional black, white and red design system that does not look AI-generated, write the frontend task plan for the team, and guide me step by step through setting up the Next.js project.
+How the output was used:
+I chose Tailwind and shadcn/ui (Radix) as the base, with 21st.dev only for special pieces restyled to our tokens and Refero/UIDrop for research; MUI and Chakra were rejected to avoid two component systems. The design system (tokens, Apple-like typography, red accent) became frontend/DESIGN.md. I made the product decisions myself: dark theme as default, a src/ directory, Cache Components on, three languages (en, ar right-to-left, de), the liquid glass side navigation turning into a bottom bar on mobile, and a black menu panel. Claude explained each tool and setting before I ran it; I ran every command myself, read every diff, and checked the layout in the browser with DevTools.
+================================================
+Date: 2026-12-05
+Student: Youssef Khaleel
+Tool: Claude Code (VS Code extension)
+Related Requirement: GEN-17, GEN-14, GEN-15, GEN-16, GEN-02, GEN-03, GEN-04, GEN-05, GEN-11
+Prompt:
+A sequence of scoped prompts, each listing the only files allowed to change and ending with tsc, lint, build and a diff: switch to an Apple-like font stack with Inter, Noto Sans Arabic and Geist Mono; add next-intl locale routing for en, ar and de with RTL for Arabic; research and then install 18 shadcn components through the shadcn MCP server; wire the theme, direction, tooltip and toast providers; add brand and pill button variants; build a developer-only UI showcase; add a typed navigation config by role; adapt a 21st.dev full-screen menu into our TopNav; build a liquid glass SideNav; assemble the (site) shell with a footer and placeholder routes; write DESIGN.md, CLAUDE.md and the frontend README.
+How the output was used:
+Claude Code wrote the code; I reviewed each diff before committing and tested each step in the browser in English and Arabic, on desktop and mobile. Where my instructions disagreed with the installed libraries, it followed the type definitions and docs instead (getTranslations signature, global-not-found still experimental, new Date() blocking prerender with Cache Components), and it fixed bugs in the reference menu (reduced-motion close, hydration-safe motion detection, Arabic letters breaking in the hover effect). New dependencies were approved one by one after checking them (cn is shadcn's official package; sonner, next-themes, gsap). Verified on every commit: tsc and lint clean, next build passes with /en, /ar and /de prerendered, and the showcase route returns 404 in production builds.
+================================================

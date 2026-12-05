@@ -1,0 +1,54 @@
+{
+  "Metadata": {
+    "title": "Travel Platform",
+    "description": "Plan trips, book flights and hotels, and keep your itinerary in one place."
+  },
+  "Home": {
+    "title": "Travel Platform",
+    "tagline": "Plan the trip. Book the seat."
+  },
+  "LocaleSwitcher": {
+    "en": "English",
+    "ar": "العربية",
+    "de": "Deutsch"
+  },
+  "Nav": {
+    "home": "Home",
+    "flights": "Flights",
+    "hotels": "Hotels",
+    "itineraries": "Itineraries",
+    "account": "Account",
+    "blog": "Travel blog",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "notifications": "Notifications",
+    "language": "Language",
+    "mainMenu": "Main menu",
+    "quickNav": "Quick navigation"
+  },
+  "Footer": {
+    "explore": "Explore",
+    "account": "Account",
+    "company": "Company",
+    "legal": "Legal",
+    "flights": "Flights",
+    "hotels": "Hotels",
+    "itineraries": "Itineraries",
+    "blog": "Travel blog",
+    "myBookings": "My bookings",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "help": "Help",
+    "about": "About",
+    "contact": "Contact",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "cancellationPolicy": "Cancellation policy",
+    "currency": "Prices in USD",
+    "copyright": "© {year} Travel Platform. Student project, GIU Software Project I."
+  },
+  "Placeholder": {
+    "title": "Coming soon",
+    "description": "Our team is building this page."
+  }
+}

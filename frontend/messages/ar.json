@@ -1,0 +1,54 @@
+{
+  "Metadata": {
+    "title": "Travel Platform",
+    "description": "خطّط رحلاتك، واحجز الطيران والفنادق، واحتفظ بخط سير رحلتك في مكان واحد."
+  },
+  "Home": {
+    "title": "Travel Platform",
+    "tagline": "خطّط لرحلتك. احجز مقعدك."
+  },
+  "LocaleSwitcher": {
+    "en": "English",
+    "ar": "العربية",
+    "de": "Deutsch"
+  },
+  "Nav": {
+    "home": "الرئيسية",
+    "flights": "الطيران",
+    "hotels": "الفنادق",
+    "itineraries": "خطط الرحلات",
+    "account": "حسابي",
+    "blog": "مدونة السفر",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "notifications": "الإشعارات",
+    "language": "اللغة",
+    "mainMenu": "القائمة الرئيسية",
+    "quickNav": "تنقل سريع"
+  },
+  "Footer": {
+    "explore": "استكشف",
+    "account": "الحساب",
+    "company": "الشركة",
+    "legal": "قانوني",
+    "flights": "الطيران",
+    "hotels": "الفنادق",
+    "itineraries": "خطط الرحلات",
+    "blog": "مدونة السفر",
+    "myBookings": "حجوزاتي",
+    "notifications": "الإشعارات",
+    "settings": "الإعدادات",
+    "help": "المساعدة",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "terms": "الشروط والأحكام",
+    "privacy": "الخصوصية",
+    "cancellationPolicy": "سياسة الإلغاء",
+    "currency": "الأسعار بالدولار الأمريكي",
+    "copyright": "© {year} Travel Platform. مشروع طلابي، GIU Software Project I."
+  },
+  "Placeholder": {
+    "title": "قريبًا",
+    "description": "يعمل فريقنا على بناء هذه الصفحة."
+  }
+}
