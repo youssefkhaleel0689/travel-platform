@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getDirection, routing } from "@/i18n/routing";
+import { Providers } from "@/components/providers";
 import "../globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -41,10 +42,13 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     <html
       lang={locale}
       dir={getDirection(locale)}
-      className={`${inter.variable} ${notoArabic.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${notoArabic.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Providers dir={getDirection(locale)}>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
