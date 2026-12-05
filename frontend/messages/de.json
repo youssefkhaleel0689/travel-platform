@@ -22,7 +22,8 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "notifications": "Benachrichtigungen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "mainMenu": "Hauptmenü"
   },
   "Footer": {
     "explore": "Entdecken",

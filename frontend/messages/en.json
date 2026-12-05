@@ -22,7 +22,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "notifications": "Notifications",
-    "language": "Language"
+    "language": "Language",
+    "mainMenu": "Main menu"
   },
   "Footer": {
     "explore": "Explore",

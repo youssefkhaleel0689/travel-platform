@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ThemeProvider } from "next-themes";
 import { DirectionProvider } from "@/components/ui/direction";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -13,6 +14,8 @@ export function Providers({
   children: React.ReactNode;
   dir: "ltr" | "rtl";
 }) {
+  const t = useTranslations("Nav");
+
   return (
     <ThemeProvider
       attribute="class"
@@ -23,7 +26,7 @@ export function Providers({
       <DirectionProvider dir={dir}>
         <TooltipProvider>
           {children}
-          <Toaster dir={dir} />
+          <Toaster dir={dir} containerAriaLabel={t("notifications")} />
         </TooltipProvider>
       </DirectionProvider>
     </ThemeProvider>

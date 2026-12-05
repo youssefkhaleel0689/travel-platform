@@ -22,7 +22,8 @@
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
     "notifications": "الإشعارات",
-    "language": "اللغة"
+    "language": "اللغة",
+    "mainMenu": "القائمة الرئيسية"
   },
   "Footer": {
     "explore": "استكشف",
