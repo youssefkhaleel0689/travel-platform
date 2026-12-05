@@ -46,5 +46,9 @@
     "cancellationPolicy": "Cancellation policy",
     "currency": "Prices in USD",
     "copyright": "© {year} Travel Platform. Student project, GIU Software Project I."
+  },
+  "Placeholder": {
+    "title": "Coming soon",
+    "description": "Our team is building this page."
   }
 }
