@@ -1289,3 +1289,21 @@ A sequence of scoped prompts, each listing the only files allowed to change and 
 How the output was used:
 Claude Code wrote the code; I reviewed each diff before committing and tested each step in the browser in English and Arabic, on desktop and mobile. Where my instructions disagreed with the installed libraries, it followed the type definitions and docs instead (getTranslations signature, global-not-found still experimental, new Date() blocking prerender with Cache Components), and it fixed bugs in the reference menu (reduced-motion close, hydration-safe motion detection, Arabic letters breaking in the hover effect). New dependencies were approved one by one after checking them (cn is shadcn's official package; sonner, next-themes, gsap). Verified on every commit: tsc and lint clean, next build passes with /en, /ar and /de prerendered, and the showcase route returns 404 in production builds.
 ================================================
+Date: 2026-12-05
+Student: Youssef Khaleel
+Tool: Claude (chat in the claude.ai project)
+Related Requirement: GEN-11, GEN-03 (shared frontend components)
+Prompt:
+Design two shared wrappers promised in the frontend plan: a booking status badge with one colour, a dot and a translated label per backend state, and a confirmation dialog that stays open until the request finishes. Explain where they should live and why, write a scoped Claude Code prompt for each, and review the code, the build output and my browser tests.
+How the output was used:
+I chose src/components/common for composed components because the shadcn CLI writes into components/ui. I ran each prompt in Claude Code, read both new files line by line, and tested in the browser: status colours and RTL order in English and Arabic, then success, double click, Escape while waiting, failure and cancel for the dialog. Each component is its own commit.
+================================================
+Date: 2026-12-05
+Student: Youssef Khaleel
+Tool: Claude Code (VS Code extension)
+Related Requirement: GEN-11, GEN-03
+Prompt:
+Two scoped prompts, each listing the only files allowed to change and ending with tsc, lint, build and a diff: add BookingStatusBadge (a status list mirroring the backend enum, an exhaustive colour map, translations in en, ar and de, the showcase and DESIGN.md), then add ConfirmDialog (keeps the dialog open and disables both buttons while onConfirm runs, a ref against double clicks, Escape blocked while pending, a controlled mode for menu items, a screen-reader status message, the showcase with a success and a failure demo, and DESIGN.md).
+How the output was used:
+Claude Code wrote the code and reported where it differed from my prompts (an unused import it had to change, the open state derived instead of copied into state, an extra screen-reader message); I accepted those changes after reading the files. All checks passed before each commit.
+================================================
