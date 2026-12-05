@@ -11,5 +11,38 @@
     "en": "English",
     "ar": "العربية",
     "de": "Deutsch"
+  },
+  "Nav": {
+    "home": "Startseite",
+    "flights": "Flüge",
+    "hotels": "Hotels",
+    "itineraries": "Reisepläne",
+    "account": "Konto",
+    "blog": "Reiseblog",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "notifications": "Benachrichtigungen",
+    "language": "Sprache"
+  },
+  "Footer": {
+    "explore": "Entdecken",
+    "account": "Konto",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "flights": "Flüge",
+    "hotels": "Hotels",
+    "itineraries": "Reisepläne",
+    "blog": "Reiseblog",
+    "myBookings": "Meine Buchungen",
+    "notifications": "Benachrichtigungen",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "terms": "AGB",
+    "privacy": "Datenschutz",
+    "cancellationPolicy": "Stornierungsbedingungen",
+    "currency": "Preise in USD",
+    "copyright": "© {year} Travel Platform. Studentisches Projekt, GIU Software Project I."
   }
 }
