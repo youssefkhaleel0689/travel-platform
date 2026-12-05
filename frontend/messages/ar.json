@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "Travel Platform",
+    "description": "خطّط رحلاتك، واحجز الطيران والفنادق، واحتفظ بخط سير رحلتك في مكان واحد."
+  },
+  "Home": {
+    "title": "Travel Platform",
+    "tagline": "خطّط لرحلتك. احجز مقعدك."
+  },
+  "LocaleSwitcher": {
+    "en": "English",
+    "ar": "العربية",
+    "de": "Deutsch"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "Travel Platform",
+    "description": "Reisen planen, Flüge und Hotels buchen und die Reiseroute an einem Ort behalten."
+  },
+  "Home": {
+    "title": "Travel Platform",
+    "tagline": "Plane die Reise. Buche deinen Platz."
+  },
+  "LocaleSwitcher": {
+    "en": "English",
+    "ar": "العربية",
+    "de": "Deutsch"
+  }
+}

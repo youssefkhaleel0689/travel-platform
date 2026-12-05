@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "Travel Platform",
+    "description": "Plan trips, book flights and hotels, and keep your itinerary in one place."
+  },
+  "Home": {
+    "title": "Travel Platform",
+    "tagline": "Plan the trip. Book the seat."
+  },
+  "LocaleSwitcher": {
+    "en": "English",
+    "ar": "العربية",
+    "de": "Deutsch"
+  }
+}
