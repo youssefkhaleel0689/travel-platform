@@ -50,5 +50,16 @@
   "Placeholder": {
     "title": "Coming soon",
     "description": "Our team is building this page."
+  },
+  "BookingStatus": {
+    "PENDING_PAYMENT": "Pending payment",
+    "CONFIRMED": "Confirmed",
+    "COMPLETED": "Completed",
+    "EXPIRED": "Expired",
+    "CANCELLED": "Cancelled"
+  },
+  "ConfirmDialog": {
+    "back": "Go back",
+    "working": "Please wait…"
   }
 }

@@ -50,5 +50,16 @@
   "Placeholder": {
     "title": "Demnächst",
     "description": "Unser Team baut diese Seite gerade."
+  },
+  "BookingStatus": {
+    "PENDING_PAYMENT": "Zahlung ausstehend",
+    "CONFIRMED": "Bestätigt",
+    "COMPLETED": "Abgeschlossen",
+    "EXPIRED": "Abgelaufen",
+    "CANCELLED": "Storniert"
+  },
+  "ConfirmDialog": {
+    "back": "Zurück",
+    "working": "Bitte warten…"
   }
 }
