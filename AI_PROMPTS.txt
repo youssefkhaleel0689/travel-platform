@@ -1307,3 +1307,12 @@ Two scoped prompts, each listing the only files allowed to change and ending wit
 How the output was used:
 Claude Code wrote the code and reported where it differed from my prompts (an unused import it had to change, the open state derived instead of copied into state, an extra screen-reader message); I accepted those changes after reading the files. All checks passed before each commit.
 ================================================
+Date: 2026-12-06
+Student: Khaled Elshitany
+Tool: Claude (chat with access to the project folder)
+Related Requirement: FLT-02, FLT-11, FLT-12, FLT-15, FLT-17, FLT-19, FLT-21, FLT-22, FLT-23, FLT-25, FLT-26, FLT-30, GEN-06, GEN-11
+Prompt:
+Build my whole A1 frontend slice from the Frontend Delivery Plan v2.1 on top of the merged foundation (PR #86 and #87), matching Youssef's existing code and DESIGN.md: flight search for one way and round trip that also opens prefilled from the URL for itinerary links, results like a departures board with the price filter, sort and pages, flight details with the cabin choice, passengers with the age rules and extra bags, the backend's price summary and the 10-minute hold, the booking page with the countdown, the checkout handoff, the confirmation, the e-ticket download and cancellation with the refund quote, and My flights grouped Upcoming, Past and Cancelled. Only my folders and my own message keys in en, ar and de, no backend changes, and test everything against the real API.
+How the output was used:
+Claude read DESIGN.md, CLAUDE.md, the shared components and docs/api/openapi.yaml first, then wrote src/features/flights/customer and five route pages under (site)/flights. It ran the backend locally with seeded airlines and flights and tested every page in the browser in English, Arabic and German, on desktop and mobile: search, round trip selection, details, a booking with three passengers and an extra bag (the backend priced the infant at 10%), the hold, a confirmation through the payment port the webhook uses, the e-ticket download and a cancellation with a 50% refund. The build showed that the shell's usePathname() blocks prerendering of routes with a dynamic id; instead of editing the shell it set the documented instant = false on my two dynamic pages, and I reported it to Youssef. I read every file before committing. tsc, lint and next build pass.
+================================================
