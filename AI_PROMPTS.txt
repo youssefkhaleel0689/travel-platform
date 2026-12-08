@@ -1325,3 +1325,12 @@ Before building my airline moderator dashboard (Frontend Delivery Plan v2.1), ch
 How the output was used:
 I added GET /api/my-airline, /api/my-airline/flights, /api/my-airline/flights/:flightId and /api/my-airline/policy in a new my-airline folder that reuses AirlinesService, AirlinePoliciesService, toFlightDto and assignedAirlineId, so no rule is duplicated. I read every line and checked the unit tests with fake models (assignment scoping, 404 for another airline's flight, empty policy at version 0, sort and pagination). npm test -- src/flights (41 suites, 729 tests), lint (baseline 7 warnings, 0 errors) and the build passed. openapi.yaml is left for the team leader to regenerate.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-01, FLT-08, FLT-09, GEN-08
+Prompt:
+Build the first part of my A2 frontend on the merged foundation, following DESIGN.md and frontend/CLAUDE.md: the airline area tabs, the reusable airline profile form (admin create, moderator edit), the logo upload as a local stub of Fares' uploader contract, and the baggage and cancellation tier forms, with every string in en, ar and de and backend errors translated by code. Only my folders, reusing Khaled's API client and page shell.
+How the output was used:
+I reviewed every component in src/features/flights/airline and the three route pages, checked that the forms send only changed fields, that tier errors map back to their rows, and that a deactivated airline is read-only. npx tsc --noEmit, npm run lint and npm run build pass, and I checked the pages in English and Arabic (RTL) against a local fake API before testing against the real backend.
+================================================
