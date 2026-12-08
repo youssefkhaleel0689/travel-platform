@@ -21,6 +21,7 @@ import {
   ReplyReviewDto,
   UpdateHotelReviewDto,
 } from './dto/review.dto';
+import { HotelReviewListResponseDto } from './dto/hotel-review-list-response.dto';
 import type { AuthenticatedUser } from '../common/auth/authenticated-user';
 import { CurrentUser } from '../common/auth/current-user.decorator';
 import { Roles } from '../common/auth/roles.decorator';
@@ -222,6 +223,7 @@ export class ReviewsController {
   @Public()
   @ApiOkResponse({
     description: 'Paginated visible reviews with rating aggregate',
+    type: HotelReviewListResponseDto,
   })
   @ApiErrorResponse({
     status: 400,
