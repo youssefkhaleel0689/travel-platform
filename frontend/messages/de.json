@@ -257,205 +257,311 @@
       "updated": "{what} aktualisiert",
       "activated": "{what} aktiviert",
       "deactivated": "{what} deaktiviert",
-      "deleted": "{what} gelöscht",
-      "HotelModerator": {
-        "title": "Hotelverwaltung",
-        "subtitle": "Verwalten Sie Zimmer, Verfügbarkeit, Richtlinien und Reservierungen für Ihr Hotel.",
-        "demoBadge": "Demo-Daten",
-        "footer": {
-          "hint": "Änderungen werden im Demo-Modus im Demohotel gespeichert. Die echte API erfordert Moderator-Authentifizierung und Hotelzuweisung."
-        },
-        "tabs": {
-          "rooms": "Zimmer",
-          "availability": "Verfügbarkeit",
-          "policies": "Richtlinien",
-          "reservations": "Reservierungen"
-        },
-        "common": {
-          "loading": "Wird geladen…"
-        },
-        "buttons": {
-          "save": "Speichern",
-          "cancel": "Abbrechen",
-          "delete": "Löschen",
-          "load": "Status laden"
-        },
-        "rooms": {
-          "label": "zimmer",
-          "heading": "Zimmer",
-          "description": "Zimmer für Ihr Hotel erstellen, bearbeiten, aktivieren oder deaktivieren.",
-          "add": "Zimmer hinzufügen",
-          "empty": {
-            "title": "Noch keine Zimmer",
-            "description": "Fügen Sie Ihr erstes Zimmer hinzu, um zu beginnen."
-          },
-          "columns": {
-            "roomNumber": "Zimmernr.",
-            "name": "Name",
-            "type": "Typ",
-            "beds": "Betten",
-            "occupancy": "Belegung",
-            "price": "Preis / Nacht",
-            "status": "Status",
-            "actions": "Aktionen"
-          },
-          "status": {
-            "active": "Aktiv",
-            "inactive": "Inaktiv"
-          },
-          "pricePrefix": "USD",
-          "showing": "{from} bis {to} von {total} Zimmern werden angezeigt",
-          "dialog": {
-            "createTitle": "Zimmer hinzufügen",
-            "editTitle": "Zimmer bearbeiten",
-            "description": "Geben Sie die Zimmerdetails unten ein.",
-            "create": "Zimmer erstellen",
-            "save": "Änderungen speichern"
-          },
-          "fields": {
-            "roomNumber": "Zimmernummer",
-            "name": "Zimmername",
-            "type": "Zimmertyp",
-            "chooseType": "Typ wählen",
-            "beds": "Betten",
-            "maxOccupancy": "Max. Belegung",
-            "pricePerNight": "Preis pro Nacht"
-          },
-          "types": {
-            "double": "Doppelzimmer",
-            "king": "King-Size",
-            "twin": "Twin-Bett",
-            "suite": "Suite"
-          },
-          "confirm": {
-            "deleteTitle": "Zimmer {roomNumber} löschen?",
-            "deleteDescription": "Dies löscht das Zimmer endgültig. Dies kann nicht rückgängig gemacht werden."
-          }
-        },
-        "availability": {
-          "label": "verfügbarkeit",
-          "heading": "Verfügbarkeit",
-          "description": "Verfügbare und blockierte Datumsbereiche pro Zimmer festlegen und den kombinierten Statuskalender anzeigen.",
-          "add": "Verfügbarkeit hinzufügen",
-          "empty": {
-            "title": "Keine Verfügbarkeitsdaten",
-            "description": "Wählen Sie einen Datumsbereich und laden Sie die Statusansicht."
-          },
-          "columns": {
-            "room": "Zimmer",
-            "status": "Status",
-            "actions": "Aktionen"
-          },
-          "status": {
-            "available": "Verfügbar",
-            "blocked": "Blockiert",
-            "booked": "Gebucht"
-          },
-          "noRanges": "Keine Bereiche",
-          "dateRange": "{start} \u2013 {end}",
-          "dialog": {
-            "createTitle": "Verfügbarkeitsbereich hinzufügen",
-            "editTitle": "Verfügbarkeitsbereich bearbeiten",
-            "description": "Wählen Sie Zimmer, Datumsbereich und Status aus.",
-            "create": "Bereich hinzufügen",
-            "save": "Änderungen speichern"
-          },
-          "fields": {
-            "room": "Zimmer",
-            "chooseRoom": "Zimmer wählen",
-            "startDate": "Startdatum",
-            "endDate": "Enddatum",
-            "status": "Status",
-            "chooseStatus": "Status wählen"
-          },
-          "confirm": {
-            "deleteTitle": "Verfügbarkeitsbereich löschen?",
-            "deleteDescription": "Verfügbarkeit von {start} bis {end} entfernen."
-          }
-        },
-        "policies": {
-          "label": "richtlinien",
-          "heading": "Richtlinien",
-          "description": "Check-in/Check-out-Zeiten und Stornierungs-Erstattungsstufen für Ihr Hotel festlegen.",
-          "noPolicy": "Keine Richtlinie konfiguriert",
-          "version": "Version {version}",
-          "createFirst": "Erste Richtlinie erstellen",
-          "addTier": "Stufe hinzufügen",
-          "noTiers": "Keine Stornierungsstufen konfiguriert.",
-          "columns": {
-            "actions": "Aktionen"
-          },
-          "fields": {
-            "checkInTime": "Check-in-Zeit",
-            "checkOutTime": "Check-out-Zeit",
-            "cancellationTiers": "Stornierungsstufen",
-            "daysBeforeCheckIn": "Tage vor Check-in",
-            "refundPercentage": "Erstattung %"
-          },
-          "tiers": {
-            "sameDay": "Am selben Tag",
-            "daysBefore": "{days} Tage vorher"
-          },
-          "confirm": {
-            "deleteTierTitle": "Stornierungsstufe löschen?",
-            "deleteTierDescription": "Die Stufe für {days} Tage vor dem Check-in entfernen."
-          }
-        },
-        "reservations": {
-          "label": "reservierungen",
-          "heading": "Reservierungen",
-          "description": "Alle Reservierungen für Ihr Hotel anzeigen, paginiert und filterbar nach Status.",
-          "empty": {
-            "title": "Keine Reservierungen",
-            "description": "Keine Reservierungen für den gewählten Filter gefunden."
-          },
-          "showing": "{from} bis {to} von {total} Reservierungen werden angezeigt",
-          "noReference": "\u2014",
-          "clearFilter": "Filter löschen",
-          "adults": "Erwachsene",
-          "children": "Kinder",
-          "filter": {
-            "all": "Alle Status",
-            "status": "Status"
-          },
-          "columns": {
-            "reference": "Referenz",
-            "guest": "Gast",
-            "dates": "Datum",
-            "status": "Status",
-            "rooms": "Zimmer",
-            "guests": "Gäste",
-            "total": "Gesamt"
-          }
-        },
-        "validation": {
-          "required": "{field} ist erforderlich",
-          "integerPositive": "{field} muss eine ganze Zahl größer als 0 sein",
-          "integerNonNegative": "{field} muss eine ganze Zahl größer oder gleich 0 sein",
-          "price": "Preis muss größer als 0 mit bis zu 2 Dezimalstellen sein",
-          "percentRange": "Erstattung muss zwischen 0 und 100 liegen",
-          "duplicate": "Zimmernummer oder Name existiert bereits",
-          "duplicateDays": "Tage vor dem Check-in müssen eindeutig sein",
-          "invalidRange": "Ungültiger oder überlappender Datumsbereich",
-          "endAfterStart": "Enddatum muss nach dem Startdatum liegen",
-          "invalidPolicy": "Ungültige Richtliniendaten"
-        },
-        "errors": {
-          "unauthenticated": "Sie sind nicht angemeldet. Bitte melden Sie sich an, um Ihr Hotel zu verwalten.",
-          "forbidden": "Sie haben keine Berechtigung, dieses Hotel zu verwalten.",
-          "fetchFailed": "{what} konnte nicht geladen werden.",
-          "saveFailed": "{what} konnte nicht gespeichert werden.",
-          "deleteFailed": "{what} konnte nicht gelöscht werden.",
-          "actionFailed": "{action} fehlgeschlagen."
-        },
-        "toast": {
-          "created": "{what} erstellt",
-          "updated": "{what} aktualisiert",
-          "activated": "{what} aktiviert",
-          "deactivated": "{what} deaktiviert",
-          "deleted": "{what} gelöscht"
-        }
+      "deleted": "{what} gelöscht"
+    }
+  },
+  "Flights": {
+    "common": {
+      "duration": "{hours} Std. {minutes} Min.",
+      "nonstop": "Nonstop",
+      "arrivesLater": "Ankunft {count, plural, one {# Tag} other {# Tage}} später",
+      "perTraveller": "pro Person",
+      "seatsLeft": "{count, plural, =0 {Keine Plätze frei} one {Noch # Platz frei} other {Noch # Plätze frei}}",
+      "freeBags": "{count, plural, =0 {Kein Aufgabegepäck} one {1 Gepäckstück bis {kg} kg} other {# Gepäckstücke bis {kg} kg}}",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "pageOf": "Seite {page} von {total}",
+      "tryAgain": "Erneut versuchen",
+      "backToSearch": "Zurück zur Suche",
+      "searchFlights": "Flüge suchen"
+    },
+    "cabins": {
+      "ECONOMY": "Economy",
+      "PREMIUM_ECONOMY": "Premium Economy",
+      "BUSINESS": "Business",
+      "FIRST": "First"
+    },
+    "flightStatus": {
+      "SCHEDULED": "Planmäßig",
+      "CANCELLED": "Annulliert",
+      "DEPARTED": "Abgeflogen"
+    },
+    "states": {
+      "errorTitle": "Etwas ist schiefgelaufen",
+      "signInTitle": "Zum Fortfahren anmelden",
+      "signInDescription": "Für Buchungen und Ihre Flughistorie brauchen Sie ein Konto. Nach der Anmeldung kommen Sie hierher zurück.",
+      "signIn": "Anmelden"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas Unerwartetes ist passiert. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Auf dem Server ist ein Problem aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+      "VALIDATION_FAILED": "Einige Angaben sind ungültig. Prüfen Sie die markierten Felder.",
+      "UNAUTHENTICATED": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
+      "FORBIDDEN": "Nur Reisendenkonten können Flüge buchen.",
+      "PASSWORD_CHANGE_REQUIRED": "Ändern Sie zuerst Ihr vorläufiges Passwort.",
+      "EMAIL_NOT_VERIFIED": "Bestätigen Sie Ihre E-Mail-Adresse, bevor Sie buchen.",
+      "UNKNOWN_AIRPORT": "Einer dieser Flughäfen wird nicht angeflogen. Wählen Sie Flughäfen aus der Liste.",
+      "DEPARTURE_DATE_IN_PAST": "Dieses Datum ist am Abflughafen bereits vergangen.",
+      "FLIGHT_NOT_FOUND": "Dieser Flug wurde nicht gefunden. Vielleicht wurde er entfernt.",
+      "FLIGHT_NOT_BOOKABLE": "Dieser Flug ist nicht mehr buchbar: Er wurde annulliert oder ist bereits abgeflogen.",
+      "SEAT_UNAVAILABLE": "In dieser Kabine sind nicht mehr genug Plätze frei.",
+      "CABIN_NOT_OFFERED": "Dieser Flug bietet die gewählte Kabine nicht an.",
+      "PASSENGER_TYPE_MISMATCH": "Das Geburtsdatum eines Fluggasts passt nicht zu seiner Altersgruppe.",
+      "EXTRA_BAGS_NOT_ALLOWED": "Die Airline erlaubt dieses Zusatzgepäck nicht.",
+      "RETURN_BEFORE_ARRIVAL": "Der Rückflug muss nach der Landung des Hinflugs starten.",
+      "ROUND_TRIP_ROUTE_MISMATCH": "Der Rückflug muss zwischen denselben Flughäfen zurückfliegen.",
+      "BOOKING_NOT_FOUND": "Diese Buchung wurde nicht gefunden.",
+      "BOOKING_NOT_CANCELLABLE": "Diese Buchung kann nicht mehr storniert werden.",
+      "DEPARTURE_PASSED": "Der Flug ist bereits gestartet, daher kann die Buchung nicht storniert werden.",
+      "TICKET_NOT_AVAILABLE": "Das E-Ticket gibt es, sobald die Buchung bezahlt und bestätigt ist."
+    },
+    "searchPage": {
+      "eyebrow": "Flüge",
+      "title": "Wohin als Nächstes?",
+      "description": "Suchen Sie Hin- und Rückflüge zwischen unseren Flughäfen. Alle Zeiten sind Ortszeiten des jeweiligen Flughafens.",
+      "myBookings": "Meine Flüge"
+    },
+    "search": {
+      "formLabel": "Flüge suchen",
+      "tripType": "Reiseart",
+      "oneWay": "Nur Hinflug",
+      "roundTrip": "Hin- und Rückflug",
+      "from": "Von",
+      "to": "Nach",
+      "chooseAirport": "Flughafen wählen",
+      "swap": "Abflug- und Zielflughafen tauschen",
+      "depart": "Hinflug",
+      "return": "Rückflug",
+      "adults": "Erwachsene",
+      "adultsHint": "ab 12",
+      "children": "Kinder",
+      "childrenHint": "2–11",
+      "infants": "Babys",
+      "infantsHint": "unter 2",
+      "cabin": "Kabine",
+      "anyCabin": "Alle Kabinen",
+      "submit": "Suchen",
+      "searching": "Suche läuft…",
+      "startTitle": "Hier erscheinen Ihre Flüge",
+      "startDescription": "Wählen Sie Abflug, Ziel und Datum und starten Sie die Suche.",
+      "errors": {
+        "chooseAirport": "Wählen Sie einen Flughafen.",
+        "sameAirport": "Wählen Sie einen anderen Flughafen als den Abflughafen.",
+        "chooseDate": "Wählen Sie ein Datum.",
+        "dateInPast": "Dieses Datum ist am Abflughafen bereits vergangen.",
+        "returnBeforeDeparture": "Der Rückflug kann nicht vor dem Hinflug liegen."
       }
+    },
+    "results": {
+      "flightsTitle": "Flüge",
+      "outboundTitle": "Hinflug",
+      "returnTitle": "Rückflug",
+      "chosenFlight": "Flug",
+      "count": "{count, plural, =0 {Keine Flüge} one {# Flug} other {# Flüge}}",
+      "outboundPages": "Seiten der Hinflüge",
+      "returnPages": "Seiten der Rückflüge",
+      "sortBy": "Sortieren nach",
+      "sort": {
+        "price:asc": "Niedrigster Preis",
+        "price:desc": "Höchster Preis",
+        "duration:asc": "Kürzeste Flugdauer",
+        "duration:desc": "Längste Flugdauer",
+        "departureTime:asc": "Früheste Abflugzeit",
+        "departureTime:desc": "Späteste Abflugzeit"
+      },
+      "priceFilter": "Preis pro Person (USD)",
+      "min": "Min.",
+      "max": "Max.",
+      "minPrice": "Mindestpreis",
+      "maxPrice": "Höchstpreis",
+      "apply": "Anwenden",
+      "clearPrice": "Preisfilter entfernen",
+      "invalidAmount": "Geben Sie Beträge wie 150 oder 150.50 ein.",
+      "minAboveMax": "Der Mindestpreis ist höher als der Höchstpreis.",
+      "emptyTitle": "Keine Flüge an diesem Tag",
+      "emptyDescription": "Versuchen Sie ein anderes Datum oder einen anderen Flughafen.",
+      "emptyFiltered": "Kein Flug passt in diese Preisspanne. Erweitern oder entfernen Sie den Preisfilter.",
+      "fromPrice": "Ab",
+      "details": "Details",
+      "chooseCabin": "Kabine wählen",
+      "notChosen": "Noch nicht gewählt",
+      "chooseReturn": "Rückflug wählen",
+      "returnTooEarly": "Der Rückflug muss nach der Landung Ihres Hinflugs starten.",
+      "continue": "Weiter"
+    },
+    "details": {
+      "route": "{from} nach {to}",
+      "scheduleTitle": "Flugplan",
+      "departs": "Abflug",
+      "arrives": "Ankunft",
+      "timeZone": "Zeitzone",
+      "policyTitle": "Gepäck und Stornierung",
+      "baggageTitle": "Gepäck",
+      "freeBaggageNote": "Jede Kabine enthält das dort angegebene Aufgabegepäck für jeden Fluggast.",
+      "extraBags": "Zusätzliche Gepäckstücke kosten je <price></price>, bis zu {max} pro Fluggast.",
+      "noExtraBags": "Diese Airline verkauft kein Zusatzgepäck.",
+      "cancellationTitle": "Erstattung bei Stornierung",
+      "noRefunds": "Tickets dieser Airline sind nicht erstattbar.",
+      "tierAtLeast": "{days, plural, one {# Tag} other {# Tage}} oder mehr vor Abflug",
+      "tierLater": "Weniger als {days, plural, one {# Tag} other {# Tage}} vor Abflug",
+      "cabinsTitle": "Kabine wählen",
+      "travellers": "{adults, plural, one {# Erwachsener} other {# Erwachsene}}{children, plural, =0 {} one {, # Kind} other {, # Kinder}}{infants, plural, =0 {} one {, # Baby} other {, # Babys}}",
+      "perSeat": "pro Platz, ohne Zusatzgepäck",
+      "continue": "Weiter",
+      "nothingCharged": "Als Nächstes geben Sie die Fluggäste ein. Bezahlt wird erst später.",
+      "noCabinFits": "Keine Kabine hat genug freie Plätze für Ihre Gruppe.",
+      "notBookable": "Dieser Flug ist nicht mehr buchbar."
+    },
+    "passengerTypes": {
+      "ADULT": "Erwachsener",
+      "CHILD": "Kind",
+      "INFANT": "Baby"
+    },
+    "passengerRules": {
+      "ADULT": "ab 12 Jahren, mit eigenem Sitzplatz",
+      "CHILD": "2 bis 11 Jahre, mit eigenem Sitzplatz",
+      "INFANT": "unter 2 Jahren, sitzt auf dem Schoß eines Erwachsenen und zahlt 10 % des Preises"
+    },
+    "booking": {
+      "outbound": "Hinflug",
+      "return": "Rückflug",
+      "flight": "Flug",
+      "seatPrice": "Preis pro Platz",
+      "document": "Dokument",
+      "extraBagsLine": "{count, plural, one {# Zusatzgepäckstück} other {# Zusatzgepäckstücke}} à {kg} kg",
+      "fare": "Preis",
+      "fares": "Flugpreise",
+      "extraBaggage": "Zusatzgepäck",
+      "total": "Gesamt"
+    },
+    "book": {
+      "eyebrow": "Flüge",
+      "title": "Flug buchen",
+      "description": "Geben Sie jeden Fluggast genau wie im Pass oder Ausweis ein und prüfen Sie den Preis, bevor Plätze reserviert werden.",
+      "steps": {
+        "passengers": "Fluggäste",
+        "review": "Prüfen",
+        "payment": "Bezahlen",
+        "done": "(erledigt)"
+      },
+      "passengerTitle": "Fluggast {number}",
+      "typeFromBirth": "Erwachsener, Kind oder Baby ergibt sich aus dem Geburtsdatum.",
+      "remove": "Entfernen",
+      "fullName": "Vollständiger Name",
+      "fullNameHint": "Wie im Pass oder Ausweis.",
+      "dateOfBirth": "Geburtsdatum",
+      "dateOfBirthHint": "Maßgeblich ist das Alter am Abflugtag.",
+      "documentNumber": "Pass- oder Ausweisnummer",
+      "documentHint": "5 bis 30 Buchstaben oder Ziffern.",
+      "extraBagsTitle": "Zusätzliches Aufgabegepäck",
+      "extraBagsOffer": "<price></price> pro Gepäckstück und Flug, bis zu {max} pro Fluggast, je höchstens {kg} kg.",
+      "extraBagCount": "Zusatzgepäck",
+      "bagWeight": "Gewicht pro Gepäckstück (kg)",
+      "addPassenger": "Fluggast hinzufügen",
+      "rules": "Mindestens ein Erwachsener (ab 12). Babys (unter 2) sitzen auf dem Schoß eines Erwachsenen, daher nicht mehr Babys als Erwachsene. Höchstens 9 Erwachsene und Kinder.",
+      "tripTitle": "Ihre Reise",
+      "review": "Preis prüfen",
+      "checking": "Preis wird geprüft…",
+      "reviewNote": "Als Nächstes wird der Preis der Airline geprüft. Noch wird kein Platz reserviert.",
+      "group": {
+        "needAdult": "Fügen Sie mindestens einen Erwachsenen (ab 12) hinzu.",
+        "tooManyInfants": "Jedes Baby braucht den Schoß eines Erwachsenen: Fügen Sie einen Erwachsenen hinzu oder entfernen Sie ein Baby.",
+        "tooManySeated": "Eine Buchung kann höchstens 9 Erwachsene und Kinder enthalten."
+      },
+      "problems": {
+        "required": "Füllen Sie dieses Feld aus.",
+        "tooLong": "Höchstens 100 Zeichen.",
+        "invalidDate": "Geben Sie ein gültiges Datum ein.",
+        "bornAfterDeparture": "Das Geburtsdatum muss vor dem Abflugtag liegen.",
+        "typeMismatch": "Dieses Geburtsdatum passt nicht zur Altersgruppe. Bitte prüfen.",
+        "documentInvalid": "5 bis 30 Buchstaben oder Ziffern, ohne Leerzeichen.",
+        "bagWeight": "Geben Sie ein Gewicht über 0 kg bis zur angegebenen Grenze ein.",
+        "bagsNotAllowed": "Die Airline erlaubt dieses Zusatzgepäck nicht.",
+        "checkField": "Prüfen Sie dieses Feld."
+      },
+      "flightsTitle": "Flüge",
+      "passengersTitle": "Fluggäste",
+      "edit": "Bearbeiten",
+      "termsTitle": "Bedingungen der Airline",
+      "priceTitle": "Preis",
+      "hold": "Plätze reservieren und weiter",
+      "holding": "Plätze werden reserviert…",
+      "holdNote": "Wir halten Ihre Plätze 10 Minuten lang, während Sie bezahlen. Bezahlt wird auf der nächsten Seite.",
+      "backToPassengers": "Zurück zu den Fluggästen"
+    },
+    "bookingPage": {
+      "eyebrow": "Flugbuchung",
+      "reference": "Buchungsnummer",
+      "backToBookings": "Meine Flüge",
+      "titles": {
+        "PENDING_PAYMENT": "Zahlung abschließen",
+        "CONFIRMED": "Alles erledigt",
+        "COMPLETED": "Reise abgeschlossen",
+        "CANCELLED": "Buchung storniert",
+        "EXPIRED": "Reservierung abgelaufen",
+        "UNKNOWN": "Flugbuchung"
+      },
+      "descriptions": {
+        "PENDING_PAYMENT": "Ihre Plätze sind reserviert. Bezahlen Sie, bevor die Zeit abläuft, um die Buchung zu bestätigen.",
+        "CONFIRMED": "Ihre Zahlung ist bestätigt und Ihre Plätze sind gebucht. Gute Reise!",
+        "COMPLETED": "Diese Reise hat stattgefunden. Ihr E-Ticket bleibt hier verfügbar.",
+        "CANCELLED": "Diese Buchung ist storniert und die Plätze wurden freigegeben.",
+        "EXPIRED": "Die 10 Minuten zum Bezahlen sind abgelaufen, daher wurden die Plätze freigegeben.",
+        "UNKNOWN": "Hier sind die Details dieser Buchung."
+      },
+      "holdTitle": "Reservierte Plätze",
+      "holdLeft": "zum Bezahlen",
+      "holdLeftMinutes": "Noch {minutes, plural, one {# Minute} other {# Minuten}} zum Bezahlen",
+      "holdEnded": "Die Zeit zum Bezahlen ist abgelaufen und die Plätze wurden freigegeben. Suchen Sie erneut, um zu buchen.",
+      "continueToPayment": "Weiter zur Zahlung",
+      "paymentNote": "Sie bezahlen sicher auf der nächsten Seite. Diese Seite aktualisiert sich, sobald die Zahlung bestätigt ist.",
+      "ticketTitle": "Ihr E-Ticket ist bereit",
+      "ticketNote": "Zeigen Sie es beim Check-in mit Ihrem Pass oder Ausweis vor.",
+      "downloadTicket": "E-Ticket herunterladen",
+      "refunded": "Erstattung: <amount></amount> ({percent} % des Preises) auf die Karte, mit der Sie bezahlt haben.",
+      "notRefunded": "Nach den Bedingungen der Airline gab es für diese Stornierung keine Erstattung.",
+      "refundInList": "Eine Erstattung sehen Sie bei dieser Buchung unter „Meine Flüge“.",
+      "expiredNote": "Es wurde nichts berechnet. Suchen Sie erneut, um diese oder andere Flüge zu buchen.",
+      "searchAgain": "Erneut suchen",
+      "flightsTitle": "Flüge",
+      "passengersTitle": "Fluggäste",
+      "termsTitle": "Bedingungen der Airline",
+      "priceTitle": "Preis"
+    },
+    "cancel": {
+      "button": "Buchung stornieren",
+      "title": "Diese Buchung stornieren?",
+      "refundDescription": "Sie erhalten {amount} zurück ({percent} % des Preises), da Sie {days, plural, one {# Tag} other {# Tage}} vor Abflug stornieren. Alle Flüge und Fluggäste dieser Buchung werden storniert. Das kann nicht rückgängig gemacht werden.",
+      "noRefundDescription": "Sie stornieren {days, plural, =0 {am Abflugtag} one {# Tag vor Abflug} other {# Tage vor Abflug}}, daher gibt es nach den Bedingungen der Airline keine Erstattung. Alle Flüge und Fluggäste dieser Buchung werden storniert. Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Buchung stornieren",
+      "keep": "Buchung behalten",
+      "done": "Buchung storniert.",
+      "doneWithRefund": "Buchung storniert. Erstattung: {amount}."
+    },
+    "myBookings": {
+      "eyebrow": "Flüge",
+      "title": "Meine Flüge",
+      "description": "Alle Ihre gebuchten Flüge mit ihrem Status. Öffnen Sie einen für das E-Ticket oder zum Stornieren.",
+      "searchFlights": "Flüge suchen",
+      "groupsLabel": "Buchungsgruppen",
+      "groups": {
+        "UPCOMING": "Anstehend",
+        "PAST": "Vergangen",
+        "CANCELLED": "Storniert"
+      },
+      "empty": {
+        "UPCOMING": "Keine anstehenden Flüge",
+        "PAST": "Noch keine vergangenen Flüge",
+        "CANCELLED": "Keine stornierten Buchungen"
+      },
+      "emptyDescription": "Wenn Sie einen Flug buchen, erscheint er hier mit Status und E-Ticket.",
+      "pagesLabel": "Seiten der Buchungen",
+      "oneWay": "Nur Hinflug",
+      "roundTrip": "Hin- und Rückflug",
+      "passengers": "{count, plural, one {# Fluggast} other {# Fluggäste}}",
+      "reference": "Buchungsnr.",
+      "refund": "Erstattung <amount></amount> ({percent} %)"
     }
   }
 }
