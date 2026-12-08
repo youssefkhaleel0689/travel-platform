@@ -365,5 +365,127 @@
       "reference": "Buchungsnr.",
       "refund": "Erstattung <amount></amount> ({percent} %)"
     }
+  },
+  "HotelProfile": {
+    "adminNew": {
+      "eyebrow": "Verwaltung",
+      "title": "Neues Hotel",
+      "description": "Legen Sie ein Hotelprofil an. Verknüpfen Sie auf der Kontenseite einen Hotelmoderator damit.",
+      "formTitle": "Hoteldaten",
+      "formDescription": "Neue Hotels sind sofort aktiv. Die Fotos fügt ihr Moderator hinzu.",
+      "createdTitle": "<bdi>{name}</bdi> wurde angelegt",
+      "createdDescription": "Das Hotel ist aktiv und erscheint in der Suche, sobald es Zimmer hat.",
+      "location": "Ort",
+      "starClass": "Sterne",
+      "hotelId": "Hotel-ID",
+      "nextStep": "Als Nächstes: Legen Sie das Konto des Hotelmoderators an und verknüpfen Sie es mit dieser Hotel-ID. Der Moderator fügt dann Fotos, Zimmer und Richtlinien hinzu.",
+      "another": "Weiteres Hotel anlegen"
+    },
+    "edit": {
+      "eyebrow": "Hotel-Dashboard",
+      "title": "Hotelprofil",
+      "description": "Angaben, Lage, Ausstattung und Fotos Ihres Hotels, so wie Reisende sie sehen.",
+      "operations": "Zimmer und Verfügbarkeit",
+      "detailsTitle": "Profil",
+      "detailsDescription": "Ändern Sie beliebige Felder und speichern Sie. Fotos werden sofort beim Hinzufügen oder Entfernen gespeichert.",
+      "hotelId": "Hotel-ID"
+    },
+    "form": {
+      "label": "Hotelprofil",
+      "sections": {
+        "details": "Angaben",
+        "location": "Lage"
+      },
+      "name": "Name des Hotels",
+      "starClass": "Sterne",
+      "chooseStarClass": "Sterne wählen",
+      "stars": "{count, plural, one {# Stern} other {# Sterne}}",
+      "description": "Beschreibung (optional)",
+      "descriptionHint": "{count} / {max} Zeichen",
+      "address": "Straße und Hausnummer",
+      "country": "Land",
+      "chooseCountry": "Land wählen",
+      "city": "Stadt",
+      "chooseCity": "Stadt wählen",
+      "chooseCountryFirst": "Zuerst ein Land wählen",
+      "noCities": "Für dieses Land gibt es noch keine Städte in der Liste.",
+      "retryReference": "Länder erneut laden",
+      "place": "<city>{cityName}</city>, <country>{countryName}</country>",
+      "amenities": "Ausstattung",
+      "amenityLabel": "Neues Ausstattungsmerkmal",
+      "amenityPlaceholder": "Zum Beispiel: Kostenloses WLAN",
+      "addAmenity": "Hinzufügen",
+      "removeAmenity": "{amenity} entfernen",
+      "noAmenities": "Noch keine Ausstattung angegeben.",
+      "amenitiesHint": "{count} von {max}. Drücken Sie nach jedem Eintrag Enter oder Hinzufügen.",
+      "photos": "Fotos",
+      "photosCreateHint": "Fotos fügt der Moderator des Hotels hinzu, sobald das Hotel existiert: bis zu 5 JPG- oder PNG-Bilder mit je höchstens 5 MB.",
+      "create": "Hotel anlegen",
+      "save": "Änderungen speichern",
+      "created": "Hotel angelegt",
+      "saved": "Profil gespeichert",
+      "nothingChanged": "Nichts zu speichern: Es wurde kein Feld geändert.",
+      "problems": {
+        "required": "Dieses Feld ist erforderlich.",
+        "tooLong": "Verwenden Sie höchstens {max} Zeichen.",
+        "unknownReference": "Wählen Sie einen Wert aus der Liste.",
+        "mismatch": "Diese Stadt liegt nicht im gewählten Land.",
+        "rejected": "Dieser Wert wurde nicht akzeptiert.",
+        "amenityTooLong": "Ein Ausstattungsmerkmal darf höchstens 50 Zeichen haben.",
+        "amenityDuplicate": "Dieses Ausstattungsmerkmal steht bereits in der Liste.",
+        "amenitiesTooMany": "Ein Hotel kann höchstens 30 Ausstattungsmerkmale angeben."
+      }
+    },
+    "photos": {
+      "empty": "Noch keine Fotos. Reisende sehen das Hotel ohne Bilder.",
+      "alt": "Foto {index} von {name}",
+      "add": "Fotos hinzufügen",
+      "uploading": "Wird hochgeladen…",
+      "uploaded": "{count, plural, one {Foto hochgeladen} other {# Fotos hochgeladen}}",
+      "remove": "Foto entfernen",
+      "removeLabel": "Foto {index} entfernen",
+      "removeTitle": "Dieses Foto entfernen?",
+      "removeDescription": "Reisende sehen es dann nicht mehr. Das kann nicht rückgängig gemacht werden.",
+      "removed": "Foto entfernt",
+      "hint": "JPG oder PNG, je höchstens 5 MB, maximal 5 Fotos.",
+      "full": "Das Hotel hat 5 Fotos, das Maximum. Entfernen Sie eines, um ein weiteres hinzuzufügen.",
+      "tooMany": "{count, plural, =0 {Das Hotel hat bereits 5 Fotos.} one {Sie können nur noch 1 Foto hinzufügen.} other {Sie können nur noch # Fotos hinzufügen.}}"
+    },
+    "hotelStatus": {
+      "ACTIVE": "Aktiv",
+      "DEACTIVATED": "Deaktiviert"
+    },
+    "deactivated": {
+      "title": "Dieses Hotel ist deaktiviert",
+      "description": "Ein Administrator hat es deaktiviert. Es ist in der Suche ausgeblendet und kann nicht gebucht werden; bestehende bestätigte Reservierungen bleiben gültig. Sie können das Profil weiterhin bearbeiten."
+    },
+    "states": {
+      "errorTitle": "Etwas ist schiefgelaufen",
+      "tryAgain": "Erneut versuchen",
+      "signInTitle": "Melden Sie sich an, um Ihr Hotel zu verwalten",
+      "signInDescription": "Das Hotelprofil ist für Hotelmoderatoren. Nach der Anmeldung kommen Sie hierher zurück.",
+      "signIn": "Anmelden"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas Unerwartetes ist passiert. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Beim Server ist ein Problem aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+      "VALIDATION_FAILED": "Einige Werte sind ungültig. Prüfen Sie die markierten Felder.",
+      "INVALID_VALUE": "Dieser Hotel-Link ist ungültig.",
+      "UNAUTHENTICATED": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+      "FORBIDDEN": "Ihr Konto darf das nicht. Hotels anlegen dürfen Administratoren, bearbeiten darf der Moderator des Hotels.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie ein neues Passwort fest, bevor Sie fortfahren.",
+      "HOTEL_NOT_FOUND": "Dieses Hotel existiert nicht.",
+      "HOTEL_NOT_ASSIGNED": "Sie können nur das Hotel ändern, dem Sie zugewiesen sind.",
+      "INVALID_REFERENCE": "Wählen Sie Land und Stadt aus den Listen.",
+      "CITY_COUNTRY_MISMATCH": "Diese Stadt liegt nicht im gewählten Land.",
+      "FILE_REQUIRED": "Wählen Sie ein Bild zum Hochladen.",
+      "FILE_TOO_LARGE": "Ein Bild ist größer als 5 MB.",
+      "INVALID_FILE_TYPE": "Nur JPG- und PNG-Bilder sind erlaubt.",
+      "INVALID_UPLOAD": "Der Upload konnte nicht gelesen werden. Versuchen Sie eine andere Datei.",
+      "PAYLOAD_TOO_LARGE": "Ein Bild ist größer als 5 MB.",
+      "PHOTO_LIMIT_REACHED": "Das Hotel hat bereits 5 Fotos. Entfernen Sie zuerst eines.",
+      "PHOTO_NOT_FOUND": "Dieses Foto existiert nicht mehr. Laden Sie die Seite neu."
+    }
   }
 }
