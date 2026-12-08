@@ -257,7 +257,205 @@
       "updated": "تم تحديث {what}",
       "activated": "تم تفعيل {what}",
       "deactivated": "تم تعطيل {what}",
-      "deleted": "تم حذف {what}"
+      "deleted": "تم حذف {what}",
+      "HotelModerator": {
+        "title": "إدارة الفندق",
+        "subtitle": "إدارة الغرف والتوافر والسياسات والحجوزات لفندقك.",
+        "demoBadge": "بيانات تجريبية",
+        "footer": {
+          "hint": "يتم حفظ التغييرات على الفندق التجريبي في وضع المحاكاة. يتطلب واجهة API الحقيقية مصادقة المشرف وتخصيص الفندق."
+        },
+        "tabs": {
+          "rooms": "الغرف",
+          "availability": "التوافر",
+          "policies": "السياسات",
+          "reservations": "الحجوزات"
+        },
+        "common": {
+          "loading": "جاري التحميل…"
+        },
+        "buttons": {
+          "save": "حفظ",
+          "cancel": "إلغاء",
+          "delete": "حذف",
+          "load": "تحميل الحالة"
+        },
+        "rooms": {
+          "label": "الغرف",
+          "heading": "الغرف",
+          "description": "إنشاء وتعديل وتفعيل أو تعطيل الغرف لفندقك.",
+          "add": "إضافة غرفة",
+          "empty": {
+            "title": "لا توجد غرف بعد",
+            "description": "أضف أول غرفة لتبدأ."
+          },
+          "columns": {
+            "roomNumber": "رقم الغرفة",
+            "name": "الاسم",
+            "type": "النوع",
+            "beds": "الأسرّة",
+            "occupancy": "السعة",
+            "price": "السعر / الليلة",
+            "status": "الحالة",
+            "actions": "الإجراءات"
+          },
+          "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+          },
+          "pricePrefix": "دولار أمريكي",
+          "showing": "عرض من {from} إلى {to} من {total} غرفة",
+          "dialog": {
+            "createTitle": "إضافة غرفة",
+            "editTitle": "تعديل الغرفة",
+            "description": "أدخل تفاصيل الغرفة أدناه.",
+            "create": "إنشاء الغرفة",
+            "save": "حفظ التغييرات"
+          },
+          "fields": {
+            "roomNumber": "رقم الغرفة",
+            "name": "اسم الغرفة",
+            "type": "نوع الغرفة",
+            "chooseType": "اختر نوعاً",
+            "beds": "الأسرّة",
+            "maxOccupancy": "أقصى إشغال",
+            "pricePerNight": "السعر لكل ليلة"
+          },
+          "types": {
+            "double": "مزدوج",
+            "king": "ملكي",
+            "twin": "توأم",
+            "suite": "جناح"
+          },
+          "confirm": {
+            "deleteTitle": "حذف الغرفة {roomNumber}؟",
+            "deleteDescription": "هذا يحذف الغرفة بشكل دائم. لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
+        "availability": {
+          "label": "التوافر",
+          "heading": "التوافر",
+          "description": "حدد نطاقات التوافر والحظر المتاحة لكل غرفة، واعرض حالة التقويم المدمجة.",
+          "add": "إضافة توافر",
+          "empty": {
+            "title": "لا توجد بيانات توافر",
+            "description": "اختر نطاق تحميل وعرض حالة العرض."
+          },
+          "columns": {
+            "room": "الغرفة",
+            "status": "الحالة",
+            "actions": "الإجراءات"
+          },
+          "status": {
+            "available": "متاح",
+            "blocked": "محظور",
+            "booked": "محجوز"
+          },
+          "noRanges": "لا توجد نطاقات",
+          "dateRange": "{start} \u2013 {end}",
+          "dialog": {
+            "createTitle": "إضافة نطاق توافر",
+            "editTitle": "تعديل نطاق التوافر",
+            "description": "اختر غرفة ونطاق تواريخ وحالة.",
+            "create": "إضافة نطاق",
+            "save": "حفظ التغييرات"
+          },
+          "fields": {
+            "room": "الغرفة",
+            "chooseRoom": "اختر غرفة",
+            "startDate": "تاريخ البدء",
+            "endDate": "تاريخ الانتهاء",
+            "status": "الحالة",
+            "chooseStatus": "اختر حالة"
+          },
+          "confirm": {
+            "deleteTitle": "حذف نطاق التوافر؟",
+            "deleteDescription": "إزالة التوافر من {start} إلى {end}."
+          }
+        },
+        "policies": {
+          "label": "السياسات",
+          "heading": "السياسات",
+          "description": "حدد أوقات تسجيل الوصول والمغادرة ومستويات استرداد الإلغاء لفندقك.",
+          "noPolicy": "لا يوجد سياسة مضبوطة",
+          "version": "الإصدار {version}",
+          "createFirst": "إنشاء سياسة أولية",
+          "addTier": "إضافة مستوى",
+          "noTiers": "لا توجد مستويات إلغاء مضبوطة.",
+          "columns": {
+            "actions": "الإجراءات"
+          },
+          "fields": {
+            "checkInTime": "وقت تسجيل الوصول",
+            "checkOutTime": "وقت تسجيل المغادرة",
+            "cancellationTiers": "مستويات الإلغاء",
+            "daysBeforeCheckIn": "أيام قبل تسجيل الوصول",
+            "refundPercentage": "نسبة الاسترداد %"
+          },
+          "tiers": {
+            "sameDay": "نفس اليوم",
+            "daysBefore": "{days} أيام قبل"
+          },
+          "confirm": {
+            "deleteTierTitle": "حذف مستوى الإلغاء؟",
+            "deleteTierDescription": "إزالة المستوى لـ {days} أيام قبل تسجيل الوصول."
+          }
+        },
+        "reservations": {
+          "label": "الحجوزات",
+          "heading": "الحجوزات",
+          "description": "عرض جميع الحجوزات لفندقك، مقسّحة إلى صفحات وقابلة للتصفية حسب الحالة.",
+          "empty": {
+            "title": "لا توجد حجوزات",
+            "description": "لا توجد حجوزات للمرشح المحدد."
+          },
+          "showing": "عرض من {from} إلى {to} من {total} حجز",
+          "noReference": "\u2014",
+          "clearFilter": "مسح التصفية",
+          "adults": "بالغين",
+          "children": "أطفال",
+          "filter": {
+            "all": "جميع الحالات",
+            "status": "الحالة"
+          },
+          "columns": {
+            "reference": "المرجع",
+            "guest": "النزل",
+            "dates": "التواريخ",
+            "status": "الحالة",
+            "rooms": "الغرف",
+            "guests": "النزّال",
+            "total": "المجموع"
+          }
+        },
+        "validation": {
+          "required": "{field} مطلوب",
+          "integerPositive": "{field} يجب أن يكون عدداً صحيحاً أكبر من 0",
+          "integerNonNegative": "{field} يجب أن يكون عدداً صحيحاً أكبر من أو يساوي 0",
+          "price": "يجب أن يكون السعر أكبر من 0 مع ما يصل إلى رقمين عشريين",
+          "percentRange": "يجب أن يكون الاسترداد بين 0 و 100",
+          "duplicate": "رقم الغرفة أو الاسم موجود بالفعل",
+          "duplicateDays": "يجب أن تكون أيام قبل تسجيل الوصول فريدة",
+          "invalidRange": "نطاق تواريخ غير صالح أو متداخل",
+          "endAfterStart": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء",
+          "invalidPolicy": "بيانات السياسة غير صالحة"
+        },
+        "errors": {
+          "unauthenticated": "أنت غير مسجّل الدخول. يرجى تسجيل الدخول لإدارة فندقك.",
+          "forbidden": "ليس لديك إذن لإدارة هذا الفندق.",
+          "fetchFailed": "فشل في تحميل {what}.",
+          "saveFailed": "فشل في حفظ {what}.",
+          "deleteFailed": "فشل في حذف {what}.",
+          "actionFailed": "فشل في {action}."
+        },
+        "toast": {
+          "created": "تم إنشاء {what}",
+          "updated": "تم تحديث {what}",
+          "activated": "تم تفعيل {what}",
+          "deactivated": "تم تعطيل {what}",
+          "deleted": "تم حذف {what}"
+        }
+      }
     }
   }
 }

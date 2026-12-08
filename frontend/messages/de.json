@@ -257,7 +257,205 @@
       "updated": "{what} aktualisiert",
       "activated": "{what} aktiviert",
       "deactivated": "{what} deaktiviert",
-      "deleted": "{what} gelöscht"
+      "deleted": "{what} gelöscht",
+      "HotelModerator": {
+        "title": "Hotelverwaltung",
+        "subtitle": "Verwalten Sie Zimmer, Verfügbarkeit, Richtlinien und Reservierungen für Ihr Hotel.",
+        "demoBadge": "Demo-Daten",
+        "footer": {
+          "hint": "Änderungen werden im Demo-Modus im Demohotel gespeichert. Die echte API erfordert Moderator-Authentifizierung und Hotelzuweisung."
+        },
+        "tabs": {
+          "rooms": "Zimmer",
+          "availability": "Verfügbarkeit",
+          "policies": "Richtlinien",
+          "reservations": "Reservierungen"
+        },
+        "common": {
+          "loading": "Wird geladen…"
+        },
+        "buttons": {
+          "save": "Speichern",
+          "cancel": "Abbrechen",
+          "delete": "Löschen",
+          "load": "Status laden"
+        },
+        "rooms": {
+          "label": "zimmer",
+          "heading": "Zimmer",
+          "description": "Zimmer für Ihr Hotel erstellen, bearbeiten, aktivieren oder deaktivieren.",
+          "add": "Zimmer hinzufügen",
+          "empty": {
+            "title": "Noch keine Zimmer",
+            "description": "Fügen Sie Ihr erstes Zimmer hinzu, um zu beginnen."
+          },
+          "columns": {
+            "roomNumber": "Zimmernr.",
+            "name": "Name",
+            "type": "Typ",
+            "beds": "Betten",
+            "occupancy": "Belegung",
+            "price": "Preis / Nacht",
+            "status": "Status",
+            "actions": "Aktionen"
+          },
+          "status": {
+            "active": "Aktiv",
+            "inactive": "Inaktiv"
+          },
+          "pricePrefix": "USD",
+          "showing": "{from} bis {to} von {total} Zimmern werden angezeigt",
+          "dialog": {
+            "createTitle": "Zimmer hinzufügen",
+            "editTitle": "Zimmer bearbeiten",
+            "description": "Geben Sie die Zimmerdetails unten ein.",
+            "create": "Zimmer erstellen",
+            "save": "Änderungen speichern"
+          },
+          "fields": {
+            "roomNumber": "Zimmernummer",
+            "name": "Zimmername",
+            "type": "Zimmertyp",
+            "chooseType": "Typ wählen",
+            "beds": "Betten",
+            "maxOccupancy": "Max. Belegung",
+            "pricePerNight": "Preis pro Nacht"
+          },
+          "types": {
+            "double": "Doppelzimmer",
+            "king": "King-Size",
+            "twin": "Twin-Bett",
+            "suite": "Suite"
+          },
+          "confirm": {
+            "deleteTitle": "Zimmer {roomNumber} löschen?",
+            "deleteDescription": "Dies löscht das Zimmer endgültig. Dies kann nicht rückgängig gemacht werden."
+          }
+        },
+        "availability": {
+          "label": "verfügbarkeit",
+          "heading": "Verfügbarkeit",
+          "description": "Verfügbare und blockierte Datumsbereiche pro Zimmer festlegen und den kombinierten Statuskalender anzeigen.",
+          "add": "Verfügbarkeit hinzufügen",
+          "empty": {
+            "title": "Keine Verfügbarkeitsdaten",
+            "description": "Wählen Sie einen Datumsbereich und laden Sie die Statusansicht."
+          },
+          "columns": {
+            "room": "Zimmer",
+            "status": "Status",
+            "actions": "Aktionen"
+          },
+          "status": {
+            "available": "Verfügbar",
+            "blocked": "Blockiert",
+            "booked": "Gebucht"
+          },
+          "noRanges": "Keine Bereiche",
+          "dateRange": "{start} \u2013 {end}",
+          "dialog": {
+            "createTitle": "Verfügbarkeitsbereich hinzufügen",
+            "editTitle": "Verfügbarkeitsbereich bearbeiten",
+            "description": "Wählen Sie Zimmer, Datumsbereich und Status aus.",
+            "create": "Bereich hinzufügen",
+            "save": "Änderungen speichern"
+          },
+          "fields": {
+            "room": "Zimmer",
+            "chooseRoom": "Zimmer wählen",
+            "startDate": "Startdatum",
+            "endDate": "Enddatum",
+            "status": "Status",
+            "chooseStatus": "Status wählen"
+          },
+          "confirm": {
+            "deleteTitle": "Verfügbarkeitsbereich löschen?",
+            "deleteDescription": "Verfügbarkeit von {start} bis {end} entfernen."
+          }
+        },
+        "policies": {
+          "label": "richtlinien",
+          "heading": "Richtlinien",
+          "description": "Check-in/Check-out-Zeiten und Stornierungs-Erstattungsstufen für Ihr Hotel festlegen.",
+          "noPolicy": "Keine Richtlinie konfiguriert",
+          "version": "Version {version}",
+          "createFirst": "Erste Richtlinie erstellen",
+          "addTier": "Stufe hinzufügen",
+          "noTiers": "Keine Stornierungsstufen konfiguriert.",
+          "columns": {
+            "actions": "Aktionen"
+          },
+          "fields": {
+            "checkInTime": "Check-in-Zeit",
+            "checkOutTime": "Check-out-Zeit",
+            "cancellationTiers": "Stornierungsstufen",
+            "daysBeforeCheckIn": "Tage vor Check-in",
+            "refundPercentage": "Erstattung %"
+          },
+          "tiers": {
+            "sameDay": "Am selben Tag",
+            "daysBefore": "{days} Tage vorher"
+          },
+          "confirm": {
+            "deleteTierTitle": "Stornierungsstufe löschen?",
+            "deleteTierDescription": "Die Stufe für {days} Tage vor dem Check-in entfernen."
+          }
+        },
+        "reservations": {
+          "label": "reservierungen",
+          "heading": "Reservierungen",
+          "description": "Alle Reservierungen für Ihr Hotel anzeigen, paginiert und filterbar nach Status.",
+          "empty": {
+            "title": "Keine Reservierungen",
+            "description": "Keine Reservierungen für den gewählten Filter gefunden."
+          },
+          "showing": "{from} bis {to} von {total} Reservierungen werden angezeigt",
+          "noReference": "\u2014",
+          "clearFilter": "Filter löschen",
+          "adults": "Erwachsene",
+          "children": "Kinder",
+          "filter": {
+            "all": "Alle Status",
+            "status": "Status"
+          },
+          "columns": {
+            "reference": "Referenz",
+            "guest": "Gast",
+            "dates": "Datum",
+            "status": "Status",
+            "rooms": "Zimmer",
+            "guests": "Gäste",
+            "total": "Gesamt"
+          }
+        },
+        "validation": {
+          "required": "{field} ist erforderlich",
+          "integerPositive": "{field} muss eine ganze Zahl größer als 0 sein",
+          "integerNonNegative": "{field} muss eine ganze Zahl größer oder gleich 0 sein",
+          "price": "Preis muss größer als 0 mit bis zu 2 Dezimalstellen sein",
+          "percentRange": "Erstattung muss zwischen 0 und 100 liegen",
+          "duplicate": "Zimmernummer oder Name existiert bereits",
+          "duplicateDays": "Tage vor dem Check-in müssen eindeutig sein",
+          "invalidRange": "Ungültiger oder überlappender Datumsbereich",
+          "endAfterStart": "Enddatum muss nach dem Startdatum liegen",
+          "invalidPolicy": "Ungültige Richtliniendaten"
+        },
+        "errors": {
+          "unauthenticated": "Sie sind nicht angemeldet. Bitte melden Sie sich an, um Ihr Hotel zu verwalten.",
+          "forbidden": "Sie haben keine Berechtigung, dieses Hotel zu verwalten.",
+          "fetchFailed": "{what} konnte nicht geladen werden.",
+          "saveFailed": "{what} konnte nicht gespeichert werden.",
+          "deleteFailed": "{what} konnte nicht gelöscht werden.",
+          "actionFailed": "{action} fehlgeschlagen."
+        },
+        "toast": {
+          "created": "{what} erstellt",
+          "updated": "{what} aktualisiert",
+          "activated": "{what} aktiviert",
+          "deactivated": "{what} deaktiviert",
+          "deleted": "{what} gelöscht"
+        }
+      }
     }
   }
 }
