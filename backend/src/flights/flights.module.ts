@@ -18,6 +18,8 @@ import { FlightDetailsController } from './flight-details/flight-details.control
 import { FlightDetailsService } from './flight-details/flight-details.service';
 import { FlightSearchController } from './flight-search/flight-search.controller';
 import { FlightSearchService } from './flight-search/flight-search.service';
+import { MyAirlineController } from './my-airline/my-airline.controller';
+import { MyAirlineService } from './my-airline/my-airline.service';
 import { MyFlightBookingsController } from './my-bookings/my-flight-bookings.controller';
 import { MyFlightBookingsService } from './my-bookings/my-flight-bookings.service';
 import { FlightStatusJob } from './flight-status/flight-status.job';
@@ -75,6 +77,8 @@ import { SeatInventoryService } from './seat-inventory/seat-inventory.service';
     FlightCancellationController,
     MyFlightBookingsController,
     AirlineBookingsController,
+    // Dashboard reads of the moderator's own airline (FLT-01, FLT-03, FLT-08, FLT-09).
+    MyAirlineController,
     FlightSearchController,
     // Last: its GET /flights/:id would otherwise take GET /flights/search (FLT-17).
     FlightDetailsController,
@@ -88,6 +92,7 @@ import { SeatInventoryService } from './seat-inventory/seat-inventory.service';
     FlightCancellationService,
     MyFlightBookingsService,
     AirlineBookingsService,
+    MyAirlineService,
     FlightSearchService,
     FlightDetailsService,
     FlightStatusService,

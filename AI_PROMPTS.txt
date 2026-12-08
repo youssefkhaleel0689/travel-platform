@@ -1316,3 +1316,12 @@ Build my whole A1 frontend slice from the Frontend Delivery Plan v2.1 on top of 
 How the output was used:
 Claude read DESIGN.md, CLAUDE.md, the shared components and docs/api/openapi.yaml first, then wrote src/features/flights/customer and five route pages under (site)/flights. It ran the backend locally with seeded airlines and flights and tested every page in the browser in English, Arabic and German, on desktop and mobile: search, round trip selection, details, a booking with three passengers and an extra bag (the backend priced the infant at 10%), the hold, a confirmation through the payment port the webhook uses, the e-ticket download and a cancellation with a 50% refund. The build showed that the shell's usePathname() blocks prerendering of routes with a dynamic id; instead of editing the shell it set the documented instant = false on my two dynamic pages, and I reported it to Youssef. I read every file before committing. tsc, lint and next build pass.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-01, FLT-03, FLT-04, FLT-05, FLT-08, FLT-09
+Prompt:
+Before building my airline moderator dashboard (Frontend Delivery Plan v2.1), check docs/api/openapi.yaml for everything the pages need to read. The API had only write endpoints for my side, so add the missing reads to my own backend: the moderator's airline, its flights (paginated, status filter), one flight with its cabins and seat counters, and the current baggage and cancellation policy. The airline must come from airlineModeratorAssignment, never from the client.
+How the output was used:
+I added GET /api/my-airline, /api/my-airline/flights, /api/my-airline/flights/:flightId and /api/my-airline/policy in a new my-airline folder that reuses AirlinesService, AirlinePoliciesService, toFlightDto and assignedAirlineId, so no rule is duplicated. I read every line and checked the unit tests with fake models (assignment scoping, 404 for another airline's flight, empty policy at version 0, sort and pagination). npm test -- src/flights (41 suites, 729 tests), lint (baseline 7 warnings, 0 errors) and the build passed. openapi.yaml is left for the team leader to regenerate.
+================================================
