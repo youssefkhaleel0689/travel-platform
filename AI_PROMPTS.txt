@@ -1316,3 +1316,14 @@ Build my whole A1 frontend slice from the Frontend Delivery Plan v2.1 on top of 
 How the output was used:
 Claude read DESIGN.md, CLAUDE.md, the shared components and docs/api/openapi.yaml first, then wrote src/features/flights/customer and five route pages under (site)/flights. It ran the backend locally with seeded airlines and flights and tested every page in the browser in English, Arabic and German, on desktop and mobile: search, round trip selection, details, a booking with three passengers and an extra bag (the backend priced the infant at 10%), the hold, a confirmation through the payment port the webhook uses, the e-ticket download and a cancellation with a 50% refund. The build showed that the shell's usePathname() blocks prerendering of routes with a dynamic id; instead of editing the shell it set the documented instant = false on my two dynamic pages, and I reported it to Youssef. I read every file before committing. tsc, lint and next build pass.
 ================================================
+date:2026/12/8
+student:Abdelrahman Khaled 
+Tool: Claude
+Prompt: Using the latest develop and Frontend_Delivery_Plan_v2.1.pdf, write my whole D1 frontend
+(ITN-01, 03, 05, 07, 08, 09, 10, 12, 14, 16, 18, 20, 21, 25, 26, GEN-08, GEN-09) following
+frontend/CLAUDE.md and DESIGN.md, as a zip I can extract over the repo.
+Result: src/features/itineraries (lib + components + README), 6 pages under
+src/app/[locale]/(site)/itineraries, and an Itineraries namespace in messages en/ar/de.
+Stand-ins for Fares's MediaUploadField and ReportAction with the agreed props. Checked with
+tsc, lint, build, and a browser test against the real backend.
+Review: I read the code, ran the checks myself and tested the pages locally.
