@@ -170,7 +170,8 @@
         "startDate": "تاريخ البدء",
         "endDate": "تاريخ الانتهاء",
         "status": "الحالة",
-        "chooseStatus": "اختر حالة"
+        "chooseStatus": "اختر حالة",
+        "ranges": "نطاقات التوافر"
       },
       "confirm": {
         "deleteTitle": "حذف نطاق التوافر؟",
@@ -226,6 +227,7 @@
         "reference": "المرجع",
         "guest": "النزل",
         "dates": "التواريخ",
+        "to": "إلى",
         "status": "الحالة",
         "rooms": "الغرف",
         "guests": "النزّال",
@@ -242,7 +244,8 @@
       "duplicateDays": "يجب أن تكون أيام قبل تسجيل الوصول فريدة",
       "invalidRange": "نطاق تواريخ غير صالح أو متداخل",
       "endAfterStart": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء",
-      "invalidPolicy": "بيانات السياسة غير صالحة"
+      "invalidPolicy": "بيانات السياسة غير صالحة",
+      "invalidInput": "إدخال غير صحيح."
     },
     "errors": {
       "unauthenticated": "أنت غير مسجّل الدخول. يرجى تسجيل الدخول لإدارة فندقك.",
@@ -250,7 +253,10 @@
       "fetchFailed": "فشل في تحميل {what}.",
       "saveFailed": "فشل في حفظ {what}.",
       "deleteFailed": "فشل في حذف {what}.",
-      "actionFailed": "فشل في {action}."
+      "actionFailed": "فشل في {action}.",
+      "hotelNotFound": "الفندق غير موجود.",
+      "notFound": "غير موجود.",
+      "unknown": "حدث خطأ غير معروف."
     },
     "toast": {
       "created": "تم إنشاء {what}",

@@ -19,6 +19,5 @@ export type {
   AvailabilityStatus,
   RoomStatusSegmentStatus,
 } from "./types"
-export { hotelApi, isMockMode } from "./api-client"
-export { mockData, mockApi } from "./mock"
-export { MODERATOR_HOTEL_ID } from "./env"
+export { createHotelApi, HotelApiError, errorMessage } from "./api-client"
+export { API_URL } from "./env"

@@ -1,6 +1,7 @@
 "use client"
 
 // HTL-09, HTL-10: Hotel policies (check-in/check-out times + cancellation refund tiers).
+// hotelId comes from the URL ([hotelId]); the backend asserts the moderator manages it.
 
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -24,14 +25,15 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { hotelApi } from "."
+import { createHotelApi, errorMessage } from "./"
 
 interface CancellationTierRow {
   daysBeforeCheckIn: number
   refundPercentage: number
 }
 
-export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
+export function PoliciesPanel({ hotelId }: { hotelId: string }) {
+  const api = createHotelApi(hotelId)
   const t = useTranslations("HotelModerator")
   const [policy, setPolicy] = useState<{ hotelId: string; checkInTime: string; checkOutTime: string; cancellationTiers: CancellationTierRow[]; version: number; isDefault?: boolean } | null>(null)
   const [loading, setLoading] = useState(false)
@@ -47,18 +49,17 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
     const load = async () => {
       setLoading(true)
       try {
-        const data = await hotelApi.getPolicy()
+        const data = await api.getPolicy()
         if (!cancelled) {
           setPolicy(data)
           setTiers([...data.cancellationTiers].sort((a, b) => b.daysBeforeCheckIn - a.daysBeforeCheckIn))
         }
       } catch (error) {
-        const err = error as { status?: number; message?: string }
-        if (err.status === 404) {
+        if ((error as { status?: number }).status === 404) {
           setPolicy(null)
           setTiers([])
         } else {
-          toast.error(t("errors.fetchFailed", { what: t("policies.label") }))
+          toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
         }
       } finally {
         if (!cancelled) setLoading(false)
@@ -66,7 +67,7 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
     }
     void load()
     return () => { cancelled = true }
-  }, [t])
+  }, [api, t])
 
   const addTier = () => {
     setTiers([...tiers, { daysBeforeCheckIn: 0, refundPercentage: 0 }])
@@ -112,7 +113,7 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
     if (!validateTiers()) return
     setSubmitting(true)
     try {
-      const data = await hotelApi.upsertPolicy({
+      const data = await api.upsertPolicy({
         checkInTime: policy?.checkInTime || "",
         checkOutTime: policy?.checkOutTime || "",
         cancellationTiers: tiers,
@@ -121,12 +122,7 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
       setTiers([...data.cancellationTiers].sort((a, b) => b.daysBeforeCheckIn - a.daysBeforeCheckIn))
       toast.success(t("toast.updated", { what: t("policies.label") }))
     } catch (error) {
-      const err = error as { status?: number; code?: string; message?: string }
-      if (err.status === 400 || err.code === "BAD_REQUEST") {
-        toast.error(err.message || t("validation.invalidPolicy"))
-      } else {
-        toast.error(t("errors.saveFailed", { what: t("policies.label") }))
-      }
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     } finally {
       setSubmitting(false)
     }
@@ -150,11 +146,6 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
           <div>
             <CardTitle>{t("policies.heading")}</CardTitle>
             <CardDescription>{t("policies.description")}</CardDescription>
-          </div>
-          <div className="flex justify-end">
-            <Badge variant="outline" className="ml-2 rtl:-ml-2">
-              {mockMode ? t("demoBadge") : ""}
-            </Badge>
           </div>
           <div className="flex justify-start md:justify-end">
             <Badge variant={policy ? "default" : "outline"} className="w-fit">
@@ -195,7 +186,7 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
                 </Field>
                 <Field className="flex items-end">
                   <Button variant="outline" onClick={addTier} disabled={submitting || loading}>
-                    <PlusIcon className="mr-2 rtl:mr-0 rtl:ml-2" size="sm" />
+                    <PlusIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
                     {t("policies.addTier")}
                   </Button>
                 </Field>
@@ -206,9 +197,9 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
                 <table className="w-full text-sm border">
                   <thead className="text-muted-foreground border-b">
                     <tr>
-                      <th className="p-3 text-left font-medium">{t("policies.fields.daysBeforeCheckIn")}</th>
-                      <th className="p-3 text-left font-medium">{t("policies.fields.refundPercentage")}</th>
-                      <th className="p-3 text-right font-medium">{t("policies.columns.actions")}</th>
+                      <th className="p-3 text-start font-medium">{t("policies.fields.daysBeforeCheckIn")}</th>
+                      <th className="p-3 text-start font-medium">{t("policies.fields.refundPercentage")}</th>
+                      <th className="p-3 text-end font-medium">{t("policies.columns.actions")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -223,7 +214,7 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
                           <span className="text-xs text-muted-foreground">%</span>
                           {tierErrors[index]?.refund && <span className="text-xs text-destructive mt-1 block">{tierErrors[index].refund}</span>}
                         </td>
-                        <td className="p-3 text-right">
+                        <td className="p-3 text-end">
                           <Button size="sm" variant="destructive" onClick={() => handleDeleteTier(index)} disabled={submitting || loading}>
                             <Trash2Icon size="sm" />
                           </Button>
@@ -242,7 +233,7 @@ export function PoliciesPanel({ mockMode }: { mockMode: boolean }) {
         <CardFooter className="flex items-center justify-between">
           {!loading && policy && (
             <Button variant="brand" onClick={handleSave} disabled={submitting || loading}>
-              <SaveIcon className="mr-2 rtl:mr-0 rtl:ml-2" size="sm" />
+              <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {t("buttons.save")}
             </Button>
           )}

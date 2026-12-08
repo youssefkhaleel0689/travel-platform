@@ -1,6 +1,7 @@
 "use client"
 
 // HTL-03, HTL-05, HTL-06: Rooms CRUD + activate/deactivate for the hotel moderator dashboard.
+// hotelId comes from the URL ([hotelId]); the backend asserts the moderator manages it.
 
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -14,7 +15,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog"
 import { ConfirmDialog } from "@/components/common/confirm-dialog"
 import {
@@ -44,11 +44,12 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 import type { Room } from "./types"
-import { hotelApi } from "."
+import { createHotelApi, errorMessage } from "./"
 
 type RoomFormMode = "create" | "edit"
 
-export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
+export function RoomsPanel({ hotelId }: { hotelId: string }) {
+  const api = createHotelApi(hotelId)
   const t = useTranslations("HotelModerator")
   const [rooms, setRooms] = useState<Room[]>([])
   const [meta, setMeta] = useState<{ page: number; pageSize: number; totalItems: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }>({
@@ -72,27 +73,20 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
     const load = async () => {
       setLoading(true)
       try {
-        const data = await hotelApi.listRooms(page)
+        const data = await api.listRooms(page)
         if (!cancelled) {
           setRooms(data.items)
           setMeta(data.meta)
         }
       } catch (error) {
-        const err = error as { status?: number; code?: string; message?: string }
-        if (err.status === 401) {
-          toast.error(t("errors.unauthenticated"))
-        } else if (err.status === 403) {
-          toast.error(t("errors.forbidden"))
-        } else {
-          toast.error(t("errors.fetchFailed", { what: t("rooms.label") }))
-        }
+        toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
       } finally {
         if (!cancelled) setLoading(false)
       }
     }
     void load()
     return () => { cancelled = true }
-  }, [page, t])
+  }, [page, api, t])
 
   const validateForm = (): boolean => {
     const errors: { roomNumber?: string; name?: string; type?: string; beds?: string; maxOccupancy?: string; pricePerNight?: string } = {}
@@ -135,7 +129,7 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
     setSubmitting(true)
     try {
       if (openMode === "create") {
-        await hotelApi.createRoom({
+        await api.createRoom({
           roomNumber: form.roomNumber.trim(),
           name: form.name.trim(),
           type: form.type.trim(),
@@ -145,7 +139,7 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
         })
         toast.success(t("toast.created", { what: t("rooms.label") }))
       } else if (openMode === "edit" && editingRoomId) {
-        await hotelApi.updateRoom(editingRoomId, {
+        await api.updateRoom(editingRoomId, {
           roomNumber: form.roomNumber.trim(),
           name: form.name.trim(),
           type: form.type.trim(),
@@ -158,14 +152,8 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
       setOpenMode(null)
       setEditingRoomId(null)
       setPage(1)
-      // Reload triggered by page change in the effect
     } catch (error) {
-      const err = error as { status?: number; code?: string; message?: string }
-      if (err.status === 409 || err.code === "BAD_REQUEST") {
-        toast.error(err.message || t("validation.duplicate"))
-      } else {
-        toast.error(t("errors.saveFailed", { what: t("rooms.label") }))
-      }
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     } finally {
       setSubmitting(false)
     }
@@ -173,22 +161,21 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
 
   const handleActivate = async (roomId: string) => {
     try {
-      await hotelApi.activateRoom(roomId)
+      await api.activateRoom(roomId)
       toast.success(t("toast.activated", { what: t("rooms.label") }))
       setPage(1)
-    } catch {
-      toast.error(t("errors.actionFailed", { action: t("rooms.status.active") }))
+    } catch (error) {
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
   }
 
   const handleDeactivate = async (roomId: string) => {
     try {
-      await hotelApi.deactivateRoom(roomId)
+      await api.deactivateRoom(roomId)
       toast.success(t("toast.deactivated", { what: t("rooms.label") }))
       setPage(1)
     } catch (error) {
-      const err = error as { status?: number; message?: string }
-      toast.error(err.message || t("errors.actionFailed", { action: t("rooms.status.inactive") }))
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
   }
 
@@ -199,13 +186,12 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
   const confirmDelete = async () => {
     if (!deleteTarget) return
     try {
-      await hotelApi.deleteRoom(deleteTarget.roomId)
+      await api.deleteRoom(deleteTarget.roomId)
       toast.success(t("toast.deleted", { what: t("rooms.label") }))
       setDeleteTarget(null)
       setPage(1)
     } catch (error) {
-      const err = error as { status?: number; message?: string }
-      toast.error(err.message || t("errors.deleteFailed", { what: t("rooms.label") }))
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
   }
 
@@ -225,14 +211,9 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
             <CardTitle>{t("rooms.heading")}</CardTitle>
             <CardDescription>{t("rooms.description")}</CardDescription>
           </div>
-          <div className="flex justify-end">
-            <Badge variant="outline" className="ml-2 rtl:-ml-2">
-              {mockMode ? t("demoBadge") : ""}
-            </Badge>
-          </div>
           <div className="flex justify-start md:justify-end">
             <Button variant="brand" onClick={openCreate} disabled={loading}>
-              <PlusIcon className="mr-2 rtl:mr-0 rtl:ml-2" size="sm" />
+              <PlusIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {t("rooms.add")}
             </Button>
           </div>
@@ -253,7 +234,7 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
             </Empty>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm text-left">
+              <table className="w-full text-sm text-start">
                 <thead>
                   <tr className="text-muted-foreground border-b">
                     <th className="pb-3 font-medium">{t("rooms.columns.roomNumber")}</th>
@@ -263,7 +244,7 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
                     <th className="pb-3 font-medium">{t("rooms.columns.occupancy")}</th>
                     <th className="pb-3 font-medium">{t("rooms.columns.price")}</th>
                     <th className="pb-3 font-medium">{t("rooms.columns.status")}</th>
-                    <th className="pb-3 font-medium text-right">{t("rooms.columns.actions")}</th>
+                    <th className="pb-3 font-medium text-end">{t("rooms.columns.actions")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -276,7 +257,7 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
                       <td className="p-3 text-center">{room.maxOccupancy}</td>
                       <td className="p-3">{t("rooms.pricePrefix")} {room.pricePerNight}</td>
                       <td className="p-3">{statusBadge(room.isActive)}</td>
-                      <td className="p-3 text-right flex items-center gap-1">
+                      <td className="p-3 text-end flex items-center gap-1">
                         <Button size="sm" variant="outline" onClick={() => openEdit(room)} disabled={submitting || loading}>
                           <EditIcon size="sm" />
                         </Button>
@@ -324,9 +305,6 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
 
       {/* Create / Edit dialog */}
       <Dialog open={openMode !== null} onOpenChange={(open) => { if (!open) setOpenMode(null) }}>
-        <DialogTrigger asChild>
-          <Button variant="ghost">Open</Button>
-        </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{openMode === "create" ? t("rooms.dialog.createTitle") : t("rooms.dialog.editTitle")}</DialogTitle>
@@ -388,7 +366,7 @@ export function RoomsPanel({ mockMode }: { mockMode: boolean }) {
               {t("buttons.cancel")}
             </Button>
             <Button variant="brand" onClick={handleSave} disabled={submitting}>
-              <SaveIcon className="mr-2 rtl:mr-0 rtl:ml-2" size="sm" />
+              <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {openMode === "create" ? t("rooms.dialog.create") : t("rooms.dialog.save")}
             </Button>
           </DialogFooter>

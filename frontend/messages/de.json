@@ -170,7 +170,8 @@
         "startDate": "Startdatum",
         "endDate": "Enddatum",
         "status": "Status",
-        "chooseStatus": "Status wählen"
+        "chooseStatus": "Status wählen",
+        "ranges": "Verfügbarkeitsbereiche"
       },
       "confirm": {
         "deleteTitle": "Verfügbarkeitsbereich löschen?",
@@ -226,6 +227,7 @@
         "reference": "Referenz",
         "guest": "Gast",
         "dates": "Datum",
+        "to": "zu",
         "status": "Status",
         "rooms": "Zimmer",
         "guests": "Gäste",
@@ -242,7 +244,8 @@
       "duplicateDays": "Tage vor dem Check-in müssen eindeutig sein",
       "invalidRange": "Ungültiger oder überlappender Datumsbereich",
       "endAfterStart": "Enddatum muss nach dem Startdatum liegen",
-      "invalidPolicy": "Ungültige Richtliniendaten"
+      "invalidPolicy": "Ungültige Richtliniendaten",
+      "invalidInput": "Ungültige Eingabe."
     },
     "errors": {
       "unauthenticated": "Sie sind nicht angemeldet. Bitte melden Sie sich an, um Ihr Hotel zu verwalten.",
@@ -250,7 +253,10 @@
       "fetchFailed": "{what} konnte nicht geladen werden.",
       "saveFailed": "{what} konnte nicht gespeichert werden.",
       "deleteFailed": "{what} konnte nicht gelöscht werden.",
-      "actionFailed": "{action} fehlgeschlagen."
+      "actionFailed": "{action} fehlgeschlagen.",
+      "hotelNotFound": "Hotel nicht gefunden.",
+      "notFound": "Nicht gefunden.",
+      "unknown": "Ein unbekannter Fehler ist aufgetreten."
     },
     "toast": {
       "created": "{what} erstellt",

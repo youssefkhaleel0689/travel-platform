@@ -1,11 +1,14 @@
 "use client"
 
 // HTL-04, HTL-05, HTL-06, HTL-08: Availability ranges + per-room status calendar view.
+// hotelId comes from the URL ([hotelId]); the backend asserts the moderator manages it.
+// Availability ranges are fetched per room so deletes use real availabilityId values,
+// never hard-coded strings.
 
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { PlusIcon, Trash2Icon, EditIcon, SaveIcon, CalendarIcon } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useTranslations, useLocale } from "next-intl"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -14,7 +17,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog"
 import { ConfirmDialog } from "@/components/common/confirm-dialog"
 import {
@@ -35,8 +37,8 @@ import {
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
-import { hotelApi } from "."
-import { addDays, formatDateDisplay, toDateKey } from "./utils"
+import { createHotelApi, errorMessage } from "./"
+import { addDays, toDateKey } from "./utils"
 
 interface StatusRoom {
   roomId: string
@@ -46,14 +48,27 @@ interface StatusRoom {
   segments: Array<{ status: string; startDate: string; endDate: string; bookingReference?: string | null; bookingStatus?: string }>
 }
 
+interface AvailabilityRow {
+  _id: string
+  startDate: string
+  endDate: string
+  status: string
+}
+
 const STATUS_COLOURS: Record<string, string> = {
   AVAILABLE: "bg-success/10 text-success border-success/20",
   BOOKED: "bg-info/10 text-info border-info/20",
   BLOCKED: "bg-destructive/10 text-destructive border-destructive/20",
 }
 
-export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
+function isAvailabilityStatus(value: string): value is "AVAILABLE" | "BLOCKED" {
+  return value === "AVAILABLE" || value === "BLOCKED"
+}
+
+export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
+  const api = createHotelApi(hotelId)
   const t = useTranslations("HotelModerator")
+  const locale = useLocale()
   const [rooms, setRooms] = useState<StatusRoom[]>([])
   const [viewRange, setViewRange] = useState<{ startDate: string; endDate: string }>({
     startDate: toDateKey(addDays(new Date(), 1)),
@@ -68,33 +83,43 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
   const [editingAvailabilityId, setEditingAvailabilityId] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<{ roomId: string; availabilityId: string; startDate: string; endDate: string } | null>(null)
+  const [availabilityRows, setAvailabilityRows] = useState<AvailabilityRow[]>([])
 
-  // Data is loaded in an effect; the set-state-in-effect rule does not apply because
-  // setState is called inside an async function, not synchronously in the effect body.
+  // Data is loaded in an effect; setState is called inside an async function, so
+  // react-hooks/set-state-in-effect does not apply.
   useEffect(() => {
     let cancelled = false
     if (!viewRange.startDate || !viewRange.endDate) return
     const load = async () => {
       setViewLoading(true)
       try {
-        const data = await hotelApi.statusView(viewRange.startDate, viewRange.endDate)
+        const data = await api.statusView(viewRange.startDate, viewRange.endDate)
         if (!cancelled) setRooms(data.rooms)
       } catch (error) {
-        const err = error as { status?: number; message?: string }
-        if (err.status === 401) {
-          toast.error(t("errors.unauthenticated"))
-        } else if (err.status === 403) {
-          toast.error(t("errors.forbidden"))
-        } else {
-          toast.error(t("errors.fetchFailed", { what: t("availability.label") }))
-        }
+        toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
       } finally {
         if (!cancelled) setViewLoading(false)
       }
     }
     void load()
     return () => { cancelled = true }
-  }, [viewRange, t])
+  }, [viewRange, api, t])
+
+  // Load availability ranges for the selected room so deletes use real availabilityId.
+  useEffect(() => {
+    let cancelled = false
+    if (!form.roomId) return
+    const load = async () => {
+      try {
+        const rows = await api.listAvailability(form.roomId)
+        if (!cancelled) setAvailabilityRows(rows)
+      } catch (error) {
+        toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
+      }
+    }
+    void load()
+    return () => { cancelled = true }
+  }, [form.roomId, api, t])
 
   const validateForm = (): boolean => {
     const errors: { roomId?: string; startDate?: string; endDate?: string; status?: string } = {}
@@ -116,7 +141,8 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
   }
 
   const openEdit = (range: { roomId: string; startDate: string; endDate: string; status: string }) => {
-    setForm({ roomId: range.roomId, startDate: range.startDate, endDate: range.endDate, status: range.status as unknown as "AVAILABLE" | "BLOCKED" })
+    if (!isAvailabilityStatus(range.status)) return
+    setForm({ roomId: range.roomId, startDate: range.startDate, endDate: range.endDate, status: range.status })
     setFormErrors({})
     setEditingAvailabilityId(null)
     setOpenMode("edit")
@@ -127,7 +153,7 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
     setSubmitting(true)
     try {
       if (openMode === "create") {
-        await hotelApi.createAvailability(form.roomId, {
+        await api.createAvailability(form.roomId, {
           roomId: form.roomId,
           startDate: form.startDate,
           endDate: form.endDate,
@@ -135,7 +161,7 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
         })
         toast.success(t("toast.created", { what: t("availability.label") }))
       } else if (openMode === "edit" && editingAvailabilityId) {
-        await hotelApi.updateAvailability(form.roomId, {
+        await api.updateAvailability(form.roomId, {
           availabilityId: editingAvailabilityId,
           startDate: form.startDate,
           endDate: form.endDate,
@@ -146,34 +172,28 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
       setOpenMode(null)
       setEditingAvailabilityId(null)
     } catch (error) {
-      const err = error as { status?: number; code?: string; message?: string }
-      if (err.status === 400 || err.code === "BAD_REQUEST") {
-        toast.error(err.message || t("validation.invalidRange"))
-      } else {
-        toast.error(t("errors.saveFailed", { what: t("availability.label") }))
-      }
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     } finally {
       setSubmitting(false)
     }
   }
 
-  const handleDelete = (roomId: string, availabilityId: string, startDate: string, endDate: string) => {
-    setDeleteTarget({ roomId, availabilityId, startDate, endDate })
+  const handleDeleteRange = (availabilityId: string, startDate: string, endDate: string) => {
+    setDeleteTarget({ roomId: form.roomId || "", availabilityId, startDate, endDate })
   }
 
   const confirmDelete = async () => {
     if (!deleteTarget) return
     try {
-      await hotelApi.deleteAvailability(deleteTarget.roomId, deleteTarget.availabilityId)
+      await api.deleteAvailability(deleteTarget.roomId, deleteTarget.availabilityId)
       toast.success(t("toast.deleted", { what: t("availability.label") }))
       setDeleteTarget(null)
     } catch (error) {
-      const err = error as { status?: number; message?: string }
-      toast.error(err.message || t("errors.deleteFailed", { what: t("availability.label") }))
+      toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
   }
 
-  const rangeLabel = (s: string, e: string) => `${formatDateDisplay(s)} \u2013 ${formatDateDisplay(e)}`
+  const rangeLabel = (s: string, e: string) => `${formatDateLocale(s, locale)} \u2013 ${formatDateLocale(e, locale)}`
 
   const roomGroups = rooms.map((room) => ({
     room,
@@ -190,14 +210,9 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
             <CardTitle>{t("availability.heading")}</CardTitle>
             <CardDescription>{t("availability.description")}</CardDescription>
           </div>
-          <div className="flex justify-end">
-            <Badge variant="outline" className="ml-2 rtl:-ml-2">
-              {mockMode ? t("demoBadge") : ""}
-            </Badge>
-          </div>
           <div className="flex justify-start md:justify-end gap-2">
             <Button variant="brand" onClick={() => openCreate()} disabled={viewLoading}>
-              <CalendarIcon className="mr-2 rtl:mr-0 rtl:ml-2" size="sm" />
+              <CalendarIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {t("availability.add")}
             </Button>
           </div>
@@ -211,13 +226,6 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
             <Field>
               <FieldLabel>{t("availability.fields.endDate")}</FieldLabel>
               <Input type="date" value={viewRange.endDate} onChange={(e) => setViewRange({ ...viewRange, endDate: e.target.value })} />
-            </Field>
-            <Field>
-              <Button variant="outline" onClick={() => {
-                // Trigger reload by not changing anything - the effect depends on viewRange
-              }} disabled={viewLoading}>
-                {t("buttons.load")}
-              </Button>
             </Field>
           </FieldGroup>
 
@@ -237,79 +245,103 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
           )}
 
           {!viewLoading && rooms.length > 0 && (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-muted-foreground border-b">
-                  <tr>
-                    <th className="p-3 text-left font-medium">{t("availability.columns.room")}</th>
-                    <th className="p-3 text-center font-medium">{t("availability.columns.status")}</th>
-                    <th className="p-3 text-right font-medium">{t("availability.columns.actions")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {roomGroups.map(({ room, available, blocked, booked }) => (
-                    <tr key={room.roomId} className="border-b">
-                      <td className="p-3">
-                        <div className="font-medium">{room.roomNumber} \u2013 {room.name}</div>
-                        <div className="text-xs text-muted-foreground">{room.isActive ? t("rooms.status.active") : t("rooms.status.inactive")}</div>
-                      </td>
-                      <td className="p-3">
-                        <div className="flex flex-wrap gap-1">
-                          {available.map((seg, i) => (
-                            <span key={`a-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.AVAILABLE}`} title={rangeLabel(seg.startDate, seg.endDate)}>
-                              {t("availability.status.available")}
-                            </span>
-                          ))}
-                          {blocked.map((seg, i) => (
-                            <span key={`b-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.BLOCKED}`} title={rangeLabel(seg.startDate, seg.endDate)}>
-                              {t("availability.status.blocked")}
-                            </span>
-                          ))}
-                          {booked.map((seg, i) => (
-                            <span key={`k-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.BOOKED}`} title={`${t("availability.status.booked")} ${seg.bookingReference ?? ""}`}>
-                              {t("availability.status.booked")}
-                            </span>
-                          ))}
-                          {room.segments.length === 0 && (
-                            <span className="text-xs text-muted-foreground">{t("availability.noRanges")}</span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="p-3 text-right flex items-center gap-1">
-                        <Button size="sm" variant="outline" onClick={() => openCreate(room.roomId)} disabled={submitting || !room.isActive}>
-                          <PlusIcon size="sm" />
-                        </Button>
-                        {room.segments.length > 0 && (
-                          <Button size="sm" variant="outline" onClick={() => {
-                            const first = room.segments[0]
-                            openEdit({ roomId: room.roomId, startDate: first.startDate, endDate: first.endDate, status: first.status as unknown as "AVAILABLE" | "BLOCKED" })
-                          }} disabled={submitting}>
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-muted-foreground border-b">
+                    <tr>
+                      <th className="p-3 text-start font-medium">{t("availability.columns.room")}</th>
+                      <th className="p-3 text-center font-medium">{t("availability.columns.status")}</th>
+                      <th className="p-3 text-end font-medium">{t("availability.columns.actions")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {roomGroups.map(({ room, available, blocked, booked }) => (
+                      <tr key={room.roomId} className="border-b">
+                        <td className="p-3">
+                          <div className="font-medium">{room.roomNumber} \u2013 {room.name}</div>
+                          <div className="text-xs text-muted-foreground">{room.isActive ? t("rooms.status.active") : t("rooms.status.inactive")}</div>
+                        </td>
+                        <td className="p-3">
+                          <div className="flex flex-wrap gap-1">
+                            {available.map((seg, i) => (
+                              <span key={`a-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.AVAILABLE}`} title={rangeLabel(seg.startDate, seg.endDate)}>
+                                {t("availability.status.available")}
+                              </span>
+                            ))}
+                            {blocked.map((seg, i) => (
+                              <span key={`b-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.BLOCKED}`} title={rangeLabel(seg.startDate, seg.endDate)}>
+                                {t("availability.status.blocked")}
+                              </span>
+                            ))}
+                            {booked.map((seg, i) => (
+                              <span key={`k-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.BOOKED}`} title={`${t("availability.status.booked")} ${seg.bookingReference ?? ""}`}>
+                                {t("availability.status.booked")}
+                              </span>
+                            ))}
+                            {room.segments.length === 0 && (
+                              <span className="text-xs text-muted-foreground">{t("availability.noRanges")}</span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="p-3 text-end flex items-center gap-1">
+                          <Button size="sm" variant="outline" onClick={() => openCreate(room.roomId)} disabled={submitting || !room.isActive}>
+                            <PlusIcon size="sm" />
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Availability ranges per room - CRUD with real availabilityId */}
+              <div className="mt-6">
+                <h3 className="text-sm font-medium text-muted-foreground mb-2">{t("availability.fields.ranges")}</h3>
+                <table className="w-full text-sm border">
+                  <thead className="text-muted-foreground border-b">
+                    <tr>
+                      <th className="p-3 text-start font-medium">{t("availability.fields.room")}</th>
+                      <th className="p-3 text-start font-medium">{t("availability.fields.startDate")}</th>
+                      <th className="p-3 text-start font-medium">{t("availability.fields.endDate")}</th>
+                      <th className="p-3 text-start font-medium">{t("availability.fields.status")}</th>
+                      <th className="p-3 text-end font-medium">{t("availability.columns.actions")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {availabilityRows.map((row) => (
+                      <tr key={row._id} className="border-b">
+                        <td className="p-3">{form.roomId}</td>
+                        <td className="p-3">{formatDateLocale(row.startDate, locale)}</td>
+                        <td className="p-3">{formatDateLocale(row.endDate, locale)}</td>
+                        <td className="p-3">
+                          <Badge variant="outline" className="w-fit">{row.status}</Badge>
+                        </td>
+                        <td className="p-3 text-end">
+                          <Button size="sm" variant="outline" onClick={() => openEdit({ roomId: form.roomId || "", startDate: row.startDate, endDate: row.endDate, status: row.status })}>
                             <EditIcon size="sm" />
                           </Button>
-                        )}
-                        <Button size="sm" variant="destructive" onClick={() => handleDelete(room.roomId, "mock", room.segments[0]?.startDate ?? "", room.segments[0]?.endDate ?? "")} disabled={submitting || room.segments.length === 0}>
-                          <Trash2Icon size="sm" />
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                          <Button size="sm" variant="destructive" onClick={() => handleDeleteRange(row._id, row.startDate, row.endDate)}>
+                            <Trash2Icon size="sm" />
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </CardContent>
         <CardFooter className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">
-            {t("availability.dateRange", { start: formatDateDisplay(viewRange.startDate || ""), end: formatDateDisplay(viewRange.endDate || "") })}
+            {t("availability.dateRange", { start: formatDateLocale(viewRange.startDate || "", locale), end: formatDateLocale(viewRange.endDate || "", locale) })}
           </span>
         </CardFooter>
       </Card>
 
       {/* Add / Edit availability dialog */}
       <Dialog open={openMode !== null} onOpenChange={(open) => { if (!open) setOpenMode(null) }}>
-        <DialogTrigger asChild>
-          <Button variant="ghost">Open</Button>
-        </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{openMode === "create" ? t("availability.dialog.createTitle") : t("availability.dialog.editTitle")}</DialogTitle>
@@ -344,7 +376,7 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
             </Field>
             <Field>
               <FieldLabel>{t("availability.fields.status")}</FieldLabel>
-              <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v as "AVAILABLE" | "BLOCKED" })} >
+              <Select value={form.status} onValueChange={(v) => { if (isAvailabilityStatus(v)) setForm({ ...form, status: v }) }}>
                 <SelectTrigger>
                   <SelectValue placeholder={t("availability.fields.chooseStatus")} />
                 </SelectTrigger>
@@ -360,7 +392,7 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
               {t("buttons.cancel")}
             </Button>
             <Button variant="brand" onClick={handleSave} disabled={submitting}>
-              <SaveIcon className="mr-2 rtl:mr-0 rtl:ml-2" size="sm" />
+              <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {openMode === "create" ? t("availability.dialog.create") : t("availability.dialog.save")}
             </Button>
           </DialogFooter>
@@ -371,7 +403,7 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
         open={deleteTarget !== null}
         onOpenChange={(open) => { if (!open) setDeleteTarget(null) }}
         title={t("availability.confirm.deleteTitle")}
-        description={t("availability.confirm.deleteDescription", { start: formatDateDisplay(deleteTarget?.startDate || ""), end: formatDateDisplay(deleteTarget?.endDate || "") })}
+        description={t("availability.confirm.deleteDescription", { start: formatDateLocale(deleteTarget?.startDate || "", locale), end: formatDateLocale(deleteTarget?.endDate || "", locale) })}
         confirmLabel={t("buttons.delete")}
         cancelLabel={t("buttons.cancel")}
         variant="destructive"
@@ -379,4 +411,8 @@ export function AvailabilityPanel({ mockMode }: { mockMode: boolean }) {
       />
     </section>
   )
+}
+
+function formatDateLocale(dateStr: string, locale: string): string {
+  return new Date(dateStr).toLocaleDateString(locale, { month: "short", day: "numeric" })
 }

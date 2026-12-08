@@ -1,8 +1,10 @@
 "use client"
 
 // B2 Hotel moderator dashboard shell: tabbed view over Rooms, Availability, Policies, Reservations.
+// hotelId comes from the URL ([hotelId]) and is passed to every panel, which uses it to build
+// its own API client via createHotelApi(hotelId). No mock mode, no hard-coded hotel id.
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { BedDouble, CalendarIcon, ShieldIcon, ClockIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
@@ -14,8 +16,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { isMockMode } from "."
 import { RoomsPanel } from "./rooms-panel"
 import { AvailabilityPanel } from "./availability-panel"
 import { PoliciesPanel } from "./policies-panel"
@@ -32,30 +32,16 @@ const TABS: { id: Tab; labelKey: TabLabelKey; icon: React.ComponentType<{ size?:
   { id: "reservations", labelKey: "tabs.reservations", icon: ClockIcon },
 ]
 
-const PANELS: Record<Tab, ({ mockMode }: { mockMode: boolean }) => React.ReactElement> = {
+const PANELS: Record<Tab, ({ hotelId }: { hotelId: string }) => React.ReactElement> = {
   rooms: RoomsPanel,
   availability: AvailabilityPanel,
   policies: PoliciesPanel,
   reservations: ReservationsPanel,
 }
 
-export function HotelModeratorDashboard() {
+export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
   const t = useTranslations("HotelModerator")
   const [activeTab, setActiveTab] = useState<Tab>("rooms")
-  // Client state for mock mode: starts false on the server so SSR and initial client
-  // render match, then resolves to the real env value after hydration.
-  const [mockMode, setMockMode] = useState(false)
-
-  // setMockMode is called inside an async function, so react-hooks/set-state-in-effect
-  // does not apply.
-  useEffect(() => {
-    let cancelled = false
-    const init = async () => {
-      if (!cancelled) setMockMode(isMockMode)
-    }
-    void init()
-    return () => { cancelled = true }
-  }, [])
 
   return (
     <section className="flex flex-col gap-4">
@@ -80,15 +66,10 @@ export function HotelModeratorDashboard() {
                     {t(tab.labelKey)}
                   </Button>
                 ))}
-                {mockMode && (
-                  <Badge variant="outline" className="ml-2 rtl:-ml-2">
-                    {t("demoBadge")}
-                  </Badge>
-                )}
               </div>
             </div>
             <div className="mt-4">
-              {PANELS[activeTab]({ mockMode })}
+              {PANELS[activeTab]({ hotelId })}
             </div>
           </div>
         </CardContent>

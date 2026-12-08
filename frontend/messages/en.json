@@ -170,7 +170,8 @@
         "startDate": "Start date",
         "endDate": "End date",
         "status": "Status",
-        "chooseStatus": "Choose a status"
+        "chooseStatus": "Choose a status",
+        "ranges": "Availability Ranges"
       },
       "confirm": {
         "deleteTitle": "Delete availability range?",
@@ -226,6 +227,7 @@
         "reference": "Reference",
         "guest": "Guest",
         "dates": "Dates",
+        "to": "to",
         "status": "Status",
         "rooms": "Rooms",
         "guests": "Guests",
@@ -242,7 +244,8 @@
       "duplicateDays": "Days before check-in must be unique",
       "invalidRange": "Invalid or overlapping date range",
       "endAfterStart": "End date must be after start date",
-      "invalidPolicy": "Invalid policy data"
+      "invalidPolicy": "Invalid policy data",
+      "invalidInput": "Invalid input."
     },
     "errors": {
       "unauthenticated": "You are not logged in. Please sign in to manage your hotel.",
@@ -250,7 +253,10 @@
       "fetchFailed": "Failed to load {what}.",
       "saveFailed": "Failed to save {what}.",
       "deleteFailed": "Failed to delete {what}.",
-      "actionFailed": "Failed to {action}."
+      "actionFailed": "Failed to {action}.",
+      "hotelNotFound": "Hotel not found.",
+      "notFound": "Not found.",
+      "unknown": "An unknown error occurred."
     },
     "toast": {
       "created": "{what} created",

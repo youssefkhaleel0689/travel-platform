@@ -1,9 +1,8 @@
 // API client for the hotel moderator dashboard.
-// Real mode: fetch with `credentials: "include"` against the backend on localhost:3000.
-// Mock mode (NEXT_PUBLIC_HOTEL_MODERATOR_MOCKS=true): in-memory demo data, no network.
-// Real authenticated mode cannot be browser-tested until auth/nav merges (integration TODO with Taher).
-
-"use client"
+// Real mode: fetch with `credentials: "include"` against the backend origin (/api paths).
+// Follows the same pattern as features/flights/customer/lib/api.ts:
+//   API_URL is the origin (http://localhost:3000); every route is under /api.
+//   Backend error codes are stable; the backend's English message is never shown to users.
 
 import type {
   Room,
@@ -17,123 +16,152 @@ import type {
   ReservationsPage,
   RoomStatusView,
 } from "./types"
-import { API_BASE, MODERATOR_HOTEL_ID, HOTEL_MODERATOR_MOCKS } from "./env"
-import { mockApi } from "./mock"
+import { API_URL } from "./env"
 
 export class HotelApiError extends Error {
-  constructor(public status: number, public code: string, message: string) {
-    super(message)
+  readonly status: number
+  readonly code: string
+  readonly fieldErrors: Array<{ field?: string; messages?: string[] }> = []
+  readonly detail?: string
+
+  constructor(
+    status: number,
+    code: string,
+    fieldErrors: Array<{ field?: string; messages?: string[] }> = [],
+    detail?: string,
+  ) {
+    super(`${code} (HTTP ${status})${detail ? `: ${detail}` : ""}`)
     this.name = "HotelApiError"
+    this.status = status
+    this.code = code
+    this.fieldErrors = fieldErrors
+    this.detail = detail
   }
 }
 
-async function parseJson<T>(res: Response): Promise<T> {
+async function parseError(res: Response): Promise<HotelApiError> {
+  let body: { code?: string; message?: string; errors?: unknown } | null = null
+  try {
+    body = (await res.json()) as { code?: string; message?: string; errors?: unknown }
+  } catch {
+    // ignore malformed error bodies
+  }
+  const code = typeof body?.code === "string" ? body.code : "UNKNOWN_ERROR"
+  const message = typeof body?.message === "string" ? body.message : "no JSON error body"
+  const fieldErrors = Array.isArray(body?.errors) ? (body.errors as Array<{ field?: string; messages?: string[] }>) : []
+  return new HotelApiError(res.status, code, fieldErrors, `${res.url}: ${message}`)
+}
+
+async function fetchApi<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...init,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...init.headers,
+    },
+  })
   if (!res.ok) {
-    let body: { code?: string; message?: string } = {}
-    try {
-      body = (await res.json()) as { code?: string; message?: string }
-    } catch {
-      // ignore malformed error bodies
-    }
-    throw new HotelApiError(res.status, body.code ?? "UNKNOWN", body.message ?? res.statusText)
+    throw await parseError(res)
   }
   return (await res.json()) as T
 }
 
-function requestHeaders(extra?: Record<string, string>): Record<string, string> {
-  return { "Content-Type": "application/json", ...extra }
+/** Build API operations for a specific hotel. The hotelId comes from the URL ([hotelId]),
+ * never hard-coded. The backend asserts the moderator manages the hotel (assertManagesHotel). */
+export function createHotelApi(hotelId: string) {
+  return {
+    // -------- Rooms (HTL-03, HTL-05, HTL-06) --------
+    listRooms: (page: number) =>
+      fetchApi<{ items: Room[]; meta: ReservationsPage["meta"] }>(
+        `/api/hotels/${hotelId}/rooms?page=${page}`,
+      ),
+    getRoom: (roomId: string) =>
+      fetchApi<Room>(`/api/hotels/${hotelId}/rooms/${roomId}`),
+    createRoom: (dto: CreateRoomInput) =>
+      fetchApi<Room>(`/api/hotels/${hotelId}/rooms`, {
+        method: "POST",
+        body: JSON.stringify(dto),
+      }),
+    updateRoom: (roomId: string, dto: UpdateRoomInput) =>
+      fetchApi<Room>(`/api/hotels/${hotelId}/rooms/${roomId}`, {
+        method: "PATCH",
+        body: JSON.stringify(dto),
+      }),
+    deactivateRoom: (roomId: string) =>
+      fetchApi<Room>(`/api/hotels/${hotelId}/rooms/${roomId}/deactivate`, {
+        method: "PATCH",
+      }),
+    activateRoom: (roomId: string) =>
+      fetchApi<Room>(`/api/hotels/${hotelId}/rooms/${roomId}/activate`, {
+        method: "PATCH",
+      }),
+    deleteRoom: (roomId: string) =>
+      fetchApi<{ deleted: boolean; id: string }>(
+        `/api/hotels/${hotelId}/rooms/${roomId}`,
+        { method: "DELETE" },
+      ),
+
+    // -------- Availability (HTL-04, HTL-05, HTL-06, HTL-08) --------
+    listAvailability: (roomId: string) =>
+      fetchApi<AvailabilityRange[]>(
+        `/api/hotels/${hotelId}/rooms/${roomId}/availability`,
+      ),
+    createAvailability: (roomId: string, dto: CreateAvailabilityInput) =>
+      fetchApi<AvailabilityRange>(
+        `/api/hotels/${hotelId}/rooms/${roomId}/availability`,
+        { method: "POST", body: JSON.stringify(dto) },
+      ),
+    updateAvailability: (roomId: string, dto: UpdateAvailabilityInput) =>
+      fetchApi<AvailabilityRange>(
+        `/api/hotels/${hotelId}/rooms/${roomId}/availability`,
+        { method: "PATCH", body: JSON.stringify(dto) },
+      ),
+    deleteAvailability: (roomId: string, availabilityId: string) =>
+      fetchApi<{ deleted: boolean; id: string }>(
+        `/api/hotels/${hotelId}/rooms/${roomId}/availability/${availabilityId}`,
+        { method: "DELETE" },
+      ),
+    statusView: (startDate: string, endDate: string) =>
+      fetchApi<RoomStatusView>(
+        `/api/hotels/${hotelId}/availability?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`,
+      ),
+
+    // -------- Policies (HTL-09, HTL-10) --------
+    getPolicy: () =>
+      fetchApi<HotelPolicy>(`/api/hotels/${hotelId}/policies`),
+    upsertPolicy: (dto: UpsertHotelPolicyInput) =>
+      fetchApi<HotelPolicy>(`/api/hotels/${hotelId}/policies`, {
+        method: "PUT",
+        body: JSON.stringify(dto),
+      }),
+
+    // -------- Reservations (HTL-22) --------
+    listReservations: (page: number, status?: string) =>
+      fetchApi<ReservationsPage>(
+        `/api/hotels/${hotelId}/reservations?page=${page}${
+          status ? `&status=${encodeURIComponent(status)}` : ""
+        }`,
+      ),
+  }
 }
 
-async function fetchApi<T>(
-  path: string,
-  init: RequestInit = {},
-): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    credentials: "include",
-    headers: requestHeaders(init.headers as Record<string, string>),
-  })
-  return parseJson<T>(res)
+/** Translates a backend error into a user-facing message using the page's locale.
+ * Backend error codes are stable; the backend's English message is never shown.
+ * Falls back to errors.unknown when the code isn't recognised. */
+export function errorMessage(t: (key: string, opts?: Record<string, string | number>) => string, err: unknown): string {
+  if (!(err instanceof HotelApiError)) return t("errors.unknown")
+  switch (err.code) {
+    case "UNAUTHENTICATED": return t("errors.unauthenticated")
+    case "FORBIDDEN": return t("errors.forbidden")
+    case "HOTEL_NOT_FOUND": return t("errors.hotelNotFound")
+    case "NOT_FOUND": return t("errors.notFound")
+    case "VALIDATION_FAILED":
+    case "BAD_REQUEST":
+      if (err.fieldErrors?.[0]?.messages?.[0]) return t("validation.invalidInput", { field: err.fieldErrors[0].messages[0] })
+      return t("validation.invalidInput")
+    default:
+      return t("errors.unknown")
+  }
 }
-
-/** Real API operations (backend contracts). */
-const realApi = {
-  // -------- Rooms (HTL-03, HTL-05, HTL-06) --------
-  listRooms: (page: number) =>
-    fetchApi<{ items: Room[]; meta: ReservationsPage["meta"] }>(
-      `/hotels/${MODERATOR_HOTEL_ID}/rooms?page=${page}`,
-    ),
-  getRoom: (roomId: string) =>
-    fetchApi<Room>(`/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}`),
-  createRoom: (dto: CreateRoomInput) =>
-    fetchApi<Room>(`/hotels/${MODERATOR_HOTEL_ID}/rooms`, {
-      method: "POST",
-      body: JSON.stringify(dto),
-    }),
-  updateRoom: (roomId: string, dto: UpdateRoomInput) =>
-    fetchApi<Room>(`/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}`, {
-      method: "PATCH",
-      body: JSON.stringify(dto),
-    }),
-  deactivateRoom: (roomId: string) =>
-    fetchApi<Room>(`/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}/deactivate`, {
-      method: "PATCH",
-    }),
-  activateRoom: (roomId: string) =>
-    fetchApi<Room>(`/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}/activate`, {
-      method: "PATCH",
-    }),
-  deleteRoom: (roomId: string) =>
-    fetchApi<{ deleted: boolean; id: string }>(
-      `/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}`,
-      { method: "DELETE" },
-    ),
-
-  // -------- Availability (HTL-04, HTL-05, HTL-06, HTL-08) --------
-  listAvailability: (roomId: string) =>
-    fetchApi<AvailabilityRange[]>(
-      `/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}/availability`,
-    ),
-  createAvailability: (roomId: string, dto: CreateAvailabilityInput) =>
-    fetchApi<AvailabilityRange>(
-      `/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}/availability`,
-      { method: "POST", body: JSON.stringify(dto) },
-    ),
-  updateAvailability: (roomId: string, dto: UpdateAvailabilityInput) =>
-    fetchApi<AvailabilityRange>(
-      `/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}/availability`,
-      { method: "PATCH", body: JSON.stringify(dto) },
-    ),
-  deleteAvailability: (roomId: string, availabilityId: string) =>
-    fetchApi<{ deleted: boolean; id: string }>(
-      `/hotels/${MODERATOR_HOTEL_ID}/rooms/${roomId}/availability/${availabilityId}`,
-      { method: "DELETE" },
-    ),
-  statusView: (startDate: string, endDate: string) =>
-    fetchApi<RoomStatusView>(
-      `/hotels/${MODERATOR_HOTEL_ID}/availability?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`,
-    ),
-
-  // -------- Policies (HTL-09, HTL-10) --------
-  getPolicy: () =>
-    fetchApi<HotelPolicy>(`/hotels/${MODERATOR_HOTEL_ID}/policies`),
-  upsertPolicy: (dto: UpsertHotelPolicyInput) =>
-    fetchApi<HotelPolicy>(`/hotels/${MODERATOR_HOTEL_ID}/policies`, {
-      method: "PUT",
-      body: JSON.stringify(dto),
-    }),
-
-  // -------- Reservations (HTL-22) --------
-  listReservations: (page: number, status?: string) =>
-    fetchApi<ReservationsPage>(
-      `/hotels/${MODERATOR_HOTEL_ID}/reservations?page=${page}${
-        status ? `&status=${encodeURIComponent(status)}` : ""
-      }`,
-    ),
-}
-
-/** Exported API: delegates to mock or real implementation based on env. */
-export const hotelApi = HOTEL_MODERATOR_MOCKS ? mockApi : realApi
-
-/** Whether we are running against mock demo data. Used to render a "Demo data" badge. */
-export { HOTEL_MODERATOR_MOCKS as isMockMode }

@@ -1,11 +1,12 @@
 "use client"
 
 // HTL-22: Moderator reservations list with pagination and status filter.
+// hotelId comes from the URL ([hotelId]); the backend asserts the moderator manages it.
 
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { ClockIcon } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useTranslations, useLocale } from "next-intl"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -33,7 +34,7 @@ import {
 } from "@/components/ui/pagination"
 import { BookingStatusBadge } from "@/components/common/booking-status-badge"
 import { BOOKING_STATUSES, isBookingStatus } from "@/lib/booking-status"
-import { hotelApi } from "."
+import { createHotelApi, errorMessage } from "./"
 
 interface ReservationItem {
   id: string
@@ -49,8 +50,10 @@ interface ReservationItem {
   currency: string
 }
 
-export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
+export function ReservationsPanel({ hotelId }: { hotelId: string }) {
+  const api = createHotelApi(hotelId)
   const t = useTranslations("HotelModerator")
+  const locale = useLocale()
   const [page, setPage] = useState(1)
   const [statusFilter, setStatusFilter] = useState<string>("")
   const [reservations, setReservations] = useState<ReservationItem[]>([])
@@ -66,27 +69,20 @@ export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
     const load = async () => {
       setLoading(true)
       try {
-        const data = await hotelApi.listReservations(page, statusFilter || undefined)
+        const data = await api.listReservations(page, statusFilter || undefined)
         if (!cancelled) {
           setReservations(data.items)
           setMeta(data.meta)
         }
       } catch (error) {
-        const err = error as { status?: number; message?: string }
-        if (err.status === 401) {
-          toast.error(t("errors.unauthenticated"))
-        } else if (err.status === 403) {
-          toast.error(t("errors.forbidden"))
-        } else {
-          toast.error(t("errors.fetchFailed", { what: t("reservations.label") }))
-        }
+        toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
       } finally {
         if (!cancelled) setLoading(false)
       }
     }
     void load()
     return () => { cancelled = true }
-  }, [page, statusFilter, t])
+  }, [page, statusFilter, api, t])
 
   const statusOptions = [
     { value: "", label: t("reservations.filter.all") },
@@ -102,6 +98,10 @@ export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
     )
   }
 
+  const formatDate = (dateStr: string): string => {
+    return new Date(dateStr).toLocaleDateString(locale, { month: "short", day: "numeric" })
+  }
+
   return (
     <section className="flex flex-col gap-4">
       <Card className="flex flex-col gap-4">
@@ -109,11 +109,6 @@ export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
           <div>
             <CardTitle>{t("reservations.heading")}</CardTitle>
             <CardDescription>{t("reservations.description")}</CardDescription>
-          </div>
-          <div className="flex justify-end">
-            <Badge variant="outline" className="ml-2 rtl:-ml-2">
-              {mockMode ? t("demoBadge") : ""}
-            </Badge>
           </div>
           <div className="flex justify-start md:justify-end gap-2">
             <FieldGroup className="flex items-end gap-2">
@@ -160,13 +155,13 @@ export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
               <table className="w-full text-sm">
                 <thead className="text-muted-foreground border-b">
                   <tr>
-                    <th className="p-3 text-left font-medium">{t("reservations.columns.reference")}</th>
-                    <th className="p-3 text-left font-medium">{t("reservations.columns.guest")}</th>
-                    <th className="p-3 text-left font-medium">{t("reservations.columns.dates")}</th>
-                    <th className="p-3 text-left font-medium">{t("reservations.columns.status")}</th>
-                    <th className="p-3 text-left font-medium">{t("reservations.columns.rooms")}</th>
-                    <th className="p-3 text-left font-medium">{t("reservations.columns.guests")}</th>
-                    <th className="p-3 text-right font-medium">{t("reservations.columns.total")}</th>
+                    <th className="p-3 text-start font-medium">{t("reservations.columns.reference")}</th>
+                    <th className="p-3 text-start font-medium">{t("reservations.columns.guest")}</th>
+                    <th className="p-3 text-start font-medium">{t("reservations.columns.dates")}</th>
+                    <th className="p-3 text-start font-medium">{t("reservations.columns.status")}</th>
+                    <th className="p-3 text-start font-medium">{t("reservations.columns.rooms")}</th>
+                    <th className="p-3 text-start font-medium">{t("reservations.columns.guests")}</th>
+                    <th className="p-3 text-end font-medium">{t("reservations.columns.total")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -178,8 +173,8 @@ export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
                         {res.guest.email && <div className="text-xs text-muted-foreground">{res.guest.email}</div>}
                       </td>
                       <td className="p-3">
-                        <div className="font-medium">{new Date(res.checkInDate).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</div>
-                        <div className="text-xs text-muted-foreground">to {new Date(res.checkOutDate).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</div>
+                        <div className="font-medium">{formatDate(res.checkInDate)}</div>
+                        <div className="text-xs text-muted-foreground">{t("reservations.columns.to")} {formatDate(res.checkOutDate)}</div>
                       </td>
                       <td className="p-3">{statusBadge(res.status)}</td>
                       <td className="p-3">
@@ -188,7 +183,7 @@ export function ReservationsPanel({ mockMode }: { mockMode: boolean }) {
                       <td className="p-3 text-center">
                         {res.adultCount} {t("reservations.adults")}{res.childCount > 0 ? ` \u00b7 ${res.childCount} ${t("reservations.children")}` : ""}
                       </td>
-                      <td className="p-3 text-right font-medium">{res.currency} {res.totalPrice}</td>
+                      <td className="p-3 text-end font-medium">{res.currency} {res.totalPrice}</td>
                     </tr>
                   ))}
                 </tbody>
