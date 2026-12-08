@@ -105,7 +105,7 @@ function FlightManageView({
             </div>
             <div>
               <DataLabel>{t("duration")}</DataLabel>
-              <p className="font-mono tabular-nums" dir="ltr">
+              <p className="font-mono tabular-nums">
                 {tCommon("duration", {
                   hours: Math.floor(flight.durationMinutes / 60),
                   minutes: flight.durationMinutes % 60,

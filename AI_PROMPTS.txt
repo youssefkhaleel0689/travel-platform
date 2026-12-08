@@ -1343,3 +1343,12 @@ Build the second part of my A2 frontend: the flights list with a status filter a
 How the output was used:
 I reviewed the flight form's change detection (an airport change also sends its local time, airports lock once seats are in use), the server error mapping to fields, and the cancellation and CSV flows. tsc, lint and build pass; I checked the list, manage and bookings pages in English, Arabic and German and on mobile before testing them against my local backend.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-01, FLT-03, FLT-04, FLT-05, FLT-06, FLT-08, FLT-09, FLT-29
+Prompt:
+Test my airline dashboard pages yourself against my local backend in the browser: create a test airline and a test moderator through Swagger and my admin page, go through profile, policies, flights, cabins, schedule edit, bookings, CSV and cancellation in English, Arabic, German and on a narrow screen, fix what breaks, and take a screenshot of every state for the PRs.
+How the output was used:
+I signed in myself and set the moderator's password. Every flow worked against the real API. The test found one RTL bug: in Arabic the seats-left text and the flight duration were in the wrong order because a translated sentence sat inside dir="ltr"; I removed that override in two places and re-checked the Arabic pages. tsc and lint pass. The screenshots are on docs/a2-frontend-evidence and linked from PRs #91 and #92.
+================================================

@@ -160,7 +160,7 @@ export function FlightsList({ status, page }: FlightsListProps) {
                             {flight.cabinInventory.length === 0 ? (
                               <span className="text-muted-foreground">{t("noCabins")}</span>
                             ) : (
-                              <span className="font-mono tabular-nums" dir="ltr">
+                              <span className="font-mono tabular-nums">
                                 {t("seatsLeftOf", { left, total })}
                               </span>
                             )}
