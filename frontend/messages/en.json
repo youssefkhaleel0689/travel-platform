@@ -365,5 +365,26 @@
       "reference": "Ref.",
       "refund": "Refund <amount></amount> ({percent}%)"
     }
+  },
+  "Hotels": {
+    "errors": {
+      "NETWORK_ERROR": "We could not reach the server. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something unexpected happened. Please try again.",
+      "INTERNAL_ERROR": "The server ran into a problem. Please try again in a moment.",
+      "VALIDATION_FAILED": "Some details are not valid. Check the highlighted fields.",
+      "UNAUTHENTICATED": "Your session has ended. Sign in again to continue.",
+      "FORBIDDEN": "Only traveller accounts can book hotels.",
+      "PASSWORD_CHANGE_REQUIRED": "Change your temporary password before you continue.",
+      "EMAIL_NOT_VERIFIED": "Verify your email address before you book.",
+      "BAD_REQUEST": "This cannot be done for this booking right now.",
+      "CONFLICT": "This changed in the meantime. Reload the page to see the latest state.",
+      "NOT_FOUND": "We could not find this booking or review.",
+      "INVALID_VALUE": "This link is not valid. Go back to the search and choose again.",
+      "DESTINATION_REQUIRED": "Choose a city or a country to search.",
+      "UNKNOWN_CITY": "This city is not on our list. Choose a city from the list.",
+      "UNKNOWN_COUNTRY": "This country is not on our list. Choose a country from the list.",
+      "HOTEL_NOT_FOUND": "We could not find this hotel. It may no longer be available.",
+      "ROOM_UNAVAILABLE": "A room is no longer free for these dates. Nothing was held, so please choose again."
+    }
   }
 }

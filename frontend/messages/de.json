@@ -365,5 +365,26 @@
       "reference": "Buchungsnr.",
       "refund": "Erstattung <amount></amount> ({percent} %)"
     }
+  },
+  "Hotels": {
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas Unerwartetes ist passiert. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Auf dem Server ist ein Problem aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+      "VALIDATION_FAILED": "Einige Angaben sind ungültig. Prüfen Sie die markierten Felder.",
+      "UNAUTHENTICATED": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
+      "FORBIDDEN": "Nur Reisendenkonten können Hotels buchen.",
+      "PASSWORD_CHANGE_REQUIRED": "Ändern Sie zuerst Ihr vorläufiges Passwort.",
+      "EMAIL_NOT_VERIFIED": "Bestätigen Sie Ihre E-Mail-Adresse, bevor Sie buchen.",
+      "BAD_REQUEST": "Das ist für diese Buchung gerade nicht möglich.",
+      "CONFLICT": "Das wurde inzwischen geändert. Laden Sie die Seite neu, um den aktuellen Stand zu sehen.",
+      "NOT_FOUND": "Diese Buchung oder Bewertung wurde nicht gefunden.",
+      "INVALID_VALUE": "Dieser Link ist ungültig. Gehen Sie zurück zur Suche und wählen Sie erneut.",
+      "DESTINATION_REQUIRED": "Wählen Sie eine Stadt oder ein Land für die Suche.",
+      "UNKNOWN_CITY": "Diese Stadt ist nicht in unserer Liste. Wählen Sie eine Stadt aus der Liste.",
+      "UNKNOWN_COUNTRY": "Dieses Land ist nicht in unserer Liste. Wählen Sie ein Land aus der Liste.",
+      "HOTEL_NOT_FOUND": "Dieses Hotel wurde nicht gefunden. Vielleicht ist es nicht mehr verfügbar.",
+      "ROOM_UNAVAILABLE": "Ein Zimmer ist für diese Daten nicht mehr frei. Es wurde nichts reserviert: Bitte wählen Sie erneut."
+    }
   }
 }
