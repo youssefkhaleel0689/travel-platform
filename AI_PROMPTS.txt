@@ -1334,3 +1334,12 @@ Build the first part of my A2 frontend on the merged foundation, following DESIG
 How the output was used:
 I reviewed every component in src/features/flights/airline and the three route pages, checked that the forms send only changed fields, that tier errors map back to their rows, and that a deactivated airline is read-only. npx tsc --noEmit, npm run lint and npm run build pass, and I checked the pages in English and Arabic (RTL) against a local fake API before testing against the real backend.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-03, FLT-04, FLT-05, FLT-06, FLT-29, FLT-30, GEN-06
+Prompt:
+Build the second part of my A2 frontend: the flights list with a status filter and pages of 10, create and edit flight with each time entered on its airport's local clock and the IANA zone shown, cabins add and edit with the seat floor of booked plus held, the flight cancellation behind ConfirmDialog with the backend's result, and the bookings page with seats left per cabin and the passenger CSV download.
+How the output was used:
+I reviewed the flight form's change detection (an airport change also sends its local time, airports lock once seats are in use), the server error mapping to fields, and the cancellation and CSV flows. tsc, lint and build pass; I checked the list, manage and bookings pages in English, Arabic and German and on mobile before testing them against my local backend.
+================================================
