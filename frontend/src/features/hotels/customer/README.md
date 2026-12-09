@@ -5,8 +5,10 @@ the room hold, "My hotel bookings", cancellation and reviews.
 Requirement IDs: HTL-02, HTL-11, HTL-12, HTL-15, HTL-16, HTL-18, HTL-20, HTL-21, HTL-23,
 HTL-24, GEN-06, GEN-11.
 
-Built so far: the data layer (`lib/`, `Hotels.errors`), the search page `/hotels` and the
-hotel details page `/hotels/[hotelId]` (`components/`). The other pages follow in later PRs.
+Built so far: the data layer (`lib/`, `Hotels.errors`), the search page `/hotels`, the
+hotel details page `/hotels/[hotelId]` with room selection, the booking page `/hotels/book`
+with the room hold, and the booking page `/hotels/bookings/[bookingId]` (status, hold
+countdown, confirmation). My hotel bookings, cancellation and reviews follow in later PRs.
 
 ## Routes
 
@@ -14,9 +16,9 @@ hotel details page `/hotels/[hotelId]` (`components/`). The other pages follow i
 | --- | --- | --- |
 | `/hotels` (built) | Search form and results | `GET /api/cities`, `GET /api/countries`, `GET /api/hotels/search` |
 | `/hotels/[hotelId]` (built) | Hotel details, policies, reviews, available rooms | `GET /api/hotels/:id`, `/policies`, `/reviews`, `/rooms/available` |
-| `/hotels/book` | Guests per room, summary, room hold | `POST /api/hotel-bookings` |
+| `/hotels/book` (built) | Guests per room, summary, room hold | `GET /api/auth/me`, `GET /api/hotels/:id`, `/policies`, `/rooms/available`, `POST /api/hotel-bookings` |
 | `/hotels/bookings` | My hotel bookings: Upcoming, Past, Cancelled | `GET /api/hotel-bookings` |
-| `/hotels/bookings/[bookingId]` | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `/review`; `PATCH` and `DELETE /api/reviews/:id` |
+| `/hotels/bookings/[bookingId]` (hold, confirmation built) | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `/review`; `PATCH` and `DELETE /api/reviews/:id` |
 
 Search, hotel details, policies, reviews and available rooms are public and can load on the
 server. Everything that needs the signed-in user (booking, history, cancellation, reviews)
@@ -29,7 +31,8 @@ lib/          types (from openapi.yaml), queries, URL contract, guest rules, for
               error codes, routes. The API client itself is shared: src/lib/api.ts.
 components/   one file per piece (search: search-section, search-form, results-board,
               hotel-result-card; details: hotel-details-section and the files it
-              imports); the route pages under
+              imports, room-selection; book: book-section, hold-form, booking-parts;
+              booking: booking-view); the route pages under
               src/app/[locale]/(site)/hotels only place them in the shell
 ```
 
@@ -48,10 +51,16 @@ the destination and dates are complete:
 `minAverageRating` (1 to 5), `sortBy` (`price`, `rating`), `sortOrder` (`asc`, `desc`),
 `page`. Unknown or malformed values fall back to their defaults (`lib/search-params.ts`).
 
-**Hotel details query (search card, later the booking page).** `/hotels/<id>` takes the
+**Hotel details query (search card, booking page).** `/hotels/<id>` takes the
 stay with the search's names, `checkInDate`, `checkOutDate`, `guestCount`, `roomCount`, and
 lists the rooms free for it; without a valid stay it asks for one. The reviews page is
-`reviewsPage` (`components/details-query.ts`).
+`reviewsPage` (`components/details-query.ts`). The rooms chosen on it are `roomIds`
+(comma-separated room ids), so a reload keeps them; new dates clear them.
+
+**Booking page query.** `/hotels/book?hotelId=<id>&checkInDate=…&checkOutDate=…&guestCount=2&roomIds=<id>,<id>`
+(`components/book-query.ts`). A link with something missing or malformed shows a way back to
+the hotel. A chosen room that is no longer free is shown as such, and the hold stays off
+until the traveller chooses again.
 
 **Checkout (Taher, PAY-01, PAY-02).** A booking on hold links to
 `/checkout?type=HOTEL&bookingId=<id>`; nothing else is passed. After payment, please send the
@@ -85,3 +94,11 @@ paths live in `lib/routes.ts` (`CHECKOUT_PATH`), the same contract as the flight
 - **The backend is authoritative (GEN-13).** `lib/guests.ts` and `lib/search-params.ts` only
   warn early; every rule is checked again by the backend, and errors are translated by
   their `code` (`Hotels.errors`).
+- **Field errors of the hold.** `createHold` reports a bad child or adult age with the fixed
+  field `rooms.0.assignedGuests.0.age`, whichever room or guest it is, and the other guest
+  rules with the field `rooms`. The booking page marks the room named in the field, so after
+  such an answer room 1 may be marked for a guest in another room. `lib/guests.ts` catches
+  these rules first, so the answer is rare.
+- **Expiry comes from the backend.** `GET /api/hotel-bookings/:id` expires due holds before it
+  answers, and a worker does it every 60 s. The booking page only asks again when the
+  countdown reaches zero; it never marks a booking expired itself (GEN-11).

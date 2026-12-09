@@ -35,6 +35,7 @@ import {
 import { hotelRoutes } from "../lib/routes";
 import { criteriaQuery, readCriteria, type RawSearchParams } from "../lib/search-params";
 import type { Hotel } from "../lib/types";
+import { readRoomIds } from "./book-query";
 import { readReviewsPage, stayDateErrors, type DetailsStay } from "./details-query";
 import { HotelGallery } from "./hotel-gallery";
 import { HotelPolicies } from "./hotel-policies";
@@ -208,6 +209,7 @@ export async function HotelDetailsSection({ params, searchParams }: HotelDetails
               rooms={rooms}
               stayErrors={stayErrors}
               reviewsPage={reviewsPage}
+              selectedRoomIds={readRoomIds(query)}
             />
           </Suspense>
 
