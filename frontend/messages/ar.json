@@ -385,6 +385,87 @@
       "UNKNOWN_COUNTRY": "هذه الدولة ليست ضمن قائمتنا. اختر دولة من القائمة.",
       "HOTEL_NOT_FOUND": "لم نعثر على هذا الفندق. ربما لم يعد متاحًا.",
       "ROOM_UNAVAILABLE": "إحدى الغرف لم تعد متاحة في هذه التواريخ. لم يُحجز شيء، فاختر من جديد."
+    },
+    "common": {
+      "previous": "السابق",
+      "next": "التالي",
+      "pageOf": "صفحة {page} من {total}",
+      "tryAgain": "حاول مرة أخرى"
+    },
+    "states": {
+      "errorTitle": "حدث خطأ ما"
+    },
+    "searchPage": {
+      "eyebrow": "الفنادق",
+      "title": "اعثر على مكان إقامتك",
+      "description": "ابحث عن فنادق في مدينة أو في دولة كاملة. الأسعار لليلة الواحدة لغرفة واحدة بالدولار الأمريكي.",
+      "myBookings": "إقاماتي"
+    },
+    "search": {
+      "formLabel": "البحث عن فنادق",
+      "country": "الدولة",
+      "anyCountry": "أي دولة",
+      "city": "المدينة",
+      "anyCity": "أي مدينة",
+      "checkIn": "تسجيل الوصول",
+      "checkOut": "تسجيل المغادرة",
+      "guests": "النزلاء",
+      "rooms": "الغرف",
+      "submit": "بحث",
+      "searching": "جارٍ البحث…",
+      "startTitle": "تظهر فنادقك هنا",
+      "startDescription": "اختر مدينة أو دولة وتواريخ إقامتك، ثم ابحث.",
+      "pastDatesDescription": "التواريخ في هذا الرابط قد مضت. اختر تواريخ جديدة، ثم ابحث.",
+      "errors": {
+        "chooseDestination": "اختر مدينة أو دولة.",
+        "chooseDate": "اختر تاريخًا.",
+        "checkInInPast": "لا يمكن أن يكون تسجيل الوصول في الماضي.",
+        "checkOutBeforeCheckIn": "يجب أن يكون تسجيل المغادرة بعد تسجيل الوصول بليلة واحدة على الأقل.",
+        "guestCount": "أدخل عددًا صحيحًا من 1 إلى {max}.",
+        "roomCount": "أدخل عددًا صحيحًا من 1 إلى {max}."
+      }
+    },
+    "results": {
+      "filtersLabel": "تصفية الفنادق وترتيبها",
+      "title": "فنادق في {destination}",
+      "nights": "{count, plural, zero {# ليالٍ} one {ليلة واحدة} two {ليلتان} few {# ليالٍ} many {# ليلة} other {# ليلة}}",
+      "guests": "{count, plural, zero {# نزلاء} one {نزيل واحد} two {نزيلان} few {# نزلاء} many {# نزيلًا} other {# نزيل}}",
+      "rooms": "{count, plural, zero {# غرف} one {غرفة واحدة} two {غرفتان} few {# غرف} many {# غرفة} other {# غرفة}}",
+      "count": "{count, plural, =0 {لا توجد فنادق} one {فندق واحد} two {فندقان} few {# فنادق} many {# فندقًا} other {# فندق}}",
+      "pages": "صفحات نتائج الفنادق",
+      "priceFilter": "السعر لليلة (دولار أمريكي)",
+      "min": "الأدنى",
+      "max": "الأعلى",
+      "minPrice": "أدنى سعر لليلة",
+      "maxPrice": "أعلى سعر لليلة",
+      "apply": "تطبيق",
+      "clearPrice": "مسح فلتر السعر",
+      "invalidAmount": "أدخل مبالغ مثل 120 أو 120.50.",
+      "minAboveMax": "السعر الأدنى أعلى من السعر الأعلى.",
+      "invalidFilterTitle": "تحقق من فلتر السعر",
+      "rating": "تقييم النزلاء",
+      "anyRating": "أي تقييم",
+      "ratingAtLeast": "{rating}+",
+      "ratingHint": "تُخفى الفنادق التي ليس لها تقييمات عند اختيار تقييم.",
+      "sortBy": "ترتيب حسب",
+      "sort": {
+        "price:asc": "الأقل سعرًا",
+        "price:desc": "الأعلى سعرًا",
+        "rating:desc": "الأعلى تقييمًا",
+        "rating:asc": "الأقل تقييمًا"
+      },
+      "emptyTitle": "لا توجد فنادق بغرف متاحة",
+      "emptyDescription": "لا يوجد فندق هنا بعدد كافٍ من الغرف المتاحة في هذه التواريخ. جرّب تواريخ أخرى أو وجهة أخرى.",
+      "emptyFiltered": "لا يوجد فندق يطابق فلتر السعر أو التقييم. وسّع الفلاتر أو امسحها.",
+      "clearFilters": "مسح الفلاتر",
+      "stars": "{count, plural, zero {فندق # نجوم} one {فندق نجمة واحدة} two {فندق نجمتين} few {فندق # نجوم} many {فندق # نجمة} other {فندق # نجمة}}",
+      "ratingValue": "{rating} من 5",
+      "reviews": "{count, plural, zero {# تقييمات} one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}",
+      "noReviews": "جديد، لا توجد تقييمات بعد",
+      "fromPrice": "يبدأ من",
+      "perNight": "لليلة",
+      "freeRooms": "{count, plural, zero {# غرف متاحة} one {غرفة واحدة متاحة} two {غرفتان متاحتان} few {# غرف متاحة} many {# غرفة متاحة} other {# غرفة متاحة}}",
+      "seeRooms": "عرض الغرف"
     }
   }
 }

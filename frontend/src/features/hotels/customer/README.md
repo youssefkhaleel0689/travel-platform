@@ -5,14 +5,14 @@ the room hold, "My hotel bookings", cancellation and reviews.
 Requirement IDs: HTL-02, HTL-11, HTL-12, HTL-15, HTL-16, HTL-18, HTL-20, HTL-21, HTL-23,
 HTL-24, GEN-06, GEN-11.
 
-This PR adds the data layer only (`lib/` and the `Hotels.errors` messages). The pages are
-built in later PRs.
+Built so far: the data layer (`lib/`, `Hotels.errors`) and the search page `/hotels`
+(`components/`). The other pages follow in later PRs.
 
-## Routes (planned)
+## Routes
 
 | Route | Page | API |
 | --- | --- | --- |
-| `/hotels` | Search form and results | `GET /api/cities`, `GET /api/countries`, `GET /api/hotels/search` |
+| `/hotels` (built) | Search form and results | `GET /api/cities`, `GET /api/countries`, `GET /api/hotels/search` |
 | `/hotels/[hotelId]` | Hotel details, policies, reviews, available rooms | `GET /api/hotels/:id`, `/policies`, `/reviews`, `/rooms/available` |
 | `/hotels/book` | Guests per room, summary, room hold | `POST /api/hotel-bookings` |
 | `/hotels/bookings` | My hotel bookings: Upcoming, Past, Cancelled | `GET /api/hotel-bookings` |
@@ -27,7 +27,8 @@ loads in the browser with `credentials: "include"`.
 ```
 lib/          types (from openapi.yaml), queries, URL contract, guest rules, formatting,
               error codes, routes. The API client itself is shared: src/lib/api.ts.
-components/   one file per piece (later PRs); the route pages under
+components/   one file per piece (search-section, search-form, results-board,
+              hotel-result-card); the route pages under
               src/app/[locale]/(site)/hotels only place them in the shell
 ```
 

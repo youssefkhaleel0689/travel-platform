@@ -385,6 +385,87 @@
       "UNKNOWN_COUNTRY": "Dieses Land ist nicht in unserer Liste. Wählen Sie ein Land aus der Liste.",
       "HOTEL_NOT_FOUND": "Dieses Hotel wurde nicht gefunden. Vielleicht ist es nicht mehr verfügbar.",
       "ROOM_UNAVAILABLE": "Ein Zimmer ist für diese Daten nicht mehr frei. Es wurde nichts reserviert: Bitte wählen Sie erneut."
+    },
+    "common": {
+      "previous": "Zurück",
+      "next": "Weiter",
+      "pageOf": "Seite {page} von {total}",
+      "tryAgain": "Erneut versuchen"
+    },
+    "states": {
+      "errorTitle": "Etwas ist schiefgelaufen"
+    },
+    "searchPage": {
+      "eyebrow": "Hotels",
+      "title": "Finden Sie Ihre Unterkunft",
+      "description": "Suchen Sie Hotels in einer Stadt oder einem ganzen Land. Preise gelten pro Nacht und Zimmer, in US-Dollar.",
+      "myBookings": "Meine Aufenthalte"
+    },
+    "search": {
+      "formLabel": "Hotels suchen",
+      "country": "Land",
+      "anyCountry": "Alle Länder",
+      "city": "Stadt",
+      "anyCity": "Alle Städte",
+      "checkIn": "Anreise",
+      "checkOut": "Abreise",
+      "guests": "Gäste",
+      "rooms": "Zimmer",
+      "submit": "Suchen",
+      "searching": "Suche läuft…",
+      "startTitle": "Hier erscheinen Ihre Hotels",
+      "startDescription": "Wählen Sie eine Stadt oder ein Land und Ihre Reisedaten, dann suchen Sie.",
+      "pastDatesDescription": "Die Daten in diesem Link liegen in der Vergangenheit. Wählen Sie neue Daten, dann suchen Sie.",
+      "errors": {
+        "chooseDestination": "Wählen Sie eine Stadt oder ein Land.",
+        "chooseDate": "Wählen Sie ein Datum.",
+        "checkInInPast": "Die Anreise darf nicht in der Vergangenheit liegen.",
+        "checkOutBeforeCheckIn": "Die Abreise muss mindestens eine Nacht nach der Anreise liegen.",
+        "guestCount": "Geben Sie eine ganze Zahl von 1 bis {max} ein.",
+        "roomCount": "Geben Sie eine ganze Zahl von 1 bis {max} ein."
+      }
+    },
+    "results": {
+      "filtersLabel": "Hotels filtern und sortieren",
+      "title": "Hotels in {destination}",
+      "nights": "{count, plural, one {# Nacht} other {# Nächte}}",
+      "guests": "{count, plural, one {# Gast} other {# Gäste}}",
+      "rooms": "{count, plural, one {# Zimmer} other {# Zimmer}}",
+      "count": "{count, plural, =0 {Keine Hotels} one {# Hotel} other {# Hotels}}",
+      "pages": "Seiten der Hotelergebnisse",
+      "priceFilter": "Preis pro Nacht (USD)",
+      "min": "Min.",
+      "max": "Max.",
+      "minPrice": "Mindestpreis pro Nacht",
+      "maxPrice": "Höchstpreis pro Nacht",
+      "apply": "Anwenden",
+      "clearPrice": "Preisfilter löschen",
+      "invalidAmount": "Geben Sie Beträge wie 120 oder 120.50 ein.",
+      "minAboveMax": "Der Mindestpreis ist höher als der Höchstpreis.",
+      "invalidFilterTitle": "Preisfilter prüfen",
+      "rating": "Gästebewertung",
+      "anyRating": "Alle Bewertungen",
+      "ratingAtLeast": "{rating}+",
+      "ratingHint": "Hotels ohne Bewertungen werden ausgeblendet, wenn Sie eine Bewertung wählen.",
+      "sortBy": "Sortieren nach",
+      "sort": {
+        "price:asc": "Niedrigster Preis",
+        "price:desc": "Höchster Preis",
+        "rating:desc": "Beste Bewertung",
+        "rating:asc": "Niedrigste Bewertung"
+      },
+      "emptyTitle": "Keine Hotels mit freien Zimmern",
+      "emptyDescription": "Kein Hotel hier hat genug freie Zimmer für diese Daten. Versuchen Sie andere Daten oder ein anderes Ziel.",
+      "emptyFiltered": "Kein Hotel passt zu Ihrem Preis- oder Bewertungsfilter. Erweitern oder löschen Sie die Filter.",
+      "clearFilters": "Filter löschen",
+      "stars": "{count}-Sterne-Hotel",
+      "ratingValue": "{rating} von 5",
+      "reviews": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
+      "noReviews": "Neu, noch keine Bewertungen",
+      "fromPrice": "Ab",
+      "perNight": "pro Nacht",
+      "freeRooms": "{count, plural, one {# Zimmer frei} other {# Zimmer frei}}",
+      "seeRooms": "Zimmer ansehen"
     }
   }
 }
