@@ -1361,3 +1361,12 @@ Build the hotel details page /hotels/[hotelId] on the hotel data layer: header w
 How the output was used:
 Claude checked that Fares has no frontend report component yet, so we left an empty actions slot instead of a fake button, and proposed showing the available rooms (HTL-15) here so "See rooms" from the search makes sense; selection and booking stay for the next PR. Claude Code built the page, tested it against my running backend on another port, and chose an in-page not-found panel because the app has no not-found page. It assumed 0% refund below the smallest tier; Claude confirmed it in the backend's pickRefundPercentage, which also showed that a hotel without a policy refunds 0%, so I asked for that wording. I checked the page in the browser in English and Arabic: header, policy and refund tiers, three rooms with API totals, reviews with the reply, and Change dates updating the totals for two nights. I read every file before committing.
 ================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-16, HTL-18, GEN-11, GEN-13, PAY-01
+Prompt:
+Let a traveller choose several rooms on the hotel page, assign adults and children (with ages) to each room with the backend's guest rules shown live, and hold all rooms together for 10 minutes; then follow the hold on a booking page with a countdown, polling until the backend changes the status, a payment button to Taher's checkout, and clear expired and confirmed states. Never add up prices in the browser, never decide a status in the browser, and do not create real holds on the shared database while testing.
+How the output was used:
+Claude explained why the total is only shown after the hold (no backend price-preview endpoint for hotels, and a browser sum could differ from the backend's) and why I test the real holds myself. Claude Code built the selection bar, the booking page and the booking view, tested 43 cases against a stub instead of Atlas, and stopped polling while the tab is hidden. Claude reviewed the code on my machine: no price is summed in the browser. I tested live as a USER: a child aged 18 rejected and 7 accepted, one hold for rooms 101 and 103 with the backend total of $720.00 and the countdown, the two held rooms disappearing from the hotel's available rooms, and the hold turning EXPIRED after 10 minutes. I read every file before committing.
+================================================
