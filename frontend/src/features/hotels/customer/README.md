@@ -5,15 +5,15 @@ the room hold, "My hotel bookings", cancellation and reviews.
 Requirement IDs: HTL-02, HTL-11, HTL-12, HTL-15, HTL-16, HTL-18, HTL-20, HTL-21, HTL-23,
 HTL-24, GEN-06, GEN-11.
 
-Built so far: the data layer (`lib/`, `Hotels.errors`) and the search page `/hotels`
-(`components/`). The other pages follow in later PRs.
+Built so far: the data layer (`lib/`, `Hotels.errors`), the search page `/hotels` and the
+hotel details page `/hotels/[hotelId]` (`components/`). The other pages follow in later PRs.
 
 ## Routes
 
 | Route | Page | API |
 | --- | --- | --- |
 | `/hotels` (built) | Search form and results | `GET /api/cities`, `GET /api/countries`, `GET /api/hotels/search` |
-| `/hotels/[hotelId]` | Hotel details, policies, reviews, available rooms | `GET /api/hotels/:id`, `/policies`, `/reviews`, `/rooms/available` |
+| `/hotels/[hotelId]` (built) | Hotel details, policies, reviews, available rooms | `GET /api/hotels/:id`, `/policies`, `/reviews`, `/rooms/available` |
 | `/hotels/book` | Guests per room, summary, room hold | `POST /api/hotel-bookings` |
 | `/hotels/bookings` | My hotel bookings: Upcoming, Past, Cancelled | `GET /api/hotel-bookings` |
 | `/hotels/bookings/[bookingId]` | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `/review`; `PATCH` and `DELETE /api/reviews/:id` |
@@ -27,8 +27,9 @@ loads in the browser with `credentials: "include"`.
 ```
 lib/          types (from openapi.yaml), queries, URL contract, guest rules, formatting,
               error codes, routes. The API client itself is shared: src/lib/api.ts.
-components/   one file per piece (search-section, search-form, results-board,
-              hotel-result-card); the route pages under
+components/   one file per piece (search: search-section, search-form, results-board,
+              hotel-result-card; details: hotel-details-section and the files it
+              imports); the route pages under
               src/app/[locale]/(site)/hotels only place them in the shell
 ```
 
@@ -46,6 +47,11 @@ the destination and dates are complete:
 `guestCount`, `roomCount` (default 1). Optional: `minPricePerNight`, `maxPricePerNight`,
 `minAverageRating` (1 to 5), `sortBy` (`price`, `rating`), `sortOrder` (`asc`, `desc`),
 `page`. Unknown or malformed values fall back to their defaults (`lib/search-params.ts`).
+
+**Hotel details query (search card, later the booking page).** `/hotels/<id>` takes the
+stay with the search's names, `checkInDate`, `checkOutDate`, `guestCount`, `roomCount`, and
+lists the rooms free for it; without a valid stay it asks for one. The reviews page is
+`reviewsPage` (`components/details-query.ts`).
 
 **Checkout (Taher, PAY-01, PAY-02).** A booking on hold links to
 `/checkout?type=HOTEL&bookingId=<id>`; nothing else is passed. After payment, please send the
