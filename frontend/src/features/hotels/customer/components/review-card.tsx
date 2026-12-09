@@ -1,0 +1,79 @@
+// One visible review (HTL-24): the author, the rating as stars, the date, the comment when
+// there is one, and the hotel's reply when there is one.
+
+import { MessageSquareReplyIcon } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import type { HotelReviewItem } from "../lib/types";
+import { StarRow } from "./star-row";
+
+type ReviewCardProps = {
+  review: HotelReviewItem;
+  /**
+   * Actions on this review. GEN-09: Fares's ReportAction goes here later; nothing is passed
+   * yet, so nothing is rendered.
+   */
+  actions?: React.ReactNode;
+};
+
+export function ReviewCard({ review, actions }: ReviewCardProps) {
+  const t = useTranslations("Hotels");
+  const locale = useLocale();
+
+  return (
+    <article className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 md:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <div className="flex flex-col gap-1">
+          <p className="font-medium">
+            <bdi>{review.author.name}</bdi>
+          </p>
+          <StarRow
+            count={review.rating}
+            label={t("results.ratingValue", { rating: String(review.rating) })}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <time dateTime={review.createdAt} className="text-sm text-muted-foreground">
+            {formatReviewDate(review.createdAt, locale)}
+          </time>
+          {actions}
+        </div>
+      </div>
+
+      {review.comment ? (
+        <p className="text-sm whitespace-pre-line">
+          <bdi>{review.comment}</bdi>
+        </p>
+      ) : null}
+
+      {review.reply ? (
+        <div className="flex flex-col gap-1.5 border-s-2 border-border ps-4">
+          <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            <MessageSquareReplyIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+            {t("details.hotelReply")}
+            <span aria-hidden="true">·</span>
+            <time dateTime={review.reply.repliedAt} className="font-normal tracking-normal normal-case">
+              {formatReviewDate(review.reply.repliedAt, locale)}
+            </time>
+          </p>
+          <p className="text-sm whitespace-pre-line">
+            <bdi>{review.reply.body}</bdi>
+          </p>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+/**
+ * "12 Nov 2026" in the page's language, read in UTC so the server and every browser show the
+ * same day. Latin digits, like the rest of the hotel pages.
+ */
+function formatReviewDate(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+    numberingSystem: "latn",
+  }).format(new Date(iso));
+}
