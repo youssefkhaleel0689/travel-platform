@@ -1,6 +1,7 @@
-// Rooms free for the whole stay (HTL-15), display only: name, room number, type (free text
-// set by the hotel), beds, maximum guests, the nightly price and the total for the stay, both
-// as the API sends them. Without a valid stay in the URL, a small form asks for one.
+// Rooms free for the whole stay (HTL-15): name, room number, type (free text set by the
+// hotel), beds, maximum guests, the nightly price and the total for the stay, both as the API
+// sends them, and a Select toggle on each (HTL-16, room-selection.tsx). Without a valid stay in
+// the URL, a small form asks for one.
 
 import { BedDoubleIcon, BedIcon, UsersIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -19,6 +20,7 @@ import { errorCodeOf } from "../lib/errors";
 import { formatPrice, formatStayDates } from "../lib/format";
 import type { AvailableRoom, AvailableRooms } from "../lib/types";
 import type { DetailsStay, StayDateErrors } from "./details-query";
+import { RoomSelectButton, RoomSelectionProvider } from "./room-selection";
 import { StayForm } from "./stay-form";
 import { StayToggle } from "./stay-toggle";
 
@@ -33,6 +35,8 @@ type HotelRoomsProps = {
   /** What is wrong with the URL's stay, for the form. */
   stayErrors: StayDateErrors;
   reviewsPage: number;
+  /** roomIds from the URL: the rooms chosen before a reload. */
+  selectedRoomIds: string[];
 };
 
 export async function HotelRooms({
@@ -41,6 +45,7 @@ export async function HotelRooms({
   rooms,
   stayErrors,
   reviewsPage,
+  selectedRoomIds,
 }: HotelRoomsProps) {
   const t = await getTranslations("Hotels");
 
@@ -60,7 +65,13 @@ export async function HotelRooms({
           />
         </div>
       ) : (
-        <RoomList hotelId={hotelId} rooms={rooms} stay={stay} reviewsPage={reviewsPage} />
+        <RoomList
+          hotelId={hotelId}
+          rooms={rooms}
+          stay={stay}
+          reviewsPage={reviewsPage}
+          selectedRoomIds={selectedRoomIds}
+        />
       )}
     </section>
   );
@@ -71,9 +82,10 @@ type RoomListProps = {
   rooms: Promise<Settled<AvailableRooms>>;
   stay: DetailsStay;
   reviewsPage: number;
+  selectedRoomIds: string[];
 };
 
-async function RoomList({ hotelId, rooms, stay, reviewsPage }: RoomListProps) {
+async function RoomList({ hotelId, rooms, stay, reviewsPage, selectedRoomIds }: RoomListProps) {
   const [result, t, locale] = await Promise.all([
     rooms,
     getTranslations("Hotels"),
@@ -120,14 +132,23 @@ async function RoomList({ hotelId, rooms, stay, reviewsPage }: RoomListProps) {
           </EmptyHeader>
         </Empty>
       ) : (
-        // The API sends the cheapest room first.
-        <ul className="flex flex-col gap-3">
-          {result.value.rooms.map((room) => (
-            <li key={room.roomId}>
-              <RoomCard room={room} />
-            </li>
-          ))}
-        </ul>
+        <RoomSelectionProvider
+          hotelId={hotelId}
+          stay={stay}
+          // A room chosen before but no longer free drops out of the choice.
+          initialIds={selectedRoomIds.filter((id) =>
+            result.value.rooms.some((room) => room.roomId === id),
+          )}
+        >
+          {/* The API sends the cheapest room first. */}
+          <ul className="flex flex-col gap-3">
+            {result.value.rooms.map((room) => (
+              <li key={room.roomId}>
+                <RoomCard room={room} />
+              </li>
+            ))}
+          </ul>
+        </RoomSelectionProvider>
       )}
     </div>
   );
@@ -140,7 +161,7 @@ async function RoomCard({ room }: { room: AvailableRoom }) {
   return (
     <article
       aria-labelledby={titleId}
-      className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between md:p-5"
+      className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 transition-colors has-[[aria-pressed=true]]:border-foreground/40 motion-reduce:transition-none sm:flex-row sm:items-center sm:justify-between md:p-5"
     >
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -166,20 +187,22 @@ async function RoomCard({ room }: { room: AvailableRoom }) {
         </ul>
       </div>
 
-      <div className="flex items-end justify-between gap-6 border-t border-border pt-4 sm:border-t-0 sm:border-s sm:ps-6 sm:pt-0">
-        <div className="flex flex-col sm:items-end">
-          <span className="font-mono text-xl font-semibold tabular-nums">
-            <span dir="ltr">{formatPrice(room.pricePerNight, "USD", locale)}</span>
-          </span>
-          <span className="text-xs text-muted-foreground">{t("results.perNight")}</span>
+      <div className="flex flex-col gap-4 border-t border-border pt-4 sm:items-end sm:border-t-0 sm:border-s sm:ps-6 sm:pt-0">
+        <div className="flex items-end justify-between gap-6">
+          <div className="flex flex-col sm:items-end">
+            <span className="font-mono text-xl font-semibold tabular-nums">
+              <span dir="ltr">{formatPrice(room.pricePerNight, "USD", locale)}</span>
+            </span>
+            <span className="text-xs text-muted-foreground">{t("results.perNight")}</span>
+          </div>
+          <div className="flex flex-col items-end">
+            <DataLabel>{t("details.totalFor", { count: room.nights })}</DataLabel>
+            <span className="font-mono font-medium tabular-nums">
+              <span dir="ltr">{formatPrice(room.totalStayPrice, "USD", locale)}</span>
+            </span>
+          </div>
         </div>
-        <div className="flex flex-col items-end">
-          <DataLabel>{t("details.totalFor", { count: room.nights })}</DataLabel>
-          <span className="font-mono font-medium tabular-nums">
-            <span dir="ltr">{formatPrice(room.totalStayPrice, "USD", locale)}</span>
-          </span>
-        </div>
-        {/* PR 6: the button that selects this room for the booking goes here. */}
+        <RoomSelectButton roomId={room.roomId} describedBy={titleId} />
       </div>
     </article>
   );
