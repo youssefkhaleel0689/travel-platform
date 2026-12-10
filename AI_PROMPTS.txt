@@ -1535,3 +1535,12 @@ Add the role menu entries my teammates asked for to src/lib/navigation.ts: /airl
 How the output was used:
 The first check found none of the routes on develop; Claude reported that instead of linking them. After #89, #91, #92 and #94 merged, it added the five entries (only /airline on the side rail for the moderator) and a test run by Node's built-in runner, so no package was added. The test checks each role's side and menu items, the role gating, the labels in all three languages and that every link has a page. npm test, tsc, lint and build pass, and Claude checked the menus in /en, /ar and /de by passing each role to the shell locally (not committed), since it still renders as GUEST until sign-in is wired.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-07
+Prompt:
+Also build the bonus "forgot password" requirement: request a reset by email and set a new password, with texts in en, ar and de.
+How the output was used:
+Claude built /forgot-password and /reset-password on their own branch. The backend emails a 64-character code rather than a link, so the reset page takes the code (pasted, or from ?token=) with the new password and its confirmation, using the shared password rules. Claude tested it end to end with a temporary test_c2_ account and a local mail catcher: the same neutral answer for known and unknown emails, a wrong code, then a real reset after which the old password failed, the new one worked and the used code was refused. The account and its rows were deleted afterwards. tsc, lint and build pass.
+================================================
