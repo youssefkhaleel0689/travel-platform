@@ -1,10 +1,11 @@
 "use client";
 
-// One hotel booking, as the backend stores it (HTL-18): the status, the hotel and the stay,
-// each room as it was booked with its guests, the total the backend computed and the policy
-// version accepted at booking time. While the rooms are on hold the page shows the time left,
-// the way to Taher's checkout, and asks the backend again every few seconds, so the
-// confirmation appears as soon as the payment is verified. The browser never decides a status:
+// One hotel booking, as the backend stores it (HTL-18, HTL-21): the status, the hotel and the
+// stay, each room as it was booked with its guests, the total the backend computed and the
+// policy version accepted at booking time, and the way to cancel a confirmed stay or what
+// happened to a cancelled one (cancel-booking.tsx). While the rooms are on hold the page shows
+// the time left, the way to Taher's checkout, and asks the backend again every few seconds, so
+// the confirmation appears as soon as the payment is verified. The browser never decides a status:
 // even when the countdown reaches zero it only asks the backend again (GEN-11).
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
@@ -31,6 +32,7 @@ import { getHotelBooking } from "../lib/queries";
 import { checkoutHref, hotelRoutes, signInHref } from "../lib/routes";
 import type { HotelBookingRoom, HotelBookingWithHotel } from "../lib/types";
 import { BookingCard } from "./booking-parts";
+import { CancelBooking, CancellationDetails } from "./cancel-booking";
 import { detailsQuery } from "./details-query";
 import { PolicySummary } from "./policy-summary";
 
@@ -135,15 +137,16 @@ export function BookingView({ bookingId }: { bookingId: string }) {
     );
   }
 
-  return <BookingDetails booking={state.booking} onExpire={reload} />;
+  return <BookingDetails booking={state.booking} onReload={reload} />;
 }
 
 type BookingDetailsProps = {
   booking: HotelBookingWithHotel;
-  onExpire: () => void;
+  /** Loads the booking again: the hold ran out, or it was just cancelled. */
+  onReload: () => void;
 };
 
-function BookingDetails({ booking, onExpire }: BookingDetailsProps) {
+function BookingDetails({ booking, onReload }: BookingDetailsProps) {
   const t = useTranslations("Hotels");
   const locale = useLocale();
   // A status the frontend does not know yet is shown without a badge rather than guessed.
@@ -166,16 +169,15 @@ function BookingDetails({ booking, onExpire }: BookingDetailsProps) {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
-        {/* My hotel bookings (HTL-20) is not built yet: back to the hotel instead. */}
         <Button
           asChild
           variant="ghost"
           size="sm"
           className="w-fit px-0 text-muted-foreground hover:bg-transparent"
         >
-          <Link href={hotelRoutes.details(booking.hotelId)}>
+          <Link href={hotelRoutes.myBookings}>
             <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
-            {t("booking.backToHotel")}
+            {t("booking.backToStays")}
           </Link>
         </Button>
         <PageHeader
@@ -192,7 +194,7 @@ function BookingDetails({ booking, onExpire }: BookingDetailsProps) {
         <HoldPanel
           bookingId={booking._id}
           holdExpiresAt={booking.holdExpiresAt}
-          onExpire={onExpire}
+          onExpire={onReload}
         />
       ) : null}
       {booking.status === "EXPIRED" ? (
@@ -215,10 +217,20 @@ function BookingDetails({ booking, onExpire }: BookingDetailsProps) {
               <p className="text-sm text-muted-foreground">{t("booking.referenceNote")}</p>
             </div>
           </div>
-          {/* PR 7: cancelling a confirmed booking (HTL-21) goes here. */}
+          {/* Cancelling (HTL-21): offered while check-in is at least one day away. */}
+          <CancelBooking
+            bookingId={booking._id}
+            checkInDate={booking.checkInDate}
+            policyVersion={booking.policySnapshot.policyVersion}
+            onChanged={onReload}
+          />
         </section>
       ) : null}
-      {/* CANCELLED: the status only for now; PR 7 shows the refund here (HTL-21). */}
+      {booking.status === "CANCELLED" && booking.cancellation ? (
+        <BookingCard title={t("cancel.cancelledTitle")} titleId="hotel-booking-cancellation">
+          <CancellationDetails cancellation={booking.cancellation} currency={booking.currency} />
+        </BookingCard>
+      ) : null}
       {/* COMPLETED: the status only for now; PR 8 adds the guest review here (HTL-23). */}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">

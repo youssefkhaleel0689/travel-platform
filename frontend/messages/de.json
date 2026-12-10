@@ -558,7 +558,7 @@
     },
     "booking": {
       "eyebrow": "Hotelbuchung",
-      "backToHotel": "Zurück zum Hotel",
+      "backToStays": "Meine Aufenthalte",
       "signInTitle": "Anmelden, um diese Buchung zu sehen",
       "signInDescription": "Buchungen sieht nur die Person, die sie gemacht hat.",
       "titles": {
@@ -598,11 +598,68 @@
       "noName": "Kein Name angegeben",
       "age": "{age} Jahre",
       "lineTotal": "<price></price> × {nights, plural, one {# Nacht} other {# Nächte}} = <total></total>",
-      "policyTitle": "Bei der Buchung akzeptierte Richtlinie",
+      "policyTitle": "Richtlinie zum Zeitpunkt der Buchung",
       "priceTitle": "Preis",
       "total": "Gesamt",
       "notFoundTitle": "Buchung nicht gefunden",
       "notFoundDescription": "Diese Buchung gibt es nicht oder sie gehört zu einem anderen Konto."
+    },
+    "stays": {
+      "eyebrow": "Hotels",
+      "title": "Meine Aufenthalte",
+      "description": "Ihre Hotelbuchungen: kommende und vergangene Aufenthalte sowie Stornierungen.",
+      "searchHotels": "Hotels suchen",
+      "signInTitle": "Anmelden, um Ihre Aufenthalte zu sehen",
+      "signInDescription": "Ihre Hotelbuchungen werden in Ihrem Reisendenkonto gespeichert.",
+      "groupsLabel": "Buchungsgruppen",
+      "groups": {
+        "UPCOMING": "Kommend",
+        "PAST": "Vergangen",
+        "CANCELLED": "Storniert"
+      },
+      "hints": {
+        "UPCOMING": "Bestätigte Aufenthalte, die noch nicht vorbei sind, und Reservierungen, die noch auf die Zahlung warten.",
+        "PAST": "Abgeschlossene Aufenthalte und Reservierungen, die vor der Zahlung abgelaufen sind.",
+        "CANCELLED": "Von Ihnen stornierte Buchungen mit ihrer Erstattung."
+      },
+      "empty": {
+        "UPCOMING": "Keine kommenden Aufenthalte",
+        "PAST": "Keine vergangenen Aufenthalte",
+        "CANCELLED": "Keine stornierten Buchungen"
+      },
+      "emptyDescription": "Finden Sie ein Hotel für Ihre nächste Reise.",
+      "pagesLabel": "Buchungsseiten",
+      "hotelGone": "Hotel nicht mehr gelistet",
+      "expiresIn": "Reservierung läuft in {minutes, plural, one {# Min.} other {# Min.}} ab",
+      "holdEnding": "Reservierung läuft gerade ab"
+    },
+    "cancel": {
+      "button": "Buchung stornieren",
+      "title": "Diese Buchung stornieren?",
+      "intro": "Ihre Zimmer werden freigegeben und die Buchung kann nicht wiederhergestellt werden. Die Erstattung richtet sich nach der Richtlinie des Hotels.",
+      "daysLabel": "Vor der Anreise",
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "percentLabel": "Erstattungssatz",
+      "refundLabel": "Erstattung",
+      "totalLabel": "Bezahlt",
+      "policyVersion": "Nach der Richtlinie des Hotels, Version <version></version>, die Sie bei der Buchung akzeptiert haben.",
+      "policyDefault": "Das Hotel hatte bei Ihrer Buchung keine Stornierungsrichtlinie, daher wird nichts erstattet.",
+      "reasonLabel": "Grund (optional)",
+      "reasonCount": "{count} von {max} Zeichen",
+      "confirm": "Buchung stornieren",
+      "keep": "Buchung behalten",
+      "tooLate": "Die Anreise ist weniger als einen Tag entfernt, daher kann diese Buchung nicht mehr storniert werden.",
+      "conflict": "Diese Buchung wurde bereits storniert oder geändert. Hier ist ihr aktueller Stand.",
+      "notCancellable": "Diese Buchung kann nicht mehr storniert werden: Sie ist nicht bestätigt oder die Anreise ist weniger als einen Tag entfernt.",
+      "done": "Buchung storniert. Es war keine Erstattung fällig.",
+      "doneWithRefund": "Buchung storniert. Eine Erstattung von {amount} wurde veranlasst.",
+      "doneRefundFailed": "Buchung storniert, aber die Erstattung konnte nicht veranlasst werden. Bitte wenden Sie sich an den Support.",
+      "cancelledTitle": "Stornierung",
+      "cancelledOn": "Storniert am",
+      "yourReason": "Ihr Grund",
+      "refundFailed": "Die Erstattung von <amount></amount> (<percent></percent>) konnte nicht automatisch veranlasst werden. Bitte wenden Sie sich deswegen an den Support.",
+      "refunded": "Eine Erstattung von <amount></amount> (<percent></percent> des Gesamtbetrags) auf die Karte, mit der Sie bezahlt haben, wurde veranlasst.",
+      "noRefundDue": "Nach der Stornierungsrichtlinie des Hotels war keine Erstattung fällig."
     }
   }
 }
