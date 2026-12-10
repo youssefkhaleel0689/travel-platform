@@ -1316,6 +1316,153 @@ Build my whole A1 frontend slice from the Frontend Delivery Plan v2.1 on top of 
 How the output was used:
 Claude read DESIGN.md, CLAUDE.md, the shared components and docs/api/openapi.yaml first, then wrote src/features/flights/customer and five route pages under (site)/flights. It ran the backend locally with seeded airlines and flights and tested every page in the browser in English, Arabic and German, on desktop and mobile: search, round trip selection, details, a booking with three passengers and an extra bag (the backend priced the infant at 10%), the hold, a confirmation through the payment port the webhook uses, the e-ticket download and a cancellation with a 50% refund. The build showed that the shell's usePathname() blocks prerendering of routes with a dynamic id; instead of editing the shell it set the documented instant = false on my two dynamic pages, and I reported it to Youssef. I read every file before committing. tsc, lint and next build pass.
 ================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-02, HTL-11, HTL-12, HTL-15, HTL-16, HTL-20, HTL-21, HTL-23, HTL-24 (Swagger documentation of existing endpoints; GEN-13)
+Prompt:
+Before building the hotel customer pages, I found that 11 of the 12 hotel endpoints a traveller uses had no 200/201 response schema in Swagger, so the frontend could not take its types from docs/api/openapi.yaml. Document the response of each endpoint with response DTO classes used only inside the Swagger response decorators, without changing any service, schema or runtime behaviour (our course allows only additions in the backend). Use the real responses I captured in Swagger UI as evidence, follow the code where it disagrees and report every difference. Also correct two endpoints documented as 200 that really return 201.
+How the output was used:
+Claude read the controllers, services and schemas, compared them with the real responses I captured (search, policies, reviews, available rooms, and a hotel hold, my bookings and booking details as a USER), and wrote one self-contained prompt per group of endpoints. Claude Code wrote the DTO files and the decorator changes in three steps and ran tsc, lint, build and the DTO name test. Claude reviewed every diff on my machine before each of my commits. The comparison found real differences that are now documented instead of hidden: the search response omits the stay fields when a destination has no active hotel, the reviews list returns ratingAverage 0 where search returns null, policies have a second shape with isDefault when none is configured, and POST /api/hotel-bookings and POST /api/hotel-bookings/{id}/review return 201. Cancellation preview, cancel and the review write endpoints are documented from the code only, because they need a paid or completed booking. I read every file before committing.
+================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: GEN-02, GEN-16, GEN-17
+Prompt:
+Fix the app shell so pages with a dynamic id (like /flights/[flightId]) no longer need export const instant = false: with Cache Components, usePathname() in TopNav, SideNav and the language switcher blocked the prerender of those routes. Follow the Next.js docs installed in node_modules, keep the shell looking and behaving the same, prove the result with the build output, and add a rule for the team. Then make every inline field error show a warning icon with its words, as DESIGN.md requires (never colour alone).
+How the output was used:
+Claude first read the installed Next.js docs (use-pathname.md), which describe this exact case, and wrote the prompts. Claude Code moved the pathname reads into small Suspense leaves (a new WithPathname component and a render-less tracker in the language switcher) and removed instant = false from Khaled's two pages. The proof was the static shell the build writes: 0 bytes before, about 30 KB with the header, nav and footer after. When the normal /en/flights shell grew from 33 to 51 KB, I asked for the cause: React writes finished Suspense boundaries above 500 bytes twice after the first 12.8 KB (Claude checked those values in react-dom-server); it costs about 0.85 KB gzip, so I accepted it instead of redesigning the nav. For the field errors, Claude Code first added a check that skipped the icon when a caller passed its own; I rejected that hidden special case and had it fix the one caller in Khaled's results-board.tsx instead. Claude reviewed every diff on my machine, and I checked the pages in the browser in English and Arabic, on desktop and mobile (active nav item, menu, language switch on a dynamic page, hard reload, one icon on the price error, no hydration warning). I read every file before committing.
+================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-11, HTL-12, HTL-15, HTL-16, HTL-20, HTL-21, HTL-23, HTL-24, GEN-13, GEN-17
+Prompt:
+Prepare the data layer of the traveller hotel pages before any UI. First move the generic API client and the price formatter out of Khaled's flight folder into shared src/lib without changing any behaviour, re-exporting them from his files so none of his imports change. Then build src/features/hotels/customer/lib like his flight lib: types copied from docs/api/openapi.yaml (now complete after PR #95), one query function per hotel endpoint, search criteria read from and written to the URL with the same query names as GET /api/hotels/search, the guest rules of the backend's createHold as pure functions, the hotel error codes with their messages in English, Arabic and German, date formatting that never shifts a day, routes, and a README with the API facts the pages must respect.
+How the output was used:
+Claude read Khaled's lib and the backend service, explained the shared-code choice (one client in src/lib instead of a second copy) and wrote two self-contained prompts. Claude Code did the move with named re-exports (it kept the exact exports of Khaled's file instead of the export * I had asked for, to avoid a PageMeta name clash), then wrote the hotel lib and ran tsc, lint, build and a key check of the three message files; it also ran the functions in three time zones. Claude reviewed both diffs on my machine before each commit: the moved client is identical to the original, every guest rule quotes its line in createHold, and no code reads the clock. It also found that the backend answers VALIDATION_FAILED where the Swagger examples say BAD_REQUEST for the cancel and review endpoints, recorded as a follow-up. I read every file before committing.
+================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-11, HTL-12, GEN-04, GEN-05, GEN-17, ITN-25
+Prompt:
+Build the traveller hotel search page /hotels on the hotel data layer from PR #96, as a sibling of Khaled's flight search page: search by city or country with dates, guests and rooms, price and minimum-rating filters, sort by price or rating, results with photo or placeholder, stars, rating or "no reviews yet", price per night and a link to the hotel carrying the stay in the URL, start, empty, error and loading states, pagination, and a layout ready for a map column later. First move Khaled's generic page pieces (page shell, pager, state panels) to shared components/common without changing his pages.
+How the output was used:
+Claude read Khaled's search page and explained why the shared pieces belong in components/common (no feature imports from another feature). Claude Code moved them: the page shell as a re-export, the pager and state panels with their texts as props and Khaled's files as thin wrappers passing his exact texts, so his imports and markup did not change. Then it built the hotel page; it reads today's date on the server only after io(), as the installed Next.js docs say, so the prerender never reads the clock. Claude reviewed Khaled's wrappers on my machine before I committed that part alone. I checked in the browser in English and Arabic, on desktop and mobile: two Cairo hotels with the stay line and prices, the minimum rating 4.5 leaving one hotel, a translated error for an unknown city, the form errors with their icon, and Khaled's sign-in prompt unchanged. I read every file before committing.
+================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-02, HTL-15, HTL-24, GEN-04, GEN-05, GEN-09
+Prompt:
+Build the hotel details page /hotels/[hotelId] on the hotel data layer: header with stars and rating, photo gallery or placeholder, description and amenities, check-in and check-out times with the cancellation refund tiers, the rooms free for the stay in the URL with nightly and total prices from the API, and newest-first reviews with the hotel's reply and pagination, each section loading and failing on its own. Leave a slot on each review for Fares's report action, which does not exist in the frontend yet. Then: say clearly that a hotel without a policy refunds nothing, and add a Change dates control.
+How the output was used:
+Claude checked that Fares has no frontend report component yet, so we left an empty actions slot instead of a fake button, and proposed showing the available rooms (HTL-15) here so "See rooms" from the search makes sense; selection and booking stay for the next PR. Claude Code built the page, tested it against my running backend on another port, and chose an in-page not-found panel because the app has no not-found page. It assumed 0% refund below the smallest tier; Claude confirmed it in the backend's pickRefundPercentage, which also showed that a hotel without a policy refunds 0%, so I asked for that wording. I checked the page in the browser in English and Arabic: header, policy and refund tiers, three rooms with API totals, reviews with the reply, and Change dates updating the totals for two nights. I read every file before committing.
+================================================
+Date: 2026-12-09
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-16, HTL-18, GEN-11, GEN-13, PAY-01
+Prompt:
+Let a traveller choose several rooms on the hotel page, assign adults and children (with ages) to each room with the backend's guest rules shown live, and hold all rooms together for 10 minutes; then follow the hold on a booking page with a countdown, polling until the backend changes the status, a payment button to Taher's checkout, and clear expired and confirmed states. Never add up prices in the browser, never decide a status in the browser, and do not create real holds on the shared database while testing.
+How the output was used:
+Claude explained why the total is only shown after the hold (no backend price-preview endpoint for hotels, and a browser sum could differ from the backend's) and why I test the real holds myself. Claude Code built the selection bar, the booking page and the booking view, tested 43 cases against a stub instead of Atlas, and stopped polling while the tab is hidden. Claude reviewed the code on my machine: no price is summed in the browser. I tested live as a USER: a child aged 18 rejected and 7 accepted, one hold for rooms 101 and 103 with the backend total of $720.00 and the countdown, the two held rooms disappearing from the hotel's available rooms, and the hold turning EXPIRED after 10 minutes. I read every file before committing.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-20, HTL-21, GEN-03, GEN-11, GEN-13
+Prompt:
+Build "My stays" for hotel bookings with Upcoming, Past and Cancelled tabs and the backend's counts, the group and page in the URL, and cancellation on the booking page: show the backend's refund preview inside the shared ConfirmDialog with an optional reason, send the cancel once, and show the cancellation afterwards, including when the Stripe refund could not start. Follow the backend's real rules (VALIDATION_FAILED for a booking that cannot be cancelled, 409 when it was already cancelled) and never calculate a refund in the browser. Test cancellation without cancelling real bookings.
+How the output was used:
+Claude read the backend's cancel rules first (CONFIRMED only, at least one UTC day before check-in, refund from the booking's own policy snapshot, conditional update so only one cancel wins, refundFailed kept when the refund cannot start) and wrote the prompt. Claude Code built the list and the cancel flow and tested them against a stub; Claude reviewed the code on my machine: the browser only counts days to decide whether to offer the button, and the refund always comes from the preview. I tested live as a USER: the tabs with counts 0, 2 and 0, my two expired holds under Past in English and Arabic, the empty Cancelled tab, and no Cancel button on an expired hold. I also had the policy title on a booking renamed from "accepted at booking" to "at the time of booking", because the policy is accepted at payment, not at the hold. A real cancellation still needs a paid booking (Taher's checkout). I read every file before committing.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with read access to the project folder) and Claude Code
+Related Requirement: HTL-23, HTL-24, ACC-11, GEN-03, GEN-13
+Prompt:
+Let a traveller review a finished hotel stay and later edit or delete the review. The backend had create, edit and delete by review id, but no way for the page to find the review of a booking after a reload (the booking has no reviewId and the public list hides who wrote what), so first add GET /api/hotel-bookings/{id}/review in the reviews module (additions only, same 404 for a missing or someone else's booking, 404 Review not found when there is none, unit tests, Swagger), then build the review section on the booking page with an accessible 1 to 5 star rating, edit, delete with ConfirmDialog, and a note when a moderator removed the review.
+How the output was used:
+Claude read the reviews service, found the missing read endpoint and explained why storing the id in the browser would be fragile. Claude Code added the service method, the route and four unit tests without changing existing code. The swagger-docs e2e test on my machine then failed: the shared ApiErrorResponse decorator names examples by code and the route had two NOT_FOUND examples, which the unit tests could not catch because they do not load the controller; we kept one example and described both messages. I regenerated the OpenAPI file (one GET added, nothing else changed) and checked in Swagger as a USER: my expired booking answers Review not found, an unknown id answers Hotel booking not found. Claude Code then built the frontend against a stub; it also found that our own DTO description said the state is always VISIBLE, which the new GET made wrong, so I corrected it and regenerated the file. Posting, editing and deleting a real review need a completed paid booking, which waits for Taher's checkout. I read every file before committing.
+================================================
+Date: 2026-12-08
+Student: Ahmed Bahaa Eldein
+Tool: Claude
+Related Requirement: HTL-01, GEN-08, GEN-12
+Prompt:
+Build my B1 frontend part from the Frontend Delivery Plan v2.1 (the newest file wins over v2 and the task allocation): one reusable hotel-profile form for two contexts, the admin creates a hotel at /admin/hotels/new and the assigned hotel moderator edits it at /hotels/manage/[hotelId]/profile, next to Ziad's dashboard. Fields: name, address, seeded country and city, description, star class, amenities and photos through a local stub of Fares' MediaUploadField (JPG/PNG, 5 MB, 5 photos). Follow DESIGN.md, CLAUDE.md and the style of the teammates' feature folders, only touch src/features/hotels/profile, my two route pages and my own keys in en, ar and de, no backend changes.
+How the output was used:
+Claude read the three plan files, DESIGN.md, CLAUDE.md, docs/api/openapi.yaml and the merged and open frontend branches first, and followed Marawan's airline profile form and Abdelrahman's reference data loading. It wrote src/features/hotels/profile and the two route pages, ran tsc, lint and next build, and checked every state in English, Arabic and German, desktop and mobile, against a stand-in API (validation errors, saved, photo upload and removal with confirmation, deactivated hotel, not found, not assigned). That check found Latin text reordering in Arabic inputs, fixed with dir="auto", and a photo upload resetting unsaved fields, fixed by keying the form only on saves. Photos stay in edit mode because the backend lets only the moderator upload them. I then tested against the real backend: created a hotel as admin and edited its profile as its assigned moderator.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: HTL-01, GEN-08, GEN-17
+Prompt:
+Make Ahmed's hotel profile form PR (#94) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client and page shell instead of copies), without changing what his pages do.
+How the output was used:
+Claude merged develop into feature/HTL-01-hotel-profile-form and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's Hotels namespace and Ahmed's HotelProfile namespace; nothing removed). It then removed export const instant = false from his moderator page (the shell no longer needs it since #97), pointed his pages at the shared page shell in components/common and deleted his copy, and made his API helper re-export the shared client from src/lib/api.ts; the shared client now leaves the Content-Type to the browser for FormData bodies, so his photo upload goes through it. tsc and lint pass in the cloud; the build there only fails to download Google Fonts, so I ran the build and tested his pages on my machine before merging.
+================================================
+date:2026/12/8
+student:Abdelrahman Khaled 
+Tool: Claude
+Prompt: Using the latest develop and Frontend_Delivery_Plan_v2.1.pdf, write my whole D1 frontend
+(ITN-01, 03, 05, 07, 08, 09, 10, 12, 14, 16, 18, 20, 21, 25, 26, GEN-08, GEN-09) following
+frontend/CLAUDE.md and DESIGN.md, as a zip I can extract over the repo.
+Result: src/features/itineraries (lib + components + README), 6 pages under
+src/app/[locale]/(site)/itineraries, and an Itineraries namespace in messages en/ar/de.
+Stand-ins for Fares's MediaUploadField and ReportAction with the agreed props. Checked with
+tsc, lint, build, and a browser test against the real backend.
+Review: I read the code, ran the checks myself and tested the pages locally.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: ITN-01 to ITN-26 (frontend), GEN-05, GEN-17
+Prompt:
+Make Abdelrahman's itineraries frontend PR (#93) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client, page shell, pager and state panels instead of copies), without changing what his pages do.
+How the output was used:
+Claude merged develop into feature/ITN-01-itineraries-frontend and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's namespaces plus his Itineraries namespace; nothing removed; a closing separator added after his entry). It removed export const instant = false from his three dynamic pages, made his page-shell a re-export of components/common/page-shell, his pager and state panels thin wrappers of the shared ones with his Itineraries texts (like the flight pages), and his lib/api.ts a re-export of src/lib/api.ts plus his jsonBody and apiUrl helpers; apiSend (for 204 answers) moved into the shared client. tsc and lint pass in the cloud; I ran the build and tested his pages on my machine before merging.
+================================================
+Date: 2026-12-08
+Student: Ziyad Amr Shaban (16005823)
+Group: 17
+Tool: Claude Code
+Related Requirement: HTL-03, HTL-04, HTL-05, HTL-06, HTL-08, HTL-09, HTL-10, HTL-22
+
+Prompt:
+Build the B2 Hotel moderator operations dashboard in frontend/src/features/hotels/moderator/, then test it in the OpenCode desktop browser.
+
+How the output was used:
+I built the hotel moderator management page at /[locale]/hotels/manage/[hotelId] with four tabbed panels: Rooms, Availability, Policies, and Reservations. I read the backend contracts in docs/api/openapi.yaml (rooms controller, availability controller, hotel-policies controller, hotel-bookings service) and matched the frontend types to the backend response shapes.
+
+For Rooms (HTL-03/05/06): CRUD with create/edit dialog, activate/deactivate with confirm dialogs, pagination, and delete with backend rejection handling (409/400 for rooms with reservations).
+For Availability (HTL-04/05/06/08): per-room status calendar view showing AVAILABLE/BOOKED/BLOCKED segments, create/edit/delete availability ranges using real availabilityId values, and date-range loading.
+For Policies (HTL-09/10): check-in/check-out time inputs and cancellation refund tier table with add/remove tiers, uniqueness validation for day thresholds, and version bump on save.
+For Reservations (HTL-22): paginated list with status filter dropdown, BookingStatusBadge for each reservation status, guest names and dates, room numbers, and totals.
+
+Key design decisions:
+- HotelId comes from the URL ([hotelId] route parameter), not hard-coded. The backend's assertManagesHotel checks access on 403/404.
+- API client follows the flights pattern: API_URL is the origin (http://localhost:3000), every route is under /api, credentials: "include" for the auth cookie.
+- All strings externalized via next-intl in a new HotelModerator namespace in en.json, ar.json, and de.json; logical RTL classes (ms-, me-, text-start, text-end); design tokens only, no hex colours.
+- Backend error codes translated to message keys via errorMessage(); backend English messages never shown to users.
+- Mock data mode (mock.ts) removed from shipped code; real backend required for browser testing.
+
+How the output was used:
+I ran npx tsc --noEmit, npm run lint, and npm run build — all pass. I tested /en/hotels/manage/[hotelId] and /ar/hotels/manage/[hotelId] in the OpenCode desktop browser with mock mode enabled: rooms CRUD, availability calendar, policies, reservations, error states, and RTL layout. I responded to Taher's code review feedback by moving hotelId to the URL, fixing API_URL to be origin-only, using real availabilityId for deletes, translating error codes, switching to logical RTL classes, removing visible DialogTrigger buttons, formatting dates with useLocale(), and removing mock.ts from exports.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: HTL-03 to HTL-10, HTL-22 (frontend), GEN-17
+Prompt:
+Make Zeyad's hotel moderator dashboard PR (#89) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client and page shell), without changing what his panels do.
+How the output was used:
+Claude found that the branch's AI_PROMPTS.txt had been replaced by Zeyad's entry alone, which would have deleted 1,309 lines of everyone's entries; it restored develop's full file and appended his entry. The message files merged cleanly (HotelModerator namespace added, nothing removed). It removed export const instant = false from /hotels/manage/[hotelId] by reading the id inside a Suspense loader (same pattern as Ahmed's profile page), placed the dashboard in the shared PageContainer, made the page title independent of the id, and made his api-client call the shared client in src/lib/api.ts (HotelApiError is now the shared ApiError, so network failures also get a code). While testing, every button looked disabled after the page loaded: each panel built a new API object on every render and listed it in its loading effect's dependencies, so the effect ran again after every render (an endless request loop that kept loading true). Claude memoised the client per hotel in all four panels and added a reload counter so the lists still refresh after a change. It also gave the save buttons the default variant (brand is for payment only), fixed "Showing 1 to 0 of 0" on an empty list, and replaced the footer text that still mentioned the removed mock mode. tsc and lint pass in the cloud; every endpoint the panels call exists in openapi.yaml; I ran the build and tested the panels on my machine before merging.
+================================================
 Date: 2026-12-08
 Student: Marawan Elgendy
 Tool: Claude Code
@@ -1324,4 +1471,13 @@ Prompt:
 Before building my airline moderator dashboard (Frontend Delivery Plan v2.1), check docs/api/openapi.yaml for everything the pages need to read. The API had only write endpoints for my side, so add the missing reads to my own backend: the moderator's airline, its flights (paginated, status filter), one flight with its cabins and seat counters, and the current baggage and cancellation policy. The airline must come from airlineModeratorAssignment, never from the client.
 How the output was used:
 I added GET /api/my-airline, /api/my-airline/flights, /api/my-airline/flights/:flightId and /api/my-airline/policy in a new my-airline folder that reuses AirlinesService, AirlinePoliciesService, toFlightDto and assignedAirlineId, so no rule is duplicated. I read every line and checked the unit tests with fake models (assignment scoping, 404 for another airline's flight, empty policy at version 0, sort and pagination). npm test -- src/flights (41 suites, 729 tests), lint (baseline 7 warnings, 0 errors) and the build passed. openapi.yaml is left for the team leader to regenerate.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: FLT-01, FLT-03, FLT-04, FLT-05, FLT-08, FLT-09
+Prompt:
+Review Marawan's PR #90 (moderator dashboard reads under /api/my-airline) and fix what has to be fixed before merging, without sending it back to him.
+How the output was used:
+Claude read the diff and the helpers it reuses (assignedAirlineId, paginateQuery, AirlinesService.findOne, toAirlinePolicyDto) and confirmed the airline always comes from the assignment, every route is limited to AIRLINE_MODERATOR, and another airline's flight answers 404. The only blocker was a merge conflict in AI_PROMPTS.txt: Claude merged develop into the branch, kept develop's full file and appended Marawan's entry. On Node 24, npm test -- src/flights, lint and build pass after the merge. openapi.yaml still has to be regenerated with npm run openapi, which needs a database connection.
 ================================================

@@ -6,12 +6,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BookingView } from "@/features/flights/customer/components/booking-view";
 import { PageContainer } from "@/features/flights/customer/components/page-shell";
 
-// This page renders per request (live flight data, the signed-in user's booking), so it has
-// no useful static shell. The app shell reads usePathname() outside <Suspense>, which blocks
-// prerendering a route with a dynamic [id]; `instant = false` lets this route block instead
-// (node_modules/next/dist/docs/messages/blocking-prerender-client-hook.md).
-export const instant = false;
-
 export default function FlightBookingPage({
   params,
 }: PageProps<"/[locale]/flights/bookings/[bookingId]">) {

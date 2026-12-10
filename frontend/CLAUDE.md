@@ -23,6 +23,7 @@ Read DESIGN.md before writing UI.
 - Data is dynamic by default. Wrap uncached server data and anything that reads cookies or headers in `<Suspense>` with a `Skeleton` fallback.
 - Never call `new Date()` or `Date.now()` in a prerendered Server Component; the prerender fails. See `src/lib/site.ts`.
 - Every page under `src/app/[locale]` is prerendered per locale (`generateStaticParams` in `src/app/[locale]/layout.tsx`).
+- Shell and other shared components read the path only through `WithPathname` (`src/components/layout/with-pathname.tsx`) or a small leaf inside `<Suspense>`, never with `usePathname()` directly in a component that wraps the whole page. Pages never use `export const instant = false` to work around it.
 - Read `node_modules/next/dist/docs/` for any Next.js API you are unsure of (see AGENTS.md).
 
 ## API

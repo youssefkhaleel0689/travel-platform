@@ -449,10 +449,7 @@ function PriceFilter({ minPrice, maxPrice, onApply }: PriceFilterProps) {
           ) : null}
         </div>
         {problem ? (
-          <FieldError id="flight-price-error" className="flex items-center gap-1.5">
-            <TriangleAlertIcon aria-hidden="true" className="size-4 shrink-0" />
-            {t(problem)}
-          </FieldError>
+          <FieldError id="flight-price-error">{t(problem)}</FieldError>
         ) : null}
       </FieldSet>
     </form>
