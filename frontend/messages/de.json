@@ -1699,5 +1699,64 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "PasswordReset": {
+    "backToSignIn": "Zurück zur Anmeldung",
+    "fields": {
+      "email": "E-Mail",
+      "code": "Rücksetzcode",
+      "codeHint": "Der 64-stellige Code aus der E-Mail. Er gilt einmal, 30 Minuten lang.",
+      "newPassword": "Neues Passwort",
+      "passwordHint": "Mindestens 8 Zeichen, mit einem Buchstaben und einer Ziffer.",
+      "confirmPassword": "Neues Passwort wiederholen"
+    },
+    "forgot": {
+      "title": "Passwort vergessen?",
+      "description": "Geben Sie die E-Mail Ihres Kontos ein. Wir senden Ihnen einen Code für ein neues Passwort.",
+      "submit": "Code senden",
+      "submitting": "Wird gesendet …",
+      "haveCode": "Ich habe schon einen Code"
+    },
+    "sent": {
+      "title": "Prüfen Sie Ihre E-Mails",
+      "description": "Wenn <bdi>{email}</bdi> ein Konto hat, ist ein Rücksetzcode unterwegs. Er gilt einmal, 30 Minuten lang; eine neue Anfrage ersetzt ihn.",
+      "enterCode": "Code eingeben",
+      "again": "Andere E-Mail verwenden"
+    },
+    "reset": {
+      "title": "Neues Passwort wählen",
+      "description": "Fügen Sie den Code aus der E-Mail ein und wählen Sie Ihr neues Passwort.",
+      "submit": "Passwort ändern",
+      "submitting": "Wird geändert …",
+      "noCode": "Ich brauche einen neuen Code",
+      "newCode": "Neuen Code anfordern"
+    },
+    "done": {
+      "title": "Passwort geändert",
+      "description": "Ihr Passwort ist geändert und Sie wurden überall abgemeldet. Melden Sie sich mit dem neuen Passwort an.",
+      "signIn": "Anmelden"
+    },
+    "problems": {
+      "required": "Dieses Feld ist erforderlich.",
+      "invalidCode": "Der Code hat 64 Zeichen (0–9, a–f). Kopieren Sie ihn erneut aus der E-Mail.",
+      "expiredCode": "Dieser Code ist falsch, abgelaufen oder schon benutzt.",
+      "tooShort": "Verwenden Sie mindestens 8 Zeichen.",
+      "needsLetter": "Fügen Sie mindestens einen Buchstaben hinzu.",
+      "needsDigit": "Fügen Sie mindestens eine Ziffer hinzu.",
+      "tooLong": "Dieses Passwort ist zu lang. Verwenden Sie weniger Zeichen.",
+      "mismatch": "Die beiden Passwörter stimmen nicht überein.",
+      "rejected": "Dieses Passwort wurde nicht akzeptiert. Prüfen Sie die Regeln oben.",
+      "email": {
+        "required": "Geben Sie Ihre E-Mail ein.",
+        "invalid": "Geben Sie eine gültige E-Mail-Adresse ein."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Angaben wurden nicht akzeptiert. Prüfen Sie sie und versuchen Sie es erneut.",
+      "INVALID_TOKEN": "Dieser Code ist falsch, abgelaufen oder schon benutzt."
+    }
   }
 }
