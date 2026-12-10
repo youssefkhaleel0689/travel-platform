@@ -39,9 +39,14 @@ export function apiCode(error: unknown): string | null {
   return error instanceof ApiError ? error.code : null;
 }
 
-/** The message key for any thrown value: its ApiError code when known, else UNKNOWN_ERROR. */
+/**
+ * The message key for any thrown value: its ApiError code when known, else UNKNOWN_ERROR.
+ * GET /api/flight-bookings/{id} says BOOKING_NOT_FOUND where the hotel and payment endpoints say
+ * NOT_FOUND; both mean the same to the visitor (no such booking, or another account's).
+ */
 export function errorCodeOf(error: unknown): CheckoutErrorCode {
-  const code = apiCode(error);
+  const raw = apiCode(error);
+  const code = raw === "BOOKING_NOT_FOUND" ? "NOT_FOUND" : raw;
   const known =
     code !== null && (CHECKOUT_ERROR_CODES as readonly string[]).includes(code)
       ? (code as CheckoutErrorCode)
