@@ -2,7 +2,7 @@
 // the admin navigation. The work is in src/features/flights/airline.
 
 import { getTranslations } from "next-intl/server";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { AdminNewAirline } from "@/features/flights/airline/components/admin-new-airline";
 
 export default async function AdminNewAirlinePage() {

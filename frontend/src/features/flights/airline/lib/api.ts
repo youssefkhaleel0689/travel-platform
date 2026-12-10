@@ -1,10 +1,10 @@
-// The airline pages call the backend through the flight pages' client (same base URL,
+// The airline pages call the backend through the shared client in src/lib/api.ts (same base URL,
 // cookie, error codes). Only the logo upload needs its own request: it is multipart, and the
 // browser must set the Content-Type with its boundary itself.
 
-import { API_URL, ApiError, type FieldError } from "@/features/flights/customer/lib/api";
+import { API_URL, ApiError, type FieldError } from "@/lib/api";
 
-export { API_URL, ApiError, apiFetch, toQuery } from "@/features/flights/customer/lib/api";
+export { API_URL, ApiError, apiFetch, toQuery } from "@/lib/api";
 
 /** Throws the same ApiError as apiFetch for a failed response. */
 async function toApiError(response: Response, path: string): Promise<ApiError> {
