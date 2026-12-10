@@ -1388,3 +1388,21 @@ Let a traveller review a finished hotel stay and later edit or delete the review
 How the output was used:
 Claude read the reviews service, found the missing read endpoint and explained why storing the id in the browser would be fragile. Claude Code added the service method, the route and four unit tests without changing existing code. The swagger-docs e2e test on my machine then failed: the shared ApiErrorResponse decorator names examples by code and the route had two NOT_FOUND examples, which the unit tests could not catch because they do not load the controller; we kept one example and described both messages. I regenerated the OpenAPI file (one GET added, nothing else changed) and checked in Swagger as a USER: my expired booking answers Review not found, an unknown id answers Hotel booking not found. Claude Code then built the frontend against a stub; it also found that our own DTO description said the state is always VISIBLE, which the new GET made wrong, so I corrected it and regenerated the file. Posting, editing and deleting a real review need a completed paid booking, which waits for Taher's checkout. I read every file before committing.
 ================================================
+Date: 2026-12-08
+Student: Ahmed Bahaa Eldein
+Tool: Claude
+Related Requirement: HTL-01, GEN-08, GEN-12
+Prompt:
+Build my B1 frontend part from the Frontend Delivery Plan v2.1 (the newest file wins over v2 and the task allocation): one reusable hotel-profile form for two contexts, the admin creates a hotel at /admin/hotels/new and the assigned hotel moderator edits it at /hotels/manage/[hotelId]/profile, next to Ziad's dashboard. Fields: name, address, seeded country and city, description, star class, amenities and photos through a local stub of Fares' MediaUploadField (JPG/PNG, 5 MB, 5 photos). Follow DESIGN.md, CLAUDE.md and the style of the teammates' feature folders, only touch src/features/hotels/profile, my two route pages and my own keys in en, ar and de, no backend changes.
+How the output was used:
+Claude read the three plan files, DESIGN.md, CLAUDE.md, docs/api/openapi.yaml and the merged and open frontend branches first, and followed Marawan's airline profile form and Abdelrahman's reference data loading. It wrote src/features/hotels/profile and the two route pages, ran tsc, lint and next build, and checked every state in English, Arabic and German, desktop and mobile, against a stand-in API (validation errors, saved, photo upload and removal with confirmation, deactivated hotel, not found, not assigned). That check found Latin text reordering in Arabic inputs, fixed with dir="auto", and a photo upload resetting unsaved fields, fixed by keying the form only on saves. Photos stay in edit mode because the backend lets only the moderator upload them. I then tested against the real backend: created a hotel as admin and edited its profile as its assigned moderator.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: HTL-01, GEN-08, GEN-17
+Prompt:
+Make Ahmed's hotel profile form PR (#94) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client and page shell instead of copies), without changing what his pages do.
+How the output was used:
+Claude merged develop into feature/HTL-01-hotel-profile-form and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's Hotels namespace and Ahmed's HotelProfile namespace; nothing removed). It then removed export const instant = false from his moderator page (the shell no longer needs it since #97), pointed his pages at the shared page shell in components/common and deleted his copy, and made his API helper re-export the shared client from src/lib/api.ts; the shared client now leaves the Content-Type to the browser for FormData bodies, so his photo upload goes through it. tsc and lint pass in the cloud; the build there only fails to download Google Fonts, so I ran the build and tested his pages on my machine before merging.
+================================================

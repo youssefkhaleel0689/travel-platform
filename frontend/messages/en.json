@@ -691,5 +691,127 @@
       "gone": "This review can no longer be changed. Here is its current state.",
       "moderated": "A moderator removed this review from the hotel page. It can no longer be edited, and this stay cannot get another review."
     }
+  },
+  "HotelProfile": {
+    "adminNew": {
+      "eyebrow": "Administration",
+      "title": "New hotel",
+      "description": "Create a hotel profile. Link a hotel moderator to it from the accounts page.",
+      "formTitle": "Hotel details",
+      "formDescription": "New hotels start active. Their moderator adds the photos.",
+      "createdTitle": "<bdi>{name}</bdi> was created",
+      "createdDescription": "The hotel is active and can be found in search once it has rooms.",
+      "location": "Location",
+      "starClass": "Star class",
+      "hotelId": "Hotel ID",
+      "nextStep": "Next: create the hotel moderator account linked to this hotel ID. The moderator then adds photos, rooms and policies.",
+      "another": "Create another hotel"
+    },
+    "edit": {
+      "eyebrow": "Hotel dashboard",
+      "title": "Hotel profile",
+      "description": "Your hotel's details, location, amenities and photos, as travellers see them.",
+      "operations": "Rooms and availability",
+      "detailsTitle": "Profile",
+      "detailsDescription": "Change any field and save. Photos are saved as soon as you add or remove them.",
+      "hotelId": "Hotel ID"
+    },
+    "form": {
+      "label": "Hotel profile",
+      "sections": {
+        "details": "Details",
+        "location": "Location"
+      },
+      "name": "Hotel name",
+      "starClass": "Star class",
+      "chooseStarClass": "Choose a star class",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "description": "Description (optional)",
+      "descriptionHint": "{count} / {max} characters",
+      "address": "Street address",
+      "country": "Country",
+      "chooseCountry": "Choose a country",
+      "city": "City",
+      "chooseCity": "Choose a city",
+      "chooseCountryFirst": "Choose a country first",
+      "noCities": "This country has no cities in the list yet.",
+      "retryReference": "Load countries again",
+      "place": "<city>{cityName}</city>, <country>{countryName}</country>",
+      "amenities": "Amenities",
+      "amenityLabel": "New amenity",
+      "amenityPlaceholder": "For example: Free Wi-Fi",
+      "addAmenity": "Add",
+      "removeAmenity": "Remove {amenity}",
+      "noAmenities": "No amenities yet.",
+      "amenitiesHint": "{count} of {max}. Press Enter or Add after each one.",
+      "photos": "Photos",
+      "photosCreateHint": "Photos are added by the hotel's moderator once the hotel exists: up to 5 JPG or PNG images, 5 MB each.",
+      "create": "Create hotel",
+      "save": "Save changes",
+      "created": "Hotel created",
+      "saved": "Profile saved",
+      "nothingChanged": "Nothing to save: no field was changed.",
+      "problems": {
+        "required": "This field is required.",
+        "tooLong": "Use at most {max} characters.",
+        "unknownReference": "Choose a value from the list.",
+        "mismatch": "This city is not in the chosen country.",
+        "rejected": "This value was not accepted.",
+        "amenityTooLong": "An amenity can have at most 50 characters.",
+        "amenityDuplicate": "This amenity is already in the list.",
+        "amenitiesTooMany": "A hotel can list at most 30 amenities."
+      }
+    },
+    "photos": {
+      "empty": "No photos yet. Travellers see the hotel without pictures.",
+      "alt": "Photo {index} of {name}",
+      "add": "Add photos",
+      "uploading": "Uploading…",
+      "uploaded": "{count, plural, one {Photo uploaded} other {# photos uploaded}}",
+      "remove": "Remove photo",
+      "removeLabel": "Remove photo {index}",
+      "removeTitle": "Remove this photo?",
+      "removeDescription": "Travellers will no longer see it. This cannot be undone.",
+      "removed": "Photo removed",
+      "hint": "JPG or PNG, up to 5 MB each, at most 5 photos.",
+      "full": "The hotel has 5 photos, the maximum. Remove one to add another.",
+      "tooMany": "{count, plural, =0 {The hotel already has 5 photos.} one {You can add only 1 more photo.} other {You can add only # more photos.}}"
+    },
+    "hotelStatus": {
+      "ACTIVE": "Active",
+      "DEACTIVATED": "Deactivated"
+    },
+    "deactivated": {
+      "title": "This hotel is deactivated",
+      "description": "An admin deactivated it. It is hidden from search and cannot be booked; existing confirmed reservations stay valid. You can still edit its profile."
+    },
+    "states": {
+      "errorTitle": "Something went wrong",
+      "tryAgain": "Try again",
+      "signInTitle": "Sign in to manage your hotel",
+      "signInDescription": "The hotel profile is for hotel moderators. You come back here after signing in.",
+      "signIn": "Sign in"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something unexpected happened. Please try again.",
+      "INTERNAL_ERROR": "The server ran into a problem. Please try again in a moment.",
+      "VALIDATION_FAILED": "Some values are not valid. Check the highlighted fields.",
+      "INVALID_VALUE": "This hotel link is not valid.",
+      "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+      "FORBIDDEN": "Your account cannot do this. Creating hotels is for admins; editing is for the hotel's moderator.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before you continue.",
+      "HOTEL_NOT_FOUND": "This hotel does not exist.",
+      "HOTEL_NOT_ASSIGNED": "You can only change the hotel you are assigned to.",
+      "INVALID_REFERENCE": "Choose the country and city from the lists.",
+      "CITY_COUNTRY_MISMATCH": "This city is not in the chosen country.",
+      "FILE_REQUIRED": "Choose an image to upload.",
+      "FILE_TOO_LARGE": "An image is larger than 5 MB.",
+      "INVALID_FILE_TYPE": "Only JPG and PNG images are allowed.",
+      "INVALID_UPLOAD": "The upload could not be read. Try another file.",
+      "PAYLOAD_TOO_LARGE": "An image is larger than 5 MB.",
+      "PHOTO_LIMIT_REACHED": "The hotel already has 5 photos. Remove one first.",
+      "PHOTO_NOT_FOUND": "This photo no longer exists. Reload the page."
+    }
   }
 }
