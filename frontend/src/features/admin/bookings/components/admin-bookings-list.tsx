@@ -114,9 +114,12 @@ export function AdminBookingsList({ filters }: { filters: BookingFilters }) {
           title={t("errorTitle")}
           description={t(`errors.${state.code}`)}
           action={
-            <Button variant="outline" onClick={() => load()}>
-              {t("retry")}
-            </Button>
+            // Trying the same filters again cannot fix them: the filter form is the way out.
+            state.code === "INVALID_DATE_RANGE" || state.code === "VALIDATION_FAILED" ? undefined : (
+              <Button variant="outline" onClick={() => load()}>
+                {t("retry")}
+              </Button>
+            )
           }
         />
       ) : state.data.items.length === 0 ? (
@@ -332,7 +335,8 @@ function BookingsTable({ bookings }: { bookings: AdminBooking[] }) {
   });
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
+    // relative keeps the sr-only caption inside this scroll box, so it cannot widen the page.
+    <div className="relative overflow-x-auto rounded-xl border border-border">
       <table className="w-full min-w-[960px] text-sm">
         <caption className="sr-only">{t("caption")}</caption>
         <thead className="border-b border-border text-xs tracking-[0.08em] text-muted-foreground uppercase">
@@ -390,7 +394,7 @@ function BookingsTable({ bookings }: { bookings: AdminBooking[] }) {
                   <Badge variant="secondary">{t("deletedAccount")}</Badge>
                 )}
               </td>
-              <td className="px-4 py-3 align-top">
+              <td className="min-w-40 px-4 py-3 align-top">
                 {booking.provider.name ? (
                   <bdi>{booking.provider.name}</bdi>
                 ) : (
