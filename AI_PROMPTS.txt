@@ -1688,3 +1688,21 @@ Review Taher's PR #111 (admin analytics page) and make it mergeable, with a menu
 How the output was used:
 Claude checked the call against GET /api/admin/analytics and merged develop into the branch (the message files and AI_PROMPTS.txt conflicted only because both sides appended; both kept). It added an Analytics entry for ADMIN to navigation.ts (side rail and menu, labels in en, ar and de) and to the navigation test. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-07
+Prompt:
+Also build the bonus "forgot password" requirement: request a reset by email and set a new password, with texts in en, ar and de.
+How the output was used:
+Claude built /forgot-password and /reset-password on their own branch. The backend emails a 64-character code rather than a link, so the reset page takes the code (pasted, or from ?token=) with the new password and its confirmation, using the shared password rules. Claude tested it end to end with a temporary test_c2_ account and a local mail catcher: the same neutral answer for known and unknown emails, a wrong code, then a real reset after which the old password failed, the new one worked and the used code was refused. The account and its rows were deleted afterwards. tsc, lint and build pass.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-07, ACC-04
+Prompt:
+Review Taher's PR #112 (forgot and reset password pages) and make it mergeable, including the "Forgot password?" link it left for after the sign-in PR.
+How the output was used:
+Claude checked the calls against POST /api/auth/forgot-password and /reset-password (public, neutral answer for unknown emails) and merged develop into the branch (the message files and AI_PROMPTS.txt conflicted only because both sides appended; both kept). Since #105 is merged, it added the forgotPassword route and a "Forgot password?" link under the password field of the sign-in form, with labels in en, ar and de. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================

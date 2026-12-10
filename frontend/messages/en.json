@@ -1740,7 +1740,8 @@
       "submit": "Sign in",
       "submitting": "Signing in…",
       "noAccount": "New here?",
-      "registerLink": "Create an account"
+      "registerLink": "Create an account",
+      "forgotPassword": "Forgot password?"
     },
     "register": {
       "title": "Create an account",
@@ -2480,6 +2481,64 @@
       "VALIDATION_FAILED": "A day in the period was not accepted. Check both days.",
       "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
       "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
+    }
+  },
+  "PasswordReset": {
+    "backToSignIn": "Back to sign in",
+    "fields": {
+      "email": "Email",
+      "code": "Reset code",
+      "codeHint": "The 64-character code from the email. It works once, for 30 minutes.",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters, with a letter and a digit.",
+      "confirmPassword": "Repeat the new password"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "description": "Enter your account's email. We send you a code to choose a new password.",
+      "submit": "Send the code",
+      "submitting": "Sending…",
+      "haveCode": "I already have a code"
+    },
+    "sent": {
+      "title": "Check your email",
+      "description": "If <bdi>{email}</bdi> has an account, a reset code is on its way. It works once, for 30 minutes; asking again replaces it.",
+      "enterCode": "Enter the code",
+      "again": "Use another email"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "description": "Paste the code from the email, then choose your new password.",
+      "submit": "Change password",
+      "submitting": "Changing…",
+      "noCode": "I need a new code"
+    },
+    "done": {
+      "title": "Password changed",
+      "description": "Your password is changed and you were signed out everywhere. Sign in with your new password.",
+      "signIn": "Sign in"
+    },
+    "problems": {
+      "required": "This field is required.",
+      "invalidCode": "The code has 64 letters and digits (0–9, a–f). Copy it again from the email.",
+      "expiredCode": "This code is wrong, expired or already used.",
+      "tooShort": "Use at least 8 characters.",
+      "needsLetter": "Add at least one letter.",
+      "needsDigit": "Add at least one digit.",
+      "tooLong": "This password is too long. Use fewer characters.",
+      "mismatch": "The two passwords are not the same.",
+      "rejected": "This password was not accepted. Check the rules above.",
+      "email": {
+        "required": "Enter your email.",
+        "invalid": "Enter a valid email address."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "INVALID_TOKEN": "This code is wrong, expired or already used."
     }
   }
 }

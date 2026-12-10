@@ -82,6 +82,13 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
           />
         </FieldGroup>
 
+        <Link
+          href={authRoutes.forgotPassword}
+          className="-mt-2 self-end text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          {t("login.forgotPassword")}
+        </Link>
+
         {error ? <FormAlert>{t(`errors.${error}`)}</FormAlert> : null}
 
         <Button type="submit" size="lg" shape="pill" disabled={submitting || signedIn}>
