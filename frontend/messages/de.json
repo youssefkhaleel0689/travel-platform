@@ -1699,5 +1699,75 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "AdminBookings": {
+    "eyebrow": "Verwaltung",
+    "title": "Alle Buchungen",
+    "description": "Alle Flugbuchungen und Hotelreservierungen der Plattform, neueste zuerst. Nur lesend.",
+    "loading": "Buchungen werden geladen",
+    "errorTitle": "Buchungen konnten nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "emptyTitle": "Keine Buchungen gefunden",
+    "emptyDescription": "Versuchen Sie andere Filter oder setzen Sie sie zurück.",
+    "count": "{count, plural, one {# Buchung} other {# Buchungen}}",
+    "caption": "Buchungen",
+    "types": {
+      "FLIGHT": "Flug",
+      "HOTEL": "Hotel"
+    },
+    "columns": {
+      "reference": "Referenz",
+      "traveller": "Reisende(r)",
+      "provider": "Airline oder Hotel",
+      "dates": "Reisedaten (UTC)",
+      "amount": "Betrag",
+      "status": "Status",
+      "bookedAt": "Gebucht am"
+    },
+    "noReference": "Noch nicht bezahlt",
+    "deletedAccount": "Gelöschtes Konto",
+    "removedProvider": "Entfernter Anbieter",
+    "dateRange": "{start} – {end}",
+    "access": {
+      "signInTitle": "Als Administrator anmelden",
+      "signInDescription": "Die Liste aller Buchungen steht nur Administratoren zur Verfügung.",
+      "signIn": "Anmelden",
+      "forbiddenTitle": "Nur für Administratoren",
+      "forbiddenDescription": "Ihr Konto kann die Buchungen anderer nicht sehen."
+    },
+    "filters": {
+      "label": "Buchungen filtern",
+      "type": "Art",
+      "anyType": "Alle Arten",
+      "status": "Status",
+      "anyStatus": "Alle Status",
+      "from": "Gebucht ab",
+      "to": "Gebucht bis",
+      "rangeHint": "Buchungstage in UTC; beide Tage sind eingeschlossen.",
+      "reference": "Referenz",
+      "referencePlaceholder": "K7M2QX",
+      "referenceInvalid": "Nur Buchstaben, Ziffern und Bindestriche.",
+      "apply": "Filtern",
+      "reset": "Filter zurücksetzen",
+      "problems": {
+        "fromInvalid": "Geben Sie einen gültigen Starttag ein.",
+        "toInvalid": "Geben Sie einen gültigen Endtag ein.",
+        "range": "Der Starttag muss vor dem Endtag liegen oder ihm entsprechen."
+      }
+    },
+    "pager": {
+      "label": "Buchungsseiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Filter wurden nicht angenommen. Prüfen Sie sie und versuchen Sie es erneut.",
+      "INVALID_DATE_RANGE": "Der Starttag muss vor dem Endtag liegen oder ihm entsprechen.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest."
+    }
   }
 }
