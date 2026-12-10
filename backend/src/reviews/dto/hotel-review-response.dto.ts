@@ -55,7 +55,7 @@ export class HotelReviewResponseDto {
     enum: ReviewModerationState,
     example: ReviewModerationState.VISIBLE,
     description:
-      'Always VISIBLE here: a new review is VISIBLE, and only a VISIBLE review can be edited.',
+      'VISIBLE after create and edit. GET /api/hotel-bookings/{id}/review (my review) can also return HIDDEN or DELETED when a moderator removed the review; it then cannot be edited or deleted.',
   })
   moderationState: ReviewModerationState;
 
