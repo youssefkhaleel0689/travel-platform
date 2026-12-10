@@ -1562,3 +1562,21 @@ Build an optional full-screen 3D view of the plane on Khaled's flight details pa
 How the output was used:
 I chose the model ("Qatar Airways 380" by 50HAM on Sketchfab, CC BY 4.0). Claude (chat) checked the licence, recoloured it to our livery with a script (airline name, Arabic title, tail and engine logos, flag and alliance logo removed) and compressed it with gltf-transform and Meshopt from 3.9 MB to 233 KB. It then wrote the tasks for Claude Code, which installed three, @react-three/fiber, @react-three/drei and @types/three and built the explorer: lazy loading with next/dynamic and ssr false, pure tested helpers for the zone layout, the camera and the seat positions, instanced seats, and clipping planes that remove only the roof of the chosen cabin. I tested it in the browser on a flight with all four cabins (a test flight X7102 on the X7 test airline), in English and Arabic, wide and on a phone size, and the choice reached Khaled's cards. The browser tests found problems that the build could not: leftover logos on the model, a dialog layout that hid the bottom bar, labels rendered inside the canvas (which also caused a React 19 unmount error), a bright spot from a single light, tall First suite walls hiding each other, and labels overlapping and a wing cut off on a phone. Claude diagnosed each one and Claude Code fixed it. Checks: tsc, lint, npm test (39 tests) and build, and three.js is only in a lazy chunk.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-01, ACC-04, ACC-05, ACC-06, ACC-07a, ACC-08, ACC-10, ACC-11
+Prompt:
+Build the C2 sign-in flow in the frontend on a new branch from develop: a /login page that takes ?returnTo (as the flight and hotel pages already link) and only accepts same-site paths, register and logout, the forced password change when /auth/me reports mustChangePassword, the real role in the shell from /api/auth/me without breaking Cache Components, and role guards for /airline and /admin. Check it in en, ar and de against my local backend with test_c2_ accounts that are deleted afterwards.
+How the output was used:
+Claude wrote src/features/auth (session provider, account menu, login, register and change-password forms, RoleGate), the /login and /register pages, the /airline and /admin guard layouts and the Auth messages in three languages, plus unit tests for the returnTo check. The dev server showed that a guard which drops {children} fails Next's instant-navigation check, so the guard keeps the page rendered but hidden until the role is known. tsc, lint, build and the unit tests pass, also merged with PR #104. Claude tested sign-in, returnTo, register, sign-out, the wrong-password, suspended and lockout messages, the forced password change, access denied and each role's menu in the browser, then deleted its five test_c2_acc04_ accounts and their sessions.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-04, ACC-10, ACC-11
+Prompt:
+Review Taher's PR #105 (sign-in, registration, real roles in the shell, route guards) and make it mergeable.
+How the output was used:
+Claude read the session provider, the role gate, the forced password change and the returnTo check, and probed safeReturnTo with crafted values. It found that dropping the locale could leave two leading slashes ("/en//evil.com" became "//evil.com", a protocol-relative URL). next-intl adds the locale prefix again, so this was not exploitable today, but the function promised a same-site path. Claude added a check after the locale is dropped and a unit test for it, and merged develop into the branch (AI_PROMPTS.txt conflicted with #104; both entries kept). npm test (22), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
