@@ -62,6 +62,210 @@
     "back": "Go back",
     "working": "Please wait…"
   },
+  "HotelModerator": {
+    "title": "Hotel Management",
+    "subtitle": "Manage rooms, availability, policies and reservations for your hotel.",
+    "demoBadge": "Demo data",
+    "footer": {
+      "hint": "Only the hotel's assigned moderator can change it. Every change is saved at once."
+    },
+    "tabs": {
+      "rooms": "Rooms",
+      "availability": "Availability",
+      "policies": "Policies",
+      "reservations": "Reservations"
+    },
+    "common": {
+      "loading": "Loading…"
+    },
+    "buttons": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "load": "Load status"
+    },
+    "rooms": {
+      "label": "rooms",
+      "heading": "Rooms",
+      "description": "Create, edit, activate or deactivate rooms for your hotel.",
+      "add": "Add room",
+      "empty": {
+        "title": "No rooms yet",
+        "description": "Add your first room to get started."
+      },
+      "columns": {
+        "roomNumber": "Room #",
+        "name": "Name",
+        "type": "Type",
+        "beds": "Beds",
+        "occupancy": "Occupancy",
+        "price": "Price / night",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "pricePrefix": "USD",
+      "showing": "Showing {from} to {to} of {total} rooms",
+      "dialog": {
+        "createTitle": "Add Room",
+        "editTitle": "Edit Room",
+        "description": "Enter the room details below.",
+        "create": "Create room",
+        "save": "Save changes"
+      },
+      "fields": {
+        "roomNumber": "Room number",
+        "name": "Room name",
+        "type": "Room type",
+        "chooseType": "Choose a type",
+        "beds": "Beds",
+        "maxOccupancy": "Max occupancy",
+        "pricePerNight": "Price per night"
+      },
+      "types": {
+        "double": "Double",
+        "king": "King",
+        "twin": "Twin",
+        "suite": "Suite"
+      },
+      "confirm": {
+        "deleteTitle": "Delete room {roomNumber}?",
+        "deleteDescription": "This permanently deletes the room. This cannot be undone."
+      }
+    },
+    "availability": {
+      "label": "availability",
+      "heading": "Availability",
+      "description": "Set available and blocked date ranges per room, and view the combined status calendar.",
+      "add": "Add availability",
+      "empty": {
+        "title": "No availability data",
+        "description": "Select a date range and load the status view."
+      },
+      "columns": {
+        "room": "Room",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "available": "Available",
+        "blocked": "Blocked",
+        "booked": "Booked"
+      },
+      "noRanges": "No ranges",
+      "dateRange": "{start} \u2013 {end}",
+      "dialog": {
+        "createTitle": "Add Availability Range",
+        "editTitle": "Edit Availability Range",
+        "description": "Select a room, date range and status.",
+        "create": "Add range",
+        "save": "Save changes"
+      },
+      "fields": {
+        "room": "Room",
+        "chooseRoom": "Choose a room",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "status": "Status",
+        "chooseStatus": "Choose a status",
+        "ranges": "Availability Ranges"
+      },
+      "confirm": {
+        "deleteTitle": "Delete availability range?",
+        "deleteDescription": "Remove availability from {start} to {end}."
+      }
+    },
+    "policies": {
+      "label": "policies",
+      "heading": "Policies",
+      "description": "Set check-in/check-out times and cancellation refund tiers for your hotel.",
+      "noPolicy": "No policy configured",
+      "version": "Version {version}",
+      "createFirst": "Create policy",
+      "addTier": "Add tier",
+      "noTiers": "No cancellation tiers configured.",
+      "columns": {
+        "actions": "Actions"
+      },
+      "fields": {
+        "checkInTime": "Check-in time",
+        "checkOutTime": "Check-out time",
+        "cancellationTiers": "Cancellation tiers",
+        "daysBeforeCheckIn": "Days before check-in",
+        "refundPercentage": "Refund %"
+      },
+      "tiers": {
+        "sameDay": "Same day",
+        "daysBefore": "{days} days before"
+      },
+      "confirm": {
+        "deleteTierTitle": "Delete cancellation tier?",
+        "deleteTierDescription": "Remove the tier for {days} days before check-in."
+      }
+    },
+    "reservations": {
+      "label": "reservations",
+      "heading": "Reservations",
+      "description": "View all reservations for your hotel, paginated and filterable by status.",
+      "empty": {
+        "title": "No reservations",
+        "description": "No reservations found for the selected filter."
+      },
+      "showing": "Showing {from} to {to} of {total} reservations",
+      "noReference": "\u2014",
+      "clearFilter": "Clear filter",
+      "adults": "adults",
+      "children": "children",
+      "filter": {
+        "all": "All statuses",
+        "status": "Status"
+      },
+      "columns": {
+        "reference": "Reference",
+        "guest": "Guest",
+        "dates": "Dates",
+        "to": "to",
+        "status": "Status",
+        "rooms": "Rooms",
+        "guests": "Guests",
+        "total": "Total"
+      }
+    },
+    "validation": {
+      "required": "{field} is required",
+      "integerPositive": "{field} must be a whole number greater than 0",
+      "integerNonNegative": "{field} must be a whole number greater than or equal to 0",
+      "price": "Price must be greater than 0 with up to 2 decimals",
+      "percentRange": "Refund must be between 0 and 100",
+      "duplicate": "Room number or name already exists",
+      "duplicateDays": "Days before check-in must be unique",
+      "invalidRange": "Invalid or overlapping date range",
+      "endAfterStart": "End date must be after start date",
+      "invalidPolicy": "Invalid policy data",
+      "invalidInput": "Invalid input."
+    },
+    "errors": {
+      "unauthenticated": "You are not logged in. Please sign in to manage your hotel.",
+      "forbidden": "You do not have permission to manage this hotel.",
+      "fetchFailed": "Failed to load {what}.",
+      "saveFailed": "Failed to save {what}.",
+      "deleteFailed": "Failed to delete {what}.",
+      "actionFailed": "Failed to {action}.",
+      "hotelNotFound": "Hotel not found.",
+      "notFound": "Not found.",
+      "unknown": "An unknown error occurred."
+    },
+    "toast": {
+      "created": "{what} created",
+      "updated": "{what} updated",
+      "activated": "{what} activated",
+      "deactivated": "{what} deactivated",
+      "deleted": "{what} deleted"
+    }
+  },
   "Flights": {
     "common": {
       "duration": "{hours}h {minutes}m",

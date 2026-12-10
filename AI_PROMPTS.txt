@@ -1427,3 +1427,39 @@ Make Abdelrahman's itineraries frontend PR (#93) mergeable without sending it ba
 How the output was used:
 Claude merged develop into feature/ITN-01-itineraries-frontend and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's namespaces plus his Itineraries namespace; nothing removed; a closing separator added after his entry). It removed export const instant = false from his three dynamic pages, made his page-shell a re-export of components/common/page-shell, his pager and state panels thin wrappers of the shared ones with his Itineraries texts (like the flight pages), and his lib/api.ts a re-export of src/lib/api.ts plus his jsonBody and apiUrl helpers; apiSend (for 204 answers) moved into the shared client. tsc and lint pass in the cloud; I ran the build and tested his pages on my machine before merging.
 ================================================
+Date: 2026-12-08
+Student: Ziyad Amr Shaban (16005823)
+Group: 17
+Tool: Claude Code
+Related Requirement: HTL-03, HTL-04, HTL-05, HTL-06, HTL-08, HTL-09, HTL-10, HTL-22
+
+Prompt:
+Build the B2 Hotel moderator operations dashboard in frontend/src/features/hotels/moderator/, then test it in the OpenCode desktop browser.
+
+How the output was used:
+I built the hotel moderator management page at /[locale]/hotels/manage/[hotelId] with four tabbed panels: Rooms, Availability, Policies, and Reservations. I read the backend contracts in docs/api/openapi.yaml (rooms controller, availability controller, hotel-policies controller, hotel-bookings service) and matched the frontend types to the backend response shapes.
+
+For Rooms (HTL-03/05/06): CRUD with create/edit dialog, activate/deactivate with confirm dialogs, pagination, and delete with backend rejection handling (409/400 for rooms with reservations).
+For Availability (HTL-04/05/06/08): per-room status calendar view showing AVAILABLE/BOOKED/BLOCKED segments, create/edit/delete availability ranges using real availabilityId values, and date-range loading.
+For Policies (HTL-09/10): check-in/check-out time inputs and cancellation refund tier table with add/remove tiers, uniqueness validation for day thresholds, and version bump on save.
+For Reservations (HTL-22): paginated list with status filter dropdown, BookingStatusBadge for each reservation status, guest names and dates, room numbers, and totals.
+
+Key design decisions:
+- HotelId comes from the URL ([hotelId] route parameter), not hard-coded. The backend's assertManagesHotel checks access on 403/404.
+- API client follows the flights pattern: API_URL is the origin (http://localhost:3000), every route is under /api, credentials: "include" for the auth cookie.
+- All strings externalized via next-intl in a new HotelModerator namespace in en.json, ar.json, and de.json; logical RTL classes (ms-, me-, text-start, text-end); design tokens only, no hex colours.
+- Backend error codes translated to message keys via errorMessage(); backend English messages never shown to users.
+- Mock data mode (mock.ts) removed from shipped code; real backend required for browser testing.
+
+How the output was used:
+I ran npx tsc --noEmit, npm run lint, and npm run build — all pass. I tested /en/hotels/manage/[hotelId] and /ar/hotels/manage/[hotelId] in the OpenCode desktop browser with mock mode enabled: rooms CRUD, availability calendar, policies, reservations, error states, and RTL layout. I responded to Taher's code review feedback by moving hotelId to the URL, fixing API_URL to be origin-only, using real availabilityId for deletes, translating error codes, switching to logical RTL classes, removing visible DialogTrigger buttons, formatting dates with useLocale(), and removing mock.ts from exports.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: HTL-03 to HTL-10, HTL-22 (frontend), GEN-17
+Prompt:
+Make Zeyad's hotel moderator dashboard PR (#89) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client and page shell), without changing what his panels do.
+How the output was used:
+Claude found that the branch's AI_PROMPTS.txt had been replaced by Zeyad's entry alone, which would have deleted 1,309 lines of everyone's entries; it restored develop's full file and appended his entry. The message files merged cleanly (HotelModerator namespace added, nothing removed). It removed export const instant = false from /hotels/manage/[hotelId] by reading the id inside a Suspense loader (same pattern as Ahmed's profile page), placed the dashboard in the shared PageContainer, made the page title independent of the id, and made his api-client call the shared client in src/lib/api.ts (HotelApiError is now the shared ApiError, so network failures also get a code). While testing, every button looked disabled after the page loaded: each panel built a new API object on every render and listed it in its loading effect's dependencies, so the effect ran again after every render (an endless request loop that kept loading true). Claude memoised the client per hotel in all four panels and added a reload counter so the lists still refresh after a change. It also gave the save buttons the default variant (brand is for payment only), fixed "Showing 1 to 0 of 0" on an empty list, and replaced the footer text that still mentioned the removed mock mode. tsc and lint pass in the cloud; every endpoint the panels call exists in openapi.yaml; I ran the build and tested the panels on my machine before merging.
+================================================

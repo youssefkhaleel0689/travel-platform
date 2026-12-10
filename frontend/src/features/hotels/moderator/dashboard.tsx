@@ -1,0 +1,83 @@
+"use client"
+
+// B2 Hotel moderator dashboard shell: tabbed view over Rooms, Availability, Policies, Reservations.
+// hotelId comes from the URL ([hotelId]) and is passed to every panel, which uses it to build
+// its own API client via createHotelApi(hotelId). No mock mode, no hard-coded hotel id.
+
+import { useState } from "react"
+import { BedDouble, CalendarIcon, ShieldIcon, ClockIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { RoomsPanel } from "./rooms-panel"
+import { AvailabilityPanel } from "./availability-panel"
+import { PoliciesPanel } from "./policies-panel"
+import { ReservationsPanel } from "./reservations-panel"
+
+type Tab = "rooms" | "availability" | "policies" | "reservations"
+
+type TabLabelKey = "tabs.rooms" | "tabs.availability" | "tabs.policies" | "tabs.reservations"
+
+const TABS: { id: Tab; labelKey: TabLabelKey; icon: React.ComponentType<{ size?: number; className?: string }> }[] = [
+  { id: "rooms", labelKey: "tabs.rooms", icon: BedDouble },
+  { id: "availability", labelKey: "tabs.availability", icon: CalendarIcon },
+  { id: "policies", labelKey: "tabs.policies", icon: ShieldIcon },
+  { id: "reservations", labelKey: "tabs.reservations", icon: ClockIcon },
+]
+
+export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
+  const t = useTranslations("HotelModerator")
+  const [activeTab, setActiveTab] = useState<Tab>("rooms")
+
+  return (
+    <section className="flex flex-col gap-4">
+      <Card className="flex flex-col gap-4">
+        <CardHeader>
+          <CardTitle>{t("title")}</CardTitle>
+          <CardDescription>{t("subtitle")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                {TABS.map((tab) => (
+                  <Button
+                    key={tab.id}
+                    variant={activeTab === tab.id ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setActiveTab(tab.id)}
+                    className="flex items-center gap-2"
+                  >
+                    <tab.icon size={14} className={`shrink-0 ${activeTab === tab.id ? "text-primary-foreground" : "text-muted-foreground"}`} />
+                    {t(tab.labelKey)}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-4">
+              {/* Each panel is rendered as its own component, so its hooks belong to it.
+                  Calling it as a function ran the panel's hooks inside the dashboard, and
+                  switching tabs changed the dashboard's hook order (a React error). */}
+              {activeTab === "rooms" && <RoomsPanel hotelId={hotelId} />}
+              {activeTab === "availability" && <AvailabilityPanel hotelId={hotelId} />}
+              {activeTab === "policies" && <PoliciesPanel hotelId={hotelId} />}
+              {activeTab === "reservations" && <ReservationsPanel hotelId={hotelId} />}
+            </div>
+          </div>
+        </CardContent>
+        <CardFooter className="border-t">
+          <p className="text-xs text-muted-foreground">
+            {t("footer.hint")}
+          </p>
+        </CardFooter>
+      </Card>
+    </section>
+  )
+}
