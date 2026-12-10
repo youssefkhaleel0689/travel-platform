@@ -1463,3 +1463,21 @@ Make Zeyad's hotel moderator dashboard PR (#89) mergeable without sending it bac
 How the output was used:
 Claude found that the branch's AI_PROMPTS.txt had been replaced by Zeyad's entry alone, which would have deleted 1,309 lines of everyone's entries; it restored develop's full file and appended his entry. The message files merged cleanly (HotelModerator namespace added, nothing removed). It removed export const instant = false from /hotels/manage/[hotelId] by reading the id inside a Suspense loader (same pattern as Ahmed's profile page), placed the dashboard in the shared PageContainer, made the page title independent of the id, and made his api-client call the shared client in src/lib/api.ts (HotelApiError is now the shared ApiError, so network failures also get a code). While testing, every button looked disabled after the page loaded: each panel built a new API object on every render and listed it in its loading effect's dependencies, so the effect ran again after every render (an endless request loop that kept loading true). Claude memoised the client per hotel in all four panels and added a reload counter so the lists still refresh after a change. It also gave the save buttons the default variant (brand is for payment only), fixed "Showing 1 to 0 of 0" on an empty list, and replaced the footer text that still mentioned the removed mock mode. tsc and lint pass in the cloud; every endpoint the panels call exists in openapi.yaml; I ran the build and tested the panels on my machine before merging.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-01, FLT-03, FLT-04, FLT-05, FLT-08, FLT-09
+Prompt:
+Before building my airline moderator dashboard (Frontend Delivery Plan v2.1), check docs/api/openapi.yaml for everything the pages need to read. The API had only write endpoints for my side, so add the missing reads to my own backend: the moderator's airline, its flights (paginated, status filter), one flight with its cabins and seat counters, and the current baggage and cancellation policy. The airline must come from airlineModeratorAssignment, never from the client.
+How the output was used:
+I added GET /api/my-airline, /api/my-airline/flights, /api/my-airline/flights/:flightId and /api/my-airline/policy in a new my-airline folder that reuses AirlinesService, AirlinePoliciesService, toFlightDto and assignedAirlineId, so no rule is duplicated. I read every line and checked the unit tests with fake models (assignment scoping, 404 for another airline's flight, empty policy at version 0, sort and pagination). npm test -- src/flights (41 suites, 729 tests), lint (baseline 7 warnings, 0 errors) and the build passed. openapi.yaml is left for the team leader to regenerate.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: FLT-01, FLT-03, FLT-04, FLT-05, FLT-08, FLT-09
+Prompt:
+Review Marawan's PR #90 (moderator dashboard reads under /api/my-airline) and fix what has to be fixed before merging, without sending it back to him.
+How the output was used:
+Claude read the diff and the helpers it reuses (assignedAirlineId, paginateQuery, AirlinesService.findOne, toAirlinePolicyDto) and confirmed the airline always comes from the assignment, every route is limited to AIRLINE_MODERATOR, and another airline's flight answers 404. The only blocker was a merge conflict in AI_PROMPTS.txt: Claude merged develop into the branch, kept develop's full file and appended Marawan's entry. On Node 24, npm test -- src/flights, lint and build pass after the merge. openapi.yaml still has to be regenerated with npm run openapi, which needs a database connection.
+================================================
