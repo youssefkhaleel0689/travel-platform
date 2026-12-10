@@ -48,7 +48,11 @@ async function send(path: string, init: RequestInit): Promise<Response> {
       credentials: "include",
       headers: {
         Accept: "application/json",
-        ...(init.body ? { "Content-Type": "application/json" } : {}),
+        // A FormData body (a photo upload, GEN-08) gets no Content-Type here: the browser
+        // sets multipart/form-data with its boundary itself.
+        ...(init.body && !(init.body instanceof FormData)
+          ? { "Content-Type": "application/json" }
+          : {}),
         ...init.headers,
       },
     });

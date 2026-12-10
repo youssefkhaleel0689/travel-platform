@@ -3,7 +3,7 @@
 
 import { getTranslations } from "next-intl/server";
 import { AdminNewHotel } from "@/features/hotels/profile/components/admin-new-hotel";
-import { PageContainer, PageHeader } from "@/features/hotels/profile/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 
 export default async function AdminNewHotelPage() {
   const t = await getTranslations("HotelProfile.adminNew");

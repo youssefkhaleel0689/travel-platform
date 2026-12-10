@@ -17,7 +17,7 @@ import { hotelProfileRoutes } from "../lib/routes";
 import { DeactivatedNotice } from "./deactivated-notice";
 import { HotelProfileForm } from "./hotel-profile-form";
 import { HotelStatusBadge } from "./hotel-status-badge";
-import { DataLabel } from "./page-shell";
+import { DataLabel } from "@/components/common/page-shell";
 import { LoadGate } from "./states";
 import { useLoad } from "./use-load";
 

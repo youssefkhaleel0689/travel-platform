@@ -1397,3 +1397,12 @@ Build my B1 frontend part from the Frontend Delivery Plan v2.1 (the newest file 
 How the output was used:
 Claude read the three plan files, DESIGN.md, CLAUDE.md, docs/api/openapi.yaml and the merged and open frontend branches first, and followed Marawan's airline profile form and Abdelrahman's reference data loading. It wrote src/features/hotels/profile and the two route pages, ran tsc, lint and next build, and checked every state in English, Arabic and German, desktop and mobile, against a stand-in API (validation errors, saved, photo upload and removal with confirmation, deactivated hotel, not found, not assigned). That check found Latin text reordering in Arabic inputs, fixed with dir="auto", and a photo upload resetting unsaved fields, fixed by keying the form only on saves. Photos stay in edit mode because the backend lets only the moderator upload them. I then tested against the real backend: created a hotel as admin and edited its profile as its assigned moderator.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: HTL-01, GEN-08, GEN-17
+Prompt:
+Make Ahmed's hotel profile form PR (#94) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client and page shell instead of copies), without changing what his pages do.
+How the output was used:
+Claude merged develop into feature/HTL-01-hotel-profile-form and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's Hotels namespace and Ahmed's HotelProfile namespace; nothing removed). It then removed export const instant = false from his moderator page (the shell no longer needs it since #97), pointed his pages at the shared page shell in components/common and deleted his copy, and made his API helper re-export the shared client from src/lib/api.ts; the shared client now leaves the Content-Type to the browser for FormData bodies, so his photo upload goes through it. tsc and lint pass in the cloud; the build there only fails to download Google Fonts, so I ran the build and tested his pages on my machine before merging.
+================================================

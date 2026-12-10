@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { namesOf, useReferenceData } from "../lib/reference-data";
 import type { Hotel } from "../lib/types";
 import { HotelProfileForm } from "./hotel-profile-form";
-import { DataLabel } from "./page-shell";
+import { DataLabel } from "@/components/common/page-shell";
 
 export function AdminNewHotel() {
   const t = useTranslations("HotelProfile.adminNew");

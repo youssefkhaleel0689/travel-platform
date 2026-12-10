@@ -7,12 +7,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { HotelProfileEditor } from "@/features/hotels/profile/components/hotel-profile-editor";
-import { PageContainer, PageHeader } from "@/features/hotels/profile/components/page-shell";
-
-// Per request only (the moderator's live hotel data). The app shell reads usePathname()
-// outside <Suspense>, which blocks prerendering a route with a dynamic [id]; `instant = false`
-// lets this route block instead (node_modules/next/dist/docs/messages/blocking-prerender-client-hook.md).
-export const instant = false;
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 
 export default async function HotelProfilePage({
   params,
