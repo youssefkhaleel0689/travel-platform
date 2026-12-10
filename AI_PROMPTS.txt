@@ -1526,3 +1526,12 @@ Review Marawan's PR #92 (airline flights, cabins, cancellation and bookings page
 How the output was used:
 Claude read the new pages and components and checked them against the backend: the flight number rule, the local-time fields, the cancel body with confirm true and the fields of its answer, the cabin limits. It merged develop into the branch (only AI_PROMPTS.txt conflicted; Marawan's two entries were appended), pointed the pages at the shared page shell (components/common/page-shell), and removed export const instant = false from the two flight pages with an id, which the shell no longer needs since #97 (both read the id inside Suspense). tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-07a, ACC-13, ACC-14, ACC-15, ACC-16
+Prompt:
+Implement what is left of C2's requirements on the frontend: the admin pages to list, search and filter every account, suspend or reactivate it, reset its password, create airline and hotel moderators, and deactivate or reactivate an airline or hotel, with texts in en, ar and de.
+How the output was used:
+Claude built /admin/accounts, /admin/accounts/new-moderator and /admin/providers on their own branch from the admin endpoints in the OpenAPI file. Every action is confirmed first, the temporary password is shown once and never stored, and admin rows and my own row get no actions because the backend refuses them. There is no endpoint listing airlines or hotels, so the forms take the provider id; the moderator form can be prefilled from a link. tsc, lint and build pass; I still have to check the pages signed in as the admin myself.
+================================================
