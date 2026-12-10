@@ -70,8 +70,8 @@ test("every nav label exists in en, ar and de", () => {
 });
 
 test("every nav href has a page", () => {
-  // /account is part of the C2 sign-in work and has no page yet.
-  const knownMissing = new Set(["/account"]);
+  // Every entry has a page now (/account arrived with the account pages, #107).
+  const knownMissing = new Set([]);
   const site = new URL("../app/[locale]/(site)/", import.meta.url);
   for (const { href } of mainNav) {
     if (knownMissing.has(href)) continue;
