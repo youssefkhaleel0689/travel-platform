@@ -6,8 +6,6 @@ import { PageContainer } from "@/features/itineraries/components/page-shell";
 import { PlannerSkeleton } from "@/features/itineraries/components/planner";
 import { PublicItineraryView } from "@/features/itineraries/components/public-itinerary";
 
-export const instant = false;
-
 export default function PublicItineraryPage({
   params,
 }: PageProps<"/[locale]/itineraries/public/[itineraryId]">) {

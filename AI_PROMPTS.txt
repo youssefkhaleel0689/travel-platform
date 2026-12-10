@@ -1418,3 +1418,12 @@ Stand-ins for Fares's MediaUploadField and ReportAction with the agreed props. C
 tsc, lint, build, and a browser test against the real backend.
 Review: I read the code, ran the checks myself and tested the pages locally.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: ITN-01 to ITN-26 (frontend), GEN-05, GEN-17
+Prompt:
+Make Abdelrahman's itineraries frontend PR (#93) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client, page shell, pager and state panels instead of copies), without changing what his pages do.
+How the output was used:
+Claude merged develop into feature/ITN-01-itineraries-frontend and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's namespaces plus his Itineraries namespace; nothing removed; a closing separator added after his entry). It removed export const instant = false from his three dynamic pages, made his page-shell a re-export of components/common/page-shell, his pager and state panels thin wrappers of the shared ones with his Itineraries texts (like the flight pages), and his lib/api.ts a re-export of src/lib/api.ts plus his jsonBody and apiUrl helpers; apiSend (for 204 answers) moved into the shared client. tsc and lint pass in the cloud; I ran the build and tested his pages on my machine before merging.
+================================================

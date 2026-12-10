@@ -5,8 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { FormSkeleton, ItineraryForm } from "@/features/itineraries/components/itinerary-form";
 import { PageContainer, PageHeader } from "@/features/itineraries/components/page-shell";
 
-export const instant = false;
-
 export default async function EditItineraryPage({
   params,
 }: PageProps<"/[locale]/itineraries/[itineraryId]/edit">) {
