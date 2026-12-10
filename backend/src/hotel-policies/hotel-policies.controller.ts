@@ -7,6 +7,7 @@ import {
 } from '@nestjs/swagger';
 import { HotelPoliciesService } from './hotel-policies.service';
 import { UpsertHotelPolicyDto } from './dto/upsert-hotel-policy.dto';
+import { HotelPolicyResponseDto } from './dto/hotel-policy-response.dto';
 import type { AuthenticatedUser } from '../common/auth/authenticated-user';
 import { CurrentUser } from '../common/auth/current-user.decorator';
 import { Roles } from '../common/auth/roles.decorator';
@@ -83,6 +84,7 @@ export class HotelPoliciesController {
   @Public()
   @ApiOkResponse({
     description: 'Current policy or defaults when none configured',
+    type: HotelPolicyResponseDto,
   })
   @ApiErrorResponse({
     status: 404,

@@ -8,7 +8,7 @@ import { CheckIcon, PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { DataLabel } from "@/features/flights/customer/components/page-shell";
+import { DataLabel } from "@/components/common/page-shell";
 import type { Airline } from "../lib/types";
 import { AirlineLogoField } from "./airline-logo-field";
 import { AirlineProfileForm } from "./airline-profile-form";

@@ -2,7 +2,7 @@
 // in src/features/flights/airline; this file only places it in the shell.
 
 import { getTranslations } from "next-intl/server";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { AirlineAreaNav } from "@/features/flights/airline/components/area-nav";
 import { MyAirlineProfile } from "@/features/flights/airline/components/my-airline-profile";
 

@@ -2,7 +2,7 @@
 // The work is in src/features/flights/airline.
 
 import { getTranslations } from "next-intl/server";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { AirlinePolicies } from "@/features/flights/airline/components/airline-policies";
 import { AirlineAreaNav } from "@/features/flights/airline/components/area-nav";
 

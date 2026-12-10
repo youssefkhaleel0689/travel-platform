@@ -1,19 +1,12 @@
-// Full-width states shared by the flight pages (GEN-04, GEN-16): a backend error translated
-// by its code, and the prompt to sign in before a booking action (ACC-10).
+// The shared states (src/components/common/state-panels.tsx) with the Flights texts and the
+// flight sign-in route, so the flight pages keep their imports and props (GEN-04, GEN-16,
+// ACC-10).
 
-import { LogInIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
-import { Link } from "@/i18n/navigation";
+  ErrorState as SharedErrorState,
+  SignInPrompt as SharedSignInPrompt,
+} from "@/components/common/state-panels";
 import type { FlightErrorCode } from "../lib/errors";
 import { signInHref } from "../lib/routes";
 
@@ -29,16 +22,12 @@ export function ErrorState({ code, action, className }: ErrorStateProps) {
   const t = useTranslations("Flights");
 
   return (
-    <Empty role="alert" className={cn("border border-border", className)}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <TriangleAlertIcon className="text-destructive" />
-        </EmptyMedia>
-        <EmptyTitle>{t("states.errorTitle")}</EmptyTitle>
-        <EmptyDescription>{t(`errors.${code}`)}</EmptyDescription>
-      </EmptyHeader>
-      {action ? <EmptyContent>{action}</EmptyContent> : null}
-    </Empty>
+    <SharedErrorState
+      title={t("states.errorTitle")}
+      description={t(`errors.${code}`)}
+      action={action}
+      className={className}
+    />
   );
 }
 
@@ -52,19 +41,12 @@ export function SignInPrompt({ returnTo, className }: SignInPromptProps) {
   const t = useTranslations("Flights.states");
 
   return (
-    <Empty className={cn("border border-border", className)}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <LogInIcon className="rtl:rotate-180" />
-        </EmptyMedia>
-        <EmptyTitle>{t("signInTitle")}</EmptyTitle>
-        <EmptyDescription>{t("signInDescription")}</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button asChild shape="pill">
-          <Link href={signInHref(returnTo)}>{t("signIn")}</Link>
-        </Button>
-      </EmptyContent>
-    </Empty>
+    <SharedSignInPrompt
+      title={t("signInTitle")}
+      description={t("signInDescription")}
+      signInLabel={t("signIn")}
+      href={signInHref(returnTo)}
+      className={className}
+    />
   );
 }

@@ -19,6 +19,7 @@ import { RoomsService } from './rooms.service';
 import { CreateRoomDto } from './dto/create-room.dto';
 import { UpdateRoomDto } from './dto/update-room.dto';
 import { AvailableRoomsQueryDto } from './dto/available-rooms-query.dto';
+import { AvailableRoomsResponseDto } from './dto/available-rooms-response.dto';
 import type { AuthenticatedUser } from '../common/auth/authenticated-user';
 import { CurrentUser } from '../common/auth/current-user.decorator';
 import { Roles } from '../common/auth/roles.decorator';
@@ -135,6 +136,7 @@ export class RoomsController {
   @Public()
   @ApiOkResponse({
     description: 'Rooms available for the whole requested stay',
+    type: AvailableRoomsResponseDto,
   })
   @ApiErrorResponse({
     status: 400,
