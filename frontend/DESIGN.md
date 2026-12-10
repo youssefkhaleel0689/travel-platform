@@ -96,7 +96,7 @@ All in `src/components/ui` (shadcn/ui, style `radix-nova`, `rtl: true`). Do not 
 | `direction.tsx` | `DirectionProvider` and `useDirection` for RTL (wired in Providers) | RTL |
 | `dropdown-menu.tsx` | Menus (LocaleSwitcher uses it) | |
 | `empty.tsx` | Empty state: icon, title, description, action | GEN-04 |
-| `field.tsx` | Form field: label, control, description, error message | GEN-02 |
+| `field.tsx` | Form field: label, control, description, error message. `FieldError` adds the warning icon itself; pass only the words | GEN-02 |
 | `input.tsx`, `textarea.tsx`, `select.tsx`, `label.tsx` | Form controls | GEN-02 |
 | `pagination.tsx` | Page links. The backend pages lists at a fixed 10 items | GEN-05 |
 | `separator.tsx` | Horizontal or vertical rule | |
