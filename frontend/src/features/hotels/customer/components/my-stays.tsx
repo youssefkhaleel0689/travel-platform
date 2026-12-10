@@ -6,7 +6,7 @@
 // Which booking is in which tab, and its status, come from the backend (GEN-11).
 
 import { useEffect, useState } from "react";
-import { BedDoubleIcon, ChevronRightIcon, SearchIcon } from "lucide-react";
+import { BedDoubleIcon, ChevronRightIcon, SearchIcon, StarIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { BookingStatusBadge } from "@/components/common/booking-status-badge";
 import { Pager } from "@/components/common/pager";
@@ -30,6 +30,7 @@ import { getMyHotelBookings } from "../lib/queries";
 import { hotelRoutes, signInHref } from "../lib/routes";
 import { BOOKING_GROUPS, type HotelBookingList, type HotelBookingWithHotel } from "../lib/types";
 import { getCurrentUser } from "./account";
+import { REVIEW_SECTION_ID } from "./review-section";
 import { staysQuery, type StaysQuery } from "./stays-query";
 
 type Access = "checking" | "ready" | "signedOut" | HotelErrorCode;
@@ -191,8 +192,24 @@ export function MyStays({ group, page }: StaysQuery) {
         <>
           <ol className="flex flex-col gap-3">
             {state.data.items.map((booking) => (
-              <li key={booking._id}>
+              <li key={booking._id} className="flex flex-col gap-2">
                 <StayCard booking={booking} now={state.now} />
+                {/* Its own link, outside the card's link: the booking page has the review. */}
+                {booking.status === "COMPLETED" ? (
+                  <Link
+                    href={{
+                      pathname: hotelRoutes.booking(booking._id),
+                      hash: REVIEW_SECTION_ID,
+                    }}
+                    className="flex w-fit items-center gap-1.5 self-end rounded-md px-1 text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <StarIcon aria-hidden="true" className="size-4" />
+                    {t("stays.reviewStay")}
+                    <span className="sr-only">
+                      : <bdi>{booking.hotel?.name ?? t("stays.hotelGone")}</bdi>
+                    </span>
+                  </Link>
+                ) : null}
               </li>
             ))}
           </ol>

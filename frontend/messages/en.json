@@ -631,7 +631,8 @@
       "pagesLabel": "Booking pages",
       "hotelGone": "Hotel no longer listed",
       "expiresIn": "Hold expires in {minutes, plural, one {# min} other {# min}}",
-      "holdEnding": "Hold is ending"
+      "holdEnding": "Hold is ending",
+      "reviewStay": "Review your stay"
     },
     "cancel": {
       "button": "Cancel booking",
@@ -660,6 +661,35 @@
       "refundFailed": "The refund of <amount></amount> (<percent></percent>) could not be started automatically. Please contact support about it.",
       "refunded": "A refund of <amount></amount> (<percent></percent> of the total) was started to the card you paid with.",
       "noRefundDue": "No refund was due under the hotel's cancellation policy."
+    },
+    "review": {
+      "title": "Your review",
+      "intro": "How was your stay? Your rating counts in the hotel's average and your comment is shown on the hotel page.",
+      "ratingLabel": "Your rating",
+      "chooseRating": "Choose from 1 to 5 stars",
+      "ratingInvalid": "Choose a rating from 1 to 5 stars.",
+      "commentLabel": "Comment (optional)",
+      "commentCount": "{count} of {max} characters",
+      "commentInvalid": "Comments can have at most {max} characters.",
+      "post": "Post review",
+      "posting": "Posting…",
+      "posted": "Thank you! Your review is posted and now counts in the hotel's rating.",
+      "alreadyReviewed": "This stay already has a review. Here it is.",
+      "notReviewable": "This stay cannot be reviewed yet: reviews open after check-out.",
+      "edit": "Edit",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "cancelEdit": "Cancel",
+      "nothingChanged": "Change the rating or the comment to save.",
+      "updated": "Your review is updated.",
+      "delete": "Delete",
+      "deleteTitle": "Delete your review?",
+      "deleteDescription": "It is removed from the hotel page and no longer counts in its rating. You can write a new one afterwards.",
+      "deleteConfirm": "Delete review",
+      "keep": "Keep review",
+      "deleted": "Your review is deleted.",
+      "gone": "This review can no longer be changed. Here is its current state.",
+      "moderated": "A moderator removed this review from the hotel page. It can no longer be edited, and this stay cannot get another review."
     }
   }
 }

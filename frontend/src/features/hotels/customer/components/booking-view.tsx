@@ -35,6 +35,8 @@ import { BookingCard } from "./booking-parts";
 import { CancelBooking, CancellationDetails } from "./cancel-booking";
 import { detailsQuery } from "./details-query";
 import { PolicySummary } from "./policy-summary";
+import { ReviewSection } from "./review-section";
+import { useTodayUtc } from "./today";
 
 /** How often a booking waiting for payment is loaded again. */
 const PAYMENT_POLL_MS = 5000;
@@ -153,6 +155,14 @@ function BookingDetails({ booking, onReload }: BookingDetailsProps) {
   const status = isBookingStatus(booking.status) ? booking.status : null;
   const titleKey = status ?? "UNKNOWN";
   const dates = formatStayDates(booking.checkInDate, booking.checkOutDate, locale);
+  const today = useTodayUtc();
+  // A stay can be reviewed once it is over: COMPLETED, or CONFIRMED with check-out before
+  // today in UTC (the worker has not flipped it yet), the backend's rule in reviews.service.ts.
+  const reviewable =
+    booking.status === "COMPLETED" ||
+    (booking.status === "CONFIRMED" &&
+      today !== null &&
+      booking.checkOutDate.slice(0, 10) < today);
   const nights = booking.roomsSnapshot[0]?.nights ?? 0;
 
   // The hotel page for the same stay, to choose rooms again.
@@ -231,7 +241,7 @@ function BookingDetails({ booking, onReload }: BookingDetailsProps) {
           <CancellationDetails cancellation={booking.cancellation} currency={booking.currency} />
         </BookingCard>
       ) : null}
-      {/* COMPLETED: the status only for now; PR 8 adds the guest review here (HTL-23). */}
+      {reviewable ? <ReviewSection bookingId={booking._id} /> : null}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="flex min-w-0 flex-col gap-6">

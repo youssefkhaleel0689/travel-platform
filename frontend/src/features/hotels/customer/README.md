@@ -8,8 +8,8 @@ HTL-24, GEN-06, GEN-11.
 Built so far: the data layer (`lib/`, `Hotels.errors`), the search page `/hotels`, the
 hotel details page `/hotels/[hotelId]` with room selection, the booking page `/hotels/book`
 with the room hold, My stays `/hotels/bookings`, and the booking page
-`/hotels/bookings/[bookingId]` (status, hold countdown, confirmation, cancellation). Reviews
-follow in a later PR.
+`/hotels/bookings/[bookingId]` (status, hold countdown, confirmation, cancellation, and the
+traveller's review of a finished stay).
 
 ## Routes
 
@@ -19,7 +19,7 @@ follow in a later PR.
 | `/hotels/[hotelId]` (built) | Hotel details, policies, reviews, available rooms | `GET /api/hotels/:id`, `/policies`, `/reviews`, `/rooms/available` |
 | `/hotels/book` (built) | Guests per room, summary, room hold | `GET /api/auth/me`, `GET /api/hotels/:id`, `/policies`, `/rooms/available`, `POST /api/hotel-bookings` |
 | `/hotels/bookings` (built) | My stays: Upcoming, Past, Cancelled | `GET /api/auth/me`, `GET /api/hotel-bookings` |
-| `/hotels/bookings/[bookingId]` (all but the review built) | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `/review`; `PATCH` and `DELETE /api/reviews/:id` |
+| `/hotels/bookings/[bookingId]` (built) | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `GET` and `POST /review`; `PATCH` and `DELETE /api/reviews/:id` |
 
 Search, hotel details, policies, reviews and available rooms are public and can load on the
 server. Everything that needs the signed-in user (booking, history, cancellation, reviews)
@@ -33,7 +33,8 @@ lib/          types (from openapi.yaml), queries, URL contract, guest rules, for
 components/   one file per piece (search: search-section, search-form, results-board,
               hotel-result-card; details: hotel-details-section and the files it
               imports, room-selection; book: book-section, hold-form, booking-parts;
-              booking: booking-view, cancel-booking; my stays: my-stays,
+              booking: booking-view, cancel-booking, review-section, today;
+              my stays: my-stays,
               stays-query); the route pages under
               src/app/[locale]/(site)/hotels only place them in the shell
 ```
@@ -115,3 +116,11 @@ paths live in `lib/routes.ts` (`CHECKOUT_PATH`), the same contract as the flight
 - **My stays groups.** Upcoming: `CONFIRMED` until check-out day, and holds whose time is not
   over. Past: `COMPLETED` and `EXPIRED`. Cancelled: `CANCELLED`. The list expires due holds
   before it answers.
+- **Reviews (HTL-23).** A stay can be reviewed when it is `COMPLETED`, or `CONFIRMED` with
+  check-out before today (UTC); otherwise `POST .../review` answers `VALIDATION_FAILED`. One
+  review per booking (`409 CONFLICT` for a second one, also after a moderator removed it).
+  Edit and delete only a `VISIBLE` review (else `404`). `GET /api/hotel-bookings/:id/review`
+  answers `404 NOT_FOUND` both for "Review not found" and "Hotel booking not found";
+  `ApiError` keeps only the code, so the booking page reads a 404 there as "no review yet"
+  because it has just loaded that booking as the user's own. My stays does not ask for
+  reviews per card; COMPLETED cards link to `#your-review` on the booking page.
