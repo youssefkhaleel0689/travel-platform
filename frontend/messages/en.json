@@ -1714,6 +1714,8 @@
     "allMarked": "All notifications are marked as read.",
     "markRead": "Mark as read",
     "open": "Open",
+    "markReadLabel": "Mark “{title}” as read",
+    "openLabel": "Open “{title}”",
     "unread": "Unread",
     "retry": "Try again",
     "errorTitle": "Notifications could not be loaded",

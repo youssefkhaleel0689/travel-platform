@@ -33,6 +33,8 @@ export function resourceHref(
       return resourceId ? `/flights/bookings/${encodeURIComponent(resourceId)}` : null;
     case "HOTEL_BOOKING":
       return resourceId ? `/hotels/bookings/${encodeURIComponent(resourceId)}` : null;
+    case "REFUND":
+      return resourceId ? `/refunds/${encodeURIComponent(resourceId)}` : null;
     case "ACCOUNT":
       return "/account";
     default:

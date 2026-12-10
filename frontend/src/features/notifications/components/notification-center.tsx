@@ -37,6 +37,7 @@ import {
   NOTIFICATIONS_CHANGED,
   announceNotificationsChanged,
   getNotifications,
+  getUnreadCount,
   markAllAsRead,
   markAsRead,
 } from "../lib/api";
@@ -65,7 +66,7 @@ type CenterState =
   | { kind: "loading" }
   | { kind: "signedOut" }
   | { kind: "error"; code: NotificationErrorCode }
-  | { kind: "loaded"; data: NotificationPage };
+  | { kind: "loaded"; data: NotificationPage; unread: number };
 
 type NotificationCenterProps = {
   filter: NotificationFilter;
@@ -79,9 +80,10 @@ export function NotificationCenter({ filter, page }: NotificationCenterProps) {
 
   const load = useCallback(() => {
     let active = true;
-    getNotifications(filter, page)
-      .then((data) => {
-        if (active) setState({ kind: "loaded", data });
+    // The unread count covers every page, so "Mark all as read" is off only when nothing at all is unread.
+    Promise.all([getNotifications(filter, page), getUnreadCount()])
+      .then(([data, unread]) => {
+        if (active) setState({ kind: "loaded", data, unread });
       })
       .catch((error: unknown) => {
         if (!active) return;
@@ -126,6 +128,7 @@ export function NotificationCenter({ filter, page }: NotificationCenterProps) {
         current.kind === "loaded"
           ? {
               kind: "loaded",
+              unread: Math.max(0, current.unread - 1),
               data: {
                 ...current.data,
                 items: current.data.items.map((item) =>
@@ -161,9 +164,7 @@ export function NotificationCenter({ filter, page }: NotificationCenterProps) {
         <Button
           variant="outline"
           onClick={markAll}
-          // Enabled whenever the list loaded: unread notices may sit on another page, and the
-          // backend answers 204 even when nothing was unread.
-          disabled={markingAll || state.kind !== "loaded"}
+          disabled={markingAll || state.kind !== "loaded" || state.unread === 0}
         >
           <CheckCheckIcon data-icon="inline-start" />
           {t("markAll")}
@@ -305,12 +306,17 @@ function NotificationRow({ notification, onMarkRead }: NotificationRowProps) {
       </div>
       <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-start">
         {href ? (
-          <Button variant="secondary" size="sm" onClick={open}>
+          <Button variant="secondary" size="sm" onClick={open} aria-label={t("openLabel", { title })}>
             {t("open")}
           </Button>
         ) : null}
         {!notification.read ? (
-          <Button variant="ghost" size="sm" onClick={() => onMarkRead(notification)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onMarkRead(notification)}
+            aria-label={t("markReadLabel", { title })}
+          >
             {t("markRead")}
           </Button>
         ) : null}

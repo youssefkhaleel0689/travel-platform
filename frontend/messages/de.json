@@ -1714,6 +1714,8 @@
     "allMarked": "Alle Benachrichtigungen sind als gelesen markiert.",
     "markRead": "Als gelesen markieren",
     "open": "Öffnen",
+    "markReadLabel": "„{title}“ als gelesen markieren",
+    "openLabel": "„{title}“ öffnen",
     "unread": "Ungelesen",
     "retry": "Erneut versuchen",
     "errorTitle": "Benachrichtigungen konnten nicht geladen werden",

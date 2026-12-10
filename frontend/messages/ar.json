@@ -1714,6 +1714,8 @@
     "allMarked": "تم تحديد كل الإشعارات كمقروءة.",
     "markRead": "تحديد كمقروء",
     "open": "فتح",
+    "markReadLabel": "تحديد «{title}» كمقروء",
+    "openLabel": "فتح «{title}»",
     "unread": "غير مقروء",
     "retry": "إعادة المحاولة",
     "errorTitle": "تعذّر تحميل الإشعارات",
