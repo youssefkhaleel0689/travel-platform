@@ -77,7 +77,12 @@ export type HotelSearchItem = {
   /** Nightly price of the cheapest qualifying room, decimal string (PAY-04). */
   pricePerNight: string;
   freeRoomCount: number;
+  /** Map position (HTL-02); null when the hotel has none. */
+  location: HotelLocation | null;
 };
+
+/** HotelLocationDto: a hotel's map position. */
+export type HotelLocation = { latitude: number; longitude: number };
 
 /**
  * HotelSearchResponseDto: a Page of hotels plus the stay. checkInDate, checkOutDate,

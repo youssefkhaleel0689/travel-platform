@@ -573,6 +573,21 @@
       "passengers": "{count, plural, one {# passenger} other {# passengers}}",
       "reference": "Ref.",
       "refund": "Refund <amount></amount> ({percent}%)"
+    },
+    "explorer": {
+      "teaserTitle": "Explore the cabins in 3D",
+      "teaserBody": "See where each cabin is on the plane, then choose.",
+      "open": "Open 3D view",
+      "title": "Choose your cabin",
+      "description": "A 3D view of the plane. Choosing a cabin here also selects it on the page.",
+      "loading": "Loading the plane…",
+      "back": "Back to plane",
+      "done": "Done",
+      "noSeats": "Not enough seats",
+      "credit": "3D model:",
+      "modified": "modified: livery changed",
+      "cabinsLabel": "Cabins",
+      "attribution": "<model>\"Qatar Airways 380\"</model> by <author>50HAM</author>, <license>CC BY 4.0</license>"
     }
   },
   "Airline": {
@@ -1223,6 +1238,13 @@
       "deleted": "Your review is deleted.",
       "gone": "This review can no longer be changed. Here is its current state.",
       "moderated": "A moderator removed this review from the hotel page. It can no longer be edited, and this stay cannot get another review."
+    },
+    "map": {
+      "showMap": "Show map",
+      "hideMap": "Hide map",
+      "label": "Map of these hotels",
+      "marker": "{name}, {price} per night",
+      "unavailable": "The map could not be loaded. The list of hotels still works."
     }
   },
   "HotelProfile": {
@@ -1703,6 +1725,89 @@
       "emptyDescription": "Try fewer filters or another search.",
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
+    }
+  },
+  "Auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Welcome back. Sign in to book, manage your trips and see your bookings.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "New here?",
+      "registerLink": "Create an account"
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "One account for flights, hotels and itineraries.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in"
+    },
+    "changePassword": {
+      "title": "Choose a new password",
+      "description": "Your account has a temporary password. Choose your own password to continue.",
+      "submit": "Change password",
+      "submitting": "Changing password…",
+      "changed": "Your password has been changed."
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "passwordRules": "At least 8 characters, with at least one letter and one digit.",
+      "acceptTerms": "I accept the terms of use and the privacy policy.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm the new password"
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "taken": "An account with this email already exists.",
+      "invalid": "Check this field.",
+      "tooShort": "The password needs at least 8 characters.",
+      "needsLetter": "The password needs at least one letter.",
+      "needsDigit": "The password needs at least one digit.",
+      "tooLong": "The password is too long.",
+      "mismatch": "The passwords do not match.",
+      "acceptTerms": "Accept the terms to create an account."
+    },
+    "errors": {
+      "INVALID_CREDENTIALS": "The email or password is incorrect.",
+      "ACCOUNT_SUSPENDED": "This account is suspended. Contact support if you think this is a mistake.",
+      "ACCOUNT_DEACTIVATED": "This account has been deactivated.",
+      "ACCOUNT_LOCKED": "Too many failed attempts. For your security, sign-in is locked for 15 minutes. Try again later.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists. Sign in instead.",
+      "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+      "PASSWORD_UNCHANGED": "The new password must be different from the current one.",
+      "VALIDATION_FAILED": "Some details are not valid. Check the fields above.",
+      "TOO_MANY_REQUESTS": "Too many requests. Wait a moment and try again.",
+      "UNAUTHENTICATED": "Your session has ended. Sign in again.",
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Try again."
+    },
+    "menu": {
+      "account": "Account",
+      "signIn": "Sign in",
+      "register": "Create account",
+      "signOut": "Sign out",
+      "signedOut": "You have signed out.",
+      "signOutFailed": "Signing out failed. Try again."
+    },
+    "roles": {
+      "USER": "Traveller",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline moderator",
+      "HOTEL_MODERATOR": "Hotel moderator",
+      "GUEST": "Guest"
+    },
+    "guard": {
+      "deniedTitle": "You don't have access to this page",
+      "deniedDescription": "This area is for another type of account. Sign in with the right account, or go back to the home page.",
+      "home": "Go to the home page",
+      "errorTitle": "We couldn't check your account",
+      "tryAgain": "Try again"
     }
   },
   "Notifications": {
