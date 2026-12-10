@@ -6343,6 +6343,283 @@ paths:
       summary: Passenger list of one of your flights as CSV (FLT-29)
       tags:
         - Flights
+  /api/my-airline:
+    get:
+      description: The profile of the airline you are assigned to, also when it is DEACTIVATED, so the dashboard knows its id and status. Edit it with PATCH /api/airlines/{id}.
+      operationId: MyAirlineController_airline
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AirlineDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: The airline you manage (FLT-01, airline moderator)
+      tags:
+        - My airline
+  /api/my-airline/flights:
+    get:
+      description: Every flight of your airline, 10 per page, soonest departure first, with its cabins and seat counters. Filter by status (SCHEDULED, CANCELLED, DEPARTED).
+      operationId: MyAirlineController_flights
+      parameters:
+        - name: page
+          required: false
+          in: query
+          description: Page number, starting at 1. Page size is fixed at 10.
+          schema:
+            minimum: 1
+            maximum: 100000
+            default: 1
+            example: 1
+            type: integer
+        - name: status
+          required: false
+          in: query
+          description: Only flights in this status. Leave out for all of them.
+          schema:
+            example: SCHEDULED
+            type: string
+            enum:
+              - SCHEDULED
+              - CANCELLED
+              - DEPARTED
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyAirlineFlightsPageDto'
+        '400':
+          description: Bad page or status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 400
+                code: VALIDATION_FAILED
+                error: Bad Request
+                message: Validation failed
+                errors:
+                  - field: status
+                    messages:
+                      - 'status must be one of the following values: SCHEDULED, CANCELLED, DEPARTED'
+                path: /api/my-airline/flights?status=BOARDING
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline/flights
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline/flights
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline/flights
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: Flights of your airline (FLT-03, FLT-30, airline moderator)
+      tags:
+        - My airline
+  /api/my-airline/flights/{flightId}:
+    get:
+      description: 'The flight in any status, with the local times as entered, its cabins and their booked and held seats: what the edit and cabin forms start from.'
+      operationId: MyAirlineController_flight
+      parameters:
+        - name: flightId
+          required: true
+          in: path
+          schema:
+            example: 6720f1c2a1b2c3d4e5f60718
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlightDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                    timestamp: '2026-11-12T10:00:00.000Z'
+        '404':
+          description: No flight of your airline has this id (FLIGHT_NOT_FOUND). Another airline's flight answers the same
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 404
+                code: FLIGHT_NOT_FOUND
+                error: Not Found
+                message: Flight not found
+                path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: One flight of your airline (FLT-04, FLT-05, airline moderator)
+      tags:
+        - My airline
+  /api/my-airline/policy:
+    get:
+      description: 'What the policy forms start from. Before the first save it is empty: version 0, no baggage values (no extra bags can be bought) and no tiers (0% refund).'
+      operationId: MyAirlineController_policy
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyAirlinePolicyDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline/policy
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline/policy
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline/policy
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: The baggage and cancellation policy of your airline (FLT-08, FLT-09)
+      tags:
+        - My airline
   /api/flights/search:
     get:
       description: Lists SCHEDULED flights of ACTIVE airlines that have not departed, on departureDate at the departure airport, with a cabin that has a free seat for every adult and child (infants sit on a lap). Only the matching cabins are returned. minPrice and maxPrice are inclusive and apply to the price per seat of each cabin. Results sort by lowestPrice, duration or departure time, 10 per page. A ROUND_TRIP also returns the flights back on returnDate, paged with returnPage. Empty items mean no flights were found.
@@ -16652,6 +16929,54 @@ components:
         - flight
         - seats
         - bookings
+    MyAirlineFlightsPageDto:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FlightDto'
+        meta:
+          $ref: '#/components/schemas/PageMetaDto'
+      required:
+        - items
+        - meta
+    MyAirlinePolicyDto:
+      type: object
+      properties:
+        airlineId:
+          type: string
+          example: 6720f1c2a1b2c3d4e5f60718
+        extraBagPrice:
+          type: string
+          example: '25.00'
+          nullable: true
+          description: Price of one extra bag in USD; null until the baggage policy is set.
+        maxExtraBagsPerPassenger:
+          type: number
+          example: 2
+          nullable: true
+          description: Extra bags allowed per passenger; null until the baggage policy is set.
+        cancellationTiers:
+          description: Sorted by daysBeforeDeparture, highest first.
+          type: array
+          items:
+            $ref: '#/components/schemas/AirlineCancellationTierDto'
+        version:
+          type: number
+          example: 1
+          description: 0 while no policy has been saved yet.
+        updatedAt:
+          type: string
+          example: '2026-11-17T10:00:00.000Z'
+          nullable: true
+      required:
+        - airlineId
+        - extraBagPrice
+        - maxExtraBagsPerPassenger
+        - cancellationTiers
+        - version
+        - updatedAt
     FlightSearchAirlineDto:
       type: object
       properties:
