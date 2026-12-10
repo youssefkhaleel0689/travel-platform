@@ -6,7 +6,7 @@ import {
   Availability,
   AvailabilityStatus,
 } from '../../availability/schemas/availability.schema';
-import { Hotel, HotelStatus } from '../schemas/hotel.schema';
+import { Hotel, HotelGeoPoint, HotelStatus } from '../schemas/hotel.schema';
 import { Room } from '../../rooms/schemas/room.schema';
 
 interface DemoHotel {
@@ -16,6 +16,9 @@ interface DemoHotel {
   countryId: string;
   starClass: number;
   pricePerNight: string;
+  // HTL-02: approximate demo positions for the map.
+  latitude: number;
+  longitude: number;
 }
 
 // Hotels in the seeded reference cities, so search and room lists show data in Swagger.
@@ -27,6 +30,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'EG',
     starClass: 4,
     pricePerNight: '120.00',
+    latitude: 30.0459,
+    longitude: 31.2313,
   },
   {
     name: 'Dubai Marina Suites',
@@ -35,6 +40,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'AE',
     starClass: 5,
     pricePerNight: '210.00',
+    latitude: 25.0781,
+    longitude: 55.1377,
   },
   {
     name: 'London Bridge Hotel',
@@ -43,6 +50,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'GB',
     starClass: 4,
     pricePerNight: '180.00',
+    latitude: 51.5079,
+    longitude: -0.0877,
   },
   {
     name: 'Paris Eiffel Residence',
@@ -51,6 +60,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'FR',
     starClass: 4,
     pricePerNight: '195.00',
+    latitude: 48.857,
+    longitude: 2.296,
   },
   {
     name: 'New York Central Inn',
@@ -59,6 +70,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'US',
     starClass: 3,
     pricePerNight: '160.00',
+    latitude: 40.7077,
+    longitude: -74.0112,
   },
   {
     name: 'Tokyo Garden Hotel',
@@ -67,6 +80,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'JP',
     starClass: 5,
     pricePerNight: '230.00',
+    latitude: 35.6721,
+    longitude: 139.7666,
   },
   {
     name: 'Riyadh Business Hotel',
@@ -75,6 +90,8 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'SA',
     starClass: 4,
     pricePerNight: '140.00',
+    latitude: 24.7113,
+    longitude: 46.6744,
   },
   {
     name: 'Frankfurt Airport Hotel',
@@ -83,8 +100,15 @@ const DEMO_HOTELS: DemoHotel[] = [
     countryId: 'DE',
     starClass: 3,
     pricePerNight: '110.00',
+    latitude: 50.0379,
+    longitude: 8.5622,
   },
 ];
+
+// GeoJSON stores longitude first.
+function demoLocation(demo: DemoHotel): HotelGeoPoint {
+  return { type: 'Point', coordinates: [demo.longitude, demo.latitude] };
+}
 
 const AVAILABLE_FROM = new Date('2026-11-01T00:00:00.000Z');
 const AVAILABLE_TO = new Date('2027-12-31T00:00:00.000Z');
@@ -118,6 +142,7 @@ export class HotelDemoSeeder {
     let hotelsCreated = 0;
     let roomsCreated = 0;
     let rangesCreated = 0;
+    let locationsAdded = 0;
 
     for (const demo of DEMO_HOTELS) {
       let hotel = await this.hotelModel
@@ -132,9 +157,19 @@ export class HotelDemoSeeder {
           description: `${demo.name} in ${demo.cityId}, close to the city centre.`,
           starClass: demo.starClass,
           status: HotelStatus.ACTIVE,
+          location: demoLocation(demo),
           createdBy,
         });
         hotelsCreated++;
+      } else {
+        // HTL-02: an existing hotel only gets a location when it has none;
+        // nothing else on it is touched.
+        const result = await this.hotelModel.updateOne(
+          { _id: hotel._id, location: { $exists: false } },
+          { $set: { location: demoLocation(demo) } },
+          { runValidators: true },
+        );
+        locationsAdded += result.modifiedCount;
       }
 
       for (const [index, roomNumber] of ['101', '102', '103'].entries()) {
@@ -180,7 +215,7 @@ export class HotelDemoSeeder {
     }
 
     this.logger.log(
-      `demo hotels: total=${DEMO_HOTELS.length} hotelsCreated=${hotelsCreated} roomsCreated=${roomsCreated} rangesCreated=${rangesCreated}`,
+      `demo hotels: total=${DEMO_HOTELS.length} hotelsCreated=${hotelsCreated} roomsCreated=${roomsCreated} rangesCreated=${rangesCreated} locationsAdded=${locationsAdded}`,
     );
   }
 }

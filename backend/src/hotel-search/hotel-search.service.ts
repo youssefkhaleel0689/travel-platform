@@ -4,7 +4,8 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Room, RoomDocument } from '../rooms/schemas/room.schema';
 import { InventoryService } from '../inventory/inventory.service';
-import { HotelsService } from '../hotels/hotels.service';
+import { HotelsService, toLocationDto } from '../hotels/hotels.service';
+import { HotelLocationDto } from '../hotels/dto/create-hotel.dto';
 import { ReferenceDataService } from '../common/reference-data/reference-data.service';
 import { HotelSearchDto, HotelSortBy, SortOrder } from './dto/hotel-search.dto';
 import { parseStay } from '../common/dates';
@@ -23,6 +24,8 @@ export interface HotelResult {
   ratingCount: number;
   pricePerNight: string;
   freeRoomCount: number;
+  // HTL-02: map position, null when the hotel has none.
+  location: HotelLocationDto | null;
   _cents: bigint;
 }
 
@@ -136,6 +139,7 @@ export class HotelSearchService {
         ratingCount: h.ratingCount ?? 0,
         pricePerNight: centsToString(cheapest),
         freeRoomCount: free.length,
+        location: toLocationDto(h.location),
         _cents: cheapest,
       });
     }

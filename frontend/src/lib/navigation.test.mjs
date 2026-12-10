@@ -16,20 +16,50 @@ const expected = {
   },
   USER: {
     side: ["/", "/flights", "/hotels", "/itineraries", "/account"],
-    menu: ["/", "/flights", "/hotels", "/itineraries", "/account", "/blog"],
+    menu: [
+      "/",
+      "/flights",
+      "/hotels",
+      "/itineraries",
+      "/flights/bookings",
+      "/hotels/bookings",
+      "/account",
+      "/notifications",
+      "/blog",
+    ],
   },
   AIRLINE_MODERATOR: {
-    side: ["/", "/airline"],
-    menu: ["/", "/airline", "/airline/flights", "/airline/policies", "/blog"],
+    side: ["/", "/account", "/airline"],
+    menu: ["/", "/account", "/notifications", "/airline", "/airline/flights", "/airline/policies", "/blog"],
   },
   ADMIN: {
-    side: ["/", "/admin/airlines/new", "/admin/hotels/new"],
-    menu: ["/", "/admin/airlines/new", "/admin/hotels/new", "/blog"],
+    side: [
+      "/",
+      "/account",
+      "/admin/airlines/new",
+      "/admin/hotels/new",
+      "/admin/accounts",
+      "/admin/providers",
+      "/admin/bookings",
+      "/admin/analytics",
+    ],
+    menu: [
+      "/",
+      "/account",
+      "/notifications",
+      "/admin/airlines/new",
+      "/admin/hotels/new",
+      "/admin/accounts",
+      "/admin/providers",
+      "/admin/bookings",
+      "/admin/analytics",
+      "/blog",
+    ],
   },
-  // No hotel moderator entry yet: its dashboard needs the moderator's own hotel id.
+  // No hotel moderator dashboard entry yet: it needs the moderator's own hotel id.
   HOTEL_MODERATOR: {
-    side: ["/"],
-    menu: ["/", "/blog"],
+    side: ["/", "/account"],
+    menu: ["/", "/account", "/notifications", "/blog"],
   },
 };
 
@@ -48,6 +78,12 @@ test("moderator and admin pages are never offered to other roles", () => {
     "/airline/policies": "AIRLINE_MODERATOR",
     "/admin/airlines/new": "ADMIN",
     "/admin/hotels/new": "ADMIN",
+    "/admin/accounts": "ADMIN",
+    "/admin/providers": "ADMIN",
+    "/admin/bookings": "ADMIN",
+    "/admin/analytics": "ADMIN",
+    "/flights/bookings": "USER",
+    "/hotels/bookings": "USER",
   };
   for (const [href, owner] of Object.entries(gated)) {
     const item = mainNav.find((entry) => entry.href === href);
@@ -70,8 +106,8 @@ test("every nav label exists in en, ar and de", () => {
 });
 
 test("every nav href has a page", () => {
-  // /account is part of the C2 sign-in work and has no page yet.
-  const knownMissing = new Set(["/account"]);
+  // Every entry has a page now (/account arrived with the account pages, #107).
+  const knownMissing = new Set([]);
   const site = new URL("../app/[locale]/(site)/", import.meta.url);
   for (const { href } of mainNav) {
     if (knownMissing.has(href)) continue;
