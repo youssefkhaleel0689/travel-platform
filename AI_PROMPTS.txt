@@ -1526,3 +1526,12 @@ Review Marawan's PR #92 (airline flights, cabins, cancellation and bookings page
 How the output was used:
 Claude read the new pages and components and checked them against the backend: the flight number rule, the local-time fields, the cancel body with confirm true and the fields of its answer, the cabin limits. It merged develop into the branch (only AI_PROMPTS.txt conflicted; Marawan's two entries were appended), pointed the pages at the shared page shell (components/common/page-shell), and removed export const instant = false from the two flight pages with an id, which the shell no longer needs since #97 (both read the id inside Suspense). tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-01, ACC-04, ACC-05, ACC-06, ACC-07a, ACC-08, ACC-10, ACC-11
+Prompt:
+Build the C2 sign-in flow in the frontend on a new branch from develop: a /login page that takes ?returnTo (as the flight and hotel pages already link) and only accepts same-site paths, register and logout, the forced password change when /auth/me reports mustChangePassword, the real role in the shell from /api/auth/me without breaking Cache Components, and role guards for /airline and /admin. Check it in en, ar and de against my local backend with test_c2_ accounts that are deleted afterwards.
+How the output was used:
+Claude wrote src/features/auth (session provider, account menu, login, register and change-password forms, RoleGate), the /login and /register pages, the /airline and /admin guard layouts and the Auth messages in three languages, plus unit tests for the returnTo check. The dev server showed that a guard which drops {children} fails Next's instant-navigation check, so the guard keeps the page rendered but hidden until the role is known. tsc, lint, build and the unit tests pass, also merged with PR #104. Claude tested sign-in, returnTo, register, sign-out, the wrong-password, suspended and lockout messages, the forced password change, access denied and each role's menu in the browser, then deleted its five test_c2_acc04_ accounts and their sessions.
+================================================
