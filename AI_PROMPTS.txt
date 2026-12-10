@@ -1643,3 +1643,12 @@ Implement what is left of C2's requirements on the frontend: the admin's read-on
 How the output was used:
 Claude built /admin/bookings on its own branch from GET /api/admin/bookings, keeping the filters in the URL and checking the date range and reference before sending them. Unpaid bookings, deleted accounts and removed providers get their own labels. tsc, lint and build pass; the browser check signed in as the admin is still to do.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-17, ACC-11
+Prompt:
+Review Taher's PR #109 (admin list of all bookings) and make it mergeable, with a menu entry for the page.
+How the output was used:
+Claude checked the call against GET /api/admin/bookings and its query rules, and merged develop into the branch. In AI_PROMPTS.txt, git had merged the ACC-17 entry into the middle of the #104 entry (they shared the Date, Student and Tool lines), cutting both; Claude rebuilt the file from develop and appended the ACC-17 entry whole. It added a Bookings entry for ADMIN to navigation.ts (side rail and menu, labels in en, ar and de) and to the navigation test. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================
