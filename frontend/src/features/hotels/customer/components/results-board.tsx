@@ -3,9 +3,13 @@
 // Hotel search results (HTL-11, HTL-12, GEN-04, GEN-05): the price, rating and sort row, the
 // stay summary, one card per hotel, the empty state and the pager. Every filter lives in the
 // URL, so changing one is a new server search; it starts again on page 1.
+// PR 10: a 3D map of the page's hotels that have a location, as a full-width band above the
+// list. On lg screens it is always shown; below lg it stays closed behind a toggle and is only
+// mounted once opened. Either way at most one map is mounted.
 
-import { useState, useTransition } from "react";
-import { BedDoubleIcon, StarIcon } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
+import dynamic from "next/dynamic";
+import { BedDoubleIcon, MapIcon, StarIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Pager } from "@/components/common/pager";
 import { SectionHeading } from "@/components/common/page-shell";
@@ -27,6 +31,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -51,7 +56,40 @@ import {
   type HotelSortField,
   type SortOrder,
 } from "../lib/types";
+import type { MappedHotel } from "./hotel-map";
 import { HotelResultCard } from "./hotel-result-card";
+
+/** The map's height, below lg (opened with the toggle) and on lg screens. */
+const MAP_HEIGHT = "h-80 lg:h-[28rem]";
+
+// mapbox-gl reads `window` and is large: it loads only in the browser, when a map is shown.
+const HotelMap = dynamic(() => import("./hotel-map").then((module) => module.HotelMap), {
+  ssr: false,
+  loading: () => <Skeleton className={cn(MAP_HEIGHT, "w-full rounded-xl")} />,
+});
+
+/** Tailwind's lg breakpoint (64rem): the map column at and above it. */
+const WIDE_QUERY = "(min-width: 64rem)";
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeWide(onChange: () => void) {
+  const media = window.matchMedia(WIDE_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+/** False on the server and until hydration, so no map is mounted before the width is known. */
+function useIsWide() {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => false,
+  );
+}
+
+function resultId(hotelId: string) {
+  return `hotel-result-${hotelId}`;
+}
 
 /** The order the backend uses when sortOrder is not sent (HotelSearchDto). */
 const DEFAULT_ORDER: Record<HotelSortField, SortOrder> = { price: "asc", rating: "desc" };
@@ -83,8 +121,44 @@ export function HotelResultsBoard({
   const t = useTranslations("Hotels.results");
   const tCommon = useTranslations("Hotels.common");
   const locale = useLocale();
+  const tMap = useTranslations("Hotels.map");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const wide = useIsWide();
+  const [mapOpen, setMapOpen] = useState(false);
+  const [selectedHotelId, setSelectedHotelId] = useState<string | null>(null);
+
+  const mappedHotels = useMemo<MappedHotel[]>(
+    () =>
+      results.items.flatMap(({ hotelId, name, pricePerNight, location }) =>
+        location ? [{ hotelId, name, pricePerNight, location }] : [],
+      ),
+    [results.items],
+  );
+  const hasMap = mappedHotels.length > 0;
+  const mapShown = hasMap && (wide || mapOpen);
+  // A hotel selected on another page is not selected here.
+  const selected = mappedHotels.some((hotel) => hotel.hotelId === selectedHotelId)
+    ? selectedHotelId
+    : null;
+
+  /** A marker was clicked: select the hotel and bring its card into view. */
+  function selectFromMap(hotelId: string) {
+    setSelectedHotelId(hotelId);
+    const reduce = window.matchMedia(REDUCED_MOTION).matches;
+    document
+      .getElementById(resultId(hotelId))
+      ?.scrollIntoView({ block: "center", behavior: reduce ? "instant" : "smooth" });
+  }
+
+  const map = (
+    <HotelMap
+      hotels={mappedHotels}
+      selectedHotelId={selected}
+      onSelect={selectFromMap}
+      className={MAP_HEIGHT}
+    />
+  );
 
   /** Same search with some criteria changed, without scrolling back to the top. */
   function navigate(changes: Partial<SearchCriteria>) {
@@ -192,9 +266,23 @@ export function HotelResultsBoard({
         </div>
       </div>
 
-      {/* PR 10: on wide screens this grid gets a second column with the map of these hotels
-          (lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]); the list stays the first column. */}
       <div className="grid gap-8">
+        {hasMap && wide ? map : null}
+        {hasMap && !wide ? (
+          <div className="flex flex-col gap-3 lg:hidden">
+            <Button
+              variant="outline"
+              className="self-start"
+              aria-expanded={mapOpen}
+              aria-controls={mapOpen ? "hotel-results-map" : undefined}
+              onClick={() => setMapOpen((open) => !open)}
+            >
+              <MapIcon data-icon="inline-start" />
+              {mapOpen ? tMap("hideMap") : tMap("showMap")}
+            </Button>
+            {mapOpen ? <div id="hotel-results-map">{map}</div> : null}
+          </div>
+        ) : null}
         <section
           aria-labelledby="hotel-results-title"
           aria-busy={pending}
@@ -258,18 +346,26 @@ export function HotelResultsBoard({
             </Empty>
           ) : (
             <ol className="flex flex-col gap-3">
-              {results.items.map((hotel) => (
-                <li key={hotel.hotelId}>
-                  <HotelResultCard
-                    hotel={hotel}
-                    cityName={cityNames[hotel.cityId] ?? hotel.cityId}
-                    detailsHref={{
-                      pathname: hotelRoutes.details(hotel.hotelId),
-                      query: stayQuery,
-                    }}
-                  />
-                </li>
-              ))}
+              {results.items.map((hotel) => {
+                // Only hotels with a marker on a shown map select one.
+                const onMap = mapShown && hotel.location !== null;
+                const select = onMap ? () => setSelectedHotelId(hotel.hotelId) : undefined;
+                return (
+                  <li key={hotel.hotelId} id={resultId(hotel.hotelId)}>
+                    <HotelResultCard
+                      hotel={hotel}
+                      cityName={cityNames[hotel.cityId] ?? hotel.cityId}
+                      detailsHref={{
+                        pathname: hotelRoutes.details(hotel.hotelId),
+                        query: stayQuery,
+                      }}
+                      selected={onMap && hotel.hotelId === selected}
+                      onMouseEnter={select}
+                      onFocus={select}
+                    />
+                  </li>
+                );
+              })}
             </ol>
           )}
 

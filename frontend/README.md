@@ -19,6 +19,7 @@ npm run dev
 ```
 
 The app runs on http://localhost:3001; `/` redirects to `/en`, `/ar` or `/de` based on the browser language (English by default). The backend's default CORS origin is `http://localhost:3001`, so keep this port.
+The hotel search map (Mapbox) needs a public token. Create `frontend/.env.local` (git ignores it) with one line, `NEXT_PUBLIC_MAPBOX_TOKEN=<your pk. token>`, then restart `npm run dev`. Without it the page still works and the map shows "Map unavailable". Ask Youssef for the team's token instead of creating a new account.
 
 ## Scripts
 

@@ -1223,6 +1223,13 @@
       "deleted": "Your review is deleted.",
       "gone": "This review can no longer be changed. Here is its current state.",
       "moderated": "A moderator removed this review from the hotel page. It can no longer be edited, and this stay cannot get another review."
+    },
+    "map": {
+      "showMap": "Show map",
+      "hideMap": "Hide map",
+      "label": "Map of these hotels",
+      "marker": "{name}, {price} per night",
+      "unavailable": "The map could not be loaded. The list of hotels still works."
     }
   },
   "HotelProfile": {
