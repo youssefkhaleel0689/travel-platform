@@ -319,7 +319,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                   <tbody>
                     {availabilityRows.map((row) => (
                       <tr key={row._id} className="border-b">
-                        <td className="p-3">{form.roomId}</td>
+                        <td className="p-3">{rooms.find((room) => room.roomId === form.roomId)?.roomNumber ?? form.roomId}</td>
                         <td className="p-3">{formatDateLocale(row.startDate, locale)}</td>
                         <td className="p-3">{formatDateLocale(row.endDate, locale)}</td>
                         <td className="p-3">
