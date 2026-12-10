@@ -23,6 +23,11 @@
     "airlinePolicies": "Airline-Richtlinien",
     "newAirline": "Neue Airline",
     "newHotel": "Neues Hotel",
+    "myFlights": "Meine Flüge",
+    "myStays": "Meine Aufenthalte",
+    "adminAccounts": "Konten",
+    "adminProviders": "Anbieter",
+    "adminBookings": "Buchungen",
     "blog": "Reiseblog",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
@@ -573,6 +578,21 @@
       "passengers": "{count, plural, one {# Fluggast} other {# Fluggäste}}",
       "reference": "Buchungsnr.",
       "refund": "Erstattung <amount></amount> ({percent} %)"
+    },
+    "explorer": {
+      "teaserTitle": "Kabinen in 3D entdecken",
+      "teaserBody": "Sieh dir an, wo jede Kabine im Flugzeug liegt, und wähle dann.",
+      "open": "3D-Ansicht öffnen",
+      "title": "Wähle deine Kabine",
+      "description": "Eine 3D-Ansicht des Flugzeugs. Eine hier gewählte Kabine wird auch auf der Seite gewählt.",
+      "loading": "Flugzeug wird geladen…",
+      "back": "Zurück zum Flugzeug",
+      "done": "Fertig",
+      "noSeats": "Nicht genügend Plätze",
+      "credit": "3D-Modell:",
+      "modified": "geändert: Lackierung angepasst",
+      "cabinsLabel": "Kabinen",
+      "attribution": "<model>\"Qatar Airways 380\"</model> von <author>50HAM</author>, <license>CC BY 4.0</license>"
     }
   },
   "Airline": {
@@ -1223,6 +1243,13 @@
       "deleted": "Ihre Bewertung wurde gelöscht.",
       "gone": "Diese Bewertung kann nicht mehr geändert werden. Hier ist ihr aktueller Stand.",
       "moderated": "Eine Moderatorin oder ein Moderator hat diese Bewertung von der Hotelseite entfernt. Sie kann nicht mehr bearbeitet werden, und dieser Aufenthalt kann keine weitere Bewertung erhalten."
+    },
+    "map": {
+      "showMap": "Karte anzeigen",
+      "hideMap": "Karte ausblenden",
+      "label": "Karte dieser Hotels",
+      "marker": "{name}, {price} pro Nacht",
+      "unavailable": "Die Karte konnte nicht geladen werden. Die Hotelliste funktioniert weiterhin."
     }
   },
   "HotelProfile": {
@@ -1703,6 +1730,525 @@
       "emptyDescription": "Versuche weniger Filter oder eine andere Suche.",
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
+    }
+  },
+  "Auth": {
+    "login": {
+      "title": "Anmelden",
+      "description": "Willkommen zurück. Melde dich an, um zu buchen, deine Reisen zu verwalten und deine Buchungen zu sehen.",
+      "submit": "Anmelden",
+      "submitting": "Anmeldung läuft…",
+      "noAccount": "Neu hier?",
+      "registerLink": "Konto erstellen"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "description": "Ein Konto für Flüge, Hotels und Reisepläne.",
+      "submit": "Konto erstellen",
+      "submitting": "Konto wird erstellt…",
+      "haveAccount": "Du hast schon ein Konto?",
+      "loginLink": "Anmelden"
+    },
+    "changePassword": {
+      "title": "Neues Passwort wählen",
+      "description": "Dein Konto hat ein vorläufiges Passwort. Wähle ein eigenes Passwort, um fortzufahren.",
+      "submit": "Passwort ändern",
+      "submitting": "Passwort wird geändert…",
+      "changed": "Dein Passwort wurde geändert."
+    },
+    "fields": {
+      "name": "Vollständiger Name",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "passwordRules": "Mindestens 8 Zeichen, davon mindestens ein Buchstabe und eine Ziffer.",
+      "acceptTerms": "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort bestätigen"
+    },
+    "fieldErrors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "taken": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto.",
+      "invalid": "Bitte prüfe dieses Feld.",
+      "tooShort": "Das Passwort braucht mindestens 8 Zeichen.",
+      "needsLetter": "Das Passwort braucht mindestens einen Buchstaben.",
+      "needsDigit": "Das Passwort braucht mindestens eine Ziffer.",
+      "tooLong": "Das Passwort ist zu lang.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "acceptTerms": "Akzeptiere die Bedingungen, um ein Konto zu erstellen."
+    },
+    "errors": {
+      "INVALID_CREDENTIALS": "E-Mail-Adresse oder Passwort ist falsch.",
+      "ACCOUNT_SUSPENDED": "Dieses Konto ist gesperrt. Wende dich an den Support, wenn du das für einen Fehler hältst.",
+      "ACCOUNT_DEACTIVATED": "Dieses Konto wurde deaktiviert.",
+      "ACCOUNT_LOCKED": "Zu viele Fehlversuche. Zu deiner Sicherheit ist die Anmeldung 15 Minuten gesperrt. Versuche es später erneut.",
+      "EMAIL_ALREADY_REGISTERED": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto. Melde dich stattdessen an.",
+      "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist falsch.",
+      "PASSWORD_UNCHANGED": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
+      "VALIDATION_FAILED": "Einige Angaben sind ungültig. Bitte prüfe die Felder oben.",
+      "TOO_MANY_REQUESTS": "Zu viele Anfragen. Warte kurz und versuche es erneut.",
+      "UNAUTHENTICATED": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Versuche es erneut."
+    },
+    "menu": {
+      "account": "Konto",
+      "signIn": "Anmelden",
+      "register": "Konto erstellen",
+      "signOut": "Abmelden",
+      "signedOut": "Du hast dich abgemeldet.",
+      "signOutFailed": "Abmelden fehlgeschlagen. Versuche es erneut."
+    },
+    "roles": {
+      "USER": "Reisende:r",
+      "ADMIN": "Administrator:in",
+      "AIRLINE_MODERATOR": "Airline-Moderator:in",
+      "HOTEL_MODERATOR": "Hotel-Moderator:in",
+      "GUEST": "Gast"
+    },
+    "guard": {
+      "deniedTitle": "Du hast keinen Zugriff auf diese Seite",
+      "deniedDescription": "Dieser Bereich ist für eine andere Kontoart. Melde dich mit dem passenden Konto an oder geh zur Startseite.",
+      "home": "Zur Startseite",
+      "errorTitle": "Wir konnten dein Konto nicht prüfen",
+      "tryAgain": "Erneut versuchen"
+    }
+  },
+  "Notifications": {
+    "eyebrow": "Konto",
+    "title": "Benachrichtigungen",
+    "description": "Buchungen, Erstattungen, Flugplanänderungen und Kontohinweise, die neuesten zuerst.",
+    "loading": "Benachrichtigungen werden geladen",
+    "filters": {
+      "label": "Anzeigen",
+      "all": "Alle",
+      "unread": "Ungelesen"
+    },
+    "markAll": "Alle als gelesen markieren",
+    "allMarked": "Alle Benachrichtigungen sind als gelesen markiert.",
+    "markRead": "Als gelesen markieren",
+    "open": "Öffnen",
+    "markReadLabel": "„{title}“ als gelesen markieren",
+    "openLabel": "„{title}“ öffnen",
+    "unread": "Ungelesen",
+    "retry": "Erneut versuchen",
+    "errorTitle": "Benachrichtigungen konnten nicht geladen werden",
+    "empty": {
+      "title": "Noch keine Benachrichtigungen",
+      "description": "Buchungsbestätigungen, Erstattungen und Änderungen an Ihren Reisen erscheinen hier.",
+      "unreadTitle": "Alles gelesen",
+      "unreadDescription": "Sie haben jede Benachrichtigung gelesen."
+    },
+    "signIn": {
+      "title": "Melden Sie sich an, um Ihre Benachrichtigungen zu sehen",
+      "description": "Ihre Benachrichtigungen gehören zu Ihrem Konto.",
+      "action": "Anmelden"
+    },
+    "bell": {
+      "label": "Benachrichtigungen",
+      "labelUnread": "Benachrichtigungen, {count, plural, one {# ungelesen} other {# ungelesen}}"
+    },
+    "pager": {
+      "label": "Seiten der Benachrichtigungen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {total}"
+    },
+    "types": {
+      "BOOKING_CONFIRMED": "Buchung bestätigt",
+      "BOOKING_CANCELLED": "Buchung storniert",
+      "REFUND_ISSUED": "Erstattung veranlasst",
+      "FLIGHT_SCHEDULE_CHANGED": "Flugplan geändert",
+      "FLIGHT_CANCELLED": "Flug gestrichen",
+      "ACCOUNT_SUSPENDED": "Konto gesperrt",
+      "PROVIDER_SUSPENDED": "Anbieter deaktiviert",
+      "PROVIDER_REACTIVATED": "Anbieter wieder aktiv",
+      "other": "Hinweis"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Dieser Seitenlink ist ungültig.",
+      "FORBIDDEN": "Ihr Konto kann keine Benachrichtigungen sehen.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "NOT_FOUND": "Diese Benachrichtigung gibt es nicht mehr."
+    }
+  },
+  "Account": {
+    "loading": "Ihr Konto wird geladen",
+    "retry": "Erneut versuchen",
+    "errorTitle": "Ihr Konto konnte nicht geladen werden",
+    "profilePage": {
+      "eyebrow": "Konto",
+      "title": "Ihr Profil",
+      "description": "Ihr Name, Ihre Telefonnummer und die Währung für Reisebudgets."
+    },
+    "settingsPage": {
+      "eyebrow": "Konto",
+      "title": "Sicherheit",
+      "description": "Ändern Sie Ihr Passwort oder deaktivieren Sie Ihr Konto."
+    },
+    "tabs": {
+      "label": "Kontobereiche",
+      "profile": "Profil",
+      "settings": "Sicherheit"
+    },
+    "signIn": {
+      "title": "Melden Sie sich an, um Ihr Konto zu verwalten",
+      "description": "Profil und Sicherheitseinstellungen sind nur für Sie sichtbar.",
+      "action": "Anmelden"
+    },
+    "summary": {
+      "role": "Rolle",
+      "status": "Status",
+      "registered": "Mitglied seit",
+      "emailHint": "Ihre E-Mail-Adresse ist Ihr Anmeldename und kann hier nicht geändert werden.",
+      "roles": {
+        "USER": "Reisende(r)",
+        "ADMIN": "Administrator",
+        "AIRLINE_MODERATOR": "Airline-Moderator",
+        "HOTEL_MODERATOR": "Hotelmoderator"
+      },
+      "statuses": {
+        "ACTIVE": "Aktiv",
+        "SUSPENDED": "Gesperrt",
+        "DEACTIVATED": "Deaktiviert"
+      }
+    },
+    "profileForm": {
+      "title": "Persönliche Daten",
+      "description": "Gespeichert werden nur die Felder, die Sie ändern.",
+      "name": "Name",
+      "phone": "Telefon (optional)",
+      "phoneHint": "Ein optionales + und 7 bis 15 Ziffern, zum Beispiel +491701234567. Leer lassen, um sie zu entfernen.",
+      "currency": "Bevorzugte Währung",
+      "currencyHint": "Gilt für Reisebudgets. Flug- und Hotelpreise, Zahlungen und Erstattungen sind immer in US-Dollar.",
+      "noCurrency": "Keine Vorgabe",
+      "save": "Änderungen speichern",
+      "saved": "Ihr Profil wurde gespeichert.",
+      "nothingChanged": "Es hat sich nichts geändert.",
+      "problems": {
+        "required": "Geben Sie Ihren Namen ein.",
+        "tooLong": "Verwenden Sie höchstens 100 Zeichen.",
+        "phoneFormat": "Geben Sie ein optionales + und 7 bis 15 Ziffern ein.",
+        "rejected": "Dieser Wert wurde nicht angenommen. Prüfen Sie ihn und versuchen Sie es erneut.",
+        "unsupportedCurrency": "Diese Währung wird nicht unterstützt. Wählen Sie eine andere."
+      }
+    },
+    "passwordForm": {
+      "title": "Passwort ändern",
+      "description": "Auf diesem Gerät bleiben Sie angemeldet. Alle anderen Geräte werden abgemeldet.",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort wiederholen",
+      "rules": "Mindestens 8 Zeichen, davon mindestens ein Buchstabe und eine Ziffer.",
+      "submit": "Passwort ändern",
+      "changed": "Ihr Passwort wurde geändert. Andere Geräte wurden abgemeldet.",
+      "problems": {
+        "required": "Füllen Sie dieses Feld aus.",
+        "tooShort": "Verwenden Sie mindestens 8 Zeichen.",
+        "needsLetter": "Verwenden Sie mindestens einen Buchstaben.",
+        "needsDigit": "Verwenden Sie mindestens eine Ziffer.",
+        "tooLong": "Dieses Passwort ist zu lang. Verwenden Sie weniger Zeichen.",
+        "mismatch": "Die beiden neuen Passwörter stimmen nicht überein.",
+        "wrongCurrent": "Das aktuelle Passwort ist nicht korrekt.",
+        "unchanged": "Wählen Sie ein anderes Passwort als das aktuelle.",
+        "rejected": "Dieses Passwort wurde nicht angenommen. Prüfen Sie die Regeln und versuchen Sie es erneut."
+      }
+    },
+    "deactivate": {
+      "title": "Konto deaktivieren",
+      "description": "Schließen Sie Ihr Konto endgültig.",
+      "effects": {
+        "signIn": "Sie werden überall abgemeldet und können sich nicht mehr anmelden.",
+        "content": "Ihre Blogbeiträge und öffentlichen Reisepläne werden ausgeblendet; Ihre Kommentare und Bewertungen erscheinen als „Gelöschter Nutzer“.",
+        "bookings": "Ihre bisherigen Buchungen, Zahlungen und Erstattungen bleiben erhalten.",
+        "final": "Ein Administrator kann das nicht rückgängig machen."
+      },
+      "action": "Konto deaktivieren",
+      "confirmTitle": "Konto deaktivieren?",
+      "confirmDescription": "Das Konto <bdi>{email}</bdi> wird geschlossen und Sie werden abgemeldet. Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Deaktivieren",
+      "done": "Ihr Konto wurde deaktiviert.",
+      "blocked": "Stornieren Sie Ihre bevorstehenden bestätigten Buchungen oder warten Sie, bis sie abgeschlossen sind, und versuchen Sie es dann erneut.",
+      "flightBookings": "Flugbuchungen",
+      "hotelBookings": "Hotelaufenthalte"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Angaben wurden nicht angenommen. Prüfen Sie sie und versuchen Sie es erneut.",
+      "FORBIDDEN": "Ihr Konto kann das nicht tun.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "UNSUPPORTED_CURRENCY": "Diese Währung wird nicht unterstützt.",
+      "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist nicht korrekt.",
+      "PASSWORD_UNCHANGED": "Wählen Sie ein anderes Passwort als das aktuelle.",
+      "UPCOMING_BOOKINGS_EXIST": "Sie haben noch bevorstehende bestätigte Buchungen, daher kann das Konto noch nicht deaktiviert werden.",
+      "ALREADY_DEACTIVATED": "Dieses Konto ist bereits deaktiviert."
+    }
+  },
+  "AdminAccounts": {
+    "eyebrow": "Verwaltung",
+    "errorTitle": "Das konnte nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "roles": {
+      "USER": "Reisende(r)",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline-Moderator",
+      "HOTEL_MODERATOR": "Hotelmoderator"
+    },
+    "statuses": {
+      "ACTIVE": "Aktiv",
+      "SUSPENDED": "Gesperrt",
+      "DEACTIVATED": "Deaktiviert"
+    },
+    "tabs": {
+      "label": "Verwaltungsbereiche",
+      "accounts": "Konten",
+      "newModerator": "Neuer Moderator",
+      "providers": "Anbieter"
+    },
+    "access": {
+      "signInTitle": "Als Administrator anmelden",
+      "signInDescription": "Die Kontoverwaltung steht nur Administratoren zur Verfügung.",
+      "signIn": "Anmelden",
+      "forbiddenTitle": "Nur für Administratoren",
+      "forbiddenDescription": "Ihr Konto kann keine anderen Konten verwalten."
+    },
+    "temporaryPassword": {
+      "title": "Temporäres Passwort",
+      "description": "Geben Sie dieses Passwort an <bdi>{email}</bdi> weiter. Es muss bei der ersten Anmeldung ersetzt werden.",
+      "copy": "Passwort kopieren",
+      "copied": "Kopiert. Es wird nicht erneut angezeigt.",
+      "once": "Dieses Passwort wird nur jetzt angezeigt. Für ein neues setzen Sie das Passwort erneut zurück.",
+      "done": "Fertig"
+    },
+    "list": {
+      "title": "Konten",
+      "description": "Alle Konten durchsuchen, sperren oder wieder aktivieren und Passwörter zurücksetzen.",
+      "loading": "Konten werden geladen",
+      "newModerator": "Neuer Moderator",
+      "emptyTitle": "Keine Konten gefunden",
+      "emptyDescription": "Versuchen Sie eine andere Suche oder weniger Filter.",
+      "count": "{count, plural, one {# Konto} other {# Konten}}",
+      "filtersLabel": "Konten durchsuchen",
+      "search": "Name oder E-Mail",
+      "searchPlaceholder": "Suchen",
+      "role": "Rolle",
+      "anyRole": "Alle Rollen",
+      "status": "Status",
+      "anyStatus": "Alle Status",
+      "apply": "Suchen",
+      "caption": "Konten",
+      "columns": {
+        "name": "Name",
+        "role": "Rolle",
+        "status": "Status",
+        "registered": "Registriert",
+        "actions": "Aktionen"
+      },
+      "you": "(Sie)",
+      "mustChangePassword": "Muss Passwort ändern",
+      "actionsFor": "Aktionen für {name}",
+      "suspend": "Sperren",
+      "reactivate": "Wieder aktivieren",
+      "resetPassword": "Passwort zurücksetzen",
+      "suspended": "{name} wurde gesperrt.",
+      "reactivated": "{name} wurde wieder aktiviert.",
+      "confirm": {
+        "suspend": {
+          "title": "Dieses Konto sperren?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) wird abgemeldet und kann sich bis zur Reaktivierung nicht anmelden. Buchungen bleiben gültig; die Person wird benachrichtigt.",
+          "action": "Sperren"
+        },
+        "reactivate": {
+          "title": "Dieses Konto wieder aktivieren?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) kann sich wieder anmelden. Eine Anmeldesperre wird ebenfalls aufgehoben.",
+          "action": "Wieder aktivieren"
+        },
+        "reset": {
+          "title": "Dieses Passwort zurücksetzen?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) wird überall abgemeldet und erhält ein temporäres Passwort, das Sie einmal sehen.",
+          "action": "Zurücksetzen"
+        }
+      },
+      "pager": {
+        "label": "Kontoseiten",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "page": "Seite {page} von {total}"
+      }
+    },
+    "newModerator": {
+      "title": "Neuer Moderator",
+      "description": "Legen Sie ein Konto an, das genau eine Airline oder ein Hotel verwaltet.",
+      "formTitle": "Moderatordaten",
+      "formDescription": "Der Moderator meldet sich mit dieser E-Mail und einem temporären Passwort an und muss es bei der ersten Anmeldung ersetzen.",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "airlineId": "Airline-ID",
+      "hotelId": "Hotel-ID",
+      "airlineIdHint": "Die 24-stellige ID, die nach dem Anlegen der Airline angezeigt wird.",
+      "hotelIdHint": "Die 24-stellige ID, die nach dem Anlegen des Hotels angezeigt wird.",
+      "password": "Temporäres Passwort (optional)",
+      "passwordHint": "Leer lassen, um eines erzeugen zu lassen. Mindestens 8 Zeichen, mit einem Buchstaben und einer Ziffer.",
+      "submit": "Moderator anlegen",
+      "cancel": "Abbrechen",
+      "created": "{name} wurde angelegt.",
+      "createdTitle": "<bdi>{name}</bdi> wurde angelegt",
+      "createdDescription": "Das temporäre Passwort wurde einmal angezeigt. Es muss bei der ersten Anmeldung geändert werden.",
+      "viewAccount": "In den Konten anzeigen",
+      "problems": {
+        "required": "Füllen Sie dieses Feld aus.",
+        "tooLong": "Verwenden Sie höchstens 100 Zeichen.",
+        "emailFormat": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "idFormat": "Geben Sie die 24-stellige ID ein (Buchstaben a–f und Ziffern).",
+        "taken": "Mit dieser E-Mail gibt es bereits ein Konto.",
+        "providerMissing": "Keine Airline und kein Hotel hat diese ID. Prüfen Sie Rolle und ID.",
+        "providerDeactivated": "Dieser Anbieter ist deaktiviert. Aktivieren Sie ihn zuerst wieder.",
+        "passwordRules": "Verwenden Sie mindestens 8 Zeichen, mit einem Buchstaben und einer Ziffer.",
+        "rejected": "Dieser Wert wurde nicht angenommen. Prüfen Sie ihn und versuchen Sie es erneut."
+      }
+    },
+    "providers": {
+      "pageTitle": "Anbieter",
+      "pageDescription": "Eine Airline oder ein Hotel deaktivieren oder wieder aktivieren.",
+      "title": "Status eines Anbieters ändern",
+      "description": "Geben Sie die ID der Airline oder des Hotels an. Moderatoren sperren Sie auf der Kontenseite.",
+      "type": "Art",
+      "types": {
+        "airline": "Airline",
+        "hotel": "Hotel"
+      },
+      "id": "ID",
+      "idHint": "Die 24-stellige ID der Airline oder des Hotels.",
+      "problems": {
+        "required": "Geben Sie die ID ein.",
+        "idFormat": "Geben Sie die 24-stellige ID ein (Buchstaben a–f und Ziffern).",
+        "notFound": "Kein Anbieter dieser Art hat diese ID."
+      },
+      "effects": {
+        "hidden": "Ein deaktivierter Anbieter verschwindet aus der Suche und nimmt keine neuen Buchungen an.",
+        "bookings": "Seine bestätigten Buchungen bleiben gültig.",
+        "notified": "Seine Moderatoren und alle Reisenden mit einer bevorstehenden Buchung werden benachrichtigt."
+      },
+      "deactivate": "Deaktivieren",
+      "reactivate": "Wieder aktivieren",
+      "deactivated": "{name} wurde deaktiviert.",
+      "reactivated": "{name} wurde wieder aktiviert.",
+      "statuses": {
+        "ACTIVE": "Aktiv",
+        "DEACTIVATED": "Deaktiviert"
+      },
+      "notified": "Benachrichtigte Konten",
+      "deactivatedAt": "Deaktiviert am",
+      "confirm": {
+        "deactivate": {
+          "title": "Diesen Anbieter ({type}) deaktivieren?",
+          "description": "Er wird sofort aus Suche und neuen Buchungen genommen. Bestätigte Buchungen bleiben gültig, und die Betroffenen werden benachrichtigt.",
+          "action": "Deaktivieren"
+        },
+        "reactivate": {
+          "title": "Diesen Anbieter ({type}) wieder aktivieren?",
+          "description": "Er erscheint wieder in der Suche und nimmt Buchungen an, und die Betroffenen werden benachrichtigt.",
+          "action": "Wieder aktivieren"
+        }
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Angaben wurden nicht angenommen. Prüfen Sie sie und versuchen Sie es erneut.",
+      "FORBIDDEN": "Das können nur Administratoren.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "NOT_FOUND": "Dieses Konto gibt es nicht mehr.",
+      "CANNOT_TARGET_SELF": "Das können Sie mit Ihrem eigenen Konto nicht tun.",
+      "CANNOT_TARGET_ADMIN": "Administratorkonten können hier nicht verwaltet werden.",
+      "ACCOUNT_DEACTIVATED": "Dieses Konto wurde von seinem Inhaber deaktiviert und kann nicht geändert werden.",
+      "EMAIL_ALREADY_REGISTERED": "Mit dieser E-Mail gibt es bereits ein Konto.",
+      "PROVIDER_DEACTIVATED": "Dieser Anbieter ist deaktiviert.",
+      "AIRLINE_NOT_FOUND": "Keine Airline hat diese ID.",
+      "HOTEL_NOT_FOUND": "Kein Hotel hat diese ID.",
+      "AIRLINE_ALREADY_ACTIVE": "Diese Airline ist bereits aktiv.",
+      "AIRLINE_ALREADY_DEACTIVATED": "Diese Airline ist bereits deaktiviert.",
+      "HOTEL_ALREADY_ACTIVE": "Dieses Hotel ist bereits aktiv.",
+      "HOTEL_ALREADY_DEACTIVATED": "Dieses Hotel ist bereits deaktiviert.",
+      "PROVIDER_TYPE_UNAVAILABLE": "Diese Art von Anbieter ist noch nicht verfügbar."
+    }
+  },
+  "AdminBookings": {
+    "eyebrow": "Verwaltung",
+    "title": "Alle Buchungen",
+    "description": "Alle Flugbuchungen und Hotelreservierungen der Plattform, neueste zuerst. Nur lesend.",
+    "loading": "Buchungen werden geladen",
+    "errorTitle": "Buchungen konnten nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "emptyTitle": "Keine Buchungen gefunden",
+    "emptyDescription": "Versuchen Sie andere Filter oder setzen Sie sie zurück.",
+    "count": "{count, plural, one {# Buchung} other {# Buchungen}}",
+    "caption": "Buchungen",
+    "types": {
+      "FLIGHT": "Flug",
+      "HOTEL": "Hotel"
+    },
+    "columns": {
+      "reference": "Referenz",
+      "traveller": "Reisende(r)",
+      "provider": "Airline oder Hotel",
+      "dates": "Reisedaten (UTC)",
+      "amount": "Betrag",
+      "status": "Status",
+      "bookedAt": "Gebucht am"
+    },
+    "noReference": "Noch nicht bezahlt",
+    "deletedAccount": "Gelöschtes Konto",
+    "removedProvider": "Entfernter Anbieter",
+    "dateRange": "{start} – {end}",
+    "access": {
+      "signInTitle": "Als Administrator anmelden",
+      "signInDescription": "Die Liste aller Buchungen steht nur Administratoren zur Verfügung.",
+      "signIn": "Anmelden",
+      "forbiddenTitle": "Nur für Administratoren",
+      "forbiddenDescription": "Ihr Konto kann die Buchungen anderer nicht sehen."
+    },
+    "filters": {
+      "label": "Buchungen filtern",
+      "type": "Art",
+      "anyType": "Alle Arten",
+      "status": "Status",
+      "anyStatus": "Alle Status",
+      "from": "Gebucht ab",
+      "to": "Gebucht bis",
+      "rangeHint": "Buchungstage in UTC; beide Tage sind eingeschlossen.",
+      "reference": "Referenz",
+      "referencePlaceholder": "K7M2QX",
+      "referenceInvalid": "Nur Buchstaben, Ziffern und Bindestriche.",
+      "apply": "Filtern",
+      "reset": "Filter zurücksetzen",
+      "problems": {
+        "fromInvalid": "Geben Sie einen gültigen Starttag ein.",
+        "toInvalid": "Geben Sie einen gültigen Endtag ein.",
+        "range": "Der Starttag muss vor dem Endtag liegen oder ihm entsprechen."
+      }
+    },
+    "pager": {
+      "label": "Buchungsseiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Filter wurden nicht angenommen. Prüfen Sie sie und versuchen Sie es erneut.",
+      "INVALID_DATE_RANGE": "Der Starttag muss vor dem Endtag liegen oder ihm entsprechen.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest."
     }
   },
   "Checkout": {

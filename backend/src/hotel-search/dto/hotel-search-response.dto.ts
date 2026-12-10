@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { PageMetaDto } from '../../common/pagination/dto/page.dto';
+import { HotelLocationDto } from '../../hotels/dto/create-hotel.dto';
 import {
   HOTEL_MAX_STAR_CLASS,
   HOTEL_MIN_STAR_CLASS,
@@ -83,6 +84,13 @@ export class HotelSearchItemDto {
 
   @ApiProperty({ example: 3 })
   freeRoomCount: number;
+
+  @ApiProperty({
+    type: HotelLocationDto,
+    nullable: true,
+    description: 'Map position (HTL-02); null when the hotel has none.',
+  })
+  location: HotelLocationDto | null;
 }
 
 // Response of GET /hotels/search (HTL-11, HTL-12).
