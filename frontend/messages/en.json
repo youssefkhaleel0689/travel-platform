@@ -1699,5 +1699,168 @@
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
     }
+  },
+  "Checkout": {
+    "eyebrow": "Checkout",
+    "title": "Pay for your booking",
+    "description": "Accept the provider's terms, then pay by card. Your booking is held while you pay.",
+    "invalidTitle": "This checkout link is incomplete",
+    "invalidDescription": "Open checkout again from your booking page.",
+    "signInTitle": "Sign in to pay",
+    "signInDescription": "Sign in with the account that made this booking.",
+    "signIn": "Sign in",
+    "errorTitle": "Checkout is not available right now",
+    "notConfigured": "Card payments are not set up on this site yet. Nothing was charged.",
+    "retry": "Try again",
+    "backToBooking": "Back to the booking",
+    "steps": {
+      "label": "Checkout steps",
+      "item": "{number}. {name}",
+      "policies": "Terms",
+      "paying": "Payment"
+    },
+    "summary": {
+      "flightTitle": "Flight booking",
+      "hotelTitle": "Hotel reservation",
+      "departure": "Departure",
+      "travellers": "Travellers",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "stay": "Stay",
+      "dateRange": "{start} – {end}",
+      "total": "Total",
+      "usdNote": "Charged in US dollars. The amount comes from your booking.",
+      "hold": "Held for <mono>{time}</mono>",
+      "holdWarning": "{minutes, plural, one {# minute} other {# minutes}} left to pay."
+    },
+    "policies": {
+      "title": "The provider's terms",
+      "descriptionFlight": "These are the airline's terms for this booking, as they were when you booked.",
+      "descriptionHotel": "These are the hotel's terms for this reservation, as they were when you booked.",
+      "changed": "The terms changed while you were reading them. Read the current version and accept it again.",
+      "cancellationTitle": "If you cancel",
+      "noRefund": "No refund if you cancel.",
+      "tierDeparture": "{days, plural, =0 {Up to departure} one {# day or more before departure} other {# days or more before departure}}",
+      "tierCheckIn": "{days, plural, =0 {Up to check-in} one {# day or more before check-in} other {# days or more before check-in}}",
+      "tierLateDeparture": "{days, plural, one {Less than # day before departure} other {Less than # days before departure}}",
+      "tierLateCheckIn": "{days, plural, one {Less than # day before check-in} other {Less than # days before check-in}}",
+      "percent": "{value}% refund",
+      "baggageTitle": "Baggage",
+      "freeBags": "{count, plural, =0 {No checked bag included} one {# checked bag included per passenger} other {# checked bags included per passenger}}",
+      "freeBagsWeight": "{count, plural, =0 {No checked bag included} one {# checked bag of up to {kg} kg included per passenger} other {# checked bags of up to {kg} kg each included per passenger}}",
+      "extraBagPrice": "Extra bag: <mono>{price}</mono> each",
+      "maxExtraBags": "{count, plural, =0 {No extra bags allowed} one {At most # extra bag per passenger} other {At most # extra bags per passenger}}",
+      "timesTitle": "Check-in and check-out",
+      "checkIn": "Check-in from <mono>{time}</mono>",
+      "checkOut": "Check-out by <mono>{time}</mono>",
+      "agree": "I have read these terms and accept them for this booking.",
+      "accept": "Accept and continue"
+    },
+    "payment": {
+      "title": "Card details",
+      "description": "Your card goes straight to Stripe, our payment provider. We never see or store it.",
+      "loadingForm": "Loading the card form",
+      "pay": "Pay <mono>{amount}</mono>",
+      "secureNote": "Your booking is confirmed once Stripe tells us the payment went through, usually within seconds.",
+      "testNote": "Test mode: use card <card>4242 4242 4242 4242</card> with any future date and any CVC.",
+      "failed": "The payment did not go through. Check the card details or use another card."
+    },
+    "confirming": {
+      "title": "Confirming your payment",
+      "description": "Stripe has your payment. We are waiting for its confirmation; this page updates by itself.",
+      "slowTitle": "The confirmation is taking longer than usual",
+      "slowDescription": "Your payment may still go through. Check again in a moment, or open your booking later. You will not be charged twice.",
+      "checkAgain": "Check again"
+    },
+    "confirmed": {
+      "title": "Booking confirmed",
+      "description": "Your payment went through and your booking is confirmed.",
+      "withReference": "Your payment went through. Your booking reference is <mono>{reference}</mono>.",
+      "viewBooking": "View the booking"
+    },
+    "closed": {
+      "paid": {
+        "title": "This booking is already paid",
+        "description": "There is nothing left to pay. Your booking page has the details."
+      },
+      "cancelled": {
+        "title": "This booking was cancelled",
+        "description": "A cancelled booking cannot be paid for."
+      },
+      "expired": {
+        "title": "The hold has ended",
+        "description": "The 10 minutes to pay have passed and the seats or rooms were released. Nothing was charged. Search again to book.",
+        "search": {
+          "FLIGHT": "Search flights",
+          "HOTEL": "Search hotels"
+        }
+      },
+      "other": {
+        "title": "This booking cannot be paid for",
+        "description": "Open the booking to see its current state."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "The payment request was not accepted. Please try again.",
+      "FORBIDDEN": "Only the traveller who made this booking can pay for it.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This booking does not exist, or it belongs to another account.",
+      "POLICY_VERSION_MISMATCH": "The terms changed. Read them again and accept the current version.",
+      "POLICIES_NOT_ACCEPTED": "Accept the provider's terms before paying.",
+      "BOOKING_NOT_AWAITING_PAYMENT": "This booking is no longer waiting for payment.",
+      "HOLD_EXPIRED": "The hold on this booking has ended. Nothing was charged.",
+      "ALREADY_PAID": "This booking has already been paid for.",
+      "PAYMENT_ATTEMPT_CLOSED": "The last payment attempt was closed in another window. Finish it there, or wait for the hold to end and book again.",
+      "UNSUPPORTED_BOOKING_CURRENCY": "This booking cannot be paid online. Nothing was charged.",
+      "PAYMENTS_UNAVAILABLE": "Card payments are switched off right now. Nothing was charged.",
+      "STRIPE_UNAVAILABLE": "The payment provider cannot be reached. Nothing was charged; try again shortly.",
+      "REFUND_NOT_FAILED": "Only a failed refund can be retried."
+    }
+  },
+  "Refund": {
+    "eyebrow": "Bookings",
+    "title": "Refund",
+    "description": "What you get back for a cancelled booking, and where it stands.",
+    "signInTitle": "Sign in to see this refund",
+    "signInDescription": "Sign in with the account that made the booking.",
+    "signIn": "Sign in",
+    "errorTitle": "This refund could not be shown",
+    "notFound": "This refund does not exist, or it belongs to another account.",
+    "retryLoad": "Try again",
+    "statuses": {
+      "PENDING": "In progress",
+      "REFUNDED": "Refunded",
+      "FAILED": "Failed"
+    },
+    "statusHelp": {
+      "PENDING": "Stripe is returning the money to your card. Banks usually take 5 to 10 days to show it.",
+      "REFUNDED": "The money was sent back to the card you paid with.",
+      "FAILED": "Stripe could not return the money. Our team has been told and will retry it."
+    },
+    "kind": "Type",
+    "kinds": {
+      "CANCELLATION": "Cancellation",
+      "FARE_DIFFERENCE": "Lower fare after a change",
+      "UNCONFIRMED_PAYMENT": "Payment for a booking that could not be confirmed"
+    },
+    "cancelledBy": "Cancelled by",
+    "cancelledByValues": {
+      "USER": "You",
+      "PROVIDER": "The provider",
+      "SYSTEM": "Automatically"
+    },
+    "tier": "Refund rate",
+    "percent": "{value}%",
+    "requestedAt": "Requested",
+    "completedAt": "Completed",
+    "reason": "Reason",
+    "viewBooking": "View the booking",
+    "retry": "Retry refund",
+    "retryTitle": "Retry this refund?",
+    "retryDescription": "Stripe is asked again to return the same amount to the same payment.",
+    "retried": "The refund was sent to Stripe again."
   }
 }

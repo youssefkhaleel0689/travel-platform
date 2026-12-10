@@ -1699,5 +1699,168 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "Checkout": {
+    "eyebrow": "Bezahlung",
+    "title": "Buchung bezahlen",
+    "description": "Akzeptieren Sie die Bedingungen des Anbieters und zahlen Sie dann per Karte. Ihre Buchung bleibt währenddessen reserviert.",
+    "invalidTitle": "Dieser Bezahllink ist unvollständig",
+    "invalidDescription": "Öffnen Sie die Bezahlung erneut über Ihre Buchungsseite.",
+    "signInTitle": "Zum Bezahlen anmelden",
+    "signInDescription": "Melden Sie sich mit dem Konto an, mit dem Sie gebucht haben.",
+    "signIn": "Anmelden",
+    "errorTitle": "Die Bezahlung ist gerade nicht verfügbar",
+    "notConfigured": "Kartenzahlungen sind auf dieser Website noch nicht eingerichtet. Es wurde nichts abgebucht.",
+    "retry": "Erneut versuchen",
+    "backToBooking": "Zurück zur Buchung",
+    "steps": {
+      "label": "Schritte der Bezahlung",
+      "item": "{number}. {name}",
+      "policies": "Bedingungen",
+      "paying": "Zahlung"
+    },
+    "summary": {
+      "flightTitle": "Flugbuchung",
+      "hotelTitle": "Hotelreservierung",
+      "departure": "Abflug",
+      "travellers": "Reisende",
+      "passengers": "{count, plural, one {# Passagier} other {# Passagiere}}",
+      "guests": "{count, plural, one {# Gast} other {# Gäste}}",
+      "stay": "Aufenthalt",
+      "dateRange": "{start} – {end}",
+      "total": "Gesamt",
+      "usdNote": "Abgerechnet in US-Dollar. Der Betrag stammt aus Ihrer Buchung.",
+      "hold": "Reserviert für <mono>{time}</mono>",
+      "holdWarning": "Noch {minutes, plural, one {# Minute} other {# Minuten}} zum Bezahlen."
+    },
+    "policies": {
+      "title": "Bedingungen des Anbieters",
+      "descriptionFlight": "Das sind die Bedingungen der Airline für diese Buchung, so wie sie bei der Buchung galten.",
+      "descriptionHotel": "Das sind die Bedingungen des Hotels für diese Reservierung, so wie sie bei der Buchung galten.",
+      "changed": "Die Bedingungen haben sich geändert, während Sie sie gelesen haben. Lesen Sie die aktuelle Fassung und akzeptieren Sie sie erneut.",
+      "cancellationTitle": "Bei Stornierung",
+      "noRefund": "Bei Stornierung keine Erstattung.",
+      "tierDeparture": "{days, plural, =0 {Bis zum Abflug} one {# Tag oder mehr vor Abflug} other {# Tage oder mehr vor Abflug}}",
+      "tierCheckIn": "{days, plural, =0 {Bis zum Check-in} one {# Tag oder mehr vor dem Check-in} other {# Tage oder mehr vor dem Check-in}}",
+      "tierLateDeparture": "{days, plural, one {Weniger als # Tag vor Abflug} other {Weniger als # Tage vor Abflug}}",
+      "tierLateCheckIn": "{days, plural, one {Weniger als # Tag vor dem Check-in} other {Weniger als # Tage vor dem Check-in}}",
+      "percent": "{value} % Erstattung",
+      "baggageTitle": "Gepäck",
+      "freeBags": "{count, plural, =0 {Kein Aufgabegepäck inklusive} one {# Aufgabegepäckstück pro Passagier inklusive} other {# Aufgabegepäckstücke pro Passagier inklusive}}",
+      "freeBagsWeight": "{count, plural, =0 {Kein Aufgabegepäck inklusive} one {# Aufgabegepäckstück bis {kg} kg pro Passagier inklusive} other {# Aufgabegepäckstücke bis je {kg} kg pro Passagier inklusive}}",
+      "extraBagPrice": "Zusätzliches Gepäckstück: je <mono>{price}</mono>",
+      "maxExtraBags": "{count, plural, =0 {Kein zusätzliches Gepäck erlaubt} one {Höchstens # zusätzliches Gepäckstück pro Passagier} other {Höchstens # zusätzliche Gepäckstücke pro Passagier}}",
+      "timesTitle": "Check-in und Check-out",
+      "checkIn": "Check-in ab <mono>{time}</mono>",
+      "checkOut": "Check-out bis <mono>{time}</mono>",
+      "agree": "Ich habe diese Bedingungen gelesen und akzeptiere sie für diese Buchung.",
+      "accept": "Akzeptieren und weiter"
+    },
+    "payment": {
+      "title": "Kartendaten",
+      "description": "Ihre Karte geht direkt an Stripe, unseren Zahlungsanbieter. Wir sehen und speichern sie nie.",
+      "loadingForm": "Kartenformular wird geladen",
+      "pay": "<mono>{amount}</mono> bezahlen",
+      "secureNote": "Ihre Buchung ist bestätigt, sobald Stripe uns die Zahlung meldet, meist innerhalb von Sekunden.",
+      "testNote": "Testmodus: Verwenden Sie die Karte <card>4242 4242 4242 4242</card> mit einem beliebigen künftigen Datum und beliebiger Prüfnummer.",
+      "failed": "Die Zahlung ist nicht durchgegangen. Prüfen Sie die Kartendaten oder verwenden Sie eine andere Karte."
+    },
+    "confirming": {
+      "title": "Zahlung wird bestätigt",
+      "description": "Stripe hat Ihre Zahlung erhalten. Wir warten auf die Bestätigung; diese Seite aktualisiert sich selbst.",
+      "slowTitle": "Die Bestätigung dauert länger als üblich",
+      "slowDescription": "Ihre Zahlung kann noch durchgehen. Prüfen Sie es gleich noch einmal oder öffnen Sie Ihre Buchung später. Es wird nicht doppelt abgebucht.",
+      "checkAgain": "Erneut prüfen"
+    },
+    "confirmed": {
+      "title": "Buchung bestätigt",
+      "description": "Ihre Zahlung ist durchgegangen und Ihre Buchung ist bestätigt.",
+      "withReference": "Ihre Zahlung ist durchgegangen. Ihre Buchungsreferenz lautet <mono>{reference}</mono>.",
+      "viewBooking": "Buchung ansehen"
+    },
+    "closed": {
+      "paid": {
+        "title": "Diese Buchung ist bereits bezahlt",
+        "description": "Es ist nichts mehr zu bezahlen. Die Details stehen auf Ihrer Buchungsseite."
+      },
+      "cancelled": {
+        "title": "Diese Buchung wurde storniert",
+        "description": "Eine stornierte Buchung kann nicht bezahlt werden."
+      },
+      "expired": {
+        "title": "Die Reservierung ist abgelaufen",
+        "description": "Die 10 Minuten zum Bezahlen sind vorbei, und die Plätze oder Zimmer wurden freigegeben. Es wurde nichts abgebucht. Suchen Sie erneut, um zu buchen.",
+        "search": {
+          "FLIGHT": "Flüge suchen",
+          "HOTEL": "Hotels suchen"
+        }
+      },
+      "other": {
+        "title": "Diese Buchung kann nicht bezahlt werden",
+        "description": "Öffnen Sie die Buchung, um ihren aktuellen Stand zu sehen."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Die Zahlungsanfrage wurde nicht angenommen. Bitte versuchen Sie es erneut.",
+      "FORBIDDEN": "Nur die Person, die gebucht hat, kann diese Buchung bezahlen.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "NOT_FOUND": "Diese Buchung gibt es nicht, oder sie gehört zu einem anderen Konto.",
+      "POLICY_VERSION_MISMATCH": "Die Bedingungen haben sich geändert. Lesen Sie sie erneut und akzeptieren Sie die aktuelle Fassung.",
+      "POLICIES_NOT_ACCEPTED": "Akzeptieren Sie vor dem Bezahlen die Bedingungen des Anbieters.",
+      "BOOKING_NOT_AWAITING_PAYMENT": "Diese Buchung wartet nicht mehr auf eine Zahlung.",
+      "HOLD_EXPIRED": "Die Reservierung dieser Buchung ist abgelaufen. Es wurde nichts abgebucht.",
+      "ALREADY_PAID": "Diese Buchung ist bereits bezahlt.",
+      "PAYMENT_ATTEMPT_CLOSED": "Der letzte Zahlungsversuch wurde in einem anderen Fenster geschlossen. Schließen Sie ihn dort ab, oder warten Sie das Ende der Reservierung ab und buchen Sie neu.",
+      "UNSUPPORTED_BOOKING_CURRENCY": "Diese Buchung kann nicht online bezahlt werden. Es wurde nichts abgebucht.",
+      "PAYMENTS_UNAVAILABLE": "Kartenzahlungen sind gerade abgeschaltet. Es wurde nichts abgebucht.",
+      "STRIPE_UNAVAILABLE": "Der Zahlungsanbieter ist nicht erreichbar. Es wurde nichts abgebucht; versuchen Sie es gleich noch einmal.",
+      "REFUND_NOT_FAILED": "Nur eine fehlgeschlagene Erstattung kann wiederholt werden."
+    }
+  },
+  "Refund": {
+    "eyebrow": "Buchungen",
+    "title": "Erstattung",
+    "description": "Was Sie für eine stornierte Buchung zurückbekommen und wie der Stand ist.",
+    "signInTitle": "Zum Ansehen dieser Erstattung anmelden",
+    "signInDescription": "Melden Sie sich mit dem Konto an, mit dem gebucht wurde.",
+    "signIn": "Anmelden",
+    "errorTitle": "Diese Erstattung kann nicht angezeigt werden",
+    "notFound": "Diese Erstattung gibt es nicht, oder sie gehört zu einem anderen Konto.",
+    "retryLoad": "Erneut versuchen",
+    "statuses": {
+      "PENDING": "In Bearbeitung",
+      "REFUNDED": "Erstattet",
+      "FAILED": "Fehlgeschlagen"
+    },
+    "statusHelp": {
+      "PENDING": "Stripe überweist das Geld zurück auf Ihre Karte. Banken zeigen es meist nach 5 bis 10 Tagen an.",
+      "REFUNDED": "Das Geld wurde auf die Karte zurückgezahlt, mit der Sie bezahlt haben.",
+      "FAILED": "Stripe konnte das Geld nicht zurückzahlen. Unser Team ist informiert und versucht es erneut."
+    },
+    "kind": "Art",
+    "kinds": {
+      "CANCELLATION": "Stornierung",
+      "FARE_DIFFERENCE": "Günstigerer Tarif nach einer Änderung",
+      "UNCONFIRMED_PAYMENT": "Zahlung für eine Buchung, die nicht bestätigt werden konnte"
+    },
+    "cancelledBy": "Storniert von",
+    "cancelledByValues": {
+      "USER": "Ihnen",
+      "PROVIDER": "Dem Anbieter",
+      "SYSTEM": "Automatisch"
+    },
+    "tier": "Erstattungssatz",
+    "percent": "{value} %",
+    "requestedAt": "Angefordert",
+    "completedAt": "Abgeschlossen",
+    "reason": "Grund",
+    "viewBooking": "Buchung ansehen",
+    "retry": "Erstattung wiederholen",
+    "retryTitle": "Diese Erstattung wiederholen?",
+    "retryDescription": "Stripe wird erneut gebeten, denselben Betrag auf dieselbe Zahlung zurückzuzahlen.",
+    "retried": "Die Erstattung wurde erneut an Stripe gesendet."
   }
 }
