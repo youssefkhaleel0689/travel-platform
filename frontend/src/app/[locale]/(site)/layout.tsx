@@ -1,4 +1,5 @@
 import { Footer } from "@/components/layout/footer";
+import { PasswordChangeGate } from "@/features/auth/components/password-change-gate";
 import { SessionProvider } from "@/features/auth/components/session-provider";
 import { SessionSideNav, SessionTopNav } from "@/features/auth/components/session-nav";
 
@@ -11,7 +12,9 @@ export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
       <SessionSideNav />
       <SessionTopNav />
       {/* pt-16 clears TopNav; md:ps-24 clears the desktop rail. */}
-      <main className="flex flex-1 flex-col pt-16 md:ps-24">{children}</main>
+      <main className="flex flex-1 flex-col pt-16 md:ps-24">
+        <PasswordChangeGate>{children}</PasswordChangeGate>
+      </main>
       <Footer />
     </SessionProvider>
   );
