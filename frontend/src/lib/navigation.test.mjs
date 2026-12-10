@@ -41,6 +41,7 @@ const expected = {
       "/admin/accounts",
       "/admin/providers",
       "/admin/bookings",
+      "/admin/analytics",
     ],
     menu: [
       "/",
@@ -51,6 +52,7 @@ const expected = {
       "/admin/accounts",
       "/admin/providers",
       "/admin/bookings",
+      "/admin/analytics",
       "/blog",
     ],
   },
@@ -79,6 +81,7 @@ test("moderator and admin pages are never offered to other roles", () => {
     "/admin/accounts": "ADMIN",
     "/admin/providers": "ADMIN",
     "/admin/bookings": "ADMIN",
+    "/admin/analytics": "ADMIN",
     "/flights/bookings": "USER",
     "/hotels/bookings": "USER",
   };

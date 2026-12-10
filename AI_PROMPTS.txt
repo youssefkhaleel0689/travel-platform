@@ -1679,3 +1679,12 @@ Also build the bonus requirements you told me about, starting with the admin ana
 How the output was used:
 Claude built /admin/analytics on its own branch from GET /api/admin/analytics: a date range (the last 30 days by default) and type filter kept in the URL, two total tiles and a table per airline or hotel with its share of the revenue, paged by 10 on the page because the backend sends every provider at once. In the browser, signed in as the admin, the totals matched the API, and the filter, a reversed range, bad dates in the URL, Arabic and German all worked. The test found that reading today's date on the server still counted as prerendering and reloaded the page in a loop in dev; Claude fixed it with io(). tsc, lint and build pass.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: BON-01, ACC-11
+Prompt:
+Review Taher's PR #111 (admin analytics page) and make it mergeable, with a menu entry for the page.
+How the output was used:
+Claude checked the call against GET /api/admin/analytics and merged develop into the branch (the message files and AI_PROMPTS.txt conflicted only because both sides appended; both kept). It added an Analytics entry for ADMIN to navigation.ts (side rail and menu, labels in en, ar and de) and to the navigation test. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================
