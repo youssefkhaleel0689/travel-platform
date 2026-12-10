@@ -53,6 +53,9 @@ export function safeReturnTo(
     segments.splice(1, 1);
   }
   const pathname = segments.join("/") || "/";
+  // Dropping the locale can leave two leading slashes ("/en//evil.com" -> "//evil.com"),
+  // which is a protocol-relative URL again: refuse it like the raw value above.
+  if (pathname.startsWith("//")) return DEFAULT_RETURN_TO;
 
   if (AUTH_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`))) {
     return DEFAULT_RETURN_TO;

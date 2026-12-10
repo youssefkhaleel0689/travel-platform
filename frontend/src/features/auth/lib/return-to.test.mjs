@@ -81,3 +81,9 @@ test("password rules mirror the backend", () => {
   assert.equal(passwordProblem("كلمةسر2026"), null);
   assert.equal(passwordProblem("a1" + "é".repeat(40)), "tooLong");
 });
+
+test("rejects a second slash left behind by the locale prefix", () => {
+  assert.equal(check("/en//evil.example/steal"), DEFAULT_RETURN_TO);
+  assert.equal(check("/ar/..//evil.example"), DEFAULT_RETURN_TO);
+  assert.equal(check("/de//"), DEFAULT_RETURN_TO);
+});
