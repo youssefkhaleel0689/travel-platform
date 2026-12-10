@@ -1809,5 +1809,66 @@
       "errorTitle": "Wir konnten dein Konto nicht prüfen",
       "tryAgain": "Erneut versuchen"
     }
+  },
+  "Notifications": {
+    "eyebrow": "Konto",
+    "title": "Benachrichtigungen",
+    "description": "Buchungen, Erstattungen, Flugplanänderungen und Kontohinweise, die neuesten zuerst.",
+    "loading": "Benachrichtigungen werden geladen",
+    "filters": {
+      "label": "Anzeigen",
+      "all": "Alle",
+      "unread": "Ungelesen"
+    },
+    "markAll": "Alle als gelesen markieren",
+    "allMarked": "Alle Benachrichtigungen sind als gelesen markiert.",
+    "markRead": "Als gelesen markieren",
+    "open": "Öffnen",
+    "markReadLabel": "„{title}“ als gelesen markieren",
+    "openLabel": "„{title}“ öffnen",
+    "unread": "Ungelesen",
+    "retry": "Erneut versuchen",
+    "errorTitle": "Benachrichtigungen konnten nicht geladen werden",
+    "empty": {
+      "title": "Noch keine Benachrichtigungen",
+      "description": "Buchungsbestätigungen, Erstattungen und Änderungen an Ihren Reisen erscheinen hier.",
+      "unreadTitle": "Alles gelesen",
+      "unreadDescription": "Sie haben jede Benachrichtigung gelesen."
+    },
+    "signIn": {
+      "title": "Melden Sie sich an, um Ihre Benachrichtigungen zu sehen",
+      "description": "Ihre Benachrichtigungen gehören zu Ihrem Konto.",
+      "action": "Anmelden"
+    },
+    "bell": {
+      "label": "Benachrichtigungen",
+      "labelUnread": "Benachrichtigungen, {count, plural, one {# ungelesen} other {# ungelesen}}"
+    },
+    "pager": {
+      "label": "Seiten der Benachrichtigungen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {total}"
+    },
+    "types": {
+      "BOOKING_CONFIRMED": "Buchung bestätigt",
+      "BOOKING_CANCELLED": "Buchung storniert",
+      "REFUND_ISSUED": "Erstattung veranlasst",
+      "FLIGHT_SCHEDULE_CHANGED": "Flugplan geändert",
+      "FLIGHT_CANCELLED": "Flug gestrichen",
+      "ACCOUNT_SUSPENDED": "Konto gesperrt",
+      "PROVIDER_SUSPENDED": "Anbieter deaktiviert",
+      "PROVIDER_REACTIVATED": "Anbieter wieder aktiv",
+      "other": "Hinweis"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Dieser Seitenlink ist ungültig.",
+      "FORBIDDEN": "Ihr Konto kann keine Benachrichtigungen sehen.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "NOT_FOUND": "Diese Benachrichtigung gibt es nicht mehr."
+    }
   }
 }

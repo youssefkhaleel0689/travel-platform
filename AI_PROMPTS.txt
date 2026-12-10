@@ -1580,3 +1580,21 @@ Review Taher's PR #105 (sign-in, registration, real roles in the shell, route gu
 How the output was used:
 Claude read the session provider, the role gate, the forced password change and the returnTo check, and probed safeReturnTo with crafted values. It found that dropping the locale could leave two leading slashes ("/en//evil.com" became "//evil.com", a protocol-relative URL). next-intl adds the locale prefix again, so this was not exploitable today, but the function promised a same-site path. Claude added a check after the locale is dropped and a unit test for it, and merged develop into the branch (AI_PROMPTS.txt conflicted with #104; both entries kept). npm test (22), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: GEN-01
+Prompt:
+Implement what is left of C2's requirements on the frontend, starting with the notification center: a page listing my notifications with All and Unread, mark one or all as read, pages of 10, and an unread-count bell for the top bar, with texts in en, ar and de.
+How the output was used:
+Claude read the notification endpoints in docs/api/openapi.yaml and built /notifications and a NotificationBell component on their own branch, with errors translated by code and links to the booking or account a notification is about. The bell is not placed in the shell yet: it goes next to the account menu once the sign-in branch merges. tsc, lint and build pass; the browser check against the backend is still to do.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: GEN-01, ACC-04
+Prompt:
+Review Taher's PR #106 (notification center and unread bell) and make it mergeable now that sign-in (#105) is on develop.
+How the output was used:
+Claude checked the calls and types against the backend (the four notification routes, the 204 answers, the closed type and resource lists) and merged develop into the branch: the three message files conflicted only because #105 and this PR both appended a namespace at the end, so develop's files were kept and Notifications added after Auth; the GEN-01 entry was appended to AI_PROMPTS.txt. Since #105 gives the shell the signed-in role, it placed the bell in TopNav's slot next to the account menu, only for a signed-in user, so a visitor never polls the unread count. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================

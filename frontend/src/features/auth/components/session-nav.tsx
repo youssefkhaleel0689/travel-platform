@@ -6,6 +6,7 @@
 
 import { SideNav } from "@/components/layout/side-nav";
 import { TopNav } from "@/components/layout/top-nav";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { AccountMenu } from "./account-menu";
 import { useSession } from "./session-provider";
 
@@ -16,6 +17,17 @@ export function SessionSideNav() {
 
 export function SessionTopNav() {
   const { role } = useSession();
-  // The header's action slot, before the language menu.
-  return <TopNav role={role} notificationSlot={<AccountMenu />} />;
+  // The header's action slot, before the language menu. The bell (GEN-01) only for a signed-in
+  // user, so a visitor's browser never polls the unread count just to get 401.
+  return (
+    <TopNav
+      role={role}
+      notificationSlot={
+        <>
+          {role === "GUEST" ? null : <NotificationBell />}
+          <AccountMenu />
+        </>
+      }
+    />
+  );
 }
