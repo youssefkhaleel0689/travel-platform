@@ -1223,6 +1223,13 @@
       "deleted": "Ihre Bewertung wurde gelöscht.",
       "gone": "Diese Bewertung kann nicht mehr geändert werden. Hier ist ihr aktueller Stand.",
       "moderated": "Eine Moderatorin oder ein Moderator hat diese Bewertung von der Hotelseite entfernt. Sie kann nicht mehr bearbeitet werden, und dieser Aufenthalt kann keine weitere Bewertung erhalten."
+    },
+    "map": {
+      "showMap": "Karte anzeigen",
+      "hideMap": "Karte ausblenden",
+      "label": "Karte dieser Hotels",
+      "marker": "{name}, {price} pro Nacht",
+      "unavailable": "Die Karte konnte nicht geladen werden. Die Hotelliste funktioniert weiterhin."
     }
   },
   "HotelProfile": {
