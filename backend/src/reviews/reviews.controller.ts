@@ -121,6 +121,38 @@ export class ReviewsController {
     return this.service.create(user, id, dto);
   }
 
+  @Get('hotel-bookings/:id/review')
+  @ApiCookieAuth()
+  @ApiOkResponse({
+    description: 'My review of this booking',
+    type: HotelReviewResponseDto,
+  })
+  @ApiErrorResponse({
+    status: 401,
+    description: 'Not logged in (UNAUTHENTICATED)',
+    examples: [{ ...UNAUTH, path: CREATE_PATH }],
+  })
+  @ApiErrorResponse({
+    status: 403,
+    description: 'Wrong role (FORBIDDEN)',
+    examples: [{ ...FORBIDDEN, path: CREATE_PATH }],
+  })
+  @ApiErrorResponse({
+    status: 404,
+    description:
+      "A malformed id, a missing booking or another user's booking: 'Hotel booking not found'. The user's booking without a review: 'Review not found'.",
+    examples: [{ ...NOT_FOUND, path: CREATE_PATH }],
+  })
+  @ApiOperation({
+    summary: 'HTL-23 Get my review of a hotel booking (USER)',
+    description:
+      'Access: USER only — login required. Returns the review the caller wrote for one of their own hotel bookings: the same document as POST /api/hotel-bookings/{id}/review returns, so it can be edited or deleted. A malformed id, a missing booking and a booking of another user all answer 404 "Hotel booking not found"; a booking without a review answers 404 "Review not found".',
+  })
+  @Roles(Role.USER)
+  findMine(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.service.findMineForBooking(user, id);
+  }
+
   @Patch('reviews/:id')
   @ApiCookieAuth()
   @ApiOkResponse({

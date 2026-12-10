@@ -3622,6 +3622,66 @@ paths:
       summary: HTL-23 Review a completed hotel booking (USER)
       tags:
         - Hotel reviews (B2)
+    get:
+      description: 'Access: USER only — login required. Returns the review the caller wrote for one of their own hotel bookings: the same document as POST /api/hotel-bookings/{id}/review returns, so it can be edited or deleted. A malformed id, a missing booking and a booking of another user all answer 404 "Hotel booking not found"; a booking without a review answers 404 "Review not found".'
+      operationId: ReviewsController_findMine
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: My review of this booking
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelReviewResponseDto'
+        '401':
+          description: Not logged in (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/hotel-bookings/6af8b9fdbc5624b5a1b41d6b/review
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Wrong role (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 403
+                code: FORBIDDEN
+                error: Forbidden
+                message: You do not have permission to do this
+                path: /api/hotel-bookings/6af8b9fdbc5624b5a1b41d6b/review
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '404':
+          description: 'A malformed id, a missing booking or another user''s booking: ''Hotel booking not found''. The user''s booking without a review: ''Review not found''.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 404
+                code: NOT_FOUND
+                error: Not Found
+                message: Review not found
+                path: /api/hotel-bookings/6af8b9fdbc5624b5a1b41d6b/review
+                timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - cookie: []
+      summary: HTL-23 Get my review of a hotel booking (USER)
+      tags:
+        - Hotel reviews (B2)
   /api/reviews/{id}:
     patch:
       description: 'Access: USER only — login required. The caller may edit only their own review; the hotel rating aggregate is recalculated.'
@@ -15545,7 +15605,7 @@ components:
             - HIDDEN
             - DELETED
           example: VISIBLE
-          description: 'Always VISIBLE here: a new review is VISIBLE, and only a VISIBLE review can be edited.'
+          description: VISIBLE after create and edit. GET /api/hotel-bookings/{id}/review (my review) can also return HIDDEN or DELETED when a moderator removed the review; it then cannot be edited or deleted.
         hiddenAt:
           type: string
           nullable: true

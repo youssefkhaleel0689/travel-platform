@@ -328,7 +328,11 @@ export type UpdateHotelReviewRequest = { rating?: number; comment?: string };
 /** HotelReviewModeratorReplyResponseDto */
 export type HotelReviewModeratorReply = { body: string; moderatorId: string; repliedAt: string };
 
-/** HotelReviewResponseDto: the review document returned by create and update. */
+/**
+ * HotelReviewResponseDto: the review document returned by create, update and
+ * GET /api/hotel-bookings/{id}/review. Create and update always answer VISIBLE; the GET can
+ * answer HIDDEN or DELETED too, after a moderator acted (GEN-10).
+ */
 export type HotelReview = {
   _id: string;
   hotelId: string;

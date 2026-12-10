@@ -45,22 +45,30 @@ export function ReviewCard({ review, actions }: ReviewCardProps) {
         </p>
       ) : null}
 
-      {review.reply ? (
-        <div className="flex flex-col gap-1.5 border-s-2 border-border ps-4">
-          <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-            <MessageSquareReplyIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
-            {t("details.hotelReply")}
-            <span aria-hidden="true">·</span>
-            <time dateTime={review.reply.repliedAt} className="font-normal tracking-normal normal-case">
-              {formatReviewDate(review.reply.repliedAt, locale)}
-            </time>
-          </p>
-          <p className="text-sm whitespace-pre-line">
-            <bdi>{review.reply.body}</bdi>
-          </p>
-        </div>
-      ) : null}
+      {review.reply ? <HotelReplyBlock reply={review.reply} /> : null}
     </article>
+  );
+}
+
+/** The hotel's reply under a review: on the hotel page and under the traveller's own review. */
+export function HotelReplyBlock({ reply }: { reply: { body: string; repliedAt: string } }) {
+  const t = useTranslations("Hotels");
+  const locale = useLocale();
+
+  return (
+    <div className="flex flex-col gap-1.5 border-s-2 border-border ps-4">
+      <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+        <MessageSquareReplyIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+        {t("details.hotelReply")}
+        <span aria-hidden="true">·</span>
+        <time dateTime={reply.repliedAt} className="font-normal tracking-normal normal-case">
+          {formatReviewDate(reply.repliedAt, locale)}
+        </time>
+      </p>
+      <p className="text-sm whitespace-pre-line">
+        <bdi>{reply.body}</bdi>
+      </p>
+    </div>
   );
 }
 
@@ -68,7 +76,7 @@ export function ReviewCard({ review, actions }: ReviewCardProps) {
  * "12 Nov 2026" in the page's language, read in UTC so the server and every browser show the
  * same day. Latin digits, like the rest of the hotel pages.
  */
-function formatReviewDate(iso: string, locale: string): string {
+export function formatReviewDate(iso: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "short",

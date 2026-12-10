@@ -631,7 +631,8 @@
       "pagesLabel": "Buchungsseiten",
       "hotelGone": "Hotel nicht mehr gelistet",
       "expiresIn": "Reservierung läuft in {minutes, plural, one {# Min.} other {# Min.}} ab",
-      "holdEnding": "Reservierung läuft gerade ab"
+      "holdEnding": "Reservierung läuft gerade ab",
+      "reviewStay": "Aufenthalt bewerten"
     },
     "cancel": {
       "button": "Buchung stornieren",
@@ -660,6 +661,35 @@
       "refundFailed": "Die Erstattung von <amount></amount> (<percent></percent>) konnte nicht automatisch veranlasst werden. Bitte wenden Sie sich deswegen an den Support.",
       "refunded": "Eine Erstattung von <amount></amount> (<percent></percent> des Gesamtbetrags) auf die Karte, mit der Sie bezahlt haben, wurde veranlasst.",
       "noRefundDue": "Nach der Stornierungsrichtlinie des Hotels war keine Erstattung fällig."
+    },
+    "review": {
+      "title": "Ihre Bewertung",
+      "intro": "Wie war Ihr Aufenthalt? Ihre Bewertung zählt zum Durchschnitt des Hotels und Ihr Kommentar erscheint auf der Hotelseite.",
+      "ratingLabel": "Ihre Bewertung",
+      "chooseRating": "Wählen Sie 1 bis 5 Sterne",
+      "ratingInvalid": "Wählen Sie eine Bewertung von 1 bis 5 Sternen.",
+      "commentLabel": "Kommentar (optional)",
+      "commentCount": "{count} von {max} Zeichen",
+      "commentInvalid": "Kommentare dürfen höchstens {max} Zeichen lang sein.",
+      "post": "Bewertung veröffentlichen",
+      "posting": "Wird veröffentlicht…",
+      "posted": "Vielen Dank! Ihre Bewertung ist veröffentlicht und zählt jetzt zur Bewertung des Hotels.",
+      "alreadyReviewed": "Dieser Aufenthalt hat bereits eine Bewertung. Hier ist sie.",
+      "notReviewable": "Dieser Aufenthalt kann noch nicht bewertet werden: Bewertungen sind nach der Abreise möglich.",
+      "edit": "Bearbeiten",
+      "save": "Änderungen speichern",
+      "saving": "Wird gespeichert…",
+      "cancelEdit": "Abbrechen",
+      "nothingChanged": "Ändern Sie die Bewertung oder den Kommentar, um zu speichern.",
+      "updated": "Ihre Bewertung wurde aktualisiert.",
+      "delete": "Löschen",
+      "deleteTitle": "Ihre Bewertung löschen?",
+      "deleteDescription": "Sie wird von der Hotelseite entfernt und zählt nicht mehr zur Bewertung. Sie können danach eine neue schreiben.",
+      "deleteConfirm": "Bewertung löschen",
+      "keep": "Bewertung behalten",
+      "deleted": "Ihre Bewertung wurde gelöscht.",
+      "gone": "Diese Bewertung kann nicht mehr geändert werden. Hier ist ihr aktueller Stand.",
+      "moderated": "Eine Moderatorin oder ein Moderator hat diese Bewertung von der Hotelseite entfernt. Sie kann nicht mehr bearbeitet werden, und dieser Aufenthalt kann keine weitere Bewertung erhalten."
     }
   }
 }

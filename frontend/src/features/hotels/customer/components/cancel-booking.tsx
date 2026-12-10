@@ -5,7 +5,7 @@
 // check-in, percentage, amount, total), and a cancelled booking shows the backend's record,
 // including when the refund could not be started (GEN-11, GEN-13).
 
-import { useId, useState, useSyncExternalStore } from "react";
+import { useId, useState } from "react";
 import { Loader2Icon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -17,24 +17,11 @@ import { errorCodeOf, type HotelErrorCode } from "../lib/errors";
 import { formatPrice, formatStayDate } from "../lib/format";
 import { cancelHotelBooking, getCancellationPreview } from "../lib/queries";
 import type { HotelBookingCancellation, HotelBookingCancellationPreview } from "../lib/types";
+import { useTodayUtc } from "./today";
 
 /** CancelBookingDto.reason: @MaxLength(500). */
 const MAX_REASON_LENGTH = 500;
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-function subscribeNothing() {
-  return () => {};
-}
-
-/** Today in UTC ("YYYY-MM-DD"), the day the backend counts from. */
-function todayUtc(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-/** Today, read only in the browser (null in server HTML). */
-function useTodayUtc(): string | null {
-  return useSyncExternalStore(subscribeNothing, todayUtc, () => null);
-}
 
 /**
  * Whole days from today to check-in, both UTC calendar days, like the backend's

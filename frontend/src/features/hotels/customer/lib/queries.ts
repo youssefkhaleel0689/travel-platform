@@ -152,6 +152,15 @@ export function createHotelReview(
   });
 }
 
+/**
+ * GET /api/hotel-bookings/{id}/review: my review of one of my bookings (HTL-23), in any
+ * moderationState. 404 NOT_FOUND both when the booking has no review ("Review not found") and
+ * when the booking is not mine or does not exist ("Hotel booking not found").
+ */
+export function getMyHotelReview(bookingId: string): Promise<HotelReview> {
+  return apiFetch<HotelReview>(`/api/hotel-bookings/${encodeURIComponent(bookingId)}/review`);
+}
+
 /** PATCH /api/reviews/{id}: edit my review (HTL-23). */
 export function updateHotelReview(
   reviewId: string,
