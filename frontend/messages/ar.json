@@ -573,6 +573,21 @@
       "passengers": "{count, plural, one {مسافر واحد} two {مسافران} few {# مسافرين} many {# مسافرًا} other {# مسافر}}",
       "reference": "رقم الحجز",
       "refund": "مبلغ مسترد <amount></amount> ({percent}%)"
+    },
+    "explorer": {
+      "teaserTitle": "استكشف الدرجات بتقنية ثلاثية الأبعاد",
+      "teaserBody": "شاهد مكان كل درجة على الطائرة، ثم اختر.",
+      "open": "افتح العرض ثلاثي الأبعاد",
+      "title": "اختر درجتك",
+      "description": "عرض ثلاثي الأبعاد للطائرة. اختيار درجة هنا يختارها في الصفحة أيضًا.",
+      "loading": "جارٍ تحميل الطائرة…",
+      "back": "العودة إلى الطائرة",
+      "done": "تم",
+      "noSeats": "لا توجد مقاعد كافية",
+      "credit": "النموذج ثلاثي الأبعاد:",
+      "modified": "معدّل: تم تغيير الألوان",
+      "cabinsLabel": "الدرجات",
+      "attribution": "<model>\"Qatar Airways 380\"</model> من <author>50HAM</author>، <license>CC BY 4.0</license>"
     }
   },
   "Airline": {

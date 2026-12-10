@@ -573,6 +573,21 @@
       "passengers": "{count, plural, one {# Fluggast} other {# Fluggäste}}",
       "reference": "Buchungsnr.",
       "refund": "Erstattung <amount></amount> ({percent} %)"
+    },
+    "explorer": {
+      "teaserTitle": "Kabinen in 3D entdecken",
+      "teaserBody": "Sieh dir an, wo jede Kabine im Flugzeug liegt, und wähle dann.",
+      "open": "3D-Ansicht öffnen",
+      "title": "Wähle deine Kabine",
+      "description": "Eine 3D-Ansicht des Flugzeugs. Eine hier gewählte Kabine wird auch auf der Seite gewählt.",
+      "loading": "Flugzeug wird geladen…",
+      "back": "Zurück zum Flugzeug",
+      "done": "Fertig",
+      "noSeats": "Nicht genügend Plätze",
+      "credit": "3D-Modell:",
+      "modified": "geändert: Lackierung angepasst",
+      "cabinsLabel": "Kabinen",
+      "attribution": "<model>\"Qatar Airways 380\"</model> von <author>50HAM</author>, <license>CC BY 4.0</license>"
     }
   },
   "Airline": {
