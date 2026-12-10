@@ -32,13 +32,6 @@ const TABS: { id: Tab; labelKey: TabLabelKey; icon: React.ComponentType<{ size?:
   { id: "reservations", labelKey: "tabs.reservations", icon: ClockIcon },
 ]
 
-const PANELS: Record<Tab, ({ hotelId }: { hotelId: string }) => React.ReactElement> = {
-  rooms: RoomsPanel,
-  availability: AvailabilityPanel,
-  policies: PoliciesPanel,
-  reservations: ReservationsPanel,
-}
-
 export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
   const t = useTranslations("HotelModerator")
   const [activeTab, setActiveTab] = useState<Tab>("rooms")
@@ -69,7 +62,13 @@ export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
               </div>
             </div>
             <div className="mt-4">
-              {PANELS[activeTab]({ hotelId })}
+              {/* Each panel is rendered as its own component, so its hooks belong to it.
+                  Calling it as a function ran the panel's hooks inside the dashboard, and
+                  switching tabs changed the dashboard's hook order (a React error). */}
+              {activeTab === "rooms" && <RoomsPanel hotelId={hotelId} />}
+              {activeTab === "availability" && <AvailabilityPanel hotelId={hotelId} />}
+              {activeTab === "policies" && <PoliciesPanel hotelId={hotelId} />}
+              {activeTab === "reservations" && <ReservationsPanel hotelId={hotelId} />}
             </div>
           </div>
         </CardContent>
