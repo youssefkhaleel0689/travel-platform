@@ -1616,3 +1616,21 @@ Review Taher's PR #107 (account profile, password change, deactivation) and make
 How the output was used:
 Claude checked the calls against the backend (GET, PATCH and DELETE /api/users/me with confirm true, change-password, the currencies list, the phone and password rules) and merged develop into the branch (the three message files and AI_PROMPTS.txt conflicted only because both sides appended at the end; both kept). The pages were written before the shared session existed, so it connected them to it: a saved profile also updates the header's account menu, and after deactivation the shell asks /auth/me again so it drops to the visitor menus before going home. With /account now a real page, the navigation test no longer lists it as missing. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-07a, ACC-13, ACC-14, ACC-15, ACC-16
+Prompt:
+Implement what is left of C2's requirements on the frontend: the admin pages to list, search and filter every account, suspend or reactivate it, reset its password, create airline and hotel moderators, and deactivate or reactivate an airline or hotel, with texts in en, ar and de.
+How the output was used:
+Claude built /admin/accounts, /admin/accounts/new-moderator and /admin/providers on their own branch from the admin endpoints in the OpenAPI file. Every action is confirmed first, the temporary password is shown once and never stored, and admin rows and my own row get no actions because the backend refuses them. There is no endpoint listing airlines or hotels, so the forms take the provider id; the moderator form can be prefilled from a link. tsc, lint and build pass; I still have to check the pages signed in as the admin myself.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-11, ACC-14, ACC-15, ACC-08, GEN-01
+Prompt:
+Review Taher's PR #108 (admin accounts, moderators and providers). Most of the new pages have no menu entry and can only be opened by typing the URL: add the missing entries.
+How the output was used:
+Claude checked the admin calls against the backend (accounts list, suspend, reactivate, reset password, create moderator, provider deactivate and reactivate) and merged develop into the branch (message files and AI_PROMPTS.txt: both sides kept). It compared every page under (site)/ with navigation.ts and added the missing entries: Accounts and Providers for ADMIN (side rail), Account for every signed-in role (it was USER only), Notifications in the full menu for every signed-in role, and My flights and My stays in the full menu for USER, with labels in en, ar and de. The navigation unit test now expects these lists and checks that the new admin and traveller pages are offered to no other role. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================
