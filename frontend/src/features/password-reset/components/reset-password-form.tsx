@@ -133,13 +133,6 @@ export function ResetPasswordForm({ initialCode }: { initialCode: string }) {
             error={problemText("confirmPassword")}
           />
         </FieldGroup>
-        {problems.code === "expiredCode" ? (
-          <p className="text-sm text-muted-foreground">
-            <Link href="/forgot-password" className="font-medium text-foreground underline underline-offset-4">
-              {t("reset.newCode")}
-            </Link>
-          </p>
-        ) : null}
         {error ? <FormAlert>{t(`errors.${error}`)}</FormAlert> : null}
         <Button type="submit" size="lg" disabled={pending}>
           {pending ? t("reset.submitting") : t("reset.submit")}

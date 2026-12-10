@@ -1728,8 +1728,7 @@
       "description": "Fügen Sie den Code aus der E-Mail ein und wählen Sie Ihr neues Passwort.",
       "submit": "Passwort ändern",
       "submitting": "Wird geändert …",
-      "noCode": "Ich brauche einen neuen Code",
-      "newCode": "Neuen Code anfordern"
+      "noCode": "Ich brauche einen neuen Code"
     },
     "done": {
       "title": "Passwort geändert",
