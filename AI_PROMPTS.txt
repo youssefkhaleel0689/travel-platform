@@ -1535,3 +1535,17 @@ Add the role menu entries my teammates asked for to src/lib/navigation.ts: /airl
 How the output was used:
 The first check found none of the routes on develop; Claude reported that instead of linking them. After #89, #91, #92 and #94 merged, it added the five entries (only /airline on the side rail for the moderator) and a test run by Node's built-in runner, so no package was added. The test checks each role's side and menu items, the role gating, the labels in all three languages and that every link has a page. npm test, tsc, lint and build pass, and Claude checked the menus in /en, /ar and /de by passing each role to the shell locally (not committed), since it still renders as GUEST until sign-in is wired.
 ================================================
+Date: 2026-12-10
+Student: Fares El-Sonbaty
+Tool: OpenAI Codex
+Related Requirement: BLG-01 to BLG-12, GEN-07 to GEN-10
+Prompt:
+Build a paginated published-post feed filterable by tag, post details (title, author, date, body, tags, images, like count and comments), and public author pages (name, join date, published posts and public itineraries). Search by keyword in title, tags or author name; order by interaction score descending, then newest.
+Build create, edit and delete for own posts and an own-post list with draft/published status, date, likes and comment counts. Support Draft and Published states, up to five tags (max 30 characters each, clickable to matching posts), like and unlike (one per user per post) and chronological comments (max 500 characters) with own-comment edit and delete.
+Build the reusable JPG/PNG uploader and image removal: max 5 MB per file; up to 5 images per post, activity or hotel, and one airline logo.
+Build the shared report action and dialog for posts, comments, reviews and itineraries; include a reason and respect the backend rule of at most one report per user per item.
+Build the admin report queue and dismiss, hide and delete moderation actions for posts, comments, reviews and itineraries.
+Build the read-only audit-log page. auditLogs has one owner (D2); other admin actions are logged by the backend audit service, not by a second frontend implementation. Honor backend visibility and deleted-user labels in public author and comment views. Also, the front end style for my section should match the rest of the team's style (if that's something to be controlled within my files and not someone else's part).
+How the output was used:
+Codex used these requirements to implement the D2-owned community/blog pages, shared media uploader and report action, admin report queue, audit-log view, and English, Arabic and German translations. The work is prepared on Fares's team feature branch. Teammate-owned uploader and report-action integrations remain for their owners. No backend code or navigation was changed. Locale JSON parsing and Git whitespace checks passed. Lint and build could not run because frontend dependencies are not installed (eslint and next are unavailable); packages were not installed under the project rules.
+================================================
