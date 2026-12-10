@@ -1433,3 +1433,12 @@ Key design decisions:
 How the output was used:
 I ran npx tsc --noEmit, npm run lint, and npm run build — all pass. I tested /en/hotels/manage/[hotelId] and /ar/hotels/manage/[hotelId] in the OpenCode desktop browser with mock mode enabled: rooms CRUD, availability calendar, policies, reservations, error states, and RTL layout. I responded to Taher's code review feedback by moving hotelId to the URL, fixing API_URL to be origin-only, using real availabilityId for deletes, translating error codes, switching to logical RTL classes, removing visible DialogTrigger buttons, formatting dates with useLocale(), and removing mock.ts from exports.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: HTL-03 to HTL-10, HTL-22 (frontend), GEN-17
+Prompt:
+Make Zeyad's hotel moderator dashboard PR (#89) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client and page shell), without changing what his panels do.
+How the output was used:
+Claude found that the branch's AI_PROMPTS.txt had been replaced by Zeyad's entry alone, which would have deleted 1,309 lines of everyone's entries; it restored develop's full file and appended his entry. The message files merged cleanly (HotelModerator namespace added, nothing removed). It removed export const instant = false from /hotels/manage/[hotelId] by reading the id inside a Suspense loader (same pattern as Ahmed's profile page), placed the dashboard in the shared PageContainer, made the page title independent of the id, and made his api-client call the shared client in src/lib/api.ts (HotelApiError is now the shared ApiError, so network failures also get a code). tsc and lint pass in the cloud; every endpoint the panels call exists in openapi.yaml; I ran the build and tested the panels on my machine before merging.
+================================================

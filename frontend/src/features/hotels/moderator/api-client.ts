@@ -1,8 +1,6 @@
 // API client for the hotel moderator dashboard.
-// Real mode: fetch with `credentials: "include"` against the backend origin (/api paths).
-// Follows the same pattern as features/flights/customer/lib/api.ts:
-//   API_URL is the origin (http://localhost:3000); every route is under /api.
-//   Backend error codes are stable; the backend's English message is never shown to users.
+// Calls go through the shared client in src/lib/api.ts (same one the flight and hotel pages
+// use). Backend error codes are stable; the backend's English message is never shown.
 
 import type {
   Room,
@@ -16,57 +14,12 @@ import type {
   ReservationsPage,
   RoomStatusView,
 } from "./types"
-import { API_URL } from "./env"
+import { ApiError as HotelApiError, apiFetch as fetchApi } from "@/lib/api"
 
-export class HotelApiError extends Error {
-  readonly status: number
-  readonly code: string
-  readonly fieldErrors: Array<{ field?: string; messages?: string[] }> = []
-  readonly detail?: string
-
-  constructor(
-    status: number,
-    code: string,
-    fieldErrors: Array<{ field?: string; messages?: string[] }> = [],
-    detail?: string,
-  ) {
-    super(`${code} (HTTP ${status})${detail ? `: ${detail}` : ""}`)
-    this.name = "HotelApiError"
-    this.status = status
-    this.code = code
-    this.fieldErrors = fieldErrors
-    this.detail = detail
-  }
-}
-
-async function parseError(res: Response): Promise<HotelApiError> {
-  let body: { code?: string; message?: string; errors?: unknown } | null = null
-  try {
-    body = (await res.json()) as { code?: string; message?: string; errors?: unknown }
-  } catch {
-    // ignore malformed error bodies
-  }
-  const code = typeof body?.code === "string" ? body.code : "UNKNOWN_ERROR"
-  const message = typeof body?.message === "string" ? body.message : "no JSON error body"
-  const fieldErrors = Array.isArray(body?.errors) ? (body.errors as Array<{ field?: string; messages?: string[] }>) : []
-  return new HotelApiError(res.status, code, fieldErrors, `${res.url}: ${message}`)
-}
-
-async function fetchApi<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
-    ...init,
-    credentials: "include",
-    headers: {
-      Accept: "application/json",
-      ...(init.body ? { "Content-Type": "application/json" } : {}),
-      ...init.headers,
-    },
-  })
-  if (!res.ok) {
-    throw await parseError(res)
-  }
-  return (await res.json()) as T
-}
+// The shared client (src/lib/api.ts): JSON in and out, the auth cookie, a stable error `code`,
+// and NETWORK_ERROR when the backend cannot be reached. HotelApiError is its ApiError, so
+// `instanceof HotelApiError` in errorMessage() keeps working.
+export { HotelApiError }
 
 /** Build API operations for a specific hotel. The hotelId comes from the URL ([hotelId]),
  * never hard-coded. The backend asserts the moderator manages the hotel (assertManagesHotel). */
