@@ -1730,7 +1730,7 @@ How the output was used:
 Claude merged develop into the branch (message files and AI_PROMPTS.txt: both sides kept) and ran the checks: tsc failed 17 times and lint 7 times. Error codes were plain strings, so `errors.${code}` was not a known message key; communityErrorCode now returns a typed code from Community.errors (unknown codes become UNKNOWN_ERROR) and the error states use that type. Seven pages set state synchronously inside an effect; each now has fetchData (started from a promise callback) and load (shows the skeleton, for Try again), and likes, comments and report decisions refresh with fetchData so the page no longer flashes a skeleton. It removed two unused imports and an unused function, checked the API paths and the report decisions against the backend, and added menu entries: Reports and Audit log for ADMIN, My posts for USER, with labels in en, ar and de and in the navigation test. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
 Date: 2026-12-10
-Student: Ziyad Amr Shaban (16005823)
+Student: Zeyad Amr Shaban (16005823)
 Tool: OpenCode desktop agent
 Related Requirement: HTL-03, HTL-06, HTL-08, HTL-22, GEN-03, GEN-16
 Prompt:
