@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import {
   ApiCookieAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -21,6 +22,11 @@ import {
   ReplyReviewDto,
   UpdateHotelReviewDto,
 } from './dto/review.dto';
+import { HotelReviewListResponseDto } from './dto/hotel-review-list-response.dto';
+import {
+  HotelReviewDeleteResponseDto,
+  HotelReviewResponseDto,
+} from './dto/hotel-review-response.dto';
 import type { AuthenticatedUser } from '../common/auth/authenticated-user';
 import { CurrentUser } from '../common/auth/current-user.decorator';
 import { Roles } from '../common/auth/roles.decorator';
@@ -52,7 +58,10 @@ export class ReviewsController {
 
   @Post('hotel-bookings/:id/review')
   @ApiCookieAuth()
-  @ApiOkResponse({ description: 'The created review' })
+  @ApiCreatedResponse({
+    description: 'The created review',
+    type: HotelReviewResponseDto,
+  })
   @ApiErrorResponse({
     status: 400,
     description: 'Booking not completed (BAD_REQUEST)',
@@ -112,9 +121,44 @@ export class ReviewsController {
     return this.service.create(user, id, dto);
   }
 
+  @Get('hotel-bookings/:id/review')
+  @ApiCookieAuth()
+  @ApiOkResponse({
+    description: 'My review of this booking',
+    type: HotelReviewResponseDto,
+  })
+  @ApiErrorResponse({
+    status: 401,
+    description: 'Not logged in (UNAUTHENTICATED)',
+    examples: [{ ...UNAUTH, path: CREATE_PATH }],
+  })
+  @ApiErrorResponse({
+    status: 403,
+    description: 'Wrong role (FORBIDDEN)',
+    examples: [{ ...FORBIDDEN, path: CREATE_PATH }],
+  })
+  @ApiErrorResponse({
+    status: 404,
+    description:
+      "A malformed id, a missing booking or another user's booking: 'Hotel booking not found'. The user's booking without a review: 'Review not found'.",
+    examples: [{ ...NOT_FOUND, path: CREATE_PATH }],
+  })
+  @ApiOperation({
+    summary: 'HTL-23 Get my review of a hotel booking (USER)',
+    description:
+      'Access: USER only — login required. Returns the review the caller wrote for one of their own hotel bookings: the same document as POST /api/hotel-bookings/{id}/review returns, so it can be edited or deleted. A malformed id, a missing booking and a booking of another user all answer 404 "Hotel booking not found"; a booking without a review answers 404 "Review not found".',
+  })
+  @Roles(Role.USER)
+  findMine(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.service.findMineForBooking(user, id);
+  }
+
   @Patch('reviews/:id')
   @ApiCookieAuth()
-  @ApiOkResponse({ description: 'The updated review' })
+  @ApiOkResponse({
+    description: 'The updated review',
+    type: HotelReviewResponseDto,
+  })
   @ApiErrorResponse({
     status: 400,
     description: 'Nothing to update or invalid rating (BAD_REQUEST)',
@@ -155,7 +199,10 @@ export class ReviewsController {
   @Delete('reviews/:id')
   @HttpCode(200)
   @ApiCookieAuth()
-  @ApiOkResponse({ description: 'Deletion result' })
+  @ApiOkResponse({
+    description: 'Deletion result',
+    type: HotelReviewDeleteResponseDto,
+  })
   @ApiErrorResponse({
     status: 401,
     description: 'Not logged in (UNAUTHENTICATED)',
@@ -222,6 +269,7 @@ export class ReviewsController {
   @Public()
   @ApiOkResponse({
     description: 'Paginated visible reviews with rating aggregate',
+    type: HotelReviewListResponseDto,
   })
   @ApiErrorResponse({
     status: 400,

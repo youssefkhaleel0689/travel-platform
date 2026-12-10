@@ -111,6 +111,10 @@ paths:
       responses:
         '200':
           description: Paginated list of hotels with available rooms
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelSearchResponseDto'
         '400':
           description: Invalid search parameters (VALIDATION_FAILED)
           content:
@@ -1233,6 +1237,10 @@ paths:
       responses:
         '200':
           description: Rooms available for the whole requested stay
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailableRoomsResponseDto'
         '400':
           description: Invalid dates (VALIDATION_FAILED)
           content:
@@ -2166,6 +2174,10 @@ paths:
       responses:
         '200':
           description: Current policy or defaults when none configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelPolicyResponseDto'
         '404':
           description: Hotel not found (HOTEL_NOT_FOUND)
           content:
@@ -2194,8 +2206,12 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateHotelBookingDto'
       responses:
-        '200':
+        '201':
           description: The held reservation (PENDING_PAYMENT)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelBookingResponseDto'
         '400':
           description: Validation failed (VALIDATION_FAILED)
           content:
@@ -2313,6 +2329,10 @@ paths:
       responses:
         '200':
           description: Paginated bookings grouped by UPCOMING / PAST / CANCELLED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelBookingListResponseDto'
         '400':
           description: Invalid query (VALIDATION_FAILED)
           content:
@@ -2374,6 +2394,10 @@ paths:
       responses:
         '200':
           description: The booking details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelBookingWithHotelResponseDto'
         '401':
           description: Not logged in (UNAUTHENTICATED)
           content:
@@ -2431,6 +2455,10 @@ paths:
       responses:
         '200':
           description: Refund percentage and amount; nothing is cancelled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelBookingCancellationPreviewResponseDto'
         '400':
           description: Booking cannot be cancelled (BAD_REQUEST)
           content:
@@ -2507,6 +2535,10 @@ paths:
       responses:
         '200':
           description: The cancelled booking with refund details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelBookingResponseDto'
         '400':
           description: Booking cannot be cancelled (BAD_REQUEST)
           content:
@@ -3498,8 +3530,12 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateHotelReviewDto'
       responses:
-        '200':
+        '201':
           description: The created review
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelReviewResponseDto'
         '400':
           description: Booking not completed (BAD_REQUEST)
           content:
@@ -3586,6 +3622,66 @@ paths:
       summary: HTL-23 Review a completed hotel booking (USER)
       tags:
         - Hotel reviews (B2)
+    get:
+      description: 'Access: USER only — login required. Returns the review the caller wrote for one of their own hotel bookings: the same document as POST /api/hotel-bookings/{id}/review returns, so it can be edited or deleted. A malformed id, a missing booking and a booking of another user all answer 404 "Hotel booking not found"; a booking without a review answers 404 "Review not found".'
+      operationId: ReviewsController_findMine
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: My review of this booking
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelReviewResponseDto'
+        '401':
+          description: Not logged in (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/hotel-bookings/6af8b9fdbc5624b5a1b41d6b/review
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Wrong role (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 403
+                code: FORBIDDEN
+                error: Forbidden
+                message: You do not have permission to do this
+                path: /api/hotel-bookings/6af8b9fdbc5624b5a1b41d6b/review
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '404':
+          description: 'A malformed id, a missing booking or another user''s booking: ''Hotel booking not found''. The user''s booking without a review: ''Review not found''.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 404
+                code: NOT_FOUND
+                error: Not Found
+                message: Review not found
+                path: /api/hotel-bookings/6af8b9fdbc5624b5a1b41d6b/review
+                timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - cookie: []
+      summary: HTL-23 Get my review of a hotel booking (USER)
+      tags:
+        - Hotel reviews (B2)
   /api/reviews/{id}:
     patch:
       description: 'Access: USER only — login required. The caller may edit only their own review; the hotel rating aggregate is recalculated.'
@@ -3605,6 +3701,10 @@ paths:
       responses:
         '200':
           description: The updated review
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelReviewResponseDto'
         '400':
           description: Nothing to update or invalid rating (BAD_REQUEST)
           content:
@@ -3690,6 +3790,10 @@ paths:
       responses:
         '200':
           description: Deletion result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelReviewDeleteResponseDto'
         '401':
           description: Not logged in (UNAUTHENTICATED)
           content:
@@ -3837,6 +3941,10 @@ paths:
       responses:
         '200':
           description: Paginated visible reviews with rating aggregate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelReviewListResponseDto'
         '400':
           description: Invalid query (VALIDATION_FAILED)
           content:
@@ -6235,6 +6343,283 @@ paths:
       summary: Passenger list of one of your flights as CSV (FLT-29)
       tags:
         - Flights
+  /api/my-airline:
+    get:
+      description: The profile of the airline you are assigned to, also when it is DEACTIVATED, so the dashboard knows its id and status. Edit it with PATCH /api/airlines/{id}.
+      operationId: MyAirlineController_airline
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AirlineDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: The airline you manage (FLT-01, airline moderator)
+      tags:
+        - My airline
+  /api/my-airline/flights:
+    get:
+      description: Every flight of your airline, 10 per page, soonest departure first, with its cabins and seat counters. Filter by status (SCHEDULED, CANCELLED, DEPARTED).
+      operationId: MyAirlineController_flights
+      parameters:
+        - name: page
+          required: false
+          in: query
+          description: Page number, starting at 1. Page size is fixed at 10.
+          schema:
+            minimum: 1
+            maximum: 100000
+            default: 1
+            example: 1
+            type: integer
+        - name: status
+          required: false
+          in: query
+          description: Only flights in this status. Leave out for all of them.
+          schema:
+            example: SCHEDULED
+            type: string
+            enum:
+              - SCHEDULED
+              - CANCELLED
+              - DEPARTED
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyAirlineFlightsPageDto'
+        '400':
+          description: Bad page or status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 400
+                code: VALIDATION_FAILED
+                error: Bad Request
+                message: Validation failed
+                errors:
+                  - field: status
+                    messages:
+                      - 'status must be one of the following values: SCHEDULED, CANCELLED, DEPARTED'
+                path: /api/my-airline/flights?status=BOARDING
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline/flights
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline/flights
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline/flights
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: Flights of your airline (FLT-03, FLT-30, airline moderator)
+      tags:
+        - My airline
+  /api/my-airline/flights/{flightId}:
+    get:
+      description: 'The flight in any status, with the local times as entered, its cabins and their booked and held seats: what the edit and cabin forms start from.'
+      operationId: MyAirlineController_flight
+      parameters:
+        - name: flightId
+          required: true
+          in: path
+          schema:
+            example: 6720f1c2a1b2c3d4e5f60718
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlightDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                    timestamp: '2026-11-12T10:00:00.000Z'
+        '404':
+          description: No flight of your airline has this id (FLIGHT_NOT_FOUND). Another airline's flight answers the same
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 404
+                code: FLIGHT_NOT_FOUND
+                error: Not Found
+                message: Flight not found
+                path: /api/my-airline/flights/6720f1c2a1b2c3d4e5f60718
+                timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: One flight of your airline (FLT-04, FLT-05, airline moderator)
+      tags:
+        - My airline
+  /api/my-airline/policy:
+    get:
+      description: 'What the policy forms start from. Before the first save it is empty: version 0, no baggage values (no extra bags can be bought) and no tiers (0% refund).'
+      operationId: MyAirlineController_policy
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyAirlinePolicyDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-airline/policy
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not an airline moderator (FORBIDDEN), or a moderator with no airline assigned (NO_AIRLINE_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-airline/policy
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_AIRLINE_ASSIGNED:
+                  summary: You are not assigned to an airline
+                  value:
+                    statusCode: 403
+                    code: NO_AIRLINE_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to an airline
+                    path: /api/my-airline/policy
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: The baggage and cancellation policy of your airline (FLT-08, FLT-09)
+      tags:
+        - My airline
   /api/flights/search:
     get:
       description: Lists SCHEDULED flights of ACTIVE airlines that have not departed, on departureDate at the departure airport, with a cabin that has a free seat for every adult and child (infants sit on a lap). Only the matching cabins are returned. minPrice and maxPrice are inclusive and apply to the price per seat of each cabin. Results sort by lowestPrice, duration or departure time, 10 per page. A ROUND_TRIP also returns the flights back on returnDate, paged with returnPage. Empty items mean no flights were found.
@@ -14000,6 +14385,146 @@ components:
       in: cookie
       name: access_token
   schemas:
+    HotelSearchPhotoDto:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 6afce923b5911939b2c00950
+        url:
+          type: string
+          example: /api/hotels/6afce923b5911939b2c0094d/photos/6afce923b5911939b2c00950
+        mimeType:
+          type: string
+          enum:
+            - image/jpeg
+            - image/png
+          example: image/jpeg
+        sizeBytes:
+          type: number
+          example: 245760
+        storageKey:
+          type: string
+          description: Only on photos stored before MediaService (GEN-08).
+      required:
+        - _id
+        - url
+        - mimeType
+        - sizeBytes
+    HotelSearchItemDto:
+      type: object
+      properties:
+        hotelId:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        name:
+          type: string
+          example: Cairo Nile View Hotel
+        address:
+          type: string
+          example: 1 Nile Corniche
+        cityId:
+          type: string
+          example: cairo
+        countryId:
+          type: string
+          example: EG
+        starClass:
+          type: number
+          minimum: 1
+          maximum: 5
+          example: 4
+        photo:
+          description: Absent when the hotel has no photos.
+          allOf:
+            - $ref: '#/components/schemas/HotelSearchPhotoDto'
+        ratingAverage:
+          type: number
+          nullable: true
+          example: 4.5
+          description: null when the hotel has no reviews yet.
+        ratingCount:
+          type: number
+          example: 2
+        pricePerNight:
+          type: string
+          example: '120.00'
+          description: Nightly price in USD of the cheapest qualifying room, as a decimal string (PAY-04).
+        freeRoomCount:
+          type: number
+          example: 3
+      required:
+        - hotelId
+        - name
+        - address
+        - cityId
+        - countryId
+        - starClass
+        - ratingAverage
+        - ratingCount
+        - pricePerNight
+        - freeRoomCount
+    PageMetaDto:
+      type: object
+      properties:
+        page:
+          type: number
+          example: 1
+        pageSize:
+          type: number
+          example: 10
+        totalItems:
+          type: number
+          example: 42
+        totalPages:
+          type: number
+          example: 5
+          description: 0 when there are no items
+        hasNextPage:
+          type: boolean
+          example: true
+        hasPreviousPage:
+          type: boolean
+          example: false
+      required:
+        - page
+        - pageSize
+        - totalItems
+        - totalPages
+        - hasNextPage
+        - hasPreviousPage
+    HotelSearchResponseDto:
+      type: object
+      properties:
+        checkInDate:
+          type: string
+          example: '2026-12-20T00:00:00.000Z'
+          description: Start of the stay (UTC). Absent when no active hotel is in the destination.
+        checkOutDate:
+          type: string
+          example: '2026-12-23T00:00:00.000Z'
+          description: Absent when no active hotel is in the destination.
+        nights:
+          type: number
+          example: 3
+        guestCount:
+          type: number
+          example: 2
+          description: Absent when no active hotel is in the destination.
+        roomCount:
+          type: number
+          example: 1
+          description: Absent when no active hotel is in the destination.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelSearchItemDto'
+        meta:
+          $ref: '#/components/schemas/PageMetaDto'
+      required:
+        - nights
+        - items
+        - meta
     FieldErrorDto:
       type: object
       properties:
@@ -14197,35 +14722,6 @@ components:
         - amenities
         - createdAt
         - updatedAt
-    PageMetaDto:
-      type: object
-      properties:
-        page:
-          type: number
-          example: 1
-        pageSize:
-          type: number
-          example: 10
-        totalItems:
-          type: number
-          example: 42
-        totalPages:
-          type: number
-          example: 5
-          description: 0 when there are no items
-        hasNextPage:
-          type: boolean
-          example: true
-        hasPreviousPage:
-          type: boolean
-          example: false
-      required:
-        - page
-        - pageSize
-        - totalItems
-        - totalPages
-        - hasNextPage
-        - hasPreviousPage
     PageDto:
       type: object
       properties:
@@ -14369,6 +14865,78 @@ components:
         - beds
         - maxOccupancy
         - pricePerNight
+    AvailableRoomResponseDto:
+      type: object
+      properties:
+        roomId:
+          type: string
+          example: 6afce923b5911939b2c0094e
+        roomNumber:
+          type: string
+          example: '101'
+        name:
+          type: string
+          example: Standard Room
+        type:
+          type: string
+          example: DOUBLE
+          description: Free text set by the hotel moderator (for example DOUBLE or SUITE), not an enum.
+        beds:
+          type: integer
+          minimum: 1
+          example: 1
+        maxOccupancy:
+          type: integer
+          minimum: 1
+          example: 2
+        pricePerNight:
+          type: string
+          example: '120.00'
+          description: Nightly price in USD, as a decimal string (PAY-04).
+        nights:
+          type: number
+          example: 3
+        totalStayPrice:
+          type: string
+          example: '360.00'
+          description: pricePerNight x nights in USD, as a decimal string (PAY-04).
+      required:
+        - roomId
+        - roomNumber
+        - name
+        - type
+        - beds
+        - maxOccupancy
+        - pricePerNight
+        - nights
+        - totalStayPrice
+    AvailableRoomsResponseDto:
+      type: object
+      properties:
+        hotelId:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        checkInDate:
+          type: string
+          example: '2026-12-20T00:00:00.000Z'
+          description: Start of the stay (UTC).
+        checkOutDate:
+          type: string
+          example: '2026-12-23T00:00:00.000Z'
+        nights:
+          type: number
+          example: 3
+        rooms:
+          description: Not paginated. Only active rooms free for the whole stay, cheapest first (ties by roomNumber). Empty when no room is free.
+          type: array
+          items:
+            $ref: '#/components/schemas/AvailableRoomResponseDto'
+      required:
+        - hotelId
+        - checkInDate
+        - checkOutDate
+        - nights
+        - rooms
     UpdateRoomDto:
       type: object
       properties:
@@ -14455,6 +15023,71 @@ components:
         - checkInTime
         - checkOutTime
         - cancellationTiers
+    HotelPolicyTierResponseDto:
+      type: object
+      properties:
+        daysBeforeCheckIn:
+          type: integer
+          minimum: 0
+          example: 30
+        refundPercentage:
+          type: number
+          minimum: 0
+          maximum: 100
+          example: 100
+      required:
+        - daysBeforeCheckIn
+        - refundPercentage
+    HotelPolicyResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 6aff35dd27bb5b7a6109623d
+          description: Absent when the hotel has no configured policy yet (defaults).
+        hotelId:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        cancellationTiers:
+          description: Sorted by daysBeforeCheckIn, largest first. Empty for the defaults.
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelPolicyTierResponseDto'
+        checkInTime:
+          type: string
+          example: '15:00'
+          description: Local time at the hotel, "HH:mm". Default 14:00 when no policy is configured.
+        checkOutTime:
+          type: string
+          example: '11:00'
+          description: Local time at the hotel, "HH:mm". Default 12:00 when no policy is configured.
+        createdAt:
+          type: string
+          example: '2026-11-19T17:46:05.792Z'
+          description: Absent when the hotel has no configured policy yet (defaults).
+        updatedAt:
+          type: string
+          example: '2026-11-19T18:07:44.756Z'
+          description: Absent when the hotel has no configured policy yet (defaults).
+        updatedBy:
+          type: string
+          example: 6aff35ba07799373a117dd81
+          description: The moderator who last saved the policy. Absent when the hotel has no configured policy yet (defaults). The schema does not require it, so a policy written outside the API (for example seeded data) may lack it too.
+        version:
+          type: integer
+          minimum: 0
+          example: 2
+          description: Starts at 1 and increments on every save (HTL-10). 0 for the defaults.
+        isDefault:
+          type: boolean
+          example: true
+          description: true only when the defaults are returned; absent on a configured policy.
+      required:
+        - hotelId
+        - cancellationTiers
+        - checkInTime
+        - checkOutTime
+        - version
     AssignedGuestDto:
       type: object
       properties:
@@ -14502,6 +15135,448 @@ components:
         - checkInDate
         - checkOutDate
         - rooms
+    HotelBookingGuestResponseDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - ADULT
+            - CHILD
+          example: ADULT
+        fullName:
+          type: string
+          example: Test Guest
+          description: Absent when the guest was booked without a name.
+        age:
+          type: integer
+          minimum: 0
+          maximum: 120
+          example: 8
+          description: Always present for CHILD (0-17); for ADULT only when it was sent (18 or older).
+      required:
+        - type
+    HotelBookingRoomResponseDto:
+      type: object
+      properties:
+        roomId:
+          type: string
+          example: 6afce923b5911939b2c0094e
+        roomNumberSnapshot:
+          type: string
+          example: '101'
+        roomNameSnapshot:
+          type: string
+          example: Standard Room
+        roomTypeSnapshot:
+          type: string
+          example: DOUBLE
+          description: Free text, not an enum.
+        bedsSnapshot:
+          type: integer
+          minimum: 1
+          example: 1
+        maxOccupancySnapshot:
+          type: integer
+          minimum: 1
+          example: 2
+        pricePerNightSnapshot:
+          type: string
+          example: '120.00'
+          description: Nightly price at booking time, as a decimal string in the booking currency (PAY-04).
+        assignedGuests:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelBookingGuestResponseDto'
+        nights:
+          type: integer
+          minimum: 1
+          example: 3
+        lineTotal:
+          type: string
+          example: '360.00'
+          description: pricePerNightSnapshot x nights, as a decimal string (PAY-04).
+      required:
+        - roomId
+        - roomNumberSnapshot
+        - roomNameSnapshot
+        - roomTypeSnapshot
+        - bedsSnapshot
+        - maxOccupancySnapshot
+        - pricePerNightSnapshot
+        - assignedGuests
+        - nights
+        - lineTotal
+    HotelBookingPolicySnapshotResponseDto:
+      type: object
+      properties:
+        policyVersion:
+          type: number
+          example: 2
+          description: 0 when the hotel had no configured policy (defaults).
+        checkInTime:
+          type: string
+          example: '15:00'
+          description: Local time, "HH:mm".
+        checkOutTime:
+          type: string
+          example: '11:00'
+          description: Local time, "HH:mm".
+        cancellationTiers:
+          description: Refund tiers used for cancellation (HTL-21). Empty when the defaults applied.
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelPolicyTierResponseDto'
+      required:
+        - policyVersion
+        - checkInTime
+        - checkOutTime
+        - cancellationTiers
+    HotelBookingCancellationResponseDto:
+      type: object
+      properties:
+        cancelledBy:
+          type: string
+          example: 6b15f7668cf3fd6470dfcb6b
+          description: The user who cancelled.
+        reason:
+          type: string
+          example: Change of plans
+          description: Absent when no reason was sent.
+        refundPercentage:
+          type: number
+          minimum: 0
+          maximum: 100
+          example: 50
+        refundAmount:
+          type: string
+          example: '180.00'
+          description: Refund amount as a decimal string (PAY-04). "0.00" when no refund was due.
+        refundId:
+          type: string
+          example: 6b18a1f2c8d84dbe9fe200b1
+          description: The refund record, when the payments module started one.
+        refundFailed:
+          type: boolean
+          example: false
+          description: true when the refund could not be started; do not tell the user money is on its way.
+        cancelledAt:
+          type: string
+          example: '2026-12-09T10:15:00.000Z'
+      required:
+        - cancelledBy
+        - refundPercentage
+        - refundAmount
+        - cancelledAt
+    HotelBookingResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 6b188bd4c8d84dbe9fe200a6
+        userId:
+          type: string
+          example: 6b15f7668cf3fd6470dfcb6b
+        hotelId:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        bookingReference:
+          type: string
+          example: HTL-3F9A1C07B2
+          description: 'Set when the payment confirms the booking: present on CONFIRMED, COMPLETED and CANCELLED; absent on PENDING_PAYMENT and EXPIRED.'
+        checkInDate:
+          type: string
+          example: '2026-12-20T00:00:00.000Z'
+          description: Start of the stay (UTC).
+        checkOutDate:
+          type: string
+          example: '2026-12-23T00:00:00.000Z'
+        roomsSnapshot:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelBookingRoomResponseDto'
+        adultCount:
+          type: integer
+          minimum: 1
+          example: 1
+        childCount:
+          type: integer
+          minimum: 0
+          example: 0
+        totalPrice:
+          type: string
+          example: '360.00'
+          description: Sum of the lineTotal values, as a decimal string (PAY-04).
+        currency:
+          type: string
+          example: USD
+          description: 'PLATFORM_CURRENCY at booking time: USD unless the server overrides it.'
+        status:
+          type: string
+          enum:
+            - PENDING_PAYMENT
+            - CONFIRMED
+            - COMPLETED
+            - EXPIRED
+            - CANCELLED
+          example: PENDING_PAYMENT
+        holdExpiresAt:
+          type: string
+          example: '2026-12-08T23:09:30.876Z'
+          description: End of the 10-minute hold. Present on PENDING_PAYMENT and EXPIRED; removed when the payment confirms the booking.
+        policySnapshot:
+          $ref: '#/components/schemas/HotelBookingPolicySnapshotResponseDto'
+        policyAcceptanceId:
+          type: string
+          example: 6b18a0e5c8d84dbe9fe200af
+          description: 'Reserved for the policy acceptance (PAY-02). Not set by the current code: the acceptance is stored on the Payment.'
+        paymentId:
+          type: string
+          example: 6b18a0e5c8d84dbe9fe200b0
+          description: 'The Payment that confirmed the booking: present on CONFIRMED, COMPLETED and CANCELLED.'
+        cancellation:
+          description: Present only on CANCELLED.
+          allOf:
+            - $ref: '#/components/schemas/HotelBookingCancellationResponseDto'
+        confirmedAt:
+          type: string
+          example: '2026-12-08T23:01:12.000Z'
+          description: Present on CONFIRMED, COMPLETED and CANCELLED.
+        completedAt:
+          type: string
+          example: '2026-12-24T00:00:00.000Z'
+          description: Present only on COMPLETED.
+        expiredAt:
+          type: string
+          example: '2026-12-08T23:09:31.000Z'
+          description: Present only on EXPIRED.
+        createdAt:
+          type: string
+          example: '2026-12-08T22:59:33.007Z'
+        updatedAt:
+          type: string
+          example: '2026-12-08T22:59:33.007Z'
+      required:
+        - _id
+        - userId
+        - hotelId
+        - checkInDate
+        - checkOutDate
+        - roomsSnapshot
+        - adultCount
+        - childCount
+        - totalPrice
+        - currency
+        - status
+        - policySnapshot
+        - createdAt
+        - updatedAt
+    HotelBookingCountsResponseDto:
+      type: object
+      properties:
+        upcoming:
+          type: number
+          example: 1
+        past:
+          type: number
+          example: 0
+        cancelled:
+          type: number
+          example: 0
+      required:
+        - upcoming
+        - past
+        - cancelled
+    HotelBookingHotelResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        name:
+          type: string
+          example: Cairo Nile View Hotel
+        address:
+          type: string
+          example: 1 Nile Corniche
+      required:
+        - id
+        - name
+        - address
+    HotelBookingWithHotelResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 6b188bd4c8d84dbe9fe200a6
+        userId:
+          type: string
+          example: 6b15f7668cf3fd6470dfcb6b
+        hotelId:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        bookingReference:
+          type: string
+          example: HTL-3F9A1C07B2
+          description: 'Set when the payment confirms the booking: present on CONFIRMED, COMPLETED and CANCELLED; absent on PENDING_PAYMENT and EXPIRED.'
+        checkInDate:
+          type: string
+          example: '2026-12-20T00:00:00.000Z'
+          description: Start of the stay (UTC).
+        checkOutDate:
+          type: string
+          example: '2026-12-23T00:00:00.000Z'
+        roomsSnapshot:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelBookingRoomResponseDto'
+        adultCount:
+          type: integer
+          minimum: 1
+          example: 1
+        childCount:
+          type: integer
+          minimum: 0
+          example: 0
+        totalPrice:
+          type: string
+          example: '360.00'
+          description: Sum of the lineTotal values, as a decimal string (PAY-04).
+        currency:
+          type: string
+          example: USD
+          description: 'PLATFORM_CURRENCY at booking time: USD unless the server overrides it.'
+        status:
+          type: string
+          enum:
+            - PENDING_PAYMENT
+            - CONFIRMED
+            - COMPLETED
+            - EXPIRED
+            - CANCELLED
+          example: PENDING_PAYMENT
+        holdExpiresAt:
+          type: string
+          example: '2026-12-08T23:09:30.876Z'
+          description: End of the 10-minute hold. Present on PENDING_PAYMENT and EXPIRED; removed when the payment confirms the booking.
+        policySnapshot:
+          $ref: '#/components/schemas/HotelBookingPolicySnapshotResponseDto'
+        policyAcceptanceId:
+          type: string
+          example: 6b18a0e5c8d84dbe9fe200af
+          description: 'Reserved for the policy acceptance (PAY-02). Not set by the current code: the acceptance is stored on the Payment.'
+        paymentId:
+          type: string
+          example: 6b18a0e5c8d84dbe9fe200b0
+          description: 'The Payment that confirmed the booking: present on CONFIRMED, COMPLETED and CANCELLED.'
+        cancellation:
+          description: Present only on CANCELLED.
+          allOf:
+            - $ref: '#/components/schemas/HotelBookingCancellationResponseDto'
+        confirmedAt:
+          type: string
+          example: '2026-12-08T23:01:12.000Z'
+          description: Present on CONFIRMED, COMPLETED and CANCELLED.
+        completedAt:
+          type: string
+          example: '2026-12-24T00:00:00.000Z'
+          description: Present only on COMPLETED.
+        expiredAt:
+          type: string
+          example: '2026-12-08T23:09:31.000Z'
+          description: Present only on EXPIRED.
+        createdAt:
+          type: string
+          example: '2026-12-08T22:59:33.007Z'
+        updatedAt:
+          type: string
+          example: '2026-12-08T22:59:33.007Z'
+        hotel:
+          description: Absent only when the hotel document no longer exists. A deactivated hotel is still shown.
+          allOf:
+            - $ref: '#/components/schemas/HotelBookingHotelResponseDto'
+      required:
+        - _id
+        - userId
+        - hotelId
+        - checkInDate
+        - checkOutDate
+        - roomsSnapshot
+        - adultCount
+        - childCount
+        - totalPrice
+        - currency
+        - status
+        - policySnapshot
+        - createdAt
+        - updatedAt
+    HotelBookingListResponseDto:
+      type: object
+      properties:
+        group:
+          type: string
+          enum:
+            - UPCOMING
+            - PAST
+            - CANCELLED
+          example: UPCOMING
+          description: 'The group of this page. UPCOMING: CONFIRMED with check-out today or later, and PENDING_PAYMENT whose hold has not run out (check-in date, earliest first). PAST: COMPLETED and EXPIRED (latest check-in first). CANCELLED: CANCELLED (latest check-in first).'
+        counts:
+          description: Totals of all three groups, whatever group was asked for.
+          allOf:
+            - $ref: '#/components/schemas/HotelBookingCountsResponseDto'
+        items:
+          description: The caller's own bookings only, 10 per page.
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelBookingWithHotelResponseDto'
+        meta:
+          $ref: '#/components/schemas/PageMetaDto'
+      required:
+        - group
+        - counts
+        - items
+        - meta
+    HotelBookingCancellationPreviewResponseDto:
+      type: object
+      properties:
+        bookingId:
+          type: string
+          example: 6b188bd4c8d84dbe9fe200a6
+        bookingReference:
+          type: string
+          example: HTL-3F9A1C07B2
+          description: 'Always set: only CONFIRMED bookings can be previewed.'
+        daysBeforeCheckIn:
+          type: integer
+          minimum: 1
+          example: 11
+          description: Whole days from today (UTC) to the check-in date. At least 1, otherwise the request is refused.
+        refundPercentage:
+          type: number
+          minimum: 0
+          maximum: 100
+          example: 50
+          description: From the tiers in policySnapshot.
+        totalPrice:
+          type: string
+          example: '360.00'
+          description: Decimal string (PAY-04).
+        refundAmount:
+          type: string
+          example: '180.00'
+          description: Decimal string (PAY-04). "0.00" when no refund is due.
+        currency:
+          type: string
+          example: USD
+      required:
+        - bookingId
+        - bookingReference
+        - daysBeforeCheckIn
+        - refundPercentage
+        - totalPrice
+        - refundAmount
+        - currency
     CancelBookingDto:
       type: object
       properties:
@@ -14757,6 +15832,86 @@ components:
           maxLength: 1000
       required:
         - rating
+    HotelReviewModeratorReplyResponseDto:
+      type: object
+      properties:
+        body:
+          type: string
+          maxLength: 1000
+          example: Thank you for your kind feedback. We hope to welcome you again!
+        moderatorId:
+          type: string
+          example: 6aff35ba07799373a117dd81
+          description: The hotel moderator who replied.
+        repliedAt:
+          type: string
+          example: '2026-11-19T18:09:32.630Z'
+      required:
+        - body
+        - moderatorId
+        - repliedAt
+    HotelReviewResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 6aff3b4e07799373a117ddc8
+        hotelId:
+          type: string
+          example: 6afce923b5911939b2c0094d
+        userId:
+          type: string
+          example: 6b15f7668cf3fd6470dfcb6b
+        bookingId:
+          type: string
+          example: 6b188bd4c8d84dbe9fe200a6
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          example: 5
+        comment:
+          type: string
+          maxLength: 1000
+          example: Wonderful stay. The staff were helpful and the room was spotless.
+          description: Absent when there is no comment (an empty comment is removed).
+        moderationState:
+          type: string
+          enum:
+            - VISIBLE
+            - HIDDEN
+            - DELETED
+          example: VISIBLE
+          description: VISIBLE after create and edit. GET /api/hotel-bookings/{id}/review (my review) can also return HIDDEN or DELETED when a moderator removed the review; it then cannot be edited or deleted.
+        hiddenAt:
+          type: string
+          nullable: true
+          example: null
+          description: null after an admin hid the review and later restored it (GEN-10); absent otherwise.
+        hiddenBy:
+          type: string
+          nullable: true
+          example: null
+          description: null after an admin hid the review and later restored it (GEN-10); absent otherwise.
+        reply:
+          description: Absent when the hotel has not replied. Never present on a new review; an edited review keeps an earlier reply.
+          allOf:
+            - $ref: '#/components/schemas/HotelReviewModeratorReplyResponseDto'
+        createdAt:
+          type: string
+          example: '2026-11-19T18:09:18.036Z'
+        updatedAt:
+          type: string
+          example: '2026-11-19T18:09:18.036Z'
+      required:
+        - _id
+        - hotelId
+        - userId
+        - bookingId
+        - rating
+        - moderationState
+        - createdAt
+        - updatedAt
     UpdateHotelReviewDto:
       type: object
       properties:
@@ -14767,6 +15922,20 @@ components:
         comment:
           type: string
           maxLength: 1000
+    HotelReviewDeleteResponseDto:
+      type: object
+      properties:
+        deleted:
+          type: boolean
+          example: true
+          description: Always true.
+        id:
+          type: string
+          example: 6aff3b4e07799373a117ddc8
+          description: The id from the path.
+      required:
+        - deleted
+        - id
     ReplyReviewDto:
       type: object
       properties:
@@ -14775,6 +15944,85 @@ components:
           maxLength: 1000
       required:
         - body
+    HotelReviewReplyResponseDto:
+      type: object
+      properties:
+        body:
+          type: string
+          maxLength: 1000
+          example: Thank you for your kind feedback. We hope to welcome you again!
+        repliedAt:
+          type: string
+          example: '2026-11-19T18:09:32.630Z'
+      required:
+        - body
+        - repliedAt
+    HotelReviewAuthorResponseDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: B2 Demo User
+          description: '''Deleted user'' when the author''s account is deactivated or no longer exists (ACC-12).'
+      required:
+        - name
+    HotelReviewItemResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 6aff3b4e07799373a117ddc8
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          example: 5
+        comment:
+          type: string
+          maxLength: 1000
+          example: Wonderful stay. The staff were helpful and the room was spotless.
+          description: Absent when the guest left a rating without a comment.
+        reply:
+          description: Absent when the hotel has not replied.
+          allOf:
+            - $ref: '#/components/schemas/HotelReviewReplyResponseDto'
+        createdAt:
+          type: string
+          example: '2026-11-19T18:09:18.036Z'
+        updatedAt:
+          type: string
+          example: '2026-11-19T18:09:18.036Z'
+        author:
+          $ref: '#/components/schemas/HotelReviewAuthorResponseDto'
+      required:
+        - id
+        - rating
+        - createdAt
+        - updatedAt
+        - author
+    HotelReviewListResponseDto:
+      type: object
+      properties:
+        ratingAverage:
+          type: number
+          example: 4.5
+          description: Average rating of the visible reviews, rounded to 2 decimals. 0 (not null) when the hotel has no visible reviews.
+        ratingCount:
+          type: number
+          example: 2
+          description: Number of visible reviews.
+        items:
+          description: Visible reviews only, newest first, 10 per page.
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelReviewItemResponseDto'
+        meta:
+          $ref: '#/components/schemas/PageMetaDto'
+      required:
+        - ratingAverage
+        - ratingCount
+        - items
+        - meta
     CreateAirlineDto:
       type: object
       properties:
@@ -15681,6 +16929,54 @@ components:
         - flight
         - seats
         - bookings
+    MyAirlineFlightsPageDto:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FlightDto'
+        meta:
+          $ref: '#/components/schemas/PageMetaDto'
+      required:
+        - items
+        - meta
+    MyAirlinePolicyDto:
+      type: object
+      properties:
+        airlineId:
+          type: string
+          example: 6720f1c2a1b2c3d4e5f60718
+        extraBagPrice:
+          type: string
+          example: '25.00'
+          nullable: true
+          description: Price of one extra bag in USD; null until the baggage policy is set.
+        maxExtraBagsPerPassenger:
+          type: number
+          example: 2
+          nullable: true
+          description: Extra bags allowed per passenger; null until the baggage policy is set.
+        cancellationTiers:
+          description: Sorted by daysBeforeDeparture, highest first.
+          type: array
+          items:
+            $ref: '#/components/schemas/AirlineCancellationTierDto'
+        version:
+          type: number
+          example: 1
+          description: 0 while no policy has been saved yet.
+        updatedAt:
+          type: string
+          example: '2026-11-17T10:00:00.000Z'
+          nullable: true
+      required:
+        - airlineId
+        - extraBagPrice
+        - maxExtraBagsPerPassenger
+        - cancellationTiers
+        - version
+        - updatedAt
     FlightSearchAirlineDto:
       type: object
       properties:
