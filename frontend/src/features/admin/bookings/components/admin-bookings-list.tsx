@@ -370,7 +370,7 @@ function BookingsTable({ bookings }: { bookings: AdminBooking[] }) {
                   )}
                   <span className="sr-only">{t(`types.${booking.type}`)}</span>
                   {booking.reference ? (
-                    <span dir="ltr" className="font-mono">
+                    <span dir="ltr" className="font-mono whitespace-nowrap">
                       {booking.reference}
                     </span>
                   ) : (
