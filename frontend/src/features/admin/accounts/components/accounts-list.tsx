@@ -314,7 +314,9 @@ function AccountsTable({ accounts, ownId, onAction }: AccountsTableProps) {
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", numberingSystem: "latn" });
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
+    // relative: the sr-only header text is absolutely positioned and must stay inside this
+    // scroll box, or it widens the whole page.
+    <div className="relative overflow-x-auto rounded-xl border border-border">
       <table className="w-full min-w-[820px] text-sm">
         <caption className="sr-only">{t("caption")}</caption>
         <thead className="border-b border-border text-xs tracking-[0.08em] text-muted-foreground uppercase">

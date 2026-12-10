@@ -77,8 +77,14 @@ export function ProvidersPanel() {
         return;
       }
       const code = errorCodeOf(error);
-      if (code === "AIRLINE_NOT_FOUND" || code === "HOTEL_NOT_FOUND") setIdProblem("notFound");
-      else setFormError(code);
+      if (code === "AIRLINE_NOT_FOUND" || code === "HOTEL_NOT_FOUND") {
+        // Nothing to retry in the dialog: close it and point at the ID field.
+        setIntent(null);
+        setIdProblem("notFound");
+        toast.error(tErrors(code));
+        return;
+      }
+      setFormError(code);
       toast.error(tErrors(code));
       throw error;
     }
