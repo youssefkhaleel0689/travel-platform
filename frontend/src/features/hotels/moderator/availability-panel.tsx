@@ -38,7 +38,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { createHotelApi, errorMessage } from "./"
-import { addDays, toDateKey } from "./utils"
+import { addDays, capitalizeFirst, toDateKey } from "./utils"
 
 interface StatusRoom {
   roomId: string
@@ -139,6 +139,14 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     return Object.keys(errors).length === 0
   }
 
+  const availabilityStatusLabel = (status: string) => {
+    switch (status) {
+      case "AVAILABLE": return t("availability.status.available")
+      case "BLOCKED": return t("availability.status.blocked")
+      default: return status
+    }
+  }
+
   const openCreate = (roomId?: string) => {
     setForm({ roomId: roomId ?? "", startDate: "", endDate: "", status: "AVAILABLE" })
     setFormErrors({})
@@ -146,11 +154,12 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     setOpenMode("create")
   }
 
-  const openEdit = (range: { roomId: string; startDate: string; endDate: string; status: string }) => {
+  const openEdit = (range: { _id: string; roomId: string; startDate: string; endDate: string; status: string }) => {
     if (!isAvailabilityStatus(range.status)) return
-    setForm({ roomId: range.roomId, startDate: range.startDate, endDate: range.endDate, status: range.status })
+    // The API returns full ISO timestamps; a date input needs YYYY-MM-DD.
+    setForm({ roomId: range.roomId, startDate: toDateKey(range.startDate), endDate: toDateKey(range.endDate), status: range.status })
     setFormErrors({})
-    setEditingAvailabilityId(null)
+    setEditingAvailabilityId(range._id)
     setOpenMode("edit")
   }
 
@@ -165,7 +174,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           endDate: form.endDate,
           status: form.status,
         })
-        toast.success(t("toast.created", { what: t("availability.label") }))
+        toast.success(t("toast.created", { what: capitalizeFirst(t("availability.label")) }))
       } else if (openMode === "edit" && editingAvailabilityId) {
         await api.updateAvailability(form.roomId, {
           availabilityId: editingAvailabilityId,
@@ -173,7 +182,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           endDate: form.endDate,
           status: form.status,
         })
-        toast.success(t("toast.updated", { what: t("availability.label") }))
+        toast.success(t("toast.updated", { what: capitalizeFirst(t("availability.label")) }))
       }
       setOpenMode(null)
       setEditingAvailabilityId(null)
@@ -193,7 +202,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     if (!deleteTarget) return
     try {
       await api.deleteAvailability(deleteTarget.roomId, deleteTarget.availabilityId)
-      toast.success(t("toast.deleted", { what: t("availability.label") }))
+      toast.success(t("toast.deleted", { what: capitalizeFirst(t("availability.label")) }))
       setDeleteTarget(null)
       setReloadKey((key) => key + 1)
     } catch (error) {
@@ -285,6 +294,11 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                             {booked.map((seg, i) => (
                               <span key={`k-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.BOOKED}`} title={`${t("availability.status.booked")} ${seg.bookingReference ?? ""}`}>
                                 {t("availability.status.booked")}
+                                {seg.bookingReference ? (
+                                  <bdi dir="ltr" className="ms-1 font-mono">
+                                    {seg.bookingReference}
+                                  </bdi>
+                                ) : null}
                               </span>
                             ))}
                             {room.segments.length === 0 && (
@@ -323,10 +337,10 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                         <td className="p-3">{formatDateLocale(row.startDate, locale)}</td>
                         <td className="p-3">{formatDateLocale(row.endDate, locale)}</td>
                         <td className="p-3">
-                          <Badge variant="outline" className="w-fit">{row.status}</Badge>
+                          <Badge variant="outline" className="w-fit">{availabilityStatusLabel(row.status)}</Badge>
                         </td>
                         <td className="p-3 text-end">
-                          <Button size="sm" variant="outline" onClick={() => openEdit({ roomId: form.roomId || "", startDate: row.startDate, endDate: row.endDate, status: row.status })}>
+                          <Button size="sm" variant="outline" onClick={() => openEdit({ _id: row._id, roomId: form.roomId || "", startDate: row.startDate, endDate: row.endDate, status: row.status })}>
                             <EditIcon />
                           </Button>
                           <Button size="sm" variant="destructive" onClick={() => handleDeleteRange(row._id, row.startDate, row.endDate)}>
@@ -358,7 +372,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           <FieldGroup className="grid gap-4 md:grid-cols-2">
             <Field>
               <FieldLabel>{t("availability.fields.room")}</FieldLabel>
-              <Select value={form.roomId} onValueChange={(v) => setForm({ ...form, roomId: v })}>
+              <Select value={form.roomId} onValueChange={(v) => setForm({ ...form, roomId: v })} disabled={openMode === "edit"}>
                 <SelectTrigger>
                   <SelectValue placeholder={t("availability.fields.chooseRoom")} />
                 </SelectTrigger>

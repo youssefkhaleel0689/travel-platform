@@ -1,8 +1,13 @@
 // Date helpers for the moderator dashboard. Half-open intervals [startDate, endDate).
 // Avoids `new Date()` in prerendered server components; safe to use in client components.
 
-export function toDateKey(date: Date): string {
-  return date.toISOString().split("T")[0]
+/** Capitalise the first character of a translated label so success toasts read "Rooms created". */
+export function capitalizeFirst(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1)
+}
+
+export function toDateKey(date: Date | string): string {
+  return (typeof date === "string" ? new Date(date) : date).toISOString().split("T")[0]
 }
 
 export function addDays(date: Date, days: number): Date {
