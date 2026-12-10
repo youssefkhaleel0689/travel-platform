@@ -1699,5 +1699,88 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "Auth": {
+    "login": {
+      "title": "Anmelden",
+      "description": "Willkommen zurück. Melde dich an, um zu buchen, deine Reisen zu verwalten und deine Buchungen zu sehen.",
+      "submit": "Anmelden",
+      "submitting": "Anmeldung läuft…",
+      "noAccount": "Neu hier?",
+      "registerLink": "Konto erstellen"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "description": "Ein Konto für Flüge, Hotels und Reisepläne.",
+      "submit": "Konto erstellen",
+      "submitting": "Konto wird erstellt…",
+      "haveAccount": "Du hast schon ein Konto?",
+      "loginLink": "Anmelden"
+    },
+    "changePassword": {
+      "title": "Neues Passwort wählen",
+      "description": "Dein Konto hat ein vorläufiges Passwort. Wähle ein eigenes Passwort, um fortzufahren.",
+      "submit": "Passwort ändern",
+      "submitting": "Passwort wird geändert…",
+      "changed": "Dein Passwort wurde geändert."
+    },
+    "fields": {
+      "name": "Vollständiger Name",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "passwordRules": "Mindestens 8 Zeichen, davon mindestens ein Buchstabe und eine Ziffer.",
+      "acceptTerms": "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort bestätigen"
+    },
+    "fieldErrors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "taken": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto.",
+      "invalid": "Bitte prüfe dieses Feld.",
+      "tooShort": "Das Passwort braucht mindestens 8 Zeichen.",
+      "needsLetter": "Das Passwort braucht mindestens einen Buchstaben.",
+      "needsDigit": "Das Passwort braucht mindestens eine Ziffer.",
+      "tooLong": "Das Passwort ist zu lang.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "acceptTerms": "Akzeptiere die Bedingungen, um ein Konto zu erstellen."
+    },
+    "errors": {
+      "INVALID_CREDENTIALS": "E-Mail-Adresse oder Passwort ist falsch.",
+      "ACCOUNT_SUSPENDED": "Dieses Konto ist gesperrt. Wende dich an den Support, wenn du das für einen Fehler hältst.",
+      "ACCOUNT_DEACTIVATED": "Dieses Konto wurde deaktiviert.",
+      "ACCOUNT_LOCKED": "Zu viele Fehlversuche. Zu deiner Sicherheit ist die Anmeldung 15 Minuten gesperrt. Versuche es später erneut.",
+      "EMAIL_ALREADY_REGISTERED": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto. Melde dich stattdessen an.",
+      "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist falsch.",
+      "PASSWORD_UNCHANGED": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
+      "VALIDATION_FAILED": "Einige Angaben sind ungültig. Bitte prüfe die Felder oben.",
+      "TOO_MANY_REQUESTS": "Zu viele Anfragen. Warte kurz und versuche es erneut.",
+      "UNAUTHENTICATED": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Versuche es erneut."
+    },
+    "menu": {
+      "account": "Konto",
+      "signIn": "Anmelden",
+      "register": "Konto erstellen",
+      "signOut": "Abmelden",
+      "signedOut": "Du hast dich abgemeldet.",
+      "signOutFailed": "Abmelden fehlgeschlagen. Versuche es erneut."
+    },
+    "roles": {
+      "USER": "Reisende:r",
+      "ADMIN": "Administrator:in",
+      "AIRLINE_MODERATOR": "Airline-Moderator:in",
+      "HOTEL_MODERATOR": "Hotel-Moderator:in",
+      "GUEST": "Gast"
+    },
+    "guard": {
+      "deniedTitle": "Du hast keinen Zugriff auf diese Seite",
+      "deniedDescription": "Dieser Bereich ist für eine andere Kontoart. Melde dich mit dem passenden Konto an oder geh zur Startseite.",
+      "home": "Zur Startseite",
+      "errorTitle": "Wir konnten dein Konto nicht prüfen",
+      "tryAgain": "Erneut versuchen"
+    }
   }
 }
