@@ -1535,3 +1535,12 @@ Add the role menu entries my teammates asked for to src/lib/navigation.ts: /airl
 How the output was used:
 The first check found none of the routes on develop; Claude reported that instead of linking them. After #89, #91, #92 and #94 merged, it added the five entries (only /airline on the side rail for the moderator) and a test run by Node's built-in runner, so no package was added. The test checks each role's side and menu items, the role gating, the labels in all three languages and that every link has a page. npm test, tsc, lint and build pass, and Claude checked the menus in /en, /ar and /de by passing each role to the shell locally (not committed), since it still renders as GUEST until sign-in is wired.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: HTL-02 (hotel details), HTL-01, HTL-11 (map on the hotel search page, Milestone 2)
+Prompt:
+Add an optional map position to hotels without changing anything that exists (the course allows only additive backend changes in Milestone 2): store it as a GeoJSON Point [longitude, latitude], take and return it as { latitude, longitude } with validated ranges, let the admin set it on create and the moderator on PATCH, return it from hotel details and hotel search (null when not set), give the 8 demo hotels approximate positions through the seeder without touching anything else on them, add unit tests, and do not add a 2dsphere index yet.
+How the output was used:
+Claude (chat) read the hotel module, the search service and the seeder, and wrote the task for Claude Code, including the demo coordinates (approximate positions, enough for a city-level map). Claude Code made the change and 15 unit tests. I reviewed the diff line by line with Claude (longitude-first order, no default on the schema, the seeder only fills a missing location), ran tsc, lint, build and npm test (126 suites, 1846 tests), the e2e suites swagger-docs, hotel-photos and itinerary-hotels, ran npm run seed:hotels (locationsAdded=8, nothing else created), checked in Swagger that Cairo Nile View Hotel returns latitude 30.0459 and longitude 31.2313 and Nile View Hotel returns null, and regenerated the OpenAPI file (129 paths, 166 operations unchanged; only HotelLocationDto added and location added to four schemas).
+================================================
