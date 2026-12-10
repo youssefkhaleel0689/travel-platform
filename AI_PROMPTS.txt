@@ -1652,3 +1652,21 @@ Review Taher's PR #109 (admin list of all bookings) and make it mergeable, with 
 How the output was used:
 Claude checked the call against GET /api/admin/bookings and its query rules, and merged develop into the branch. In AI_PROMPTS.txt, git had merged the ACC-17 entry into the middle of the #104 entry (they shared the Date, Student and Tool lines), cutting both; Claude rebuilt the file from develop and appended the ACC-17 entry whole. It added a Bookings entry for ADMIN to navigation.ts (side rail and menu, labels in en, ar and de) and to the navigation test. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: PAY-01, PAY-02, PAY-03, PAY-04
+Prompt:
+Implement what is left of C2's requirements on the frontend: the shared checkout the flight and hotel pages link to, where the traveller accepts the provider's policies and pays by card with Stripe, plus a refund page. I approved adding @stripe/stripe-js and @stripe/react-stripe-js.
+How the output was used:
+Claude built /checkout and /refunds/[refundId] on their own branch. The checkout shows the hold timer, accepts the policies for the exact version shown, opens the payment on the backend (which sets the amount) and uses Stripe's Payment Element, so card details never reach our server. It never marks a booking paid itself: it waits until the webhook-confirmed booking reads CONFIRMED. A declined card is retried while the hold lasts and an expired hold sends the traveller back to search. tsc, lint and build pass; the end-to-end test in Stripe test mode with the webhook forwarded is still to do.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: PAY-01, PAY-02, PAY-03, PAY-04
+Prompt:
+Review Taher's PR #110 (checkout with policy acceptance, Stripe card form and refunds) and make it mergeable.
+How the output was used:
+Claude checked the calls against the backend (booking policies and accept-policies under /api/bookings/:type/:id, POST /api/payments, retry, GET payment, refunds and refund retry) and that card details only go to Stripe's Payment Element. It merged develop into the branch: package.json takes develop's dependencies plus the two Stripe packages; package-lock.json is develop's file plus only the two Stripe entries, because the branch's lockfile came from an older npm that dropped 55 "libc" fields Linux uses to pick native binaries; the Checkout and Refund namespaces were added after develop's messages; and the PAY entry, which git had merged into the middle of the #104 entry, was appended whole. npm ci, npm test (47), tsc and lint pass in the cloud; the Stripe end-to-end check is run on my machine.
+================================================
