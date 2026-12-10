@@ -1529,6 +1529,15 @@ Claude read the new pages and components and checked them against the backend: t
 Date: 2026-12-10
 Student: Taher Khalaf
 Tool: Claude Code
+Related Requirement: ACC-11
+Prompt:
+Add the role menu entries my teammates asked for to src/lib/navigation.ts: /airline, /airline/flights and /airline/policies for AIRLINE_MODERATOR, and /admin/airlines/new and /admin/hotels/new for ADMIN, with labels in en, ar and de. Check that each route exists on develop first, skip the hotel moderator entry until an endpoint returns the moderator's hotel id, and unit test getNavItems for every role.
+How the output was used:
+The first check found none of the routes on develop; Claude reported that instead of linking them. After #89, #91, #92 and #94 merged, it added the five entries (only /airline on the side rail for the moderator) and a test run by Node's built-in runner, so no package was added. The test checks each role's side and menu items, the role gating, the labels in all three languages and that every link has a page. npm test, tsc, lint and build pass, and Claude checked the menus in /en, /ar and /de by passing each role to the shell locally (not committed), since it still renders as GUEST until sign-in is wired.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
 Related Requirement: ACC-07a, ACC-13, ACC-14, ACC-15, ACC-16
 Prompt:
 Implement what is left of C2's requirements on the frontend: the admin pages to list, search and filter every account, suspend or reactivate it, reset its password, create airline and hotel moderators, and deactivate or reactivate an airline or hotel, with texts in en, ar and de.
