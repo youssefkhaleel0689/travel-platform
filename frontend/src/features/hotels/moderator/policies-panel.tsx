@@ -23,6 +23,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
+import { FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { createHotelApi, errorMessage } from "./"
@@ -208,13 +209,13 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
                     {tiers.map((tier, index) => (
                       <tr key={index} className="border-b">
                         <td className="p-3">
-                          <Input type="number" value={tier.daysBeforeCheckIn} onChange={(e) => updateTier(index, "daysBeforeCheckIn", e.target.value)} data-invalid={!!tierErrors[index]?.days} />
-                          {tierErrors[index]?.days && <span className="text-xs text-destructive mt-1 block">{tierErrors[index].days}</span>}
+                          <Input type="number" min={0} step={1} value={tier.daysBeforeCheckIn} onChange={(e) => updateTier(index, "daysBeforeCheckIn", e.target.value)} data-invalid={!!tierErrors[index]?.days} />
+                          {tierErrors[index]?.days && <FieldError>{tierErrors[index].days}</FieldError>}
                         </td>
                         <td className="p-3">
-                          <Input type="number" value={tier.refundPercentage} onChange={(e) => updateTier(index, "refundPercentage", e.target.value)} data-invalid={!!tierErrors[index]?.refund} />
+                          <Input type="number" min={0} max={100} step={1} value={tier.refundPercentage} onChange={(e) => updateTier(index, "refundPercentage", e.target.value)} data-invalid={!!tierErrors[index]?.refund} />
                           <span className="text-xs text-muted-foreground">%</span>
-                          {tierErrors[index]?.refund && <span className="text-xs text-destructive mt-1 block">{tierErrors[index].refund}</span>}
+                          {tierErrors[index]?.refund && <FieldError>{tierErrors[index].refund}</FieldError>}
                         </td>
                         <td className="p-3 text-end">
                           <Button size="sm" variant="destructive" onClick={() => handleDeleteTier(index)} disabled={submitting || loading}>
