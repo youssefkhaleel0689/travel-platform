@@ -1699,5 +1699,72 @@
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
     }
+  },
+  "AdminAnalytics": {
+    "eyebrow": "Administration",
+    "title": "Analytics",
+    "description": "Bookings and revenue per airline and hotel over a period you choose.",
+    "loading": "Loading analytics",
+    "errorTitle": "Analytics could not be loaded",
+    "retry": "Try again",
+    "range": "{from} – {to} (UTC)",
+    "totals": "Totals",
+    "totalBookings": "Bookings",
+    "totalBookingsHint": "Every booking made in the period, whatever its status.",
+    "totalRevenue": "Revenue",
+    "totalRevenueHint": "Confirmed and completed bookings only.",
+    "byProvider": "By airline or hotel",
+    "providerCount": "{count, plural, one {# provider} other {# providers}}",
+    "emptyTitle": "No bookings in this period",
+    "emptyDescription": "Choose other days or another type.",
+    "caption": "Bookings and revenue per airline or hotel, highest revenue first",
+    "columns": {
+      "provider": "Airline or hotel",
+      "type": "Type",
+      "bookings": "Bookings",
+      "revenue": "Revenue",
+      "share": "Share of revenue"
+    },
+    "types": {
+      "FLIGHT": "Flights",
+      "HOTEL": "Hotels"
+    },
+    "removedProvider": "Removed provider",
+    "noShare": "–",
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "Analytics are only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot see platform analytics."
+    },
+    "form": {
+      "label": "Choose the period",
+      "from": "From",
+      "to": "To",
+      "type": "Type",
+      "anyType": "Flights and hotels",
+      "hint": "Days are in UTC; both days are included. Without a period, the last 30 days are shown.",
+      "apply": "Show",
+      "problems": {
+        "fromInvalid": "Enter a valid start day.",
+        "toInvalid": "Enter a valid end day.",
+        "range": "The start day must be on or before the end day."
+      }
+    },
+    "pager": {
+      "label": "Provider pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "A day in the period was not accepted. Check both days.",
+      "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
+    }
   }
 }

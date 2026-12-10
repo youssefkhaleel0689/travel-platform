@@ -1699,5 +1699,72 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "AdminAnalytics": {
+    "eyebrow": "Verwaltung",
+    "title": "Auswertungen",
+    "description": "Buchungen und Umsatz pro Airline und Hotel in einem Zeitraum Ihrer Wahl.",
+    "loading": "Auswertungen werden geladen",
+    "errorTitle": "Auswertungen konnten nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "range": "{from} – {to} (UTC)",
+    "totals": "Summen",
+    "totalBookings": "Buchungen",
+    "totalBookingsHint": "Jede Buchung im Zeitraum, unabhängig vom Status.",
+    "totalRevenue": "Umsatz",
+    "totalRevenueHint": "Nur bestätigte und abgeschlossene Buchungen.",
+    "byProvider": "Nach Airline oder Hotel",
+    "providerCount": "{count, plural, one {# Anbieter} other {# Anbieter}}",
+    "emptyTitle": "Keine Buchungen in diesem Zeitraum",
+    "emptyDescription": "Wählen Sie andere Tage oder einen anderen Typ.",
+    "caption": "Buchungen und Umsatz pro Airline oder Hotel, höchster Umsatz zuerst",
+    "columns": {
+      "provider": "Airline oder Hotel",
+      "type": "Typ",
+      "bookings": "Buchungen",
+      "revenue": "Umsatz",
+      "share": "Umsatzanteil"
+    },
+    "types": {
+      "FLIGHT": "Flüge",
+      "HOTEL": "Hotels"
+    },
+    "removedProvider": "Entfernter Anbieter",
+    "noShare": "–",
+    "access": {
+      "signInTitle": "Als Administrator anmelden",
+      "signInDescription": "Auswertungen sind nur für Administratoren verfügbar.",
+      "signIn": "Anmelden",
+      "forbiddenTitle": "Nur für Administratoren",
+      "forbiddenDescription": "Ihr Konto kann keine Plattform-Auswertungen sehen."
+    },
+    "form": {
+      "label": "Zeitraum wählen",
+      "from": "Von",
+      "to": "Bis",
+      "type": "Typ",
+      "anyType": "Flüge und Hotels",
+      "hint": "Tage in UTC; beide Tage zählen mit. Ohne Zeitraum werden die letzten 30 Tage gezeigt.",
+      "apply": "Anzeigen",
+      "problems": {
+        "fromInvalid": "Geben Sie einen gültigen Starttag ein.",
+        "toInvalid": "Geben Sie einen gültigen Endtag ein.",
+        "range": "Der Starttag muss am oder vor dem Endtag liegen."
+      }
+    },
+    "pager": {
+      "label": "Anbieterseiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Ein Tag des Zeitraums wurde nicht akzeptiert. Prüfen Sie beide Tage.",
+      "INVALID_DATE_RANGE": "Der Starttag muss am oder vor dem Endtag liegen.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest."
+    }
   }
 }
