@@ -38,7 +38,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { createHotelApi, errorMessage } from "./"
-import { addDays, toDateKey } from "./utils"
+import { addDays, capitalizeFirst, toDateKey } from "./utils"
 
 interface StatusRoom {
   roomId: string
@@ -165,7 +165,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           endDate: form.endDate,
           status: form.status,
         })
-        toast.success(t("toast.created", { what: t("availability.label") }))
+        toast.success(t("toast.created", { what: capitalizeFirst(t("availability.label")) }))
       } else if (openMode === "edit" && editingAvailabilityId) {
         await api.updateAvailability(form.roomId, {
           availabilityId: editingAvailabilityId,
@@ -173,7 +173,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           endDate: form.endDate,
           status: form.status,
         })
-        toast.success(t("toast.updated", { what: t("availability.label") }))
+        toast.success(t("toast.updated", { what: capitalizeFirst(t("availability.label")) }))
       }
       setOpenMode(null)
       setEditingAvailabilityId(null)
@@ -193,7 +193,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     if (!deleteTarget) return
     try {
       await api.deleteAvailability(deleteTarget.roomId, deleteTarget.availabilityId)
-      toast.success(t("toast.deleted", { what: t("availability.label") }))
+      toast.success(t("toast.deleted", { what: capitalizeFirst(t("availability.label")) }))
       setDeleteTarget(null)
       setReloadKey((key) => key + 1)
     } catch (error) {
@@ -285,6 +285,11 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                             {booked.map((seg, i) => (
                               <span key={`k-${i}`} className={`inline-block px-2 py-0.5 rounded text-xs border ${STATUS_COLOURS.BOOKED}`} title={`${t("availability.status.booked")} ${seg.bookingReference ?? ""}`}>
                                 {t("availability.status.booked")}
+                                {seg.bookingReference ? (
+                                  <bdi dir="ltr" className="ms-1 font-mono">
+                                    {seg.bookingReference}
+                                  </bdi>
+                                ) : null}
                               </span>
                             ))}
                             {room.segments.length === 0 && (

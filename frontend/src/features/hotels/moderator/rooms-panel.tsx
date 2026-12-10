@@ -45,6 +45,7 @@ import {
 } from "@/components/ui/pagination"
 import type { Room } from "./types"
 import { createHotelApi, errorMessage } from "./"
+import { capitalizeFirst } from "./utils"
 
 type RoomFormMode = "create" | "edit"
 
@@ -141,7 +142,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
           maxOccupancy: Number(form.maxOccupancy),
           pricePerNight: form.pricePerNight,
         })
-        toast.success(t("toast.created", { what: t("rooms.label") }))
+        toast.success(t("toast.created", { what: capitalizeFirst(t("rooms.label")) }))
       } else if (openMode === "edit" && editingRoomId) {
         await api.updateRoom(editingRoomId, {
           roomNumber: form.roomNumber.trim(),
@@ -151,7 +152,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
           maxOccupancy: Number(form.maxOccupancy),
           pricePerNight: form.pricePerNight,
         })
-        toast.success(t("toast.updated", { what: t("rooms.label") }))
+        toast.success(t("toast.updated", { what: capitalizeFirst(t("rooms.label")) }))
       }
       setOpenMode(null)
       setEditingRoomId(null)
@@ -167,7 +168,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
   const handleActivate = async (roomId: string) => {
     try {
       await api.activateRoom(roomId)
-      toast.success(t("toast.activated", { what: t("rooms.label") }))
+      toast.success(t("toast.activated", { what: capitalizeFirst(t("rooms.label")) }))
       setPage(1)
       setReloadKey((key) => key + 1)
     } catch (error) {
@@ -178,7 +179,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
   const handleDeactivate = async (roomId: string) => {
     try {
       await api.deactivateRoom(roomId)
-      toast.success(t("toast.deactivated", { what: t("rooms.label") }))
+      toast.success(t("toast.deactivated", { what: capitalizeFirst(t("rooms.label")) }))
       setPage(1)
       setReloadKey((key) => key + 1)
     } catch (error) {
@@ -194,7 +195,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
     if (!deleteTarget) return
     try {
       await api.deleteRoom(deleteTarget.roomId)
-      toast.success(t("toast.deleted", { what: t("rooms.label") }))
+      toast.success(t("toast.deleted", { what: capitalizeFirst(t("rooms.label")) }))
       setDeleteTarget(null)
       setPage(1)
       setReloadKey((key) => key + 1)

@@ -27,6 +27,7 @@ import { FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { createHotelApi, errorMessage } from "./"
+import { capitalizeFirst } from "./utils"
 
 interface CancellationTierRow {
   daysBeforeCheckIn: number
@@ -123,7 +124,7 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
       })
       setPolicy(data)
       setTiers([...data.cancellationTiers].sort((a, b) => b.daysBeforeCheckIn - a.daysBeforeCheckIn))
-      toast.success(t("toast.updated", { what: t("policies.label") }))
+      toast.success(t("toast.updated", { what: capitalizeFirst(t("policies.label")) }))
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     } finally {
