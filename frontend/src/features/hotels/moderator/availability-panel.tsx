@@ -5,7 +5,7 @@
 // Availability ranges are fetched per room so deletes use real availabilityId values,
 // never hard-coded strings.
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { PlusIcon, Trash2Icon, EditIcon, SaveIcon, CalendarIcon } from "lucide-react"
 import { useTranslations, useLocale } from "next-intl"
@@ -66,7 +66,9 @@ function isAvailabilityStatus(value: string): value is "AVAILABLE" | "BLOCKED" {
 }
 
 export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
-  const api = createHotelApi(hotelId)
+  // One client per hotel: a new object on every render would re-run the loading effects
+  // after every render (an endless request loop).
+  const api = useMemo(() => createHotelApi(hotelId), [hotelId])
   const t = useTranslations("HotelModerator")
   const locale = useLocale()
   const [rooms, setRooms] = useState<StatusRoom[]>([])
@@ -84,6 +86,8 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
   const [submitting, setSubmitting] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<{ roomId: string; availabilityId: string; startDate: string; endDate: string } | null>(null)
   const [availabilityRows, setAvailabilityRows] = useState<AvailabilityRow[]>([])
+  // Bumped after a change, so the status view and the room's ranges load again.
+  const [reloadKey, setReloadKey] = useState(0)
 
   // Data is loaded in an effect; setState is called inside an async function, so
   // react-hooks/set-state-in-effect does not apply.
@@ -103,7 +107,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     }
     void load()
     return () => { cancelled = true }
-  }, [viewRange, api, t])
+  }, [viewRange, reloadKey, api, t])
 
   // Load availability ranges for the selected room so deletes use real availabilityId.
   useEffect(() => {
@@ -119,7 +123,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     }
     void load()
     return () => { cancelled = true }
-  }, [form.roomId, api, t])
+  }, [form.roomId, reloadKey, api, t])
 
   const validateForm = (): boolean => {
     const errors: { roomId?: string; startDate?: string; endDate?: string; status?: string } = {}
@@ -171,6 +175,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
       }
       setOpenMode(null)
       setEditingAvailabilityId(null)
+      setReloadKey((key) => key + 1)
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     } finally {
@@ -188,6 +193,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
       await api.deleteAvailability(deleteTarget.roomId, deleteTarget.availabilityId)
       toast.success(t("toast.deleted", { what: t("availability.label") }))
       setDeleteTarget(null)
+      setReloadKey((key) => key + 1)
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
@@ -211,7 +217,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
             <CardDescription>{t("availability.description")}</CardDescription>
           </div>
           <div className="flex justify-start md:justify-end gap-2">
-            <Button variant="brand" onClick={() => openCreate()} disabled={viewLoading}>
+            <Button onClick={() => openCreate()} disabled={viewLoading}>
               <CalendarIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {t("availability.add")}
             </Button>
@@ -391,7 +397,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
             <Button variant="outline" onClick={() => setOpenMode(null)} disabled={submitting}>
               {t("buttons.cancel")}
             </Button>
-            <Button variant="brand" onClick={handleSave} disabled={submitting}>
+            <Button onClick={handleSave} disabled={submitting}>
               <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {openMode === "create" ? t("availability.dialog.create") : t("availability.dialog.save")}
             </Button>

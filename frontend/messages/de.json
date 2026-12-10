@@ -67,7 +67,7 @@
     "subtitle": "Verwalten Sie Zimmer, Verfügbarkeit, Richtlinien und Reservierungen für Ihr Hotel.",
     "demoBadge": "Demo-Daten",
     "footer": {
-      "hint": "Änderungen werden im Demo-Modus im Demohotel gespeichert. Die echte API erfordert Moderator-Authentifizierung und Hotelzuweisung."
+      "hint": "Nur der zugewiesene Moderator dieses Hotels kann es ändern. Jede Änderung wird sofort gespeichert."
     },
     "tabs": {
       "rooms": "Zimmer",

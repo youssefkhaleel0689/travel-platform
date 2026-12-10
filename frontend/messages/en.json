@@ -67,7 +67,7 @@
     "subtitle": "Manage rooms, availability, policies and reservations for your hotel.",
     "demoBadge": "Demo data",
     "footer": {
-      "hint": "Changes are saved to the demo hotel in mock mode. Real API requires moderator authentication and hotel assignment."
+      "hint": "Only the hotel's assigned moderator can change it. Every change is saved at once."
     },
     "tabs": {
       "rooms": "Rooms",

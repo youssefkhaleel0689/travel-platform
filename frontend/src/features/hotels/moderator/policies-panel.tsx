@@ -3,7 +3,7 @@
 // HTL-09, HTL-10: Hotel policies (check-in/check-out times + cancellation refund tiers).
 // hotelId comes from the URL ([hotelId]); the backend asserts the moderator manages it.
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { PlusIcon, Trash2Icon, SaveIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -33,7 +33,9 @@ interface CancellationTierRow {
 }
 
 export function PoliciesPanel({ hotelId }: { hotelId: string }) {
-  const api = createHotelApi(hotelId)
+  // One client per hotel: a new object on every render would re-run the loading effects
+  // after every render (an endless request loop).
+  const api = useMemo(() => createHotelApi(hotelId), [hotelId])
   const t = useTranslations("HotelModerator")
   const [policy, setPolicy] = useState<{ hotelId: string; checkInTime: string; checkOutTime: string; cancellationTiers: CancellationTierRow[]; version: number; isDefault?: boolean } | null>(null)
   const [loading, setLoading] = useState(false)
@@ -232,7 +234,7 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
         </CardContent>
         <CardFooter className="flex items-center justify-between">
           {!loading && policy && (
-            <Button variant="brand" onClick={handleSave} disabled={submitting || loading}>
+            <Button onClick={handleSave} disabled={submitting || loading}>
               <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {t("buttons.save")}
             </Button>

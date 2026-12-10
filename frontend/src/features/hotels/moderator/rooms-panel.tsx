@@ -3,7 +3,7 @@
 // HTL-03, HTL-05, HTL-06: Rooms CRUD + activate/deactivate for the hotel moderator dashboard.
 // hotelId comes from the URL ([hotelId]); the backend asserts the moderator manages it.
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { PlusIcon, Trash2Icon, EditIcon, SaveIcon, PowerIcon, PlayIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -49,13 +49,17 @@ import { createHotelApi, errorMessage } from "./"
 type RoomFormMode = "create" | "edit"
 
 export function RoomsPanel({ hotelId }: { hotelId: string }) {
-  const api = createHotelApi(hotelId)
+  // One client per hotel: a new object on every render would re-run the loading effects
+  // after every render (an endless request loop).
+  const api = useMemo(() => createHotelApi(hotelId), [hotelId])
   const t = useTranslations("HotelModerator")
   const [rooms, setRooms] = useState<Room[]>([])
   const [meta, setMeta] = useState<{ page: number; pageSize: number; totalItems: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }>({
     page: 1, pageSize: 10, totalItems: 0, totalPages: 0, hasNextPage: false, hasPreviousPage: false,
   })
   const [loading, setLoading] = useState(false)
+  // Bumped after a change, so the list loads again even when the page number stays 1.
+  const [reloadKey, setReloadKey] = useState(0)
   const [page, setPage] = useState(1)
   const [openMode, setOpenMode] = useState<RoomFormMode | null>(null)
   const [editingRoomId, setEditingRoomId] = useState<string | null>(null)
@@ -86,7 +90,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
     }
     void load()
     return () => { cancelled = true }
-  }, [page, api, t])
+  }, [page, reloadKey, api, t])
 
   const validateForm = (): boolean => {
     const errors: { roomNumber?: string; name?: string; type?: string; beds?: string; maxOccupancy?: string; pricePerNight?: string } = {}
@@ -152,6 +156,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
       setOpenMode(null)
       setEditingRoomId(null)
       setPage(1)
+      setReloadKey((key) => key + 1)
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     } finally {
@@ -164,6 +169,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
       await api.activateRoom(roomId)
       toast.success(t("toast.activated", { what: t("rooms.label") }))
       setPage(1)
+      setReloadKey((key) => key + 1)
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
@@ -174,6 +180,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
       await api.deactivateRoom(roomId)
       toast.success(t("toast.deactivated", { what: t("rooms.label") }))
       setPage(1)
+      setReloadKey((key) => key + 1)
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
@@ -190,6 +197,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
       toast.success(t("toast.deleted", { what: t("rooms.label") }))
       setDeleteTarget(null)
       setPage(1)
+      setReloadKey((key) => key + 1)
     } catch (error) {
       toast.error(errorMessage(t as (key: string, opts?: Record<string, string | number>) => string, error))
     }
@@ -212,7 +220,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
             <CardDescription>{t("rooms.description")}</CardDescription>
           </div>
           <div className="flex justify-start md:justify-end">
-            <Button variant="brand" onClick={openCreate} disabled={loading}>
+            <Button onClick={openCreate} disabled={loading}>
               <PlusIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {t("rooms.add")}
             </Button>
@@ -283,7 +291,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
         </CardContent>
         <CardFooter className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">
-            {t("rooms.showing", { from: (meta.page - 1) * meta.pageSize + 1, to: Math.min(meta.page * meta.pageSize, meta.totalItems), total: meta.totalItems })}
+            {t("rooms.showing", { from: meta.totalItems === 0 ? 0 : (meta.page - 1) * meta.pageSize + 1, to: Math.min(meta.page * meta.pageSize, meta.totalItems), total: meta.totalItems })}
           </span>
           <Pagination>
             <PaginationContent>
@@ -365,7 +373,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
             <Button variant="outline" onClick={() => setOpenMode(null)} disabled={submitting}>
               {t("buttons.cancel")}
             </Button>
-            <Button variant="brand" onClick={handleSave} disabled={submitting}>
+            <Button onClick={handleSave} disabled={submitting}>
               <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
               {openMode === "create" ? t("rooms.dialog.create") : t("rooms.dialog.save")}
             </Button>
