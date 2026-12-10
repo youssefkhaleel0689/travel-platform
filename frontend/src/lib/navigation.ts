@@ -9,6 +9,7 @@ import {
   Bell,
   Building2,
   CalendarCheck,
+  ChartColumn,
   ClipboardList,
   Hotel,
   House,
@@ -69,6 +70,8 @@ export const mainNav: readonly NavItem[] = [
   { key: "adminProviders", href: "/admin/providers", icon: Shield, roles: ["ADMIN"], inSideNav: true },
   // Admin: every flight booking and hotel reservation, read-only (ACC-17).
   { key: "adminBookings", href: "/admin/bookings", icon: ClipboardList, roles: ["ADMIN"], inSideNav: true },
+  // Admin: bookings and revenue per provider (bonus BON-01).
+  { key: "adminAnalytics", href: "/admin/analytics", icon: ChartColumn, roles: ["ADMIN"], inSideNav: true },
   // No HOTEL_MODERATOR entry yet: /hotels/manage/[hotelId] needs the moderator's own hotel id,
   // and no endpoint returns it yet (not even /auth/me).
   { key: "blog", href: "/blog", icon: Newspaper, roles: allRoles, inSideNav: false },
