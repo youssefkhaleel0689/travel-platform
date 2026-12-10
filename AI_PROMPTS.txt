@@ -1526,3 +1526,12 @@ Review Marawan's PR #92 (airline flights, cabins, cancellation and bookings page
 How the output was used:
 Claude read the new pages and components and checked them against the backend: the flight number rule, the local-time fields, the cancel body with confirm true and the fields of its answer, the cabin limits. It merged develop into the branch (only AI_PROMPTS.txt conflicted; Marawan's two entries were appended), pointed the pages at the shared page shell (components/common/page-shell), and removed export const instant = false from the two flight pages with an id, which the shell no longer needs since #97 (both read the id inside Suspense). tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: PAY-01, PAY-02, PAY-03, PAY-04
+Prompt:
+Implement what is left of C2's requirements on the frontend: the shared checkout the flight and hotel pages link to, where the traveller accepts the provider's policies and pays by card with Stripe, plus a refund page. I approved adding @stripe/stripe-js and @stripe/react-stripe-js.
+How the output was used:
+Claude built /checkout and /refunds/[refundId] on their own branch. The checkout shows the hold timer, accepts the policies for the exact version shown, opens the payment on the backend (which sets the amount) and uses Stripe's Payment Element, so card details never reach our server. It never marks a booking paid itself: it waits until the webhook-confirmed booking reads CONFIRMED. A declined card is retried while the hold lasts and an expired hold sends the traveller back to search. tsc, lint and build pass; the end-to-end test in Stripe test mode with the webhook forwarded is still to do.
+================================================
