@@ -570,6 +570,167 @@
       "refund": "Refund <amount></amount> ({percent}%)"
     }
   },
+  "Airline": {
+    "nav": {
+      "label": "Airline sections",
+      "profile": "Profile",
+      "flights": "Flights",
+      "policies": "Policies"
+    },
+    "states": {
+      "errorTitle": "Something went wrong",
+      "tryAgain": "Try again",
+      "signInTitle": "Sign in to manage your airline",
+      "signInDescription": "The airline dashboard is for airline moderators. You come back here after signing in.",
+      "signIn": "Sign in"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something unexpected happened. Please try again.",
+      "INTERNAL_ERROR": "The server ran into a problem. Please try again in a moment.",
+      "VALIDATION_FAILED": "Some values are not valid. Check the highlighted fields.",
+      "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+      "FORBIDDEN": "Your account cannot open this page. It is for airline moderators.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before you continue.",
+      "NO_AIRLINE_ASSIGNED": "Your account is not linked to an airline yet. Ask an admin to assign you.",
+      "NOT_ASSIGNED_TO_AIRLINE": "You can only change the airline you are assigned to.",
+      "AIRLINE_NOT_FOUND": "This airline does not exist.",
+      "AIRLINE_DEACTIVATED": "Your airline is deactivated, so this cannot be changed.",
+      "DUPLICATE_KEY": "Another airline already uses this code.",
+      "EMPTY_UPDATE": "Nothing was changed.",
+      "FILE_REQUIRED": "Choose an image to upload.",
+      "FILE_TOO_LARGE": "The image is larger than 5 MB.",
+      "INVALID_FILE_TYPE": "Only JPG and PNG images are allowed.",
+      "INVALID_UPLOAD": "The upload could not be read. Try another file.",
+      "IMAGE_LIMIT_REACHED": "The airline already has a logo. Remove it first.",
+      "LOGO_NOT_FOUND": "The airline has no logo.",
+      "FLIGHT_NOT_FOUND": "This flight does not exist or belongs to another airline.",
+      "FLIGHT_ALREADY_EXISTS": "Your airline already has this flight number on that date.",
+      "FLIGHT_NOT_SCHEDULED": "Only scheduled flights can be changed.",
+      "FLIGHT_ALREADY_DEPARTED": "The flight has already departed.",
+      "FLIGHT_ALREADY_CANCELLED": "The flight is already cancelled.",
+      "FLIGHT_CHANGED": "The flight was changed at the same time. Reload and try again.",
+      "SAME_AIRPORTS": "Departure and arrival airports must be different.",
+      "UNKNOWN_AIRPORT": "Choose an airport from the list.",
+      "NONEXISTENT_LOCAL_TIME": "This local time does not exist at the airport (clock change). Choose another time.",
+      "LOCAL_TIME_REQUIRED": "Enter the local time again when you change the airport.",
+      "DEPARTURE_IN_PAST": "The departure must be in the future.",
+      "ARRIVAL_NOT_AFTER_DEPARTURE": "The arrival must be after the departure.",
+      "AIRPORTS_LOCKED": "The airports cannot change once seats are booked or held.",
+      "CABIN_ALREADY_EXISTS": "This flight already has that cabin.",
+      "CABIN_NOT_FOUND": "This flight has no such cabin.",
+      "SEATS_BELOW_BOOKED": "Seats cannot go below the seats already booked or held."
+    },
+    "airlineStatus": {
+      "ACTIVE": "Active",
+      "DEACTIVATED": "Deactivated"
+    },
+    "deactivated": {
+      "title": "Your airline is deactivated",
+      "description": "An admin deactivated it. Its flights are hidden from search, and flights, cabins and policies cannot be changed. Existing confirmed bookings stay valid."
+    },
+    "profileForm": {
+      "label": "Airline profile",
+      "name": "Airline name",
+      "iataCode": "IATA code",
+      "iataHint": "2 letters or digits, for example MS.",
+      "icaoCode": "ICAO code (optional)",
+      "icaoHint": "3 letters, for example MSR.",
+      "create": "Create airline",
+      "save": "Save changes",
+      "created": "Airline created",
+      "saved": "Profile saved",
+      "nothingChanged": "Nothing to save: no field was changed.",
+      "problems": {
+        "required": "This field is required.",
+        "tooLong": "Use at most 100 characters.",
+        "iataFormat": "Use exactly 2 letters or digits.",
+        "icaoFormat": "Use exactly 3 letters.",
+        "taken": "Another airline already uses this code.",
+        "rejected": "This value was not accepted."
+      }
+    },
+    "logo": {
+      "alt": "Logo of {name}",
+      "upload": "Upload logo",
+      "replace": "Replace logo",
+      "remove": "Remove logo",
+      "removeTitle": "Remove the logo?",
+      "removeDescription": "The airline is shown without a logo until you upload a new one.",
+      "uploaded": "Logo uploaded",
+      "removed": "Logo removed",
+      "hint": "One JPG or PNG image, up to 5 MB."
+    },
+    "profile": {
+      "eyebrow": "Airline dashboard",
+      "title": "Airline profile",
+      "description": "Your airline's name, codes and logo, as travellers see them.",
+      "detailsTitle": "Details",
+      "detailsDescription": "Name and airline codes. Codes are unique across airlines.",
+      "logoTitle": "Logo",
+      "logoDescription": "Shown next to your flights.",
+      "airlineId": "Airline ID"
+    },
+    "adminNew": {
+      "eyebrow": "Administration",
+      "title": "New airline",
+      "description": "Create an airline profile. Link a moderator to it from the accounts page.",
+      "formTitle": "Airline details",
+      "formDescription": "New airlines start active, without a logo.",
+      "createdTitle": "{name} was created",
+      "createdDescription": "You can add its logo now, or later.",
+      "iataCode": "IATA",
+      "icaoCode": "ICAO",
+      "airlineId": "Airline ID",
+      "another": "Create another airline"
+    },
+    "policies": {
+      "eyebrow": "Airline dashboard",
+      "title": "Baggage and cancellation",
+      "description": "The rules every booking of your airline follows. A booking keeps the rules from the day it was made.",
+      "baggageTitle": "Extra baggage",
+      "baggageDescription": "What one extra bag costs and how many a passenger may add.",
+      "tiersTitle": "Cancellation refunds",
+      "tiersDescription": "How much a traveller gets back, by how many days before departure they cancel."
+    },
+    "baggage": {
+      "label": "Extra baggage",
+      "notSet": "Not set yet: travellers cannot add extra bags.",
+      "price": "Price per extra bag (USD)",
+      "priceHint": "More than 0, at most 2 decimals.",
+      "maxBags": "Extra bags per passenger",
+      "maxBagsHint": "0 to 20. 0 means none.",
+      "weightRule": "An extra bag may weigh as much as the free bag of the booked cabin.",
+      "save": "Save baggage rules",
+      "saved": "Baggage rules saved",
+      "problems": {
+        "required": "This field is required.",
+        "price": "Enter a price above 0 with at most 2 decimals (max 10,000).",
+        "bags": "Enter a whole number from 0 to 20.",
+        "rejected": "This value was not accepted."
+      }
+    },
+    "tiers": {
+      "label": "Cancellation refund tiers",
+      "none": "No tiers yet: cancelling refunds nothing (0%).",
+      "days": "Days before departure (at least)",
+      "percent": "Refund (%)",
+      "removeTier": "Remove tier {number}",
+      "addTier": "Add tier",
+      "previewTitle": "How refunds work",
+      "previewTier": "Cancelled {days, plural, =0 {before departure} one {# day or more before departure} other {# days or more before departure}}: {percent}% back",
+      "previewBelow": "Less than {days, plural, one {# day} other {# days}} before departure: 0% back",
+      "previewNone": "Any cancellation: 0% back",
+      "save": "Save tiers",
+      "saved": "Cancellation tiers saved",
+      "problems": {
+        "days": "Enter a whole number of days, 0 or more.",
+        "duplicate": "Each number of days can be used once.",
+        "percent": "Enter 0 to 100, at most 2 decimals.",
+        "rejected": "This value was not accepted."
+      }
+    }
+  },
   "Hotels": {
     "errors": {
       "NETWORK_ERROR": "We could not reach the server. Check your connection and try again.",

@@ -570,6 +570,167 @@
       "refund": "Erstattung <amount></amount> ({percent} %)"
     }
   },
+  "Airline": {
+    "nav": {
+      "label": "Bereiche der Airline",
+      "profile": "Profil",
+      "flights": "Flüge",
+      "policies": "Richtlinien"
+    },
+    "states": {
+      "errorTitle": "Etwas ist schiefgelaufen",
+      "tryAgain": "Erneut versuchen",
+      "signInTitle": "Melde dich an, um deine Airline zu verwalten",
+      "signInDescription": "Das Airline-Dashboard ist für Airline-Moderatoren. Nach der Anmeldung kommst du hierher zurück.",
+      "signIn": "Anmelden"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "UNKNOWN_ERROR": "Etwas Unerwartetes ist passiert. Bitte versuche es erneut.",
+      "INTERNAL_ERROR": "Der Server hatte ein Problem. Bitte versuche es gleich noch einmal.",
+      "VALIDATION_FAILED": "Einige Werte sind ungültig. Prüfe die markierten Felder.",
+      "UNAUTHENTICATED": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+      "FORBIDDEN": "Dein Konto kann diese Seite nicht öffnen. Sie ist für Airline-Moderatoren.",
+      "PASSWORD_CHANGE_REQUIRED": "Lege ein neues Passwort fest, bevor du fortfährst.",
+      "NO_AIRLINE_ASSIGNED": "Dein Konto ist noch keiner Airline zugeordnet. Bitte einen Admin, dich zuzuweisen.",
+      "NOT_ASSIGNED_TO_AIRLINE": "Du kannst nur die Airline ändern, der du zugewiesen bist.",
+      "AIRLINE_NOT_FOUND": "Diese Airline gibt es nicht.",
+      "AIRLINE_DEACTIVATED": "Deine Airline ist deaktiviert, daher kann dies nicht geändert werden.",
+      "DUPLICATE_KEY": "Eine andere Airline verwendet diesen Code bereits.",
+      "EMPTY_UPDATE": "Es wurde nichts geändert.",
+      "FILE_REQUIRED": "Wähle ein Bild zum Hochladen.",
+      "FILE_TOO_LARGE": "Das Bild ist größer als 5 MB.",
+      "INVALID_FILE_TYPE": "Nur JPG- und PNG-Bilder sind erlaubt.",
+      "INVALID_UPLOAD": "Die Datei konnte nicht gelesen werden. Versuche eine andere.",
+      "IMAGE_LIMIT_REACHED": "Die Airline hat bereits ein Logo. Entferne es zuerst.",
+      "LOGO_NOT_FOUND": "Die Airline hat kein Logo.",
+      "FLIGHT_NOT_FOUND": "Diesen Flug gibt es nicht, oder er gehört einer anderen Airline.",
+      "FLIGHT_ALREADY_EXISTS": "Deine Airline hat diese Flugnummer an diesem Datum bereits.",
+      "FLIGHT_NOT_SCHEDULED": "Nur geplante Flüge können geändert werden.",
+      "FLIGHT_ALREADY_DEPARTED": "Der Flug ist bereits abgeflogen.",
+      "FLIGHT_ALREADY_CANCELLED": "Der Flug ist bereits storniert.",
+      "FLIGHT_CHANGED": "Der Flug wurde gleichzeitig geändert. Lade neu und versuche es erneut.",
+      "SAME_AIRPORTS": "Abflug- und Ankunftsflughafen müssen verschieden sein.",
+      "UNKNOWN_AIRPORT": "Wähle einen Flughafen aus der Liste.",
+      "NONEXISTENT_LOCAL_TIME": "Diese Ortszeit gibt es am Flughafen nicht (Zeitumstellung). Wähle eine andere Zeit.",
+      "LOCAL_TIME_REQUIRED": "Gib die Ortszeit erneut ein, wenn du den Flughafen änderst.",
+      "DEPARTURE_IN_PAST": "Der Abflug muss in der Zukunft liegen.",
+      "ARRIVAL_NOT_AFTER_DEPARTURE": "Die Ankunft muss nach dem Abflug liegen.",
+      "AIRPORTS_LOCKED": "Die Flughäfen können nicht mehr geändert werden, sobald Sitze gebucht oder reserviert sind.",
+      "CABIN_ALREADY_EXISTS": "Dieser Flug hat diese Kabine bereits.",
+      "CABIN_NOT_FOUND": "Dieser Flug hat keine solche Kabine.",
+      "SEATS_BELOW_BOOKED": "Die Sitzzahl darf nicht unter die gebuchten oder reservierten Sitze fallen."
+    },
+    "airlineStatus": {
+      "ACTIVE": "Aktiv",
+      "DEACTIVATED": "Deaktiviert"
+    },
+    "deactivated": {
+      "title": "Deine Airline ist deaktiviert",
+      "description": "Ein Admin hat sie deaktiviert. Ihre Flüge sind in der Suche ausgeblendet, und Flüge, Kabinen und Richtlinien können nicht geändert werden. Bestehende bestätigte Buchungen bleiben gültig."
+    },
+    "profileForm": {
+      "label": "Airline-Profil",
+      "name": "Name der Airline",
+      "iataCode": "IATA-Code",
+      "iataHint": "2 Buchstaben oder Ziffern, zum Beispiel MS.",
+      "icaoCode": "ICAO-Code (optional)",
+      "icaoHint": "3 Buchstaben, zum Beispiel MSR.",
+      "create": "Airline anlegen",
+      "save": "Änderungen speichern",
+      "created": "Airline angelegt",
+      "saved": "Profil gespeichert",
+      "nothingChanged": "Nichts zu speichern: kein Feld wurde geändert.",
+      "problems": {
+        "required": "Dieses Feld ist erforderlich.",
+        "tooLong": "Höchstens 100 Zeichen.",
+        "iataFormat": "Genau 2 Buchstaben oder Ziffern.",
+        "icaoFormat": "Genau 3 Buchstaben.",
+        "taken": "Eine andere Airline verwendet diesen Code bereits.",
+        "rejected": "Dieser Wert wurde nicht akzeptiert."
+      }
+    },
+    "logo": {
+      "alt": "Logo von {name}",
+      "upload": "Logo hochladen",
+      "replace": "Logo ersetzen",
+      "remove": "Logo entfernen",
+      "removeTitle": "Logo entfernen?",
+      "removeDescription": "Die Airline wird ohne Logo angezeigt, bis du ein neues hochlädst.",
+      "uploaded": "Logo hochgeladen",
+      "removed": "Logo entfernt",
+      "hint": "Ein JPG- oder PNG-Bild, bis 5 MB."
+    },
+    "profile": {
+      "eyebrow": "Airline-Dashboard",
+      "title": "Airline-Profil",
+      "description": "Name, Codes und Logo deiner Airline, wie Reisende sie sehen.",
+      "detailsTitle": "Details",
+      "detailsDescription": "Name und Airline-Codes. Codes sind über alle Airlines eindeutig.",
+      "logoTitle": "Logo",
+      "logoDescription": "Wird neben deinen Flügen angezeigt.",
+      "airlineId": "Airline-ID"
+    },
+    "adminNew": {
+      "eyebrow": "Verwaltung",
+      "title": "Neue Airline",
+      "description": "Lege ein Airline-Profil an. Verknüpfe einen Moderator auf der Kontenseite.",
+      "formTitle": "Airline-Daten",
+      "formDescription": "Neue Airlines starten aktiv und ohne Logo.",
+      "createdTitle": "{name} wurde angelegt",
+      "createdDescription": "Du kannst das Logo jetzt oder später hinzufügen.",
+      "iataCode": "IATA",
+      "icaoCode": "ICAO",
+      "airlineId": "Airline-ID",
+      "another": "Weitere Airline anlegen"
+    },
+    "policies": {
+      "eyebrow": "Airline-Dashboard",
+      "title": "Gepäck und Stornierung",
+      "description": "Die Regeln, denen jede Buchung deiner Airline folgt. Eine Buchung behält die Regeln vom Tag ihrer Erstellung.",
+      "baggageTitle": "Zusatzgepäck",
+      "baggageDescription": "Was ein Zusatzgepäckstück kostet und wie viele ein Passagier hinzufügen darf.",
+      "tiersTitle": "Erstattung bei Stornierung",
+      "tiersDescription": "Wie viel Reisende zurückbekommen, je nachdem, wie viele Tage vor Abflug sie stornieren."
+    },
+    "baggage": {
+      "label": "Zusatzgepäck",
+      "notSet": "Noch nicht festgelegt: Reisende können kein Zusatzgepäck hinzufügen.",
+      "price": "Preis pro Zusatzgepäckstück (USD)",
+      "priceHint": "Mehr als 0, höchstens 2 Nachkommastellen.",
+      "maxBags": "Zusatzgepäck pro Passagier",
+      "maxBagsHint": "0 bis 20. 0 bedeutet keines.",
+      "weightRule": "Ein Zusatzgepäckstück darf so viel wiegen wie das Freigepäck der gebuchten Kabine.",
+      "save": "Gepäckregeln speichern",
+      "saved": "Gepäckregeln gespeichert",
+      "problems": {
+        "required": "Dieses Feld ist erforderlich.",
+        "price": "Gib einen Preis über 0 mit höchstens 2 Nachkommastellen ein (max. 10.000).",
+        "bags": "Gib eine ganze Zahl von 0 bis 20 ein.",
+        "rejected": "Dieser Wert wurde nicht akzeptiert."
+      }
+    },
+    "tiers": {
+      "label": "Erstattungsstufen bei Stornierung",
+      "none": "Noch keine Stufen: eine Stornierung erstattet nichts (0 %).",
+      "days": "Tage vor Abflug (mindestens)",
+      "percent": "Erstattung (%)",
+      "removeTier": "Stufe {number} entfernen",
+      "addTier": "Stufe hinzufügen",
+      "previewTitle": "So funktioniert die Erstattung",
+      "previewTier": "Storniert {days, plural, =0 {vor Abflug} one {# Tag oder mehr vor Abflug} other {# Tage oder mehr vor Abflug}}: {percent} % zurück",
+      "previewBelow": "Weniger als {days, plural, one {# Tag} other {# Tage}} vor Abflug: 0 % zurück",
+      "previewNone": "Jede Stornierung: 0 % zurück",
+      "save": "Stufen speichern",
+      "saved": "Stornierungsstufen gespeichert",
+      "problems": {
+        "days": "Gib eine ganze Zahl an Tagen ein, 0 oder mehr.",
+        "duplicate": "Jede Tageszahl darf nur einmal vorkommen.",
+        "percent": "Gib 0 bis 100 ein, höchstens 2 Nachkommastellen.",
+        "rejected": "Dieser Wert wurde nicht akzeptiert."
+      }
+    }
+  },
   "Hotels": {
     "errors": {
       "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",

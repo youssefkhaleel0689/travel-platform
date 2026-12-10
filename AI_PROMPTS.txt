@@ -1481,3 +1481,21 @@ Review Marawan's PR #90 (moderator dashboard reads under /api/my-airline) and fi
 How the output was used:
 Claude read the diff and the helpers it reuses (assignedAirlineId, paginateQuery, AirlinesService.findOne, toAirlinePolicyDto) and confirmed the airline always comes from the assignment, every route is limited to AIRLINE_MODERATOR, and another airline's flight answers 404. The only blocker was a merge conflict in AI_PROMPTS.txt: Claude merged develop into the branch, kept develop's full file and appended Marawan's entry. On Node 24, npm test -- src/flights, lint and build pass after the merge. openapi.yaml still has to be regenerated with npm run openapi, which needs a database connection.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-01, FLT-08, FLT-09, GEN-08
+Prompt:
+Build the first part of my A2 frontend on the merged foundation, following DESIGN.md and frontend/CLAUDE.md: the airline area tabs, the reusable airline profile form (admin create, moderator edit), the logo upload as a local stub of Fares' uploader contract, and the baggage and cancellation tier forms, with every string in en, ar and de and backend errors translated by code. Only my folders, reusing Khaled's API client and page shell.
+How the output was used:
+I reviewed every component in src/features/flights/airline and the three route pages, checked that the forms send only changed fields, that tier errors map back to their rows, and that a deactivated airline is read-only. npx tsc --noEmit, npm run lint and npm run build pass, and I checked the pages in English and Arabic (RTL) against a local fake API before testing against the real backend.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: FLT-01, FLT-08, FLT-09, GEN-08
+Prompt:
+Review Marawan's PR #91 (airline profile, logo and policy pages) and make it mergeable without sending it back to him.
+How the output was used:
+Claude read every file of the airline feature and checked the forms against the backend DTOs (IATA and ICAO rules, baggage price and bag limits, unique tier thresholds, empty tier list allowed, DUPLICATE_KEY field errors, AIRLINE_DEACTIVATED on policy changes, the logo endpoints). It merged develop into the branch: the three message files conflicted only because both sides added namespaces, so develop's files were kept and the Airline namespace added after Flights (no existing key changed), and Marawan's AI_PROMPTS entry was appended. It then pointed the airline pages at the shared client (src/lib/api.ts) and the shared page shell (components/common/page-shell), which moved there after his branch started. tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
