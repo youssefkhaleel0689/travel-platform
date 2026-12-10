@@ -219,7 +219,7 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
             </li>;
           })}
         </ol> : <p className="rounded-xl border border-border p-6 text-sm text-muted-foreground">{t("comments.empty")}</p>}
-        {commentsMeta ? <Pager meta={commentsMeta} label={t("comments.pagesLabel")} previousLabel={t("common.previous")} nextLabel={t("common.next")} pageLabel={t("common.pageOf", { page: commentsMeta.page, total: commentsMeta.totalPages })} hrefFor={(nextPage) => ({ pathname: communityRoutes.post(post.id).pathname, params: communityRoutes.post(post.id).params, query: nextPage > 1 ? { commentsPage: nextPage } : {} })} /> : null}
+        {commentsMeta ? <Pager meta={commentsMeta} label={t("comments.pagesLabel")} previousLabel={t("common.previous")} nextLabel={t("common.next")} pageLabel={t("common.pageOf", { page: commentsMeta.page, total: commentsMeta.totalPages })} hrefFor={(nextPage) => ({ pathname: communityRoutes.post(post.id), query: nextPage > 1 ? { commentsPage: nextPage } : {} })} /> : null}
       </section>
     </article>
   );

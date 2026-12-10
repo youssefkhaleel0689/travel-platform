@@ -2,9 +2,11 @@ export const communityRoutes = {
   feed: "/blog" as const,
   create: "/blog/new" as const,
   mine: "/blog/mine" as const,
-  post: (postId: string) => ({ pathname: "/blog/[postId]" as const, params: { postId } }),
-  edit: (postId: string) => ({ pathname: "/blog/[postId]/edit" as const, params: { postId } }),
-  author: (authorId: string) => ({ pathname: "/blog/authors/[authorId]" as const, params: { authorId } }),
+  // Plain paths: our next-intl routing has no `pathnames` map, so { pathname, params } objects are
+  // not filled in and Next rejects "/blog/[postId]" as a dynamic href.
+  post: (postId: string) => `/blog/${encodeURIComponent(postId)}`,
+  edit: (postId: string) => `/blog/${encodeURIComponent(postId)}/edit`,
+  author: (authorId: string) => `/blog/authors/${encodeURIComponent(authorId)}`,
 };
 
 export function formatDate(value: string, locale: string) {
