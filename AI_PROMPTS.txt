@@ -1499,3 +1499,30 @@ Review Marawan's PR #91 (airline profile, logo and policy pages) and make it mer
 How the output was used:
 Claude read every file of the airline feature and checked the forms against the backend DTOs (IATA and ICAO rules, baggage price and bag limits, unique tier thresholds, empty tier list allowed, DUPLICATE_KEY field errors, AIRLINE_DEACTIVATED on policy changes, the logo endpoints). It merged develop into the branch: the three message files conflicted only because both sides added namespaces, so develop's files were kept and the Airline namespace added after Flights (no existing key changed), and Marawan's AI_PROMPTS entry was appended. It then pointed the airline pages at the shared client (src/lib/api.ts) and the shared page shell (components/common/page-shell), which moved there after his branch started. tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-03, FLT-04, FLT-05, FLT-06, FLT-29, FLT-30, GEN-06
+Prompt:
+Build the second part of my A2 frontend: the flights list with a status filter and pages of 10, create and edit flight with each time entered on its airport's local clock and the IANA zone shown, cabins add and edit with the seat floor of booked plus held, the flight cancellation behind ConfirmDialog with the backend's result, and the bookings page with seats left per cabin and the passenger CSV download.
+How the output was used:
+I reviewed the flight form's change detection (an airport change also sends its local time, airports lock once seats are in use), the server error mapping to fields, and the cancellation and CSV flows. tsc, lint and build pass; I checked the list, manage and bookings pages in English, Arabic and German and on mobile before testing them against my local backend.
+================================================
+Date: 2026-12-08
+Student: Marawan Elgendy
+Tool: Claude Code
+Related Requirement: FLT-01, FLT-03, FLT-04, FLT-05, FLT-06, FLT-08, FLT-09, FLT-29
+Prompt:
+Test my airline dashboard pages yourself against my local backend in the browser: create a test airline and a test moderator through Swagger and my admin page, go through profile, policies, flights, cabins, schedule edit, bookings, CSV and cancellation in English, Arabic, German and on a narrow screen, fix what breaks, and take a screenshot of every state for the PRs.
+How the output was used:
+I signed in myself and set the moderator's password. Every flow worked against the real API. The test found one RTL bug: in Arabic the seats-left text and the flight duration were in the wrong order because a translated sentence sat inside dir="ltr"; I removed that override in two places and re-checked the Arabic pages. tsc and lint pass. The screenshots are on docs/a2-frontend-evidence and linked from PRs #91 and #92.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: FLT-03, FLT-04, FLT-05, FLT-06, FLT-29, FLT-30
+Prompt:
+Review Marawan's PR #92 (airline flights, cabins, cancellation and bookings pages) and make it mergeable without sending it back to him.
+How the output was used:
+Claude read the new pages and components and checked them against the backend: the flight number rule, the local-time fields, the cancel body with confirm true and the fields of its answer, the cabin limits. It merged develop into the branch (only AI_PROMPTS.txt conflicted; Marawan's two entries were appended), pointed the pages at the shared page shell (components/common/page-shell), and removed export const instant = false from the two flight pages with an id, which the shell no longer needs since #97 (both read the id inside Suspense). tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
