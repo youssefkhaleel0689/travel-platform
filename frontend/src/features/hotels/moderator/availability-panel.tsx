@@ -94,6 +94,8 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
   useEffect(() => {
     let cancelled = false
     if (!viewRange.startDate || !viewRange.endDate) return
+    // The backend answers 400 unless the end is after the start: wait for a valid range.
+    if (viewRange.endDate <= viewRange.startDate) return
     const load = async () => {
       setViewLoading(true)
       try {
@@ -265,7 +267,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                     {roomGroups.map(({ room, available, blocked, booked }) => (
                       <tr key={room.roomId} className="border-b">
                         <td className="p-3">
-                          <div className="font-medium">{room.roomNumber} \u2013 {room.name}</div>
+                          <div className="font-medium">{room.roomNumber} – {room.name}</div>
                           <div className="text-xs text-muted-foreground">{room.isActive ? t("rooms.status.active") : t("rooms.status.inactive")}</div>
                         </td>
                         <td className="p-3">
@@ -363,7 +365,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                 <SelectContent>
                   {rooms.map((r) => (
                     <SelectItem key={r.roomId} value={r.roomId}>
-                      {r.roomNumber} \u2013 {r.name}
+                      {r.roomNumber} – {r.name}
                     </SelectItem>
                   ))}
                 </SelectContent>

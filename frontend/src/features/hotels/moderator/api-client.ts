@@ -64,7 +64,12 @@ export function createHotelApi(hotelId: string) {
     createAvailability: (roomId: string, dto: CreateAvailabilityInput) =>
       fetchApi<AvailabilityRange>(
         `/api/hotels/${hotelId}/rooms/${roomId}/availability`,
-        { method: "POST", body: JSON.stringify(dto) },
+        // The room is in the path; the body has only these three fields (the backend
+        // rejects any other property with 400).
+        {
+          method: "POST",
+          body: JSON.stringify({ startDate: dto.startDate, endDate: dto.endDate, status: dto.status }),
+        },
       ),
     updateAvailability: (roomId: string, dto: UpdateAvailabilityInput) =>
       fetchApi<AvailabilityRange>(
