@@ -244,6 +244,7 @@
       "duplicateDays": "Tage vor dem Check-in müssen eindeutig sein",
       "invalidRange": "Ungültiger oder überlappender Datumsbereich",
       "blockedOverlapsBooking": "Gesperrte Daten dürfen keine bestehende Reservierung überschneiden.",
+      "roomHasReservations": "Dieses Zimmer hat Reservierungen und kann nicht deaktiviert oder gelöscht werden.",
       "endAfterStart": "Enddatum muss nach dem Startdatum liegen",
       "invalidPolicy": "Ungültige Richtliniendaten",
       "invalidInput": "Ungültige Eingabe."

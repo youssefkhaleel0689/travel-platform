@@ -244,6 +244,7 @@
       "duplicateDays": "Days before check-in must be unique",
       "invalidRange": "Invalid or overlapping date range",
       "blockedOverlapsBooking": "Blocked dates cannot overlap an existing reservation.",
+      "roomHasReservations": "This room has reservations and cannot be deactivated or deleted.",
       "endAfterStart": "End date must be after start date",
       "invalidPolicy": "Invalid policy data",
       "invalidInput": "Invalid input."

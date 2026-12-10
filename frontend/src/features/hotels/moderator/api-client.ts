@@ -127,6 +127,8 @@ export function errorMessage(t: (key: string, opts?: Record<string, string | num
       // message instead of showing the backend's English text.
       if (err.fieldErrors?.[0]?.field === "status") return t("validation.blockedOverlapsBooking")
       if (err.fieldErrors?.[0]?.field === "endDate") return t("validation.invalidRange")
+      // RoomsService.setActive/remove use roomId when a reservation still blocks the change.
+      if (err.fieldErrors?.[0]?.field === "roomId") return t("validation.roomHasReservations")
       return t("validation.invalidInput")
     default:
       return t("errors.unknown")
