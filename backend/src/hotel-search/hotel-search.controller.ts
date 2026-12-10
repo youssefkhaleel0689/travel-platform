@@ -3,6 +3,7 @@ import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Public } from '../common/auth/public.decorator';
 import { ApiErrorResponse } from '../common/swagger/api-error-response.decorator';
 import { HotelSearchDto } from './dto/hotel-search.dto';
+import { HotelSearchResponseDto } from './dto/hotel-search-response.dto';
 import { HotelSearchService } from './hotel-search.service';
 
 const PATH = '/api/hotels/search';
@@ -16,6 +17,7 @@ export class HotelSearchController {
   @Public()
   @ApiOkResponse({
     description: 'Paginated list of hotels with available rooms',
+    type: HotelSearchResponseDto,
   })
   @ApiErrorResponse({
     status: 400,
