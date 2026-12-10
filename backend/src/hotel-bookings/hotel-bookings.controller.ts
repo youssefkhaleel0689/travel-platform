@@ -10,11 +10,18 @@ import {
 } from '@nestjs/common';
 import {
   ApiCookieAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
 import { HotelBookingsService } from './hotel-bookings.service';
+import {
+  HotelBookingCancellationPreviewResponseDto,
+  HotelBookingListResponseDto,
+  HotelBookingResponseDto,
+  HotelBookingWithHotelResponseDto,
+} from './dto/hotel-booking-response.dto';
 import {
   CancelBookingDto,
   CreateHotelBookingDto,
@@ -60,7 +67,10 @@ export class HotelBookingsController {
   // ACC-02: only the route that creates a booking needs a verified email, so
   // an account can still see and cancel what it already has.
   @UseGuards(EmailVerifiedGuard)
-  @ApiOkResponse({ description: 'The held reservation (PENDING_PAYMENT)' })
+  @ApiCreatedResponse({
+    description: 'The held reservation (PENDING_PAYMENT)',
+    type: HotelBookingResponseDto,
+  })
   @ApiErrorResponse({
     status: 400,
     description: 'Validation failed (VALIDATION_FAILED)',
@@ -116,6 +126,7 @@ export class HotelBookingsController {
   @Get()
   @ApiOkResponse({
     description: 'Paginated bookings grouped by UPCOMING / PAST / CANCELLED',
+    type: HotelBookingListResponseDto,
   })
   @ApiErrorResponse({
     status: 400,
@@ -146,7 +157,10 @@ export class HotelBookingsController {
   }
 
   @Get(':id')
-  @ApiOkResponse({ description: 'The booking details' })
+  @ApiOkResponse({
+    description: 'The booking details',
+    type: HotelBookingWithHotelResponseDto,
+  })
   @ApiErrorResponse({
     status: 401,
     description: 'Not logged in (UNAUTHENTICATED)',
@@ -176,6 +190,7 @@ export class HotelBookingsController {
   @Get(':id/cancellation-preview')
   @ApiOkResponse({
     description: 'Refund percentage and amount; nothing is cancelled',
+    type: HotelBookingCancellationPreviewResponseDto,
   })
   @ApiErrorResponse({
     status: 400,
@@ -215,7 +230,10 @@ export class HotelBookingsController {
 
   @Post(':id/cancel')
   @HttpCode(200)
-  @ApiOkResponse({ description: 'The cancelled booking with refund details' })
+  @ApiOkResponse({
+    description: 'The cancelled booking with refund details',
+    type: HotelBookingResponseDto,
+  })
   @ApiErrorResponse({
     status: 400,
     description: 'Booking cannot be cancelled (BAD_REQUEST)',

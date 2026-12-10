@@ -10,10 +10,11 @@ import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { getNavItems, isNavItemActive, type Role } from "@/lib/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { useFocusTrap } from "./use-focus-trap";
+import { WithPathname } from "./with-pathname";
 
 // Wipe from the bottom: closed (zero height at the bottom) -> open -> closed (zero height at the top).
 const CLIP = {
@@ -61,7 +62,6 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
   const t = useTranslations("Nav");
   const tHome = useTranslations("Home");
   const locale = useLocale();
-  const pathname = usePathname();
   const reducedMotion = usePrefersReducedMotion();
   const panelId = useId();
 
@@ -276,25 +276,33 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
         >
           <ul className="flex flex-col items-start gap-2">
             {items.map((item) => {
-              const active = isNavItemActive(pathname, item.href);
               const label = t(item.key);
               return (
+                // The <li> stays in the static shell (GSAP animates it); only the link
+                // inside waits for the pathname to show its active dot (with-pathname.tsx).
                 <li key={item.key} data-menu-reveal>
-                  <Link
-                    href={item.href}
-                    onClick={closeIfOpen}
-                    aria-current={active ? "page" : undefined}
-                    className="group/link-hover inline-flex items-center rounded-sm text-5xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-7xl"
-                  >
-                    {active ? (
-                      <span aria-hidden="true" className="me-4 inline-block size-2 shrink-0 rounded-full bg-brand" />
-                    ) : null}
-                    {reducedMotion ? (
-                      label
-                    ) : (
-                      <HoverRevealLabel label={label} locale={locale} />
-                    )}
-                  </Link>
+                  <WithPathname>
+                    {(pathname) => {
+                      const active = pathname !== null && isNavItemActive(pathname, item.href);
+                      return (
+                        <Link
+                          href={item.href}
+                          onClick={closeIfOpen}
+                          aria-current={active ? "page" : undefined}
+                          className="group/link-hover inline-flex items-center rounded-sm text-5xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-7xl"
+                        >
+                          {active ? (
+                            <span aria-hidden="true" className="me-4 inline-block size-2 shrink-0 rounded-full bg-brand" />
+                          ) : null}
+                          {reducedMotion ? (
+                            label
+                          ) : (
+                            <HoverRevealLabel label={label} locale={locale} />
+                          )}
+                        </Link>
+                      );
+                    }}
+                  </WithPathname>
                 </li>
               );
             })}
