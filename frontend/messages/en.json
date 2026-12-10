@@ -18,6 +18,20 @@
     "hotels": "Hotels",
     "itineraries": "Itineraries",
     "account": "Account",
+    "airline": "My airline",
+    "airlineFlights": "Airline flights",
+    "airlinePolicies": "Airline policies",
+    "newAirline": "New airline",
+    "newHotel": "New hotel",
+    "myFlights": "My flights",
+    "myStays": "My stays",
+    "adminAccounts": "Accounts",
+    "adminProviders": "Providers",
+    "adminBookings": "Bookings",
+    "adminAnalytics": "Analytics",
+    "myPosts": "My posts",
+    "adminReports": "Reports",
+    "adminAuditLogs": "Audit log",
     "blog": "Travel blog",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -576,6 +590,345 @@
       "passengers": "{count, plural, one {# passenger} other {# passengers}}",
       "reference": "Ref.",
       "refund": "Refund <amount></amount> ({percent}%)"
+    },
+    "explorer": {
+      "teaserTitle": "Explore the cabins in 3D",
+      "teaserBody": "See where each cabin is on the plane, then choose.",
+      "open": "Open 3D view",
+      "title": "Choose your cabin",
+      "description": "A 3D view of the plane. Choosing a cabin here also selects it on the page.",
+      "loading": "Loading the plane…",
+      "back": "Back to plane",
+      "done": "Done",
+      "noSeats": "Not enough seats",
+      "credit": "3D model:",
+      "modified": "modified: livery changed",
+      "cabinsLabel": "Cabins",
+      "attribution": "<model>\"Qatar Airways 380\"</model> by <author>50HAM</author>, <license>CC BY 4.0</license>"
+    }
+  },
+  "Airline": {
+    "nav": {
+      "label": "Airline sections",
+      "profile": "Profile",
+      "flights": "Flights",
+      "policies": "Policies"
+    },
+    "states": {
+      "errorTitle": "Something went wrong",
+      "tryAgain": "Try again",
+      "signInTitle": "Sign in to manage your airline",
+      "signInDescription": "The airline dashboard is for airline moderators. You come back here after signing in.",
+      "signIn": "Sign in"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something unexpected happened. Please try again.",
+      "INTERNAL_ERROR": "The server ran into a problem. Please try again in a moment.",
+      "VALIDATION_FAILED": "Some values are not valid. Check the highlighted fields.",
+      "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+      "FORBIDDEN": "Your account cannot open this page. It is for airline moderators.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before you continue.",
+      "NO_AIRLINE_ASSIGNED": "Your account is not linked to an airline yet. Ask an admin to assign you.",
+      "NOT_ASSIGNED_TO_AIRLINE": "You can only change the airline you are assigned to.",
+      "AIRLINE_NOT_FOUND": "This airline does not exist.",
+      "AIRLINE_DEACTIVATED": "Your airline is deactivated, so this cannot be changed.",
+      "DUPLICATE_KEY": "Another airline already uses this code.",
+      "EMPTY_UPDATE": "Nothing was changed.",
+      "FILE_REQUIRED": "Choose an image to upload.",
+      "FILE_TOO_LARGE": "The image is larger than 5 MB.",
+      "INVALID_FILE_TYPE": "Only JPG and PNG images are allowed.",
+      "INVALID_UPLOAD": "The upload could not be read. Try another file.",
+      "IMAGE_LIMIT_REACHED": "The airline already has a logo. Remove it first.",
+      "LOGO_NOT_FOUND": "The airline has no logo.",
+      "FLIGHT_NOT_FOUND": "This flight does not exist or belongs to another airline.",
+      "FLIGHT_ALREADY_EXISTS": "Your airline already has this flight number on that date.",
+      "FLIGHT_NOT_SCHEDULED": "Only scheduled flights can be changed.",
+      "FLIGHT_ALREADY_DEPARTED": "The flight has already departed.",
+      "FLIGHT_ALREADY_CANCELLED": "The flight is already cancelled.",
+      "FLIGHT_CHANGED": "The flight was changed at the same time. Reload and try again.",
+      "SAME_AIRPORTS": "Departure and arrival airports must be different.",
+      "UNKNOWN_AIRPORT": "Choose an airport from the list.",
+      "NONEXISTENT_LOCAL_TIME": "This local time does not exist at the airport (clock change). Choose another time.",
+      "LOCAL_TIME_REQUIRED": "Enter the local time again when you change the airport.",
+      "DEPARTURE_IN_PAST": "The departure must be in the future.",
+      "ARRIVAL_NOT_AFTER_DEPARTURE": "The arrival must be after the departure.",
+      "AIRPORTS_LOCKED": "The airports cannot change once seats are booked or held.",
+      "CABIN_ALREADY_EXISTS": "This flight already has that cabin.",
+      "CABIN_NOT_FOUND": "This flight has no such cabin.",
+      "SEATS_BELOW_BOOKED": "Seats cannot go below the seats already booked or held."
+    },
+    "airlineStatus": {
+      "ACTIVE": "Active",
+      "DEACTIVATED": "Deactivated"
+    },
+    "deactivated": {
+      "title": "Your airline is deactivated",
+      "description": "An admin deactivated it. Its flights are hidden from search, and flights, cabins and policies cannot be changed. Existing confirmed bookings stay valid."
+    },
+    "profileForm": {
+      "label": "Airline profile",
+      "name": "Airline name",
+      "iataCode": "IATA code",
+      "iataHint": "2 letters or digits, for example MS.",
+      "icaoCode": "ICAO code (optional)",
+      "icaoHint": "3 letters, for example MSR.",
+      "create": "Create airline",
+      "save": "Save changes",
+      "created": "Airline created",
+      "saved": "Profile saved",
+      "nothingChanged": "Nothing to save: no field was changed.",
+      "problems": {
+        "required": "This field is required.",
+        "tooLong": "Use at most 100 characters.",
+        "iataFormat": "Use exactly 2 letters or digits.",
+        "icaoFormat": "Use exactly 3 letters.",
+        "taken": "Another airline already uses this code.",
+        "rejected": "This value was not accepted."
+      }
+    },
+    "logo": {
+      "alt": "Logo of {name}",
+      "upload": "Upload logo",
+      "replace": "Replace logo",
+      "remove": "Remove logo",
+      "removeTitle": "Remove the logo?",
+      "removeDescription": "The airline is shown without a logo until you upload a new one.",
+      "uploaded": "Logo uploaded",
+      "removed": "Logo removed",
+      "hint": "One JPG or PNG image, up to 5 MB."
+    },
+    "profile": {
+      "eyebrow": "Airline dashboard",
+      "title": "Airline profile",
+      "description": "Your airline's name, codes and logo, as travellers see them.",
+      "detailsTitle": "Details",
+      "detailsDescription": "Name and airline codes. Codes are unique across airlines.",
+      "logoTitle": "Logo",
+      "logoDescription": "Shown next to your flights.",
+      "airlineId": "Airline ID"
+    },
+    "adminNew": {
+      "eyebrow": "Administration",
+      "title": "New airline",
+      "description": "Create an airline profile. Link a moderator to it from the accounts page.",
+      "formTitle": "Airline details",
+      "formDescription": "New airlines start active, without a logo.",
+      "createdTitle": "{name} was created",
+      "createdDescription": "You can add its logo now, or later.",
+      "iataCode": "IATA",
+      "icaoCode": "ICAO",
+      "airlineId": "Airline ID",
+      "another": "Create another airline"
+    },
+    "policies": {
+      "eyebrow": "Airline dashboard",
+      "title": "Baggage and cancellation",
+      "description": "The rules every booking of your airline follows. A booking keeps the rules from the day it was made.",
+      "baggageTitle": "Extra baggage",
+      "baggageDescription": "What one extra bag costs and how many a passenger may add.",
+      "tiersTitle": "Cancellation refunds",
+      "tiersDescription": "How much a traveller gets back, by how many days before departure they cancel."
+    },
+    "baggage": {
+      "label": "Extra baggage",
+      "notSet": "Not set yet: travellers cannot add extra bags.",
+      "price": "Price per extra bag (USD)",
+      "priceHint": "More than 0, at most 2 decimals.",
+      "maxBags": "Extra bags per passenger",
+      "maxBagsHint": "0 to 20. 0 means none.",
+      "weightRule": "An extra bag may weigh as much as the free bag of the booked cabin.",
+      "save": "Save baggage rules",
+      "saved": "Baggage rules saved",
+      "problems": {
+        "required": "This field is required.",
+        "price": "Enter a price above 0 with at most 2 decimals (max 10,000).",
+        "bags": "Enter a whole number from 0 to 20.",
+        "rejected": "This value was not accepted."
+      }
+    },
+    "tiers": {
+      "label": "Cancellation refund tiers",
+      "none": "No tiers yet: cancelling refunds nothing (0%).",
+      "days": "Days before departure (at least)",
+      "percent": "Refund (%)",
+      "removeTier": "Remove tier {number}",
+      "addTier": "Add tier",
+      "previewTitle": "How refunds work",
+      "previewTier": "Cancelled {days, plural, =0 {before departure} one {# day or more before departure} other {# days or more before departure}}: {percent}% back",
+      "previewBelow": "Less than {days, plural, one {# day} other {# days}} before departure: 0% back",
+      "previewNone": "Any cancellation: 0% back",
+      "save": "Save tiers",
+      "saved": "Cancellation tiers saved",
+      "problems": {
+        "days": "Enter a whole number of days, 0 or more.",
+        "duplicate": "Each number of days can be used once.",
+        "percent": "Enter 0 to 100, at most 2 decimals.",
+        "rejected": "This value was not accepted."
+      }
+    },
+    "flights": {
+      "eyebrow": "Airline dashboard",
+      "title": "Flights",
+      "description": "Every flight of your airline, soonest departure first. Times are local to each airport.",
+      "filterLabel": "Filter by state",
+      "filters": {
+        "ALL": "All",
+        "SCHEDULED": "Scheduled",
+        "CANCELLED": "Cancelled",
+        "DEPARTED": "Departed"
+      },
+      "newFlight": "New flight",
+      "emptyTitle": "No flights yet",
+      "emptyFilteredTitle": "No flights in this state",
+      "emptyDescription": "Create a flight, then add its cabins so travellers can book it.",
+      "tableCaption": "Flights of your airline",
+      "columns": {
+        "flight": "Flight",
+        "departure": "Departure",
+        "arrival": "Arrival",
+        "seats": "Seats left",
+        "status": "State",
+        "actions": "Actions"
+      },
+      "noCabins": "No cabins",
+      "seatsLeftOf": "{left} of {total}",
+      "cabinCount": "{count, plural, =0 {No cabin} one {# cabin} other {# cabins}}",
+      "bookings": "Bookings",
+      "manage": "Manage",
+      "pagesLabel": "Flight pages"
+    },
+    "flightForm": {
+      "label": "Flight schedule",
+      "flightNumber": "Flight number",
+      "flightNumberHint": "2 to 10 letters or digits, for example MS777.",
+      "airportsLocked": "Seats are booked or held on this flight, so its airports can no longer change.",
+      "from": "From",
+      "to": "To",
+      "departure": "Departure (local time)",
+      "arrival": "Arrival (local time)",
+      "chooseAirport": "Choose an airport",
+      "localClockOf": "Local time at {airport} ({zone}).",
+      "localClockHint": "Enter the time on the airport's own clock.",
+      "notifyRule": "Changing a time notifies every passenger with a confirmed booking. Existing bookings keep their price.",
+      "create": "Create flight",
+      "save": "Save schedule",
+      "created": "Flight created. Now add its cabins.",
+      "saved": "Schedule saved",
+      "savedNotified": "Schedule saved. Passengers with confirmed bookings were notified.",
+      "nothingChanged": "Nothing to save: no field was changed.",
+      "problems": {
+        "required": "This field is required.",
+        "flightNumber": "Use 2 to 10 letters or digits.",
+        "sameAirports": "Choose two different airports."
+      }
+    },
+    "newFlight": {
+      "eyebrow": "Airline dashboard",
+      "title": "New flight",
+      "description": "Enter each time on its airport's local clock. The flight starts scheduled, without cabins.",
+      "back": "All flights",
+      "formTitle": "Flight details",
+      "formDescription": "Cabins, seats and prices come next, on the flight's page."
+    },
+    "manage": {
+      "eyebrow": "Airline dashboard",
+      "title": "Manage flight",
+      "back": "All flights",
+      "departure": "Departure",
+      "arrival": "Arrival",
+      "duration": "Duration",
+      "viewBookings": "Bookings and passengers",
+      "readOnlyCancelled": "This flight is cancelled. It can no longer be changed.",
+      "readOnlyDeparted": "This flight has departed. It can no longer be changed.",
+      "cabinsTitle": "Cabins",
+      "cabinsDescription": "Seats, price per seat and free baggage. Each cabin once per flight.",
+      "addCabin": "Add cabin",
+      "noCabinsYet": "No cabins yet. Add at least one so the flight can be booked.",
+      "noCabins": "This flight has no cabins.",
+      "columns": {
+        "cabin": "Cabin",
+        "price": "Price",
+        "seats": "Seats",
+        "booked": "Booked",
+        "held": "Held",
+        "remaining": "Left",
+        "baggage": "Free baggage",
+        "actions": "Actions"
+      },
+      "editCabin": "Edit {cabin}",
+      "edit": "Edit",
+      "scheduleTitle": "Schedule",
+      "scheduleDescription": "Airports and local times. Airports lock once a seat is booked or held."
+    },
+    "cabinDialog": {
+      "addTitle": "Add a cabin",
+      "editTitle": "Edit cabin",
+      "description": "Seats are whole numbers above 0; the price is per seat in USD.",
+      "nothingChanged": "Nothing to save: no field was changed.",
+      "saved": "Cabin saved",
+      "added": "Cabin added",
+      "category": "Cabin",
+      "chooseCategory": "Choose a cabin",
+      "totalSeats": "Seats",
+      "seatsInUse": "{inUse} booked or held: seats cannot go below that.",
+      "price": "Price per seat (USD)",
+      "priceRule": "A new price applies to new bookings only.",
+      "freeBags": "Free bags per passenger",
+      "bagWeight": "Max weight per bag (kg)",
+      "bagWeightHint": "Extra bags use the same limit.",
+      "cancel": "Cancel",
+      "save": "Save cabin",
+      "add": "Add cabin",
+      "problems": {
+        "required": "This field is required.",
+        "seats": "Enter a whole number above 0.",
+        "seatsBelow": "At least {inUse}: that many seats are booked or held.",
+        "price": "Enter a price above 0 with at most 2 decimals.",
+        "bags": "Enter a whole number, 0 or more.",
+        "weight": "Enter at least 0.1 kg, at most 1 decimal."
+      }
+    },
+    "cancelFlight": {
+      "title": "Cancel flight",
+      "description": "Every confirmed booking is cancelled with a full refund, unpaid holds are released, passengers are notified and the flight leaves search. This cannot be undone.",
+      "impact": "Now on this flight: {booked, plural, =0 {no booked seats} one {# booked seat} other {# booked seats}}, {held, plural, =0 {no held seats} one {# held seat} other {# held seats}}.",
+      "reason": "Reason (optional)",
+      "reasonHint": "Kept on every cancelled booking. Up to {max} characters.",
+      "confirmTitle": "Cancel flight {flight}?",
+      "confirmDescription": "{booked, plural, =0 {No seat is booked.} one {# booked seat is refunded in full.} other {# booked seats are refunded in full.}} {held, plural, =0 {} one {# held seat is released.} other {# held seats are released.}} This cannot be undone.",
+      "confirm": "Cancel flight",
+      "button": "Cancel this flight",
+      "done": "Flight cancelled: {bookings, plural, =0 {no bookings} one {# booking} other {# bookings}} refunded, {holds, plural, =0 {no holds} one {# hold} other {# holds}} released.",
+      "refundsFailed": "{count, plural, one {# refund} other {# refunds}} could not be sent yet. They are kept on record and retried."
+    },
+    "bookings": {
+      "eyebrow": "Airline dashboard",
+      "title": "Bookings and passengers",
+      "description": "Who is booked on this flight. Passport and ID numbers are never shown.",
+      "back": "All flights",
+      "flight": "Flight",
+      "departure": "Departure",
+      "arrival": "Arrival",
+      "export": "Export passengers (CSV)",
+      "seatsTitle": "Seats left by cabin",
+      "noCabins": "This flight has no cabins.",
+      "seatsDetail": "{booked} booked, {held} held",
+      "listTitle": "{count, plural, =0 {No bookings} one {# booking} other {# bookings}}",
+      "filterLabel": "Filter by booking state",
+      "all": "All",
+      "emptyTitle": "No bookings here",
+      "emptyDescription": "Confirmed, completed and cancelled bookings of this flight appear here.",
+      "listCaption": "Bookings of this flight",
+      "columns": {
+        "reference": "Reference",
+        "passengers": "Passengers",
+        "cabin": "Cabin",
+        "seats": "Seats",
+        "status": "State",
+        "confirmed": "Confirmed"
+      },
+      "pagesLabel": "Booking pages"
     }
   },
   "Hotels": {
@@ -902,6 +1255,13 @@
       "deleted": "Your review is deleted.",
       "gone": "This review can no longer be changed. Here is its current state.",
       "moderated": "A moderator removed this review from the hotel page. It can no longer be edited, and this stay cannot get another review."
+    },
+    "map": {
+      "showMap": "Show map",
+      "hideMap": "Hide map",
+      "label": "Map of these hotels",
+      "marker": "{name}, {price} per night",
+      "unavailable": "The map could not be loaded. The list of hotels still works."
     }
   },
   "HotelProfile": {
@@ -1382,6 +1742,1150 @@
       "emptyDescription": "Try fewer filters or another search.",
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
+    }
+  },
+  "Auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Welcome back. Sign in to book, manage your trips and see your bookings.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "New here?",
+      "registerLink": "Create an account",
+      "forgotPassword": "Forgot password?"
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "One account for flights, hotels and itineraries.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in"
+    },
+    "changePassword": {
+      "title": "Choose a new password",
+      "description": "Your account has a temporary password. Choose your own password to continue.",
+      "submit": "Change password",
+      "submitting": "Changing password…",
+      "changed": "Your password has been changed."
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "passwordRules": "At least 8 characters, with at least one letter and one digit.",
+      "acceptTerms": "I accept the terms of use and the privacy policy.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm the new password"
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "taken": "An account with this email already exists.",
+      "invalid": "Check this field.",
+      "tooShort": "The password needs at least 8 characters.",
+      "needsLetter": "The password needs at least one letter.",
+      "needsDigit": "The password needs at least one digit.",
+      "tooLong": "The password is too long.",
+      "mismatch": "The passwords do not match.",
+      "acceptTerms": "Accept the terms to create an account."
+    },
+    "errors": {
+      "INVALID_CREDENTIALS": "The email or password is incorrect.",
+      "ACCOUNT_SUSPENDED": "This account is suspended. Contact support if you think this is a mistake.",
+      "ACCOUNT_DEACTIVATED": "This account has been deactivated.",
+      "ACCOUNT_LOCKED": "Too many failed attempts. For your security, sign-in is locked for 15 minutes. Try again later.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists. Sign in instead.",
+      "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+      "PASSWORD_UNCHANGED": "The new password must be different from the current one.",
+      "VALIDATION_FAILED": "Some details are not valid. Check the fields above.",
+      "TOO_MANY_REQUESTS": "Too many requests. Wait a moment and try again.",
+      "UNAUTHENTICATED": "Your session has ended. Sign in again.",
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Try again."
+    },
+    "menu": {
+      "account": "Account",
+      "signIn": "Sign in",
+      "register": "Create account",
+      "signOut": "Sign out",
+      "signedOut": "You have signed out.",
+      "signOutFailed": "Signing out failed. Try again."
+    },
+    "roles": {
+      "USER": "Traveller",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline moderator",
+      "HOTEL_MODERATOR": "Hotel moderator",
+      "GUEST": "Guest"
+    },
+    "guard": {
+      "deniedTitle": "You don't have access to this page",
+      "deniedDescription": "This area is for another type of account. Sign in with the right account, or go back to the home page.",
+      "home": "Go to the home page",
+      "errorTitle": "We couldn't check your account",
+      "tryAgain": "Try again"
+    }
+  },
+  "Notifications": {
+    "eyebrow": "Account",
+    "title": "Notifications",
+    "description": "Bookings, refunds, schedule changes and account notices, newest first.",
+    "loading": "Loading notifications",
+    "filters": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "markAll": "Mark all as read",
+    "allMarked": "All notifications are marked as read.",
+    "markRead": "Mark as read",
+    "open": "Open",
+    "markReadLabel": "Mark “{title}” as read",
+    "openLabel": "Open “{title}”",
+    "unread": "Unread",
+    "retry": "Try again",
+    "errorTitle": "Notifications could not be loaded",
+    "empty": {
+      "title": "No notifications yet",
+      "description": "Booking confirmations, refunds and changes to your trips will appear here.",
+      "unreadTitle": "You're all caught up",
+      "unreadDescription": "Every notification has been read."
+    },
+    "signIn": {
+      "title": "Sign in to see your notifications",
+      "description": "Your notifications belong to your account.",
+      "action": "Sign in"
+    },
+    "bell": {
+      "label": "Notifications",
+      "labelUnread": "Notifications, {count, plural, one {# unread} other {# unread}}"
+    },
+    "pager": {
+      "label": "Notification pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "types": {
+      "BOOKING_CONFIRMED": "Booking confirmed",
+      "BOOKING_CANCELLED": "Booking cancelled",
+      "REFUND_ISSUED": "Refund issued",
+      "FLIGHT_SCHEDULE_CHANGED": "Flight schedule changed",
+      "FLIGHT_CANCELLED": "Flight cancelled",
+      "ACCOUNT_SUSPENDED": "Account suspended",
+      "PROVIDER_SUSPENDED": "Provider deactivated",
+      "PROVIDER_REACTIVATED": "Provider reactivated",
+      "other": "Notice"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "This page link is not valid.",
+      "FORBIDDEN": "Your account cannot see notifications.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This notification no longer exists."
+    }
+  },
+  "Account": {
+    "loading": "Loading your account",
+    "retry": "Try again",
+    "errorTitle": "Your account could not be loaded",
+    "profilePage": {
+      "eyebrow": "Account",
+      "title": "Your profile",
+      "description": "Your name, phone number and the currency for itinerary budgets."
+    },
+    "settingsPage": {
+      "eyebrow": "Account",
+      "title": "Security",
+      "description": "Change your password or deactivate your account."
+    },
+    "tabs": {
+      "label": "Account sections",
+      "profile": "Profile",
+      "settings": "Security"
+    },
+    "signIn": {
+      "title": "Sign in to manage your account",
+      "description": "Your profile and security settings are only available to you.",
+      "action": "Sign in"
+    },
+    "summary": {
+      "role": "Role",
+      "status": "Status",
+      "registered": "Member since",
+      "emailHint": "Your email address is your sign-in name and cannot be changed here.",
+      "roles": {
+        "USER": "Traveller",
+        "ADMIN": "Administrator",
+        "AIRLINE_MODERATOR": "Airline moderator",
+        "HOTEL_MODERATOR": "Hotel moderator"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "DEACTIVATED": "Deactivated"
+      }
+    },
+    "profileForm": {
+      "title": "Personal details",
+      "description": "Only the fields you change are saved.",
+      "name": "Name",
+      "phone": "Phone (optional)",
+      "phoneHint": "An optional + and 7 to 15 digits, for example +201234567890. Leave it empty to remove it.",
+      "currency": "Preferred currency",
+      "currencyHint": "Used for itinerary budgets. Flight and hotel prices, payments and refunds are always in US dollars.",
+      "noCurrency": "No preference",
+      "save": "Save changes",
+      "saved": "Your profile was saved.",
+      "nothingChanged": "Nothing has changed.",
+      "problems": {
+        "required": "Enter your name.",
+        "tooLong": "Use at most 100 characters.",
+        "phoneFormat": "Enter an optional + and 7 to 15 digits.",
+        "rejected": "This value was not accepted. Check it and try again.",
+        "unsupportedCurrency": "This currency is not supported. Choose another one."
+      }
+    },
+    "passwordForm": {
+      "title": "Change password",
+      "description": "You stay signed in on this device. Every other device is signed out.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat the new password",
+      "rules": "At least 8 characters, with at least one letter and one digit.",
+      "submit": "Change password",
+      "changed": "Your password was changed. Other devices have been signed out.",
+      "problems": {
+        "required": "Fill in this field.",
+        "tooShort": "Use at least 8 characters.",
+        "needsLetter": "Include at least one letter.",
+        "needsDigit": "Include at least one digit.",
+        "tooLong": "This password is too long. Use fewer characters.",
+        "mismatch": "The two new passwords do not match.",
+        "wrongCurrent": "The current password is not correct.",
+        "unchanged": "Choose a password different from the current one.",
+        "rejected": "This password was not accepted. Check the rules and try again."
+      }
+    },
+    "deactivate": {
+      "title": "Deactivate account",
+      "description": "Close your account for good.",
+      "effects": {
+        "signIn": "You are signed out everywhere and cannot sign in again.",
+        "content": "Your blog posts and public itineraries are hidden; your comments and reviews show as \"Deleted user\".",
+        "bookings": "Your past bookings, payments and refunds are kept.",
+        "final": "An administrator cannot undo this."
+      },
+      "action": "Deactivate account",
+      "confirmTitle": "Deactivate your account?",
+      "confirmDescription": "The account <bdi>{email}</bdi> will be closed and you will be signed out. This cannot be undone.",
+      "confirm": "Deactivate",
+      "done": "Your account was deactivated.",
+      "blocked": "Cancel your upcoming confirmed bookings, or wait until they are completed, then try again.",
+      "flightBookings": "Flight bookings",
+      "hotelBookings": "Hotel stays"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "FORBIDDEN": "Your account cannot do this.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "UNSUPPORTED_CURRENCY": "This currency is not supported.",
+      "INVALID_CURRENT_PASSWORD": "The current password is not correct.",
+      "PASSWORD_UNCHANGED": "Choose a password different from the current one.",
+      "UPCOMING_BOOKINGS_EXIST": "You still have upcoming confirmed bookings, so the account cannot be deactivated yet.",
+      "ALREADY_DEACTIVATED": "This account is already deactivated."
+    }
+  },
+  "AdminAccounts": {
+    "eyebrow": "Administration",
+    "errorTitle": "This could not be loaded",
+    "retry": "Try again",
+    "roles": {
+      "USER": "Traveller",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline moderator",
+      "HOTEL_MODERATOR": "Hotel moderator"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "DEACTIVATED": "Deactivated"
+    },
+    "tabs": {
+      "label": "Administration sections",
+      "accounts": "Accounts",
+      "newModerator": "New moderator",
+      "providers": "Providers"
+    },
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "Account administration is only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot manage other accounts."
+    },
+    "temporaryPassword": {
+      "title": "Temporary password",
+      "description": "Give this password to <bdi>{email}</bdi>. They must replace it when they first sign in.",
+      "copy": "Copy password",
+      "copied": "Copied. It will not be shown again.",
+      "once": "This password is shown only now. To get another, reset the password again.",
+      "done": "Done"
+    },
+    "list": {
+      "title": "Accounts",
+      "description": "Search every account, suspend or reactivate it, and reset passwords.",
+      "loading": "Loading accounts",
+      "newModerator": "New moderator",
+      "emptyTitle": "No accounts found",
+      "emptyDescription": "Try another search or fewer filters.",
+      "count": "{count, plural, one {# account} other {# accounts}}",
+      "filtersLabel": "Search accounts",
+      "search": "Name or email",
+      "searchPlaceholder": "Search",
+      "role": "Role",
+      "anyRole": "Any role",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "apply": "Search",
+      "caption": "Accounts",
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "status": "Status",
+        "registered": "Registered",
+        "actions": "Actions"
+      },
+      "you": "(you)",
+      "mustChangePassword": "Must change password",
+      "actionsFor": "Actions for {name}",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "resetPassword": "Reset password",
+      "suspended": "{name} was suspended.",
+      "reactivated": "{name} was reactivated.",
+      "confirm": {
+        "suspend": {
+          "title": "Suspend this account?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) is signed out and cannot sign in until reactivated. Their bookings stay valid, and they are notified.",
+          "action": "Suspend"
+        },
+        "reactivate": {
+          "title": "Reactivate this account?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) can sign in again. A login lockout is cleared too.",
+          "action": "Reactivate"
+        },
+        "reset": {
+          "title": "Reset this password?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) is signed out everywhere and gets a temporary password, which you will see once.",
+          "action": "Reset password"
+        }
+      },
+      "pager": {
+        "label": "Account pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {total}"
+      }
+    },
+    "newModerator": {
+      "title": "New moderator",
+      "description": "Create an account that manages exactly one airline or hotel.",
+      "formTitle": "Moderator details",
+      "formDescription": "The moderator signs in with this email and a temporary password, and must replace the password at first sign-in.",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "airlineId": "Airline ID",
+      "hotelId": "Hotel ID",
+      "airlineIdHint": "The 24-character ID shown after creating the airline.",
+      "hotelIdHint": "The 24-character ID shown after creating the hotel.",
+      "password": "Temporary password (optional)",
+      "passwordHint": "Leave it empty to have one generated. At least 8 characters, with a letter and a digit.",
+      "submit": "Create moderator",
+      "cancel": "Cancel",
+      "created": "{name} was created.",
+      "createdTitle": "<bdi>{name}</bdi> was created",
+      "createdDescription": "The temporary password was shown once. The account must change it at first sign-in.",
+      "viewAccount": "View in accounts",
+      "problems": {
+        "required": "Fill in this field.",
+        "tooLong": "Use at most 100 characters.",
+        "emailFormat": "Enter a valid email address.",
+        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
+        "taken": "An account with this email already exists.",
+        "providerMissing": "No airline or hotel has this ID. Check the role and the ID.",
+        "providerDeactivated": "This provider is deactivated. Reactivate it first.",
+        "passwordRules": "Use at least 8 characters, with a letter and a digit.",
+        "rejected": "This value was not accepted. Check it and try again."
+      }
+    },
+    "providers": {
+      "pageTitle": "Providers",
+      "pageDescription": "Deactivate or reactivate an airline or hotel.",
+      "title": "Change a provider's status",
+      "description": "Name the airline or hotel by its ID. To suspend its moderators, use the accounts page.",
+      "type": "Type",
+      "types": {
+        "airline": "Airline",
+        "hotel": "Hotel"
+      },
+      "id": "ID",
+      "idHint": "The 24-character ID of the airline or hotel.",
+      "problems": {
+        "required": "Enter the ID.",
+        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
+        "notFound": "No provider of this type has this ID."
+      },
+      "effects": {
+        "hidden": "A deactivated provider disappears from search and cannot take new bookings.",
+        "bookings": "Its confirmed bookings stay valid.",
+        "notified": "Its moderators and every traveller with an upcoming booking are notified."
+      },
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "deactivated": "{name} was deactivated.",
+      "reactivated": "{name} was reactivated.",
+      "statuses": {
+        "ACTIVE": "Active",
+        "DEACTIVATED": "Deactivated"
+      },
+      "notified": "Accounts notified",
+      "deactivatedAt": "Deactivated on",
+      "confirm": {
+        "deactivate": {
+          "title": "Deactivate this {type}?",
+          "description": "It is hidden from search and new bookings at once. Confirmed bookings stay valid, and the people concerned are notified.",
+          "action": "Deactivate"
+        },
+        "reactivate": {
+          "title": "Reactivate this {type}?",
+          "description": "It appears in search and takes bookings again, and the people concerned are notified.",
+          "action": "Reactivate"
+        }
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "FORBIDDEN": "Only administrators can do this.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This account no longer exists.",
+      "CANNOT_TARGET_SELF": "You cannot do this to your own account.",
+      "CANNOT_TARGET_ADMIN": "Administrator accounts cannot be managed here.",
+      "ACCOUNT_DEACTIVATED": "Its owner deactivated this account, so it cannot be changed.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists.",
+      "PROVIDER_DEACTIVATED": "This provider is deactivated.",
+      "AIRLINE_NOT_FOUND": "No airline has this ID.",
+      "HOTEL_NOT_FOUND": "No hotel has this ID.",
+      "AIRLINE_ALREADY_ACTIVE": "This airline is already active.",
+      "AIRLINE_ALREADY_DEACTIVATED": "This airline is already deactivated.",
+      "HOTEL_ALREADY_ACTIVE": "This hotel is already active.",
+      "HOTEL_ALREADY_DEACTIVATED": "This hotel is already deactivated.",
+      "PROVIDER_TYPE_UNAVAILABLE": "This kind of provider is not available yet."
+    }
+  },
+  "AdminBookings": {
+    "eyebrow": "Administration",
+    "title": "All bookings",
+    "description": "Every flight booking and hotel reservation on the platform, newest first. Read-only.",
+    "loading": "Loading bookings",
+    "errorTitle": "Bookings could not be loaded",
+    "retry": "Try again",
+    "emptyTitle": "No bookings found",
+    "emptyDescription": "Try other filters, or clear them.",
+    "count": "{count, plural, one {# booking} other {# bookings}}",
+    "caption": "Bookings",
+    "types": {
+      "FLIGHT": "Flight",
+      "HOTEL": "Hotel"
+    },
+    "columns": {
+      "reference": "Reference",
+      "traveller": "Traveller",
+      "provider": "Airline or hotel",
+      "dates": "Trip dates (UTC)",
+      "amount": "Amount",
+      "status": "Status",
+      "bookedAt": "Booked on"
+    },
+    "noReference": "Not paid yet",
+    "deletedAccount": "Deleted account",
+    "removedProvider": "Removed provider",
+    "dateRange": "{start} – {end}",
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "The list of all bookings is only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot see other people's bookings."
+    },
+    "filters": {
+      "label": "Filter bookings",
+      "type": "Type",
+      "anyType": "Any type",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "from": "Booked from",
+      "to": "Booked until",
+      "rangeHint": "Booking days are in UTC; both days are included.",
+      "reference": "Reference",
+      "referencePlaceholder": "K7M2QX",
+      "referenceInvalid": "Use letters, digits and hyphens only.",
+      "apply": "Filter",
+      "reset": "Clear filters",
+      "problems": {
+        "fromInvalid": "Enter a valid start day.",
+        "toInvalid": "Enter a valid end day.",
+        "range": "The start day must be on or before the end day."
+      }
+    },
+    "pager": {
+      "label": "Booking pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some filters were not accepted. Check them and try again.",
+      "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
+    }
+  },
+  "Checkout": {
+    "eyebrow": "Checkout",
+    "title": "Pay for your booking",
+    "description": "Accept the provider's terms, then pay by card. Your booking is held while you pay.",
+    "invalidTitle": "This checkout link is incomplete",
+    "invalidDescription": "Open checkout again from your booking page.",
+    "signInTitle": "Sign in to pay",
+    "signInDescription": "Sign in with the account that made this booking.",
+    "signIn": "Sign in",
+    "errorTitle": "Checkout is not available right now",
+    "notConfigured": "Card payments are not set up on this site yet. Nothing was charged.",
+    "retry": "Try again",
+    "backToBooking": "Back to the booking",
+    "steps": {
+      "label": "Checkout steps",
+      "item": "{number}. {name}",
+      "policies": "Terms",
+      "paying": "Payment"
+    },
+    "summary": {
+      "flightTitle": "Flight booking",
+      "hotelTitle": "Hotel reservation",
+      "departure": "Departure",
+      "travellers": "Travellers",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "stay": "Stay",
+      "dateRange": "{start} – {end}",
+      "total": "Total",
+      "usdNote": "Charged in US dollars. The amount comes from your booking.",
+      "hold": "Held for <mono>{time}</mono>",
+      "holdWarning": "{minutes, plural, one {# minute} other {# minutes}} left to pay."
+    },
+    "policies": {
+      "title": "The provider's terms",
+      "descriptionFlight": "These are the airline's terms for this booking, as they were when you booked.",
+      "descriptionHotel": "These are the hotel's terms for this reservation, as they were when you booked.",
+      "changed": "The terms changed while you were reading them. Read the current version and accept it again.",
+      "cancellationTitle": "If you cancel",
+      "noRefund": "No refund if you cancel.",
+      "tierDeparture": "{days, plural, =0 {Up to departure} one {# day or more before departure} other {# days or more before departure}}",
+      "tierCheckIn": "{days, plural, =0 {Up to check-in} one {# day or more before check-in} other {# days or more before check-in}}",
+      "tierLateDeparture": "{days, plural, one {Less than # day before departure} other {Less than # days before departure}}",
+      "tierLateCheckIn": "{days, plural, one {Less than # day before check-in} other {Less than # days before check-in}}",
+      "percent": "{value}% refund",
+      "baggageTitle": "Baggage",
+      "freeBags": "{count, plural, =0 {No checked bag included} one {# checked bag included per passenger} other {# checked bags included per passenger}}",
+      "freeBagsWeight": "{count, plural, =0 {No checked bag included} one {# checked bag of up to {kg} kg included per passenger} other {# checked bags of up to {kg} kg each included per passenger}}",
+      "extraBagPrice": "Extra bag: <mono>{price}</mono> each",
+      "maxExtraBags": "{count, plural, =0 {No extra bags allowed} one {At most # extra bag per passenger} other {At most # extra bags per passenger}}",
+      "timesTitle": "Check-in and check-out",
+      "checkIn": "Check-in from <mono>{time}</mono>",
+      "checkOut": "Check-out by <mono>{time}</mono>",
+      "agree": "I have read these terms and accept them for this booking.",
+      "accept": "Accept and continue"
+    },
+    "payment": {
+      "title": "Card details",
+      "description": "Your card goes straight to Stripe, our payment provider. We never see or store it.",
+      "loadingForm": "Loading the card form",
+      "pay": "Pay <mono>{amount}</mono>",
+      "secureNote": "Your booking is confirmed once Stripe tells us the payment went through, usually within seconds.",
+      "testNote": "Test mode: use card <card>4242 4242 4242 4242</card> with any future date and any CVC.",
+      "failed": "The payment did not go through. Check the card details or use another card."
+    },
+    "confirming": {
+      "title": "Confirming your payment",
+      "description": "Stripe has your payment. We are waiting for its confirmation; this page updates by itself.",
+      "slowTitle": "The confirmation is taking longer than usual",
+      "slowDescription": "Your payment may still go through. Check again in a moment, or open your booking later. You will not be charged twice.",
+      "checkAgain": "Check again"
+    },
+    "confirmed": {
+      "title": "Booking confirmed",
+      "description": "Your payment went through and your booking is confirmed.",
+      "withReference": "Your payment went through. Your booking reference is <mono>{reference}</mono>.",
+      "viewBooking": "View the booking"
+    },
+    "closed": {
+      "paid": {
+        "title": "This booking is already paid",
+        "description": "There is nothing left to pay. Your booking page has the details."
+      },
+      "cancelled": {
+        "title": "This booking was cancelled",
+        "description": "A cancelled booking cannot be paid for."
+      },
+      "expired": {
+        "title": "The hold has ended",
+        "description": "The 10 minutes to pay have passed and the seats or rooms were released. Nothing was charged. Search again to book.",
+        "search": {
+          "FLIGHT": "Search flights",
+          "HOTEL": "Search hotels"
+        }
+      },
+      "other": {
+        "title": "This booking cannot be paid for",
+        "description": "Open the booking to see its current state."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "The payment request was not accepted. Please try again.",
+      "FORBIDDEN": "Only the traveller who made this booking can pay for it.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This booking does not exist, or it belongs to another account.",
+      "POLICY_VERSION_MISMATCH": "The terms changed. Read them again and accept the current version.",
+      "POLICIES_NOT_ACCEPTED": "Accept the provider's terms before paying.",
+      "BOOKING_NOT_AWAITING_PAYMENT": "This booking is no longer waiting for payment.",
+      "HOLD_EXPIRED": "The hold on this booking has ended. Nothing was charged.",
+      "ALREADY_PAID": "This booking has already been paid for.",
+      "PAYMENT_ATTEMPT_CLOSED": "The last payment attempt was closed in another window. Finish it there, or wait for the hold to end and book again.",
+      "UNSUPPORTED_BOOKING_CURRENCY": "This booking cannot be paid online. Nothing was charged.",
+      "PAYMENTS_UNAVAILABLE": "Card payments are switched off right now. Nothing was charged.",
+      "STRIPE_UNAVAILABLE": "The payment provider cannot be reached. Nothing was charged; try again shortly.",
+      "REFUND_NOT_FAILED": "Only a failed refund can be retried."
+    }
+  },
+  "Refund": {
+    "eyebrow": "Bookings",
+    "title": "Refund",
+    "description": "What you get back for a cancelled booking, and where it stands.",
+    "signInTitle": "Sign in to see this refund",
+    "signInDescription": "Sign in with the account that made the booking.",
+    "signIn": "Sign in",
+    "errorTitle": "This refund could not be shown",
+    "notFound": "This refund does not exist, or it belongs to another account.",
+    "retryLoad": "Try again",
+    "statuses": {
+      "PENDING": "In progress",
+      "REFUNDED": "Refunded",
+      "FAILED": "Failed"
+    },
+    "statusHelp": {
+      "PENDING": "Stripe is returning the money to your card. Banks usually take 5 to 10 days to show it.",
+      "REFUNDED": "The money was sent back to the card you paid with.",
+      "FAILED": "Stripe could not return the money. Our team has been told and will retry it."
+    },
+    "kind": "Type",
+    "kinds": {
+      "CANCELLATION": "Cancellation",
+      "FARE_DIFFERENCE": "Lower fare after a change",
+      "UNCONFIRMED_PAYMENT": "Payment for a booking that could not be confirmed"
+    },
+    "cancelledBy": "Cancelled by",
+    "cancelledByValues": {
+      "USER": "You",
+      "PROVIDER": "The provider",
+      "SYSTEM": "Automatically"
+    },
+    "tier": "Refund rate",
+    "percent": "{value}%",
+    "requestedAt": "Requested",
+    "completedAt": "Completed",
+    "reason": "Reason",
+    "viewBooking": "View the booking",
+    "retry": "Retry refund",
+    "retryTitle": "Retry this refund?",
+    "retryDescription": "Stripe is asked again to return the same amount to the same payment.",
+    "retried": "The refund was sent to Stripe again."
+  },
+  "AdminAnalytics": {
+    "eyebrow": "Administration",
+    "title": "Analytics",
+    "description": "Bookings and revenue per airline and hotel over a period you choose.",
+    "loading": "Loading analytics",
+    "errorTitle": "Analytics could not be loaded",
+    "retry": "Try again",
+    "range": "{from} – {to} (UTC)",
+    "totals": "Totals",
+    "totalBookings": "Bookings",
+    "totalBookingsHint": "Every booking made in the period, whatever its status.",
+    "totalRevenue": "Revenue",
+    "totalRevenueHint": "Confirmed and completed bookings only.",
+    "byProvider": "By airline or hotel",
+    "providerCount": "{count, plural, one {# provider} other {# providers}}",
+    "emptyTitle": "No bookings in this period",
+    "emptyDescription": "Choose other days or another type.",
+    "caption": "Bookings and revenue per airline or hotel, highest revenue first",
+    "columns": {
+      "provider": "Airline or hotel",
+      "type": "Type",
+      "bookings": "Bookings",
+      "revenue": "Revenue",
+      "share": "Share of revenue"
+    },
+    "types": {
+      "FLIGHT": "Flights",
+      "HOTEL": "Hotels"
+    },
+    "removedProvider": "Removed provider",
+    "noShare": "–",
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "Analytics are only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot see platform analytics."
+    },
+    "form": {
+      "label": "Choose the period",
+      "from": "From",
+      "to": "To",
+      "type": "Type",
+      "anyType": "Flights and hotels",
+      "hint": "Days are in UTC; both days are included. Without a period, the last 30 days are shown.",
+      "apply": "Show",
+      "problems": {
+        "fromInvalid": "Enter a valid start day.",
+        "toInvalid": "Enter a valid end day.",
+        "range": "The start day must be on or before the end day."
+      }
+    },
+    "pager": {
+      "label": "Provider pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "A day in the period was not accepted. Check both days.",
+      "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
+    }
+  },
+  "PasswordReset": {
+    "backToSignIn": "Back to sign in",
+    "fields": {
+      "email": "Email",
+      "code": "Reset code",
+      "codeHint": "The 64-character code from the email. It works once, for 30 minutes.",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters, with a letter and a digit.",
+      "confirmPassword": "Repeat the new password"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "description": "Enter your account's email. We send you a code to choose a new password.",
+      "submit": "Send the code",
+      "submitting": "Sending…",
+      "haveCode": "I already have a code"
+    },
+    "sent": {
+      "title": "Check your email",
+      "description": "If <bdi>{email}</bdi> has an account, a reset code is on its way. It works once, for 30 minutes; asking again replaces it.",
+      "enterCode": "Enter the code",
+      "again": "Use another email"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "description": "Paste the code from the email, then choose your new password.",
+      "submit": "Change password",
+      "submitting": "Changing…",
+      "noCode": "I need a new code"
+    },
+    "done": {
+      "title": "Password changed",
+      "description": "Your password is changed and you were signed out everywhere. Sign in with your new password.",
+      "signIn": "Sign in"
+    },
+    "problems": {
+      "required": "This field is required.",
+      "invalidCode": "The code has 64 letters and digits (0–9, a–f). Copy it again from the email.",
+      "expiredCode": "This code is wrong, expired or already used.",
+      "tooShort": "Use at least 8 characters.",
+      "needsLetter": "Add at least one letter.",
+      "needsDigit": "Add at least one digit.",
+      "tooLong": "This password is too long. Use fewer characters.",
+      "mismatch": "The two passwords are not the same.",
+      "rejected": "This password was not accepted. Check the rules above.",
+      "email": {
+        "required": "Enter your email.",
+        "invalid": "Enter a valid email address."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "INVALID_TOKEN": "This code is wrong, expired or already used."
+    }
+  },
+  "Community": {
+    "eyebrow": "TRAVEL STORIES",
+    "tags": "Tags",
+    "states": {
+      "errorTitle": "We could not load this page",
+      "loading": "Loading posts",
+      "retry": "Try again"
+    },
+    "common": {
+      "cancel": "Cancel",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}",
+      "previous": "Previous"
+    },
+    "counts": {
+      "comments": "Comments: {count}",
+      "likes": "Likes: {count}"
+    },
+    "feed": {
+      "clearFilter": "Clear tag",
+      "description": "Ideas, guides and first-hand stories from travellers in the community.",
+      "emptyDescription": "Try another keyword or remove the tag filter.",
+      "emptyTitle": "No stories found",
+      "filteredBy": "Filtered by",
+      "myPosts": "My posts",
+      "pagesLabel": "Blog pages",
+      "resultCount": "{count} posts",
+      "results": "Published posts",
+      "search": "Search",
+      "searchLabel": "Search travel stories",
+      "searchPlaceholder": "Search by title, tag or author",
+      "title": "Travel stories",
+      "writePost": "Write a post"
+    },
+    "post": {
+      "backToFeed": "Back to stories",
+      "delete": "Delete",
+      "deleteDescription": "This permanently removes your post, comments, likes and images.",
+      "deleteTitle": "Delete this post?",
+      "deleted": "Post deleted",
+      "edit": "Edit post",
+      "images": "Post images",
+      "like": "Like",
+      "status": {
+        "DRAFT": "Draft",
+        "PUBLISHED": "Published"
+      },
+      "unlike": "Unlike"
+    },
+    "comments": {
+      "addLabel": "Add a comment",
+      "added": "Comment added",
+      "characterCount": "{count}/500 characters",
+      "delete": "Delete comment",
+      "deleteDescription": "This comment will be permanently removed.",
+      "deleteTitle": "Delete this comment?",
+      "deleted": "Comment deleted",
+      "edit": "Edit",
+      "editLabel": "Edit comment",
+      "edited": "Edited",
+      "empty": "No comments yet. Start the conversation.",
+      "pagesLabel": "Comment pages",
+      "placeholder": "Share a helpful thought or question…",
+      "save": "Save comment",
+      "submit": "Post comment",
+      "title": "Comments ({count})",
+      "updated": "Comment updated"
+    },
+    "editor": {
+      "bodyCount": "{count}/20,000 characters",
+      "bodyLabel": "Story",
+      "created": "Draft created. You can add images now.",
+      "description": "Write a travel story. You can save it as a draft or publish it when ready.",
+      "editTitle": "Edit your story",
+      "newTitle": "Write a story",
+      "save": "Save post",
+      "saveBeforeImages": "Save the post first to upload its images.",
+      "saved": "Changes saved",
+      "statusLabel": "Visibility",
+      "tagsHelp": "Separate tags with commas. Up to 5 tags, 30 characters each.",
+      "tagsLabel": "Tags",
+      "tagsPlaceholder": "egypt, food, weekend",
+      "titleCount": "{count}/150 characters",
+      "titleLabel": "Title",
+      "tooManyTags": "Use no more than 5 tags, each 30 characters or fewer."
+    },
+    "mine": {
+      "description": "Manage your drafts and published stories.",
+      "emptyDescription": "Your drafts and published posts will appear here.",
+      "emptyTitle": "You have not written a post yet",
+      "pagesLabel": "Your post pages",
+      "title": "My posts"
+    },
+    "author": {
+      "itinerariesTitle": "Public itineraries",
+      "itineraryDays": "{count} days",
+      "itineraryPages": "Itinerary pages",
+      "joined": "Member since {date}",
+      "noItineraries": "No public itineraries",
+      "noItinerariesDescription": "This author has not shared an itinerary yet.",
+      "noPosts": "No published stories",
+      "noPostsDescription": "This author has not published a story yet.",
+      "postPages": "Author post pages",
+      "postsTitle": "Published stories"
+    },
+    "moderation": {
+      "VISIBLE": "Visible",
+      "HIDDEN": "Hidden",
+      "DELETED": "Deleted",
+      "confirmDescription": {
+        "DELETE": "This will remove the reported content for everyone except administrators.",
+        "DISMISS": "Close this report and leave the reported content unchanged.",
+        "HIDE": "Hide this content from everyone except its author and administrators."
+      },
+      "confirmTitle": "Confirm moderation decision",
+      "completed": {
+        "DELETE": "Content deleted.",
+        "DISMISS": "Report dismissed.",
+        "HIDE": "Content hidden."
+      },
+      "delete": "Delete content",
+      "dismiss": "Dismiss report",
+      "hide": "Hide content"
+    },
+    "report": {
+      "open": "Report",
+      "reasonLabel": "Reason",
+      "reporter": "Reported by",
+      "targetStatus": "Content status",
+      "target": {
+        "COMMENT": "comment",
+        "ITINERARY": "itinerary",
+        "POST": "post",
+        "REVIEW": "review"
+      },
+      "status": {
+        "DELETED": "Deleted",
+        "DISMISSED": "Dismissed",
+        "HIDDEN": "Hidden",
+        "OPEN": "Open"
+      },
+      "reasons": {
+        "HARASSMENT": "Harassment",
+        "HATE_SPEECH": "Hate speech",
+        "INAPPROPRIATE": "Inappropriate content",
+        "MISINFORMATION": "Misinformation",
+        "OTHER": "Other",
+        "SPAM": "Spam"
+      },
+      "submitted": "Thanks. Your report was sent to the moderation team.",
+      "title": "Report this content",
+      "description": "Choose the reason that best describes the issue. You can send one report per item.",
+      "reason": "Reason",
+      "details": "Details",
+      "detailsRequired": "Add details when you choose Other.",
+      "cancel": "Cancel",
+      "submit": "Submit report",
+      "errors": {
+        "ACTIVITY_NOT_FOUND": "Activity not found.",
+        "ALREADY_REPORTED": "You have already reported this item.",
+        "AUTHOR_NOT_FOUND": "Author not found.",
+        "CANNOT_REPORT_OWN_CONTENT": "You cannot report your own content.",
+        "COMMENT_NOT_FOUND": "Comment not found.",
+        "CONTENT_GONE": "This content is no longer available; dismiss the report instead.",
+        "CONTENT_NOT_FOUND": "Content not found.",
+        "FILE_REQUIRED": "Choose an image file.",
+        "FILE_TOO_LARGE": "Each image must be 5 MB or smaller.",
+        "FORBIDDEN": "You do not have permission to perform this action.",
+        "IMAGE_LIMIT_REACHED": "This item already has the maximum number of images.",
+        "IMAGE_NOT_FOUND": "Image not found.",
+        "INVALID_FILE_TYPE": "Choose a JPG or PNG image.",
+        "INVALID_MODERATION_CHANGE": "That moderation change is not allowed.",
+        "INVALID_UPLOAD": "The image could not be uploaded.",
+        "ITINERARY_NOT_FOUND": "Itinerary not found.",
+        "LOGO_NOT_FOUND": "Airline logo not found.",
+        "MODERATION_CONFLICT": "Another administrator changed this content. Reload and try again.",
+        "NETWORK_ERROR": "The service could not be reached. Check your connection and try again.",
+        "NOTHING_TO_UPDATE": "Make a change before saving.",
+        "PASSWORD_CHANGE_REQUIRED": "Change your temporary password before continuing.",
+        "PHOTO_LIMIT_REACHED": "This hotel already has the maximum number of photos.",
+        "PHOTO_NOT_FOUND": "Hotel photo not found.",
+        "POST_NOT_FOUND": "Post not found.",
+        "REPORT_ALREADY_RESOLVED": "This report has already been reviewed.",
+        "REPORT_NOT_FOUND": "Report not found.",
+        "UNAUTHENTICATED": "Sign in to continue.",
+        "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+        "UNSUPPORTED_CURRENCY": "This currency is not supported.",
+        "VALIDATION_FAILED": "Check the highlighted details and try again."
+      }
+    },
+    "media": {
+      "cancel": "Cancel",
+      "choose": "Add image ({remaining} left)",
+      "currentImages": "Current images",
+      "description": "JPG or PNG, up to 5 MB each. Maximum {count}.",
+      "invalidType": "Choose a JPG or PNG image.",
+      "label": "Images",
+      "refreshAfterUpload": "Image uploaded",
+      "remove": "Remove",
+      "removeDescription": "This image will be permanently removed.",
+      "removeImage": "Remove image",
+      "removeTitle": "Remove this image?",
+      "removed": "Image removed",
+      "tooLarge": "Each image must be 5 MB or smaller.",
+      "uploaded": "Image uploaded",
+      "errors": {
+        "ACTIVITY_NOT_FOUND": "Activity not found.",
+        "AIRLINE_NOT_FOUND": "Airline not found.",
+        "FILE_REQUIRED": "Choose an image file.",
+        "FILE_TOO_LARGE": "Each image must be 5 MB or smaller.",
+        "FORBIDDEN": "You do not have permission to manage these images.",
+        "HOTEL_NOT_FOUND": "Hotel not found.",
+        "IMAGE_LIMIT_REACHED": "This item already has the maximum number of images.",
+        "IMAGE_NOT_FOUND": "Image not found.",
+        "INVALID_FILE_TYPE": "Choose a JPG or PNG image.",
+        "INVALID_UPLOAD": "The image could not be uploaded.",
+        "LOGO_NOT_FOUND": "Airline logo not found.",
+        "PHOTO_LIMIT_REACHED": "This hotel already has the maximum number of photos.",
+        "PHOTO_NOT_FOUND": "Hotel photo not found.",
+        "POST_NOT_FOUND": "Post not found.",
+        "UNAUTHENTICATED": "Sign in to manage images.",
+        "UNKNOWN_ERROR": "The image request failed.",
+        "VALIDATION_FAILED": "Check the image details and try again.",
+        "ALREADY_REPORTED": "You have already reported this item.",
+        "AUTHOR_NOT_FOUND": "Author not found.",
+        "CANNOT_REPORT_OWN_CONTENT": "You cannot report your own content.",
+        "COMMENT_NOT_FOUND": "Comment not found.",
+        "CONTENT_GONE": "This content is no longer available; dismiss the report instead.",
+        "CONTENT_NOT_FOUND": "Content not found.",
+        "INVALID_MODERATION_CHANGE": "That moderation change is not allowed.",
+        "ITINERARY_NOT_FOUND": "Itinerary not found.",
+        "MODERATION_CONFLICT": "Another administrator changed this content. Reload and try again.",
+        "NETWORK_ERROR": "The service could not be reached. Check your connection and try again.",
+        "NOTHING_TO_UPDATE": "Make a change before saving.",
+        "PASSWORD_CHANGE_REQUIRED": "Change your temporary password before continuing.",
+        "REPORT_ALREADY_RESOLVED": "This report has already been reviewed.",
+        "REPORT_NOT_FOUND": "Report not found.",
+        "UNSUPPORTED_CURRENCY": "This currency is not supported."
+      }
+    },
+    "reportDialog": {},
+    "admin": {
+      "allReports": "All reports",
+      "auditDescription": "Review the immutable record of administrative and content moderation actions.",
+      "auditTitle": "Audit log",
+      "contentUnavailable": "Content is no longer available",
+      "deletedUser": "Deleted user",
+      "eyebrow": "ADMINISTRATION",
+      "navigationLabel": "Administration pages",
+      "noReports": "No reports in this view",
+      "noReportsDescription": "New reports will appear here for review.",
+      "openReportedPost": "Open reported post",
+      "reportAbout": "Reported {type} · ID {id}",
+      "reportPages": "Report pages",
+      "reportStatusFilter": "Filter reports by status",
+      "reportsDescription": "Review community reports and dismiss, hide or delete reported content.",
+      "reportsTitle": "Content reports",
+      "reviewedOn": "Reviewed at {date}"
+    },
+    "audit": {
+      "actionFilter": "Action",
+      "actorId": "Admin ID",
+      "actions": {
+        "ACCOUNT_PASSWORD_RESET": "Temporary password reset",
+        "ACCOUNT_REACTIVATED": "Account reactivated",
+        "ACCOUNT_SUSPENDED": "Account suspended",
+        "CONTENT_DELETED": "Content deleted",
+        "CONTENT_HIDDEN": "Content hidden",
+        "CONTENT_RESTORED": "Content restored",
+        "FLIGHT_CANCELLED": "Flight cancelled",
+        "MODERATOR_CREATED": "Moderator created",
+        "PROVIDER_DEACTIVATED": "Provider deactivated",
+        "PROVIDER_REACTIVATED": "Provider reactivated",
+        "REFUND_RETRIED": "Refund retried",
+        "REPORT_DISMISSED": "Report dismissed"
+      },
+      "after": "After",
+      "anyAction": "Any action",
+      "anyEntity": "Any entity",
+      "applyFilters": "Apply filters",
+      "before": "Before",
+      "clearFilters": "Clear filters",
+      "emptyDescription": "No audit events match these filters.",
+      "emptyTitle": "No audit events found",
+      "entities": {
+        "ACCOUNT": "Account",
+        "AIRLINE": "Airline",
+        "COMMENT": "Comment",
+        "FLIGHT": "Flight",
+        "HOTEL": "Hotel",
+        "ITINERARY": "Itinerary",
+        "POST": "Post",
+        "REFUND": "Refund",
+        "REPORT": "Report",
+        "REVIEW": "Review"
+      },
+      "entityFilter": "Entity type",
+      "entityId": "Entity ID",
+      "from": "From",
+      "noSnapshot": "No recorded snapshot",
+      "pagesLabel": "Audit log pages",
+      "to": "To"
+    },
+    "errors": {
+      "ACTIVITY_NOT_FOUND": "Activity not found.",
+      "ALREADY_REPORTED": "You have already reported this item.",
+      "AUTHOR_NOT_FOUND": "Author not found.",
+      "CANNOT_REPORT_OWN_CONTENT": "You cannot report your own content.",
+      "COMMENT_NOT_FOUND": "Comment not found.",
+      "CONTENT_GONE": "This content is no longer available; dismiss the report instead.",
+      "CONTENT_NOT_FOUND": "Content not found.",
+      "FILE_REQUIRED": "Choose an image file.",
+      "FILE_TOO_LARGE": "Each image must be 5 MB or smaller.",
+      "FORBIDDEN": "You do not have permission to perform this action.",
+      "IMAGE_LIMIT_REACHED": "This item already has the maximum number of images.",
+      "IMAGE_NOT_FOUND": "Image not found.",
+      "INVALID_FILE_TYPE": "Choose a JPG or PNG image.",
+      "INVALID_MODERATION_CHANGE": "That moderation change is not allowed.",
+      "INVALID_UPLOAD": "The image could not be uploaded.",
+      "ITINERARY_NOT_FOUND": "Itinerary not found.",
+      "LOGO_NOT_FOUND": "Airline logo not found.",
+      "MODERATION_CONFLICT": "Another administrator changed this content. Reload and try again.",
+      "NETWORK_ERROR": "The service could not be reached. Check your connection and try again.",
+      "NOTHING_TO_UPDATE": "Make a change before saving.",
+      "PASSWORD_CHANGE_REQUIRED": "Change your temporary password before continuing.",
+      "PHOTO_LIMIT_REACHED": "This hotel already has the maximum number of photos.",
+      "PHOTO_NOT_FOUND": "Hotel photo not found.",
+      "POST_NOT_FOUND": "Post not found.",
+      "REPORT_ALREADY_RESOLVED": "This report has already been reviewed.",
+      "REPORT_NOT_FOUND": "Report not found.",
+      "UNAUTHENTICATED": "Sign in to continue.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "UNSUPPORTED_CURRENCY": "This currency is not supported.",
+      "VALIDATION_FAILED": "Check the highlighted details and try again."
     }
   }
 }

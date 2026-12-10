@@ -14411,6 +14411,22 @@ components:
         - url
         - mimeType
         - sizeBytes
+    HotelLocationDto:
+      type: object
+      properties:
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+          example: 30.0459
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+          example: 31.2313
+      required:
+        - latitude
+        - longitude
     HotelSearchItemDto:
       type: object
       properties:
@@ -14453,6 +14469,12 @@ components:
         freeRoomCount:
           type: number
           example: 3
+        location:
+          nullable: true
+          description: Map position (HTL-02); null when the hotel has none.
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/HotelLocationDto'
       required:
         - hotelId
         - name
@@ -14464,6 +14486,7 @@ components:
         - ratingCount
         - pricePerNight
         - freeRoomCount
+        - location
     PageMetaDto:
       type: object
       properties:
@@ -14618,6 +14641,10 @@ components:
           type: array
           items:
             type: string
+        location:
+          description: Optional map position (HTL-02), sent as latitude/longitude and stored as GeoJSON.
+          allOf:
+            - $ref: '#/components/schemas/HotelLocationDto'
       required:
         - name
         - address
@@ -14700,6 +14727,12 @@ components:
           type: array
           items:
             type: string
+        location:
+          nullable: true
+          description: Map position (HTL-02); null when not set.
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/HotelLocationDto'
         createdAt:
           type: string
           example: '2026-11-08T10:00:00.000Z'
@@ -14720,6 +14753,7 @@ components:
         - ratingCount
         - photos
         - amenities
+        - location
         - createdAt
         - updatedAt
     PageDto:
@@ -14767,6 +14801,10 @@ components:
           type: array
           items:
             type: string
+        location:
+          description: Optional map position (HTL-02), sent as latitude/longitude and stored as GeoJSON.
+          allOf:
+            - $ref: '#/components/schemas/HotelLocationDto'
     AirportDto:
       type: object
       properties:
