@@ -50,6 +50,27 @@ export class HotelPhoto {
 
 export const HotelPhotoSchema = SchemaFactory.createForClass(HotelPhoto);
 
+// HTL-02: optional map position, stored as a GeoJSON Point. The API takes and
+// returns { latitude, longitude }; coordinates here are [longitude, latitude].
+// Hotels created before HTL-02 simply have no location field.
+@Schema({ _id: false })
+export class HotelGeoPoint {
+  @Prop({ type: String, enum: ['Point'], required: true })
+  type: 'Point';
+
+  @Prop({
+    type: [Number],
+    required: true,
+    validate: {
+      validator: (coordinates: number[]) => coordinates.length === 2,
+      message: 'coordinates must be [longitude, latitude]',
+    },
+  })
+  coordinates: number[];
+}
+
+export const HotelGeoPointSchema = SchemaFactory.createForClass(HotelGeoPoint);
+
 export type HotelDocument = HydratedDocument<Hotel>;
 
 // Collection "hotels" (schema section 2.4, owner B1).
@@ -138,6 +159,10 @@ export class Hotel {
   // Embedded amenities[]: plain strings.
   @Prop({ type: [String], default: [] })
   amenities: string[];
+
+  // HTL-02: optional, no default (no 2dsphere index needed for display only).
+  @Prop({ type: HotelGeoPointSchema })
+  location?: HotelGeoPoint;
 
   // Set by timestamps: true.
   createdAt: Date;
