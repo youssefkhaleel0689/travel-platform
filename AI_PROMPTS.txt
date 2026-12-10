@@ -1526,3 +1526,12 @@ Review Marawan's PR #92 (airline flights, cabins, cancellation and bookings page
 How the output was used:
 Claude read the new pages and components and checked them against the backend: the flight number rule, the local-time fields, the cancel body with confirm true and the fields of its answer, the cabin limits. It merged develop into the branch (only AI_PROMPTS.txt conflicted; Marawan's two entries were appended), pointed the pages at the shared page shell (components/common/page-shell), and removed export const instant = false from the two flight pages with an id, which the shell no longer needs since #97 (both read the id inside Suspense). tsc and lint pass in the cloud; next build and the browser check are run on my machine.
 ================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-08, ACC-09, ACC-12
+Prompt:
+Implement what is left of C2's requirements on the frontend: the account pages, where a user edits their profile (name, phone, preferred currency), changes their password and, for travellers, deactivates their account, with texts in en, ar and de.
+How the output was used:
+Claude built /account and /account/settings on their own branch, matching the backend's rules: only changed fields are sent, the phone and password checks follow the backend's order and limits, and deactivation goes through ConfirmDialog and explains UPCOMING_BOOKINGS_EXIST with links to both booking lists. I reviewed the forms and messages. tsc, lint and build pass; the browser check with a test_c2_ account is still to do.
+================================================
