@@ -204,6 +204,18 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
     }
   }
 
+  // The table shows the backend's enum (DOUBLE, KING…). Translate the known ones and fall
+  // back to the raw value for anything a future backend adds.
+  const roomTypeLabel = (type: string) => {
+    switch (type) {
+      case "DOUBLE": return t("rooms.types.double")
+      case "KING": return t("rooms.types.king")
+      case "TWIN": return t("rooms.types.twin")
+      case "SUITE": return t("rooms.types.suite")
+      default: return type
+    }
+  }
+
   const statusBadge = (isActive: boolean) => (
     <Badge variant={isActive ? "default" : "outline"} className="w-fit">
       {isActive ? t("rooms.status.active") : t("rooms.status.inactive")}
@@ -261,7 +273,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
                     <tr key={room._id} className="border-b">
                       <td className="p-3">{room.roomNumber}</td>
                       <td className="p-3 font-medium">{room.name}</td>
-                      <td className="p-3">{room.type}</td>
+                      <td className="p-3">{roomTypeLabel(room.type)}</td>
                       <td className="p-3 text-center">{room.beds}</td>
                       <td className="p-3 text-center">{room.maxOccupancy}</td>
                       <td className="p-3">{t("rooms.pricePrefix")} {room.pricePerNight}</td>
@@ -297,7 +309,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
           <Pagination>
             <PaginationContent>
               <PaginationItem>
-                <PaginationPrevious onClick={() => setPage((p) => Math.max(1, p - 1))} />
+                <PaginationPrevious text={t("pagination.previous")} aria-label={t("pagination.previousAria")} onClick={() => setPage((p) => Math.max(1, p - 1))} />
               </PaginationItem>
               {Array.from({ length: meta.totalPages }, (_, i) => i + 1).map((p) => (
                 <PaginationItem key={p}>
@@ -305,7 +317,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
                 </PaginationItem>
               ))}
               <PaginationItem>
-                <PaginationNext onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))} />
+                <PaginationNext text={t("pagination.next")} aria-label={t("pagination.nextAria")} onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))} />
               </PaginationItem>
             </PaginationContent>
           </Pagination>

@@ -112,12 +112,21 @@ export function errorMessage(t: (key: string, opts?: Record<string, string | num
   if (!(err instanceof HotelApiError)) return t("errors.unknown")
   switch (err.code) {
     case "UNAUTHENTICATED": return t("errors.unauthenticated")
-    case "FORBIDDEN": return t("errors.forbidden")
+    case "FORBIDDEN":
+    // The backend answers HOTEL_MODERATOR_ONLY (not a moderator) or HOTEL_NOT_ASSIGNED
+    // (a moderator of another hotel) for every hotel-scoped call; both are "no access".
+    case "HOTEL_MODERATOR_ONLY":
+    case "HOTEL_NOT_ASSIGNED": return t("errors.forbidden")
     case "HOTEL_NOT_FOUND": return t("errors.hotelNotFound")
     case "NOT_FOUND": return t("errors.notFound")
+    // The only 409 in this feature is a duplicate room number/name.
+    case "CONFLICT": return t("validation.duplicate")
     case "VALIDATION_FAILED":
     case "BAD_REQUEST":
-      if (err.fieldErrors?.[0]?.messages?.[0]) return t("validation.invalidInput", { field: err.fieldErrors[0].messages[0] })
+      // Availability answers carry the field that failed; use a specific translated
+      // message instead of showing the backend's English text.
+      if (err.fieldErrors?.[0]?.field === "status") return t("validation.blockedOverlapsBooking")
+      if (err.fieldErrors?.[0]?.field === "endDate") return t("validation.invalidRange")
       return t("validation.invalidInput")
     default:
       return t("errors.unknown")

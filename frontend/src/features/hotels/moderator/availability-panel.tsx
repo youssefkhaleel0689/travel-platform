@@ -139,6 +139,14 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     return Object.keys(errors).length === 0
   }
 
+  const availabilityStatusLabel = (status: string) => {
+    switch (status) {
+      case "AVAILABLE": return t("availability.status.available")
+      case "BLOCKED": return t("availability.status.blocked")
+      default: return status
+    }
+  }
+
   const openCreate = (roomId?: string) => {
     setForm({ roomId: roomId ?? "", startDate: "", endDate: "", status: "AVAILABLE" })
     setFormErrors({})
@@ -146,11 +154,12 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
     setOpenMode("create")
   }
 
-  const openEdit = (range: { roomId: string; startDate: string; endDate: string; status: string }) => {
+  const openEdit = (range: { _id: string; roomId: string; startDate: string; endDate: string; status: string }) => {
     if (!isAvailabilityStatus(range.status)) return
-    setForm({ roomId: range.roomId, startDate: range.startDate, endDate: range.endDate, status: range.status })
+    // The API returns full ISO timestamps; a date input needs YYYY-MM-DD.
+    setForm({ roomId: range.roomId, startDate: toDateKey(range.startDate), endDate: toDateKey(range.endDate), status: range.status })
     setFormErrors({})
-    setEditingAvailabilityId(null)
+    setEditingAvailabilityId(range._id)
     setOpenMode("edit")
   }
 
@@ -328,10 +337,10 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                         <td className="p-3">{formatDateLocale(row.startDate, locale)}</td>
                         <td className="p-3">{formatDateLocale(row.endDate, locale)}</td>
                         <td className="p-3">
-                          <Badge variant="outline" className="w-fit">{row.status}</Badge>
+                          <Badge variant="outline" className="w-fit">{availabilityStatusLabel(row.status)}</Badge>
                         </td>
                         <td className="p-3 text-end">
-                          <Button size="sm" variant="outline" onClick={() => openEdit({ roomId: form.roomId || "", startDate: row.startDate, endDate: row.endDate, status: row.status })}>
+                          <Button size="sm" variant="outline" onClick={() => openEdit({ _id: row._id, roomId: form.roomId || "", startDate: row.startDate, endDate: row.endDate, status: row.status })}>
                             <EditIcon />
                           </Button>
                           <Button size="sm" variant="destructive" onClick={() => handleDeleteRange(row._id, row.startDate, row.endDate)}>
@@ -363,7 +372,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           <FieldGroup className="grid gap-4 md:grid-cols-2">
             <Field>
               <FieldLabel>{t("availability.fields.room")}</FieldLabel>
-              <Select value={form.roomId} onValueChange={(v) => setForm({ ...form, roomId: v })}>
+              <Select value={form.roomId} onValueChange={(v) => setForm({ ...form, roomId: v })} disabled={openMode === "edit"}>
                 <SelectTrigger>
                   <SelectValue placeholder={t("availability.fields.chooseRoom")} />
                 </SelectTrigger>

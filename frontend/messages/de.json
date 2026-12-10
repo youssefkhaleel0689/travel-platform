@@ -243,6 +243,7 @@
       "duplicate": "Zimmernummer oder Name existiert bereits",
       "duplicateDays": "Tage vor dem Check-in müssen eindeutig sein",
       "invalidRange": "Ungültiger oder überlappender Datumsbereich",
+      "blockedOverlapsBooking": "Gesperrte Daten dürfen keine bestehende Reservierung überschneiden.",
       "endAfterStart": "Enddatum muss nach dem Startdatum liegen",
       "invalidPolicy": "Ungültige Richtliniendaten",
       "invalidInput": "Ungültige Eingabe."
@@ -264,6 +265,12 @@
       "activated": "{what} aktiviert",
       "deactivated": "{what} deaktiviert",
       "deleted": "{what} gelöscht"
+    },
+    "pagination": {
+      "previous": "Zurück",
+      "next": "Weiter",
+      "previousAria": "Zur vorherigen Seite",
+      "nextAria": "Zur nächsten Seite"
     }
   },
   "Flights": {

@@ -55,6 +55,7 @@ export function ReservationsPanel({ hotelId }: { hotelId: string }) {
   // after every render (an endless request loop).
   const api = useMemo(() => createHotelApi(hotelId), [hotelId])
   const t = useTranslations("HotelModerator")
+  const statusT = useTranslations("BookingStatus")
   const locale = useLocale()
   const [page, setPage] = useState(1)
   const [statusFilter, setStatusFilter] = useState<string>("")
@@ -88,7 +89,7 @@ export function ReservationsPanel({ hotelId }: { hotelId: string }) {
 
   const statusOptions = [
     { value: "", label: t("reservations.filter.all") },
-    ...BOOKING_STATUSES.map((s) => ({ value: s, label: s })),
+    ...BOOKING_STATUSES.map((s) => ({ value: s, label: statusT(s) })),
   ]
 
   const statusBadge = (status: string) => {
@@ -169,7 +170,7 @@ export function ReservationsPanel({ hotelId }: { hotelId: string }) {
                 <tbody>
                   {reservations.map((res) => (
                     <tr key={res.id} className="border-b">
-                      <td className="p-3 font-medium">{res.bookingReference ?? t("reservations.noReference")}</td>
+                      <td className="p-3 font-medium"><bdi dir="ltr" className="font-mono">{res.bookingReference ?? t("reservations.noReference")}</bdi></td>
                       <td className="p-3">
                         <div className="font-medium">{res.guest.name}</div>
                         {res.guest.email && <div className="text-xs text-muted-foreground">{res.guest.email}</div>}
@@ -200,7 +201,7 @@ export function ReservationsPanel({ hotelId }: { hotelId: string }) {
           <Pagination>
             <PaginationContent>
               <PaginationItem>
-                <PaginationPrevious onClick={() => { if (meta.hasPreviousPage) setPage((p) => p - 1) }} />
+                <PaginationPrevious text={t("pagination.previous")} aria-label={t("pagination.previousAria")} onClick={() => { if (meta.hasPreviousPage) setPage((p) => p - 1) }} />
               </PaginationItem>
               {Array.from({ length: meta.totalPages }, (_, i) => i + 1).map((p) => (
                 <PaginationItem key={p}>
@@ -208,7 +209,7 @@ export function ReservationsPanel({ hotelId }: { hotelId: string }) {
                 </PaginationItem>
               ))}
               <PaginationItem>
-                <PaginationNext onClick={() => { if (meta.hasNextPage) setPage((p) => p + 1) }} />
+                <PaginationNext text={t("pagination.next")} aria-label={t("pagination.nextAria")} onClick={() => { if (meta.hasNextPage) setPage((p) => p + 1) }} />
               </PaginationItem>
             </PaginationContent>
           </Pagination>

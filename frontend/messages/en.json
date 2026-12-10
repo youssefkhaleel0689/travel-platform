@@ -243,6 +243,7 @@
       "duplicate": "Room number or name already exists",
       "duplicateDays": "Days before check-in must be unique",
       "invalidRange": "Invalid or overlapping date range",
+      "blockedOverlapsBooking": "Blocked dates cannot overlap an existing reservation.",
       "endAfterStart": "End date must be after start date",
       "invalidPolicy": "Invalid policy data",
       "invalidInput": "Invalid input."
@@ -264,6 +265,12 @@
       "activated": "{what} activated",
       "deactivated": "{what} deactivated",
       "deleted": "{what} deleted"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "previousAria": "Go to previous page",
+      "nextAria": "Go to next page"
     }
   },
   "Flights": {

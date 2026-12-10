@@ -45,8 +45,8 @@ export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
         </CardHeader>
         <CardContent>
           <div className="flex flex-col gap-4">
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
+              <div className="flex flex-wrap items-center gap-2">
                 {TABS.map((tab) => (
                   <Button
                     key={tab.id}
