@@ -558,7 +558,7 @@
     },
     "booking": {
       "eyebrow": "Hotel booking",
-      "backToHotel": "Back to the hotel",
+      "backToStays": "My stays",
       "signInTitle": "Sign in to see this booking",
       "signInDescription": "Bookings are only shown to the traveller who made them.",
       "titles": {
@@ -598,11 +598,68 @@
       "noName": "Name not given",
       "age": "age {age}",
       "lineTotal": "<price></price> × {nights, plural, one {# night} other {# nights}} = <total></total>",
-      "policyTitle": "Policy accepted at booking",
+      "policyTitle": "Policy at the time of booking",
       "priceTitle": "Price",
       "total": "Total",
       "notFoundTitle": "Booking not found",
       "notFoundDescription": "This booking does not exist or belongs to another account."
+    },
+    "stays": {
+      "eyebrow": "Hotels",
+      "title": "My stays",
+      "description": "Your hotel bookings: stays to come, past stays and cancellations.",
+      "searchHotels": "Search hotels",
+      "signInTitle": "Sign in to see your stays",
+      "signInDescription": "Your hotel bookings are kept with your traveller account.",
+      "groupsLabel": "Booking groups",
+      "groups": {
+        "UPCOMING": "Upcoming",
+        "PAST": "Past",
+        "CANCELLED": "Cancelled"
+      },
+      "hints": {
+        "UPCOMING": "Confirmed stays that are not over yet, and holds still waiting for payment.",
+        "PAST": "Completed stays, and holds that expired before they were paid.",
+        "CANCELLED": "Bookings you cancelled, with their refund."
+      },
+      "empty": {
+        "UPCOMING": "No upcoming stays",
+        "PAST": "No past stays",
+        "CANCELLED": "No cancelled bookings"
+      },
+      "emptyDescription": "Find a hotel for your next trip.",
+      "pagesLabel": "Booking pages",
+      "hotelGone": "Hotel no longer listed",
+      "expiresIn": "Hold expires in {minutes, plural, one {# min} other {# min}}",
+      "holdEnding": "Hold is ending"
+    },
+    "cancel": {
+      "button": "Cancel booking",
+      "title": "Cancel this booking?",
+      "intro": "Your rooms are released and the booking cannot be restored. The refund follows the hotel's policy.",
+      "daysLabel": "Before check-in",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "percentLabel": "Refund rate",
+      "refundLabel": "Refund",
+      "totalLabel": "You paid",
+      "policyVersion": "From the hotel's policy, version <version></version>, that you accepted when you booked.",
+      "policyDefault": "The hotel had set no cancellation policy when you booked, so no refund is due.",
+      "reasonLabel": "Reason (optional)",
+      "reasonCount": "{count} of {max} characters",
+      "confirm": "Cancel booking",
+      "keep": "Keep booking",
+      "tooLate": "Check-in is less than a day away, so this booking can no longer be cancelled.",
+      "conflict": "This booking was already cancelled or changed. Here is its current state.",
+      "notCancellable": "This booking can no longer be cancelled: it is not confirmed, or check-in is less than a day away.",
+      "done": "Booking cancelled. No refund was due.",
+      "doneWithRefund": "Booking cancelled. A refund of {amount} was started.",
+      "doneRefundFailed": "Booking cancelled, but the refund could not be started. Please contact support.",
+      "cancelledTitle": "Cancellation",
+      "cancelledOn": "Cancelled on",
+      "yourReason": "Your reason",
+      "refundFailed": "The refund of <amount></amount> (<percent></percent>) could not be started automatically. Please contact support about it.",
+      "refunded": "A refund of <amount></amount> (<percent></percent> of the total) was started to the card you paid with.",
+      "noRefundDue": "No refund was due under the hotel's cancellation policy."
     }
   }
 }

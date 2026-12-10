@@ -7,8 +7,9 @@ HTL-24, GEN-06, GEN-11.
 
 Built so far: the data layer (`lib/`, `Hotels.errors`), the search page `/hotels`, the
 hotel details page `/hotels/[hotelId]` with room selection, the booking page `/hotels/book`
-with the room hold, and the booking page `/hotels/bookings/[bookingId]` (status, hold
-countdown, confirmation). My hotel bookings, cancellation and reviews follow in later PRs.
+with the room hold, My stays `/hotels/bookings`, and the booking page
+`/hotels/bookings/[bookingId]` (status, hold countdown, confirmation, cancellation). Reviews
+follow in a later PR.
 
 ## Routes
 
@@ -17,8 +18,8 @@ countdown, confirmation). My hotel bookings, cancellation and reviews follow in 
 | `/hotels` (built) | Search form and results | `GET /api/cities`, `GET /api/countries`, `GET /api/hotels/search` |
 | `/hotels/[hotelId]` (built) | Hotel details, policies, reviews, available rooms | `GET /api/hotels/:id`, `/policies`, `/reviews`, `/rooms/available` |
 | `/hotels/book` (built) | Guests per room, summary, room hold | `GET /api/auth/me`, `GET /api/hotels/:id`, `/policies`, `/rooms/available`, `POST /api/hotel-bookings` |
-| `/hotels/bookings` | My hotel bookings: Upcoming, Past, Cancelled | `GET /api/hotel-bookings` |
-| `/hotels/bookings/[bookingId]` (hold, confirmation built) | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `/review`; `PATCH` and `DELETE /api/reviews/:id` |
+| `/hotels/bookings` (built) | My stays: Upcoming, Past, Cancelled | `GET /api/auth/me`, `GET /api/hotel-bookings` |
+| `/hotels/bookings/[bookingId]` (all but the review built) | One booking: hold, confirmation, cancellation, review | `GET /api/hotel-bookings/:id`, `/cancellation-preview`, `/cancel`, `/review`; `PATCH` and `DELETE /api/reviews/:id` |
 
 Search, hotel details, policies, reviews and available rooms are public and can load on the
 server. Everything that needs the signed-in user (booking, history, cancellation, reviews)
@@ -32,7 +33,8 @@ lib/          types (from openapi.yaml), queries, URL contract, guest rules, for
 components/   one file per piece (search: search-section, search-form, results-board,
               hotel-result-card; details: hotel-details-section and the files it
               imports, room-selection; book: book-section, hold-form, booking-parts;
-              booking: booking-view); the route pages under
+              booking: booking-view, cancel-booking; my stays: my-stays,
+              stays-query); the route pages under
               src/app/[locale]/(site)/hotels only place them in the shell
 ```
 
@@ -102,3 +104,14 @@ paths live in `lib/routes.ts` (`CHECKOUT_PATH`), the same contract as the flight
 - **Expiry comes from the backend.** `GET /api/hotel-bookings/:id` expires due holds before it
   answers, and a worker does it every 60 s. The booking page only asks again when the
   countdown reaches zero; it never marks a booking expired itself (GEN-11).
+- **Cancelling (HTL-21).** Only a `CONFIRMED` booking with check-in at least one UTC day away
+  can be cancelled. Otherwise both `/cancellation-preview` and `/cancel` answer
+  `VALIDATION_FAILED` (field `id`), not the documented `BAD_REQUEST`; a second cancel answers
+  `409 CONFLICT`. The preview carries no policy version: the dialog takes it from the
+  booking's `policySnapshot`. The cancel answer is the booking without `hotel`, so the page
+  loads the booking again.
+- **`refundFailed`.** When the refund could not be started (Stripe failed or payments are not
+  wired), `cancellation.refundFailed` is true and stays so. Never say money was returned then.
+- **My stays groups.** Upcoming: `CONFIRMED` until check-out day, and holds whose time is not
+  over. Past: `COMPLETED` and `EXPIRED`. Cancelled: `CANCELLED`. The list expires due holds
+  before it answers.
