@@ -26,8 +26,9 @@ export function PostCard({ post }: { post: PostSummary }) {
         </ul>
       </CardContent>
       <CardFooter className="gap-5 py-3 text-xs text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5"><ThumbsUpIcon aria-hidden="true" />{t("counts.likes", { count: post.likeCount })}</span>
-        <span className="inline-flex items-center gap-1.5"><MessageCircleIcon aria-hidden="true" />{t("counts.comments", { count: post.commentCount })}</span>
+        {/* The counts open the post, where liking and commenting happen. */}
+        <Link href={communityRoutes.post(post.id)} className="inline-flex items-center gap-1.5 hover:text-foreground"><ThumbsUpIcon aria-hidden="true" />{t("counts.likes", { count: post.likeCount })}</Link>
+        <Link href={communityRoutes.post(post.id)} className="inline-flex items-center gap-1.5 hover:text-foreground"><MessageCircleIcon aria-hidden="true" />{t("counts.comments", { count: post.commentCount })}</Link>
       </CardFooter>
     </Card>
   );
