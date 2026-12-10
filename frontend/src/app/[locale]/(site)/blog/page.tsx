@@ -1,30 +1,26 @@
-// Placeholder: Fares (D2) replaces this page
-import { getTranslations } from "next-intl/server";
-import { Newspaper } from "lucide-react";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+import { Suspense } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CommunityFeed } from "@/features/community/components/community-feed";
 
-export default async function BlogPage() {
-  const tNav = await getTranslations("Nav");
-  const t = await getTranslations("Placeholder");
+type SearchParams = Promise<{ keyword?: string | string[]; tag?: string | string[]; page?: string | string[] }>;
 
+function first(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+async function FeedPage({ searchParams }: { searchParams: SearchParams }) {
+  const query = await searchParams;
+  const parsedPage = Number(first(query.page) ?? "1");
   return (
-    <div className="flex flex-1 items-center justify-center px-6 py-24">
-      <Empty>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Newspaper />
-          </EmptyMedia>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{tNav("blog")}</h1>
-          <EmptyTitle>{t("title")}</EmptyTitle>
-          <EmptyDescription>{t("description")}</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
-    </div>
+    <CommunityFeed
+      key={`${first(query.page) ?? "1"}:${first(query.keyword) ?? ""}:${first(query.tag) ?? ""}`}
+      initialPage={Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1}
+      initialKeyword={first(query.keyword) ?? ""}
+      initialTag={first(query.tag) ?? ""}
+    />
   );
+}
+
+export default function BlogPage({ searchParams }: { searchParams: SearchParams }) {
+  return <Suspense fallback={<div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-10"><Skeleton className="h-16 w-2/3" /><Skeleton className="h-56 w-full" /></div>}><FeedPage searchParams={searchParams} /></Suspense>;
 }

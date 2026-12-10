@@ -11,14 +11,17 @@ import {
   CalendarCheck,
   ChartColumn,
   ClipboardList,
+  Flag,
   Hotel,
   House,
   Map as MapIcon,
   Newspaper,
+  NotebookPen,
   Plane,
   PlaneTakeoff,
   ScrollText,
   Shield,
+  ShieldCheck,
   Ticket,
   UserRound,
   Users,
@@ -72,9 +75,14 @@ export const mainNav: readonly NavItem[] = [
   { key: "adminBookings", href: "/admin/bookings", icon: ClipboardList, roles: ["ADMIN"], inSideNav: true },
   // Admin: bookings and revenue per provider (bonus BON-01).
   { key: "adminAnalytics", href: "/admin/analytics", icon: ChartColumn, roles: ["ADMIN"], inSideNav: true },
+  // Admin: the report queue (GEN-09, GEN-10) and the read-only audit log (GEN-07), D2's pages.
+  { key: "adminReports", href: "/admin/reports", icon: Flag, roles: ["ADMIN"], inSideNav: true },
+  { key: "adminAuditLogs", href: "/admin/audit-logs", icon: ShieldCheck, roles: ["ADMIN"], inSideNav: false },
   // No HOTEL_MODERATOR entry yet: /hotels/manage/[hotelId] needs the moderator's own hotel id,
   // and no endpoint returns it yet (not even /auth/me).
   { key: "blog", href: "/blog", icon: Newspaper, roles: allRoles, inSideNav: false },
+  // A traveller's own posts, drafts included (BLG-03, BLG-04).
+  { key: "myPosts", href: "/blog/mine", icon: NotebookPen, roles: ["USER"], inSideNav: false },
 ];
 
 /** Nav items for a role: "side" keeps only side-nav items, "menu" keeps all of them. */
