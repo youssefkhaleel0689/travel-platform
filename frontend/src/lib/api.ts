@@ -33,6 +33,11 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   return (await response.json()) as T;
 }
 
+/** For answers without a body (204 No Content), such as a DELETE. */
+export async function apiSend(path: string, init: RequestInit = {}): Promise<void> {
+  await send(path, init);
+}
+
 /** Same as apiFetch, for a file such as the e-ticket PDF. */
 export async function apiFetchBlob(path: string): Promise<Blob> {
   const response = await send(path, {});
