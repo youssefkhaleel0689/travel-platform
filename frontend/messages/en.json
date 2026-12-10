@@ -1699,5 +1699,119 @@
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
     }
+  },
+  "Account": {
+    "loading": "Loading your account",
+    "retry": "Try again",
+    "errorTitle": "Your account could not be loaded",
+    "profilePage": {
+      "eyebrow": "Account",
+      "title": "Your profile",
+      "description": "Your name, phone number and the currency for itinerary budgets."
+    },
+    "settingsPage": {
+      "eyebrow": "Account",
+      "title": "Security",
+      "description": "Change your password or deactivate your account."
+    },
+    "tabs": {
+      "label": "Account sections",
+      "profile": "Profile",
+      "settings": "Security"
+    },
+    "signIn": {
+      "title": "Sign in to manage your account",
+      "description": "Your profile and security settings are only available to you.",
+      "action": "Sign in"
+    },
+    "summary": {
+      "role": "Role",
+      "status": "Status",
+      "registered": "Member since",
+      "emailHint": "Your email address is your sign-in name and cannot be changed here.",
+      "roles": {
+        "USER": "Traveller",
+        "ADMIN": "Administrator",
+        "AIRLINE_MODERATOR": "Airline moderator",
+        "HOTEL_MODERATOR": "Hotel moderator"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "DEACTIVATED": "Deactivated"
+      }
+    },
+    "profileForm": {
+      "title": "Personal details",
+      "description": "Only the fields you change are saved.",
+      "name": "Name",
+      "phone": "Phone (optional)",
+      "phoneHint": "An optional + and 7 to 15 digits, for example +201234567890. Leave it empty to remove it.",
+      "currency": "Preferred currency",
+      "currencyHint": "Used for itinerary budgets. Flight and hotel prices, payments and refunds are always in US dollars.",
+      "noCurrency": "No preference",
+      "save": "Save changes",
+      "saved": "Your profile was saved.",
+      "nothingChanged": "Nothing has changed.",
+      "problems": {
+        "required": "Enter your name.",
+        "tooLong": "Use at most 100 characters.",
+        "phoneFormat": "Enter an optional + and 7 to 15 digits.",
+        "rejected": "This value was not accepted. Check it and try again.",
+        "unsupportedCurrency": "This currency is not supported. Choose another one."
+      }
+    },
+    "passwordForm": {
+      "title": "Change password",
+      "description": "You stay signed in on this device. Every other device is signed out.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat the new password",
+      "rules": "At least 8 characters, with at least one letter and one digit.",
+      "submit": "Change password",
+      "changed": "Your password was changed. Other devices have been signed out.",
+      "problems": {
+        "required": "Fill in this field.",
+        "tooShort": "Use at least 8 characters.",
+        "needsLetter": "Include at least one letter.",
+        "needsDigit": "Include at least one digit.",
+        "tooLong": "This password is too long. Use fewer characters.",
+        "mismatch": "The two new passwords do not match.",
+        "wrongCurrent": "The current password is not correct.",
+        "unchanged": "Choose a password different from the current one.",
+        "rejected": "This password was not accepted. Check the rules and try again."
+      }
+    },
+    "deactivate": {
+      "title": "Deactivate account",
+      "description": "Close your account for good.",
+      "effects": {
+        "signIn": "You are signed out everywhere and cannot sign in again.",
+        "content": "Your blog posts and public itineraries are hidden; your comments and reviews show as \"Deleted user\".",
+        "bookings": "Your past bookings, payments and refunds are kept.",
+        "final": "An administrator cannot undo this."
+      },
+      "action": "Deactivate account",
+      "confirmTitle": "Deactivate your account?",
+      "confirmDescription": "The account <bdi>{email}</bdi> will be closed and you will be signed out. This cannot be undone.",
+      "confirm": "Deactivate",
+      "done": "Your account was deactivated.",
+      "blocked": "Cancel your upcoming confirmed bookings, or wait until they are completed, then try again.",
+      "flightBookings": "Flight bookings",
+      "hotelBookings": "Hotel stays"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "FORBIDDEN": "Your account cannot do this.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "UNSUPPORTED_CURRENCY": "This currency is not supported.",
+      "INVALID_CURRENT_PASSWORD": "The current password is not correct.",
+      "PASSWORD_UNCHANGED": "Choose a password different from the current one.",
+      "UPCOMING_BOOKINGS_EXIST": "You still have upcoming confirmed bookings, so the account cannot be deactivated yet.",
+      "ALREADY_DEACTIVATED": "This account is already deactivated."
+    }
   }
 }

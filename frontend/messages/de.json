@@ -1699,5 +1699,119 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "Account": {
+    "loading": "Ihr Konto wird geladen",
+    "retry": "Erneut versuchen",
+    "errorTitle": "Ihr Konto konnte nicht geladen werden",
+    "profilePage": {
+      "eyebrow": "Konto",
+      "title": "Ihr Profil",
+      "description": "Ihr Name, Ihre Telefonnummer und die Währung für Reisebudgets."
+    },
+    "settingsPage": {
+      "eyebrow": "Konto",
+      "title": "Sicherheit",
+      "description": "Ändern Sie Ihr Passwort oder deaktivieren Sie Ihr Konto."
+    },
+    "tabs": {
+      "label": "Kontobereiche",
+      "profile": "Profil",
+      "settings": "Sicherheit"
+    },
+    "signIn": {
+      "title": "Melden Sie sich an, um Ihr Konto zu verwalten",
+      "description": "Profil und Sicherheitseinstellungen sind nur für Sie sichtbar.",
+      "action": "Anmelden"
+    },
+    "summary": {
+      "role": "Rolle",
+      "status": "Status",
+      "registered": "Mitglied seit",
+      "emailHint": "Ihre E-Mail-Adresse ist Ihr Anmeldename und kann hier nicht geändert werden.",
+      "roles": {
+        "USER": "Reisende(r)",
+        "ADMIN": "Administrator",
+        "AIRLINE_MODERATOR": "Airline-Moderator",
+        "HOTEL_MODERATOR": "Hotelmoderator"
+      },
+      "statuses": {
+        "ACTIVE": "Aktiv",
+        "SUSPENDED": "Gesperrt",
+        "DEACTIVATED": "Deaktiviert"
+      }
+    },
+    "profileForm": {
+      "title": "Persönliche Daten",
+      "description": "Gespeichert werden nur die Felder, die Sie ändern.",
+      "name": "Name",
+      "phone": "Telefon (optional)",
+      "phoneHint": "Ein optionales + und 7 bis 15 Ziffern, zum Beispiel +491701234567. Leer lassen, um sie zu entfernen.",
+      "currency": "Bevorzugte Währung",
+      "currencyHint": "Gilt für Reisebudgets. Flug- und Hotelpreise, Zahlungen und Erstattungen sind immer in US-Dollar.",
+      "noCurrency": "Keine Vorgabe",
+      "save": "Änderungen speichern",
+      "saved": "Ihr Profil wurde gespeichert.",
+      "nothingChanged": "Es hat sich nichts geändert.",
+      "problems": {
+        "required": "Geben Sie Ihren Namen ein.",
+        "tooLong": "Verwenden Sie höchstens 100 Zeichen.",
+        "phoneFormat": "Geben Sie ein optionales + und 7 bis 15 Ziffern ein.",
+        "rejected": "Dieser Wert wurde nicht angenommen. Prüfen Sie ihn und versuchen Sie es erneut.",
+        "unsupportedCurrency": "Diese Währung wird nicht unterstützt. Wählen Sie eine andere."
+      }
+    },
+    "passwordForm": {
+      "title": "Passwort ändern",
+      "description": "Auf diesem Gerät bleiben Sie angemeldet. Alle anderen Geräte werden abgemeldet.",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort wiederholen",
+      "rules": "Mindestens 8 Zeichen, davon mindestens ein Buchstabe und eine Ziffer.",
+      "submit": "Passwort ändern",
+      "changed": "Ihr Passwort wurde geändert. Andere Geräte wurden abgemeldet.",
+      "problems": {
+        "required": "Füllen Sie dieses Feld aus.",
+        "tooShort": "Verwenden Sie mindestens 8 Zeichen.",
+        "needsLetter": "Verwenden Sie mindestens einen Buchstaben.",
+        "needsDigit": "Verwenden Sie mindestens eine Ziffer.",
+        "tooLong": "Dieses Passwort ist zu lang. Verwenden Sie weniger Zeichen.",
+        "mismatch": "Die beiden neuen Passwörter stimmen nicht überein.",
+        "wrongCurrent": "Das aktuelle Passwort ist nicht korrekt.",
+        "unchanged": "Wählen Sie ein anderes Passwort als das aktuelle.",
+        "rejected": "Dieses Passwort wurde nicht angenommen. Prüfen Sie die Regeln und versuchen Sie es erneut."
+      }
+    },
+    "deactivate": {
+      "title": "Konto deaktivieren",
+      "description": "Schließen Sie Ihr Konto endgültig.",
+      "effects": {
+        "signIn": "Sie werden überall abgemeldet und können sich nicht mehr anmelden.",
+        "content": "Ihre Blogbeiträge und öffentlichen Reisepläne werden ausgeblendet; Ihre Kommentare und Bewertungen erscheinen als „Gelöschter Nutzer“.",
+        "bookings": "Ihre bisherigen Buchungen, Zahlungen und Erstattungen bleiben erhalten.",
+        "final": "Ein Administrator kann das nicht rückgängig machen."
+      },
+      "action": "Konto deaktivieren",
+      "confirmTitle": "Konto deaktivieren?",
+      "confirmDescription": "Das Konto <bdi>{email}</bdi> wird geschlossen und Sie werden abgemeldet. Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Deaktivieren",
+      "done": "Ihr Konto wurde deaktiviert.",
+      "blocked": "Stornieren Sie Ihre bevorstehenden bestätigten Buchungen oder warten Sie, bis sie abgeschlossen sind, und versuchen Sie es dann erneut.",
+      "flightBookings": "Flugbuchungen",
+      "hotelBookings": "Hotelaufenthalte"
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Angaben wurden nicht angenommen. Prüfen Sie sie und versuchen Sie es erneut.",
+      "FORBIDDEN": "Ihr Konto kann das nicht tun.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "UNSUPPORTED_CURRENCY": "Diese Währung wird nicht unterstützt.",
+      "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist nicht korrekt.",
+      "PASSWORD_UNCHANGED": "Wählen Sie ein anderes Passwort als das aktuelle.",
+      "UPCOMING_BOOKINGS_EXIST": "Sie haben noch bevorstehende bestätigte Buchungen, daher kann das Konto noch nicht deaktiviert werden.",
+      "ALREADY_DEACTIVATED": "Dieses Konto ist bereits deaktiviert."
+    }
   }
 }
