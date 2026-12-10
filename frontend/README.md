@@ -19,6 +19,7 @@ npm run dev
 ```
 
 The app runs on http://localhost:3001; `/` redirects to `/en`, `/ar` or `/de` based on the browser language (English by default). The backend's default CORS origin is `http://localhost:3001`, so keep this port.
+The hotel search map (Mapbox) needs a public token. Create `frontend/.env.local` (git ignores it) with one line, `NEXT_PUBLIC_MAPBOX_TOKEN=<your pk. token>`, then restart `npm run dev`. Without it the page still works and the map shows "Map unavailable". Ask Youssef for the team's token instead of creating a new account.
 
 ## Scripts
 
@@ -82,3 +83,5 @@ messages/                  en.json, ar.json, de.json
 ## License note
 
 GSAP is used under GSAP's "Standard 'no charge' license" (https://gsap.com/standard-license). It is free, including for commercial use, but it is not MIT.
+
+3D model credit: "Qatar Airways 380" by 50HAM (Sketchfab, https://sketchfab.com/3d-models/qatar-airways-380-006924d0c082403a85d71e133783c299), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified (livery changed, logos removed, compressed). Used in the flight cabin explorer (`public/models/cabin-plane.glb`).

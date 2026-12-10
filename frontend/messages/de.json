@@ -573,6 +573,21 @@
       "passengers": "{count, plural, one {# Fluggast} other {# Fluggäste}}",
       "reference": "Buchungsnr.",
       "refund": "Erstattung <amount></amount> ({percent} %)"
+    },
+    "explorer": {
+      "teaserTitle": "Kabinen in 3D entdecken",
+      "teaserBody": "Sieh dir an, wo jede Kabine im Flugzeug liegt, und wähle dann.",
+      "open": "3D-Ansicht öffnen",
+      "title": "Wähle deine Kabine",
+      "description": "Eine 3D-Ansicht des Flugzeugs. Eine hier gewählte Kabine wird auch auf der Seite gewählt.",
+      "loading": "Flugzeug wird geladen…",
+      "back": "Zurück zum Flugzeug",
+      "done": "Fertig",
+      "noSeats": "Nicht genügend Plätze",
+      "credit": "3D-Modell:",
+      "modified": "geändert: Lackierung angepasst",
+      "cabinsLabel": "Kabinen",
+      "attribution": "<model>\"Qatar Airways 380\"</model> von <author>50HAM</author>, <license>CC BY 4.0</license>"
     }
   },
   "Airline": {
@@ -1223,6 +1238,13 @@
       "deleted": "Ihre Bewertung wurde gelöscht.",
       "gone": "Diese Bewertung kann nicht mehr geändert werden. Hier ist ihr aktueller Stand.",
       "moderated": "Eine Moderatorin oder ein Moderator hat diese Bewertung von der Hotelseite entfernt. Sie kann nicht mehr bearbeitet werden, und dieser Aufenthalt kann keine weitere Bewertung erhalten."
+    },
+    "map": {
+      "showMap": "Karte anzeigen",
+      "hideMap": "Karte ausblenden",
+      "label": "Karte dieser Hotels",
+      "marker": "{name}, {price} pro Nacht",
+      "unavailable": "Die Karte konnte nicht geladen werden. Die Hotelliste funktioniert weiterhin."
     }
   },
   "HotelProfile": {
