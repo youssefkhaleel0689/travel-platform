@@ -1536,6 +1536,159 @@ How the output was used:
 The first check found none of the routes on develop; Claude reported that instead of linking them. After #89, #91, #92 and #94 merged, it added the five entries (only /airline on the side rail for the moderator) and a test run by Node's built-in runner, so no package was added. The test checks each role's side and menu items, the role gating, the labels in all three languages and that every link has a page. npm test, tsc, lint and build pass, and Claude checked the menus in /en, /ar and /de by passing each role to the shell locally (not committed), since it still renders as GUEST until sign-in is wired.
 ================================================
 Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: HTL-02 (hotel details), HTL-01, HTL-11 (map on the hotel search page, Milestone 2)
+Prompt:
+Add an optional map position to hotels without changing anything that exists (the course allows only additive backend changes in Milestone 2): store it as a GeoJSON Point [longitude, latitude], take and return it as { latitude, longitude } with validated ranges, let the admin set it on create and the moderator on PATCH, return it from hotel details and hotel search (null when not set), give the 8 demo hotels approximate positions through the seeder without touching anything else on them, add unit tests, and do not add a 2dsphere index yet.
+How the output was used:
+Claude (chat) read the hotel module, the search service and the seeder, and wrote the task for Claude Code, including the demo coordinates (approximate positions, enough for a city-level map). Claude Code made the change and 15 unit tests. I reviewed the diff line by line with Claude (longitude-first order, no default on the schema, the seeder only fills a missing location), ran tsc, lint, build and npm test (126 suites, 1846 tests), the e2e suites swagger-docs, hotel-photos and itinerary-hotels, ran npm run seed:hotels (locationsAdded=8, nothing else created), checked in Swagger that Cairo Nile View Hotel returns latitude 30.0459 and longitude 31.2313 and Nile View Hotel returns null, and regenerated the OpenAPI file (129 paths, 166 operations unchanged; only HotelLocationDto added and location added to four schemas).
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: HTL-11 (hotel search page, Milestone 2 presentation layer), HTL-02 (hotel location)
+Prompt:
+Add a Mapbox 3D map of the hotel search results: a price marker for every hotel of the page that has a location, selection linked both ways with the result cards, as few billed map loads as possible (one map per mount, markers updated on new pages), loaded only in the browser, hidden behind a toggle on small screens, a message instead of the map when the token is missing or the map fails, tokens-only colours, translated labels in en, ar and de, and the token read only from NEXT_PUBLIC_MAPBOX_TOKEN. Then make the map a full-width band above the list, and fix the marker that disappeared on the Arabic page.
+How the output was used:
+Claude (chat) read the search page and wrote the tasks for Claude Code, which installed mapbox-gl 3.37.0 and built the map. I reviewed the code with Claude (token never printed, one Map per mount, no effect loop, tokens only) and tested it in the browser in English and Arabic, wide and on a phone size. Testing found that the marker vanished on /ar: the code replaced the button's className on every selection, which removed the mapboxgl-marker class that positions it, so in RTL its transform pushed it off the map; Claude diagnosed it and Claude Code moved the selected look to a data-selected attribute. A dev-only console error from Mapbox's 3D tree models ("Could not load models") came from React's development double mount removing the first map while it loaded; the production build (next start) showed no such error. Checks: tsc, lint, build.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: FLT-19 (3D cabin view on the flight details page, Milestone 2 presentation layer), FLT-17
+Prompt:
+Build an optional full-screen 3D view of the plane on Khaled's flight details page, following our Figma design: a teaser in the cabin card that opens a black stage, the plane in our livery, one zone per cabin the flight really has, choosing a zone (or the cabin buttons) calls the same onCabinChange as the cabin cards, the camera flies into the chosen cabin, the roof above it is cut away and stylised seats show that cabin's layout (First 1-1-1, Business 1-2-1, Premium Economy 2-4-2, Economy 3-4-3). No seat numbers, because the backend counts seats per cabin. three.js must not be in the page's first JavaScript, nothing may be downloaded from a CDN, reduced motion must be respected, all text in en, ar and de, and the model's CC BY credit shown.
+How the output was used:
+I chose the model ("Qatar Airways 380" by 50HAM on Sketchfab, CC BY 4.0). Claude (chat) checked the licence, recoloured it to our livery with a script (airline name, Arabic title, tail and engine logos, flag and alliance logo removed) and compressed it with gltf-transform and Meshopt from 3.9 MB to 233 KB. It then wrote the tasks for Claude Code, which installed three, @react-three/fiber, @react-three/drei and @types/three and built the explorer: lazy loading with next/dynamic and ssr false, pure tested helpers for the zone layout, the camera and the seat positions, instanced seats, and clipping planes that remove only the roof of the chosen cabin. I tested it in the browser on a flight with all four cabins (a test flight X7102 on the X7 test airline), in English and Arabic, wide and on a phone size, and the choice reached Khaled's cards. The browser tests found problems that the build could not: leftover logos on the model, a dialog layout that hid the bottom bar, labels rendered inside the canvas (which also caused a React 19 unmount error), a bright spot from a single light, tall First suite walls hiding each other, and labels overlapping and a wing cut off on a phone. Claude diagnosed each one and Claude Code fixed it. Checks: tsc, lint, npm test (39 tests) and build, and three.js is only in a lazy chunk.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-01, ACC-04, ACC-05, ACC-06, ACC-07a, ACC-08, ACC-10, ACC-11
+Prompt:
+Build the C2 sign-in flow in the frontend on a new branch from develop: a /login page that takes ?returnTo (as the flight and hotel pages already link) and only accepts same-site paths, register and logout, the forced password change when /auth/me reports mustChangePassword, the real role in the shell from /api/auth/me without breaking Cache Components, and role guards for /airline and /admin. Check it in en, ar and de against my local backend with test_c2_ accounts that are deleted afterwards.
+How the output was used:
+Claude wrote src/features/auth (session provider, account menu, login, register and change-password forms, RoleGate), the /login and /register pages, the /airline and /admin guard layouts and the Auth messages in three languages, plus unit tests for the returnTo check. The dev server showed that a guard which drops {children} fails Next's instant-navigation check, so the guard keeps the page rendered but hidden until the role is known. tsc, lint, build and the unit tests pass, also merged with PR #104. Claude tested sign-in, returnTo, register, sign-out, the wrong-password, suspended and lockout messages, the forced password change, access denied and each role's menu in the browser, then deleted its five test_c2_acc04_ accounts and their sessions.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-04, ACC-10, ACC-11
+Prompt:
+Review Taher's PR #105 (sign-in, registration, real roles in the shell, route guards) and make it mergeable.
+How the output was used:
+Claude read the session provider, the role gate, the forced password change and the returnTo check, and probed safeReturnTo with crafted values. It found that dropping the locale could leave two leading slashes ("/en//evil.com" became "//evil.com", a protocol-relative URL). next-intl adds the locale prefix again, so this was not exploitable today, but the function promised a same-site path. Claude added a check after the locale is dropped and a unit test for it, and merged develop into the branch (AI_PROMPTS.txt conflicted with #104; both entries kept). npm test (22), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: GEN-01
+Prompt:
+Implement what is left of C2's requirements on the frontend, starting with the notification center: a page listing my notifications with All and Unread, mark one or all as read, pages of 10, and an unread-count bell for the top bar, with texts in en, ar and de.
+How the output was used:
+Claude read the notification endpoints in docs/api/openapi.yaml and built /notifications and a NotificationBell component on their own branch, with errors translated by code and links to the booking or account a notification is about. The bell is not placed in the shell yet: it goes next to the account menu once the sign-in branch merges. tsc, lint and build pass; the browser check against the backend is still to do.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: GEN-01, ACC-04
+Prompt:
+Review Taher's PR #106 (notification center and unread bell) and make it mergeable now that sign-in (#105) is on develop.
+How the output was used:
+Claude checked the calls and types against the backend (the four notification routes, the 204 answers, the closed type and resource lists) and merged develop into the branch: the three message files conflicted only because #105 and this PR both appended a namespace at the end, so develop's files were kept and Notifications added after Auth; the GEN-01 entry was appended to AI_PROMPTS.txt. Since #105 gives the shell the signed-in role, it placed the bell in TopNav's slot next to the account menu, only for a signed-in user, so a visitor never polls the unread count. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-08, ACC-09, ACC-12
+Prompt:
+Implement what is left of C2's requirements on the frontend: the account pages, where a user edits their profile (name, phone, preferred currency), changes their password and, for travellers, deactivates their account, with texts in en, ar and de.
+How the output was used:
+Claude built /account and /account/settings on their own branch, matching the backend's rules: only changed fields are sent, the phone and password checks follow the backend's order and limits, and deactivation goes through ConfirmDialog and explains UPCOMING_BOOKINGS_EXIST with links to both booking lists. I reviewed the forms and messages. tsc, lint and build pass; the browser check with a test_c2_ account is still to do.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-08, ACC-09, ACC-12, ACC-04
+Prompt:
+Review Taher's PR #107 (account profile, password change, deactivation) and make it mergeable now that sign-in (#105) is on develop.
+How the output was used:
+Claude checked the calls against the backend (GET, PATCH and DELETE /api/users/me with confirm true, change-password, the currencies list, the phone and password rules) and merged develop into the branch (the three message files and AI_PROMPTS.txt conflicted only because both sides appended at the end; both kept). The pages were written before the shared session existed, so it connected them to it: a saved profile also updates the header's account menu, and after deactivation the shell asks /auth/me again so it drops to the visitor menus before going home. With /account now a real page, the navigation test no longer lists it as missing. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-07a, ACC-13, ACC-14, ACC-15, ACC-16
+Prompt:
+Implement what is left of C2's requirements on the frontend: the admin pages to list, search and filter every account, suspend or reactivate it, reset its password, create airline and hotel moderators, and deactivate or reactivate an airline or hotel, with texts in en, ar and de.
+How the output was used:
+Claude built /admin/accounts, /admin/accounts/new-moderator and /admin/providers on their own branch from the admin endpoints in the OpenAPI file. Every action is confirmed first, the temporary password is shown once and never stored, and admin rows and my own row get no actions because the backend refuses them. There is no endpoint listing airlines or hotels, so the forms take the provider id; the moderator form can be prefilled from a link. tsc, lint and build pass; I still have to check the pages signed in as the admin myself.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-11, ACC-14, ACC-15, ACC-08, GEN-01
+Prompt:
+Review Taher's PR #108 (admin accounts, moderators and providers). Most of the new pages have no menu entry and can only be opened by typing the URL: add the missing entries.
+How the output was used:
+Claude checked the admin calls against the backend (accounts list, suspend, reactivate, reset password, create moderator, provider deactivate and reactivate) and merged develop into the branch (message files and AI_PROMPTS.txt: both sides kept). It compared every page under (site)/ with navigation.ts and added the missing entries: Accounts and Providers for ADMIN (side rail), Account for every signed-in role (it was USER only), Notifications in the full menu for every signed-in role, and My flights and My stays in the full menu for USER, with labels in en, ar and de. The navigation unit test now expects these lists and checks that the new admin and traveller pages are offered to no other role. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-17
+Prompt:
+Implement what is left of C2's requirements on the frontend: the admin's read-only list of all bookings, with filters for type, status, date range and reference, in pages of 10, with texts in en, ar and de.
+How the output was used:
+Claude built /admin/bookings on its own branch from GET /api/admin/bookings, keeping the filters in the URL and checking the date range and reference before sending them. Unpaid bookings, deleted accounts and removed providers get their own labels. tsc, lint and build pass; the browser check signed in as the admin is still to do.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-17, ACC-11
+Prompt:
+Review Taher's PR #109 (admin list of all bookings) and make it mergeable, with a menu entry for the page.
+How the output was used:
+Claude checked the call against GET /api/admin/bookings and its query rules, and merged develop into the branch. In AI_PROMPTS.txt, git had merged the ACC-17 entry into the middle of the #104 entry (they shared the Date, Student and Tool lines), cutting both; Claude rebuilt the file from develop and appended the ACC-17 entry whole. It added a Bookings entry for ADMIN to navigation.ts (side rail and menu, labels in en, ar and de) and to the navigation test. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: PAY-01, PAY-02, PAY-03, PAY-04
+Prompt:
+Implement what is left of C2's requirements on the frontend: the shared checkout the flight and hotel pages link to, where the traveller accepts the provider's policies and pays by card with Stripe, plus a refund page. I approved adding @stripe/stripe-js and @stripe/react-stripe-js.
+How the output was used:
+Claude built /checkout and /refunds/[refundId] on their own branch. The checkout shows the hold timer, accepts the policies for the exact version shown, opens the payment on the backend (which sets the amount) and uses Stripe's Payment Element, so card details never reach our server. It never marks a booking paid itself: it waits until the webhook-confirmed booking reads CONFIRMED. A declined card is retried while the hold lasts and an expired hold sends the traveller back to search. tsc, lint and build pass; the end-to-end test in Stripe test mode with the webhook forwarded is still to do.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: PAY-01, PAY-02, PAY-03, PAY-04
+Prompt:
+Review Taher's PR #110 (checkout with policy acceptance, Stripe card form and refunds) and make it mergeable.
+How the output was used:
+Claude checked the calls against the backend (booking policies and accept-policies under /api/bookings/:type/:id, POST /api/payments, retry, GET payment, refunds and refund retry) and that card details only go to Stripe's Payment Element. It merged develop into the branch: package.json takes develop's dependencies plus the two Stripe packages; package-lock.json is develop's file plus only the two Stripe entries, because the branch's lockfile came from an older npm that dropped 55 "libc" fields Linux uses to pick native binaries; the Checkout and Refund namespaces were added after develop's messages; and the PAY entry, which git had merged into the middle of the #104 entry, was appended whole. npm ci, npm test (47), tsc and lint pass in the cloud; the Stripe end-to-end check is run on my machine.
+================================================
+Date: 2026-12-10
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: BON-01
+Prompt:
+Also build the bonus requirements you told me about, starting with the admin analytics dashboard: bookings and revenue per provider over a period I choose, with texts in en, ar and de.
+How the output was used:
+Claude built /admin/analytics on its own branch from GET /api/admin/analytics: a date range (the last 30 days by default) and type filter kept in the URL, two total tiles and a table per airline or hotel with its share of the revenue, paged by 10 on the page because the backend sends every provider at once. In the browser, signed in as the admin, the totals matched the API, and the filter, a reversed range, bad dates in the URL, Arabic and German all worked. The test found that reading today's date on the server still counted as prerendering and reloaded the page in a loop in dev; Claude fixed it with io(). tsc, lint and build pass.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: BON-01, ACC-11
+Prompt:
+Review Taher's PR #111 (admin analytics page) and make it mergeable, with a menu entry for the page.
+How the output was used:
+Claude checked the call against GET /api/admin/analytics and merged develop into the branch (the message files and AI_PROMPTS.txt conflicted only because both sides appended; both kept). It added an Analytics entry for ADMIN to navigation.ts (side rail and menu, labels in en, ar and de) and to the navigation test. npm test (47), tsc and lint pass in the cloud; the browser check is run on my machine.
+================================================
+Date: 2026-12-10
 Student: Taher Khalaf
 Tool: Claude Code
 Related Requirement: ACC-07

@@ -6,6 +6,7 @@ import { BedDoubleIcon, ChevronRightIcon, StarIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { formatPrice, hasRating } from "../lib/format";
 import { hotelPhotoSrc } from "../lib/queries";
 import type { HotelSearchItem } from "../lib/types";
@@ -16,9 +17,20 @@ type HotelResultCardProps = {
   cityName: string;
   /** The hotel's page with the searched stay, so it can list rooms for those dates. */
   detailsHref: React.ComponentProps<typeof Link>["href"];
+  /** Its marker is selected on the map (PR 10): the card gets a ring. */
+  selected?: boolean;
+  onMouseEnter?: () => void;
+  onFocus?: () => void;
 };
 
-export function HotelResultCard({ hotel, cityName, detailsHref }: HotelResultCardProps) {
+export function HotelResultCard({
+  hotel,
+  cityName,
+  detailsHref,
+  selected = false,
+  onMouseEnter,
+  onFocus,
+}: HotelResultCardProps) {
   const t = useTranslations("Hotels.results");
   const locale = useLocale();
   const titleId = `hotel-${hotel.hotelId}-title`;
@@ -28,7 +40,12 @@ export function HotelResultCard({ hotel, cityName, detailsHref }: HotelResultCar
   return (
     <article
       aria-labelledby={titleId}
-      className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row md:gap-5 md:p-5"
+      onMouseEnter={onMouseEnter}
+      onFocus={onFocus}
+      className={cn(
+        "flex flex-col gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row md:gap-5 md:p-5",
+        selected && "ring-2 ring-brand ring-offset-2 ring-offset-background",
+      )}
     >
       <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-muted sm:w-48 lg:w-56">
         {hotel.photo ? (

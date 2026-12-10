@@ -23,6 +23,12 @@
     "airlinePolicies": "Airline policies",
     "newAirline": "New airline",
     "newHotel": "New hotel",
+    "myFlights": "My flights",
+    "myStays": "My stays",
+    "adminAccounts": "Accounts",
+    "adminProviders": "Providers",
+    "adminBookings": "Bookings",
+    "adminAnalytics": "Analytics",
     "blog": "Travel blog",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -573,6 +579,21 @@
       "passengers": "{count, plural, one {# passenger} other {# passengers}}",
       "reference": "Ref.",
       "refund": "Refund <amount></amount> ({percent}%)"
+    },
+    "explorer": {
+      "teaserTitle": "Explore the cabins in 3D",
+      "teaserBody": "See where each cabin is on the plane, then choose.",
+      "open": "Open 3D view",
+      "title": "Choose your cabin",
+      "description": "A 3D view of the plane. Choosing a cabin here also selects it on the page.",
+      "loading": "Loading the plane…",
+      "back": "Back to plane",
+      "done": "Done",
+      "noSeats": "Not enough seats",
+      "credit": "3D model:",
+      "modified": "modified: livery changed",
+      "cabinsLabel": "Cabins",
+      "attribution": "<model>\"Qatar Airways 380\"</model> by <author>50HAM</author>, <license>CC BY 4.0</license>"
     }
   },
   "Airline": {
@@ -1223,6 +1244,13 @@
       "deleted": "Your review is deleted.",
       "gone": "This review can no longer be changed. Here is its current state.",
       "moderated": "A moderator removed this review from the hotel page. It can no longer be edited, and this stay cannot get another review."
+    },
+    "map": {
+      "showMap": "Show map",
+      "hideMap": "Hide map",
+      "label": "Map of these hotels",
+      "marker": "{name}, {price} per night",
+      "unavailable": "The map could not be loaded. The list of hotels still works."
     }
   },
   "HotelProfile": {
@@ -1703,6 +1731,755 @@
       "emptyDescription": "Try fewer filters or another search.",
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
+    }
+  },
+  "Auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Welcome back. Sign in to book, manage your trips and see your bookings.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "New here?",
+      "registerLink": "Create an account"
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "One account for flights, hotels and itineraries.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in"
+    },
+    "changePassword": {
+      "title": "Choose a new password",
+      "description": "Your account has a temporary password. Choose your own password to continue.",
+      "submit": "Change password",
+      "submitting": "Changing password…",
+      "changed": "Your password has been changed."
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "passwordRules": "At least 8 characters, with at least one letter and one digit.",
+      "acceptTerms": "I accept the terms of use and the privacy policy.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm the new password"
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "taken": "An account with this email already exists.",
+      "invalid": "Check this field.",
+      "tooShort": "The password needs at least 8 characters.",
+      "needsLetter": "The password needs at least one letter.",
+      "needsDigit": "The password needs at least one digit.",
+      "tooLong": "The password is too long.",
+      "mismatch": "The passwords do not match.",
+      "acceptTerms": "Accept the terms to create an account."
+    },
+    "errors": {
+      "INVALID_CREDENTIALS": "The email or password is incorrect.",
+      "ACCOUNT_SUSPENDED": "This account is suspended. Contact support if you think this is a mistake.",
+      "ACCOUNT_DEACTIVATED": "This account has been deactivated.",
+      "ACCOUNT_LOCKED": "Too many failed attempts. For your security, sign-in is locked for 15 minutes. Try again later.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists. Sign in instead.",
+      "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+      "PASSWORD_UNCHANGED": "The new password must be different from the current one.",
+      "VALIDATION_FAILED": "Some details are not valid. Check the fields above.",
+      "TOO_MANY_REQUESTS": "Too many requests. Wait a moment and try again.",
+      "UNAUTHENTICATED": "Your session has ended. Sign in again.",
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Try again."
+    },
+    "menu": {
+      "account": "Account",
+      "signIn": "Sign in",
+      "register": "Create account",
+      "signOut": "Sign out",
+      "signedOut": "You have signed out.",
+      "signOutFailed": "Signing out failed. Try again."
+    },
+    "roles": {
+      "USER": "Traveller",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline moderator",
+      "HOTEL_MODERATOR": "Hotel moderator",
+      "GUEST": "Guest"
+    },
+    "guard": {
+      "deniedTitle": "You don't have access to this page",
+      "deniedDescription": "This area is for another type of account. Sign in with the right account, or go back to the home page.",
+      "home": "Go to the home page",
+      "errorTitle": "We couldn't check your account",
+      "tryAgain": "Try again"
+    }
+  },
+  "Notifications": {
+    "eyebrow": "Account",
+    "title": "Notifications",
+    "description": "Bookings, refunds, schedule changes and account notices, newest first.",
+    "loading": "Loading notifications",
+    "filters": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "markAll": "Mark all as read",
+    "allMarked": "All notifications are marked as read.",
+    "markRead": "Mark as read",
+    "open": "Open",
+    "markReadLabel": "Mark “{title}” as read",
+    "openLabel": "Open “{title}”",
+    "unread": "Unread",
+    "retry": "Try again",
+    "errorTitle": "Notifications could not be loaded",
+    "empty": {
+      "title": "No notifications yet",
+      "description": "Booking confirmations, refunds and changes to your trips will appear here.",
+      "unreadTitle": "You're all caught up",
+      "unreadDescription": "Every notification has been read."
+    },
+    "signIn": {
+      "title": "Sign in to see your notifications",
+      "description": "Your notifications belong to your account.",
+      "action": "Sign in"
+    },
+    "bell": {
+      "label": "Notifications",
+      "labelUnread": "Notifications, {count, plural, one {# unread} other {# unread}}"
+    },
+    "pager": {
+      "label": "Notification pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "types": {
+      "BOOKING_CONFIRMED": "Booking confirmed",
+      "BOOKING_CANCELLED": "Booking cancelled",
+      "REFUND_ISSUED": "Refund issued",
+      "FLIGHT_SCHEDULE_CHANGED": "Flight schedule changed",
+      "FLIGHT_CANCELLED": "Flight cancelled",
+      "ACCOUNT_SUSPENDED": "Account suspended",
+      "PROVIDER_SUSPENDED": "Provider deactivated",
+      "PROVIDER_REACTIVATED": "Provider reactivated",
+      "other": "Notice"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "This page link is not valid.",
+      "FORBIDDEN": "Your account cannot see notifications.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This notification no longer exists."
+    }
+  },
+  "Account": {
+    "loading": "Loading your account",
+    "retry": "Try again",
+    "errorTitle": "Your account could not be loaded",
+    "profilePage": {
+      "eyebrow": "Account",
+      "title": "Your profile",
+      "description": "Your name, phone number and the currency for itinerary budgets."
+    },
+    "settingsPage": {
+      "eyebrow": "Account",
+      "title": "Security",
+      "description": "Change your password or deactivate your account."
+    },
+    "tabs": {
+      "label": "Account sections",
+      "profile": "Profile",
+      "settings": "Security"
+    },
+    "signIn": {
+      "title": "Sign in to manage your account",
+      "description": "Your profile and security settings are only available to you.",
+      "action": "Sign in"
+    },
+    "summary": {
+      "role": "Role",
+      "status": "Status",
+      "registered": "Member since",
+      "emailHint": "Your email address is your sign-in name and cannot be changed here.",
+      "roles": {
+        "USER": "Traveller",
+        "ADMIN": "Administrator",
+        "AIRLINE_MODERATOR": "Airline moderator",
+        "HOTEL_MODERATOR": "Hotel moderator"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "DEACTIVATED": "Deactivated"
+      }
+    },
+    "profileForm": {
+      "title": "Personal details",
+      "description": "Only the fields you change are saved.",
+      "name": "Name",
+      "phone": "Phone (optional)",
+      "phoneHint": "An optional + and 7 to 15 digits, for example +201234567890. Leave it empty to remove it.",
+      "currency": "Preferred currency",
+      "currencyHint": "Used for itinerary budgets. Flight and hotel prices, payments and refunds are always in US dollars.",
+      "noCurrency": "No preference",
+      "save": "Save changes",
+      "saved": "Your profile was saved.",
+      "nothingChanged": "Nothing has changed.",
+      "problems": {
+        "required": "Enter your name.",
+        "tooLong": "Use at most 100 characters.",
+        "phoneFormat": "Enter an optional + and 7 to 15 digits.",
+        "rejected": "This value was not accepted. Check it and try again.",
+        "unsupportedCurrency": "This currency is not supported. Choose another one."
+      }
+    },
+    "passwordForm": {
+      "title": "Change password",
+      "description": "You stay signed in on this device. Every other device is signed out.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat the new password",
+      "rules": "At least 8 characters, with at least one letter and one digit.",
+      "submit": "Change password",
+      "changed": "Your password was changed. Other devices have been signed out.",
+      "problems": {
+        "required": "Fill in this field.",
+        "tooShort": "Use at least 8 characters.",
+        "needsLetter": "Include at least one letter.",
+        "needsDigit": "Include at least one digit.",
+        "tooLong": "This password is too long. Use fewer characters.",
+        "mismatch": "The two new passwords do not match.",
+        "wrongCurrent": "The current password is not correct.",
+        "unchanged": "Choose a password different from the current one.",
+        "rejected": "This password was not accepted. Check the rules and try again."
+      }
+    },
+    "deactivate": {
+      "title": "Deactivate account",
+      "description": "Close your account for good.",
+      "effects": {
+        "signIn": "You are signed out everywhere and cannot sign in again.",
+        "content": "Your blog posts and public itineraries are hidden; your comments and reviews show as \"Deleted user\".",
+        "bookings": "Your past bookings, payments and refunds are kept.",
+        "final": "An administrator cannot undo this."
+      },
+      "action": "Deactivate account",
+      "confirmTitle": "Deactivate your account?",
+      "confirmDescription": "The account <bdi>{email}</bdi> will be closed and you will be signed out. This cannot be undone.",
+      "confirm": "Deactivate",
+      "done": "Your account was deactivated.",
+      "blocked": "Cancel your upcoming confirmed bookings, or wait until they are completed, then try again.",
+      "flightBookings": "Flight bookings",
+      "hotelBookings": "Hotel stays"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "FORBIDDEN": "Your account cannot do this.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "UNSUPPORTED_CURRENCY": "This currency is not supported.",
+      "INVALID_CURRENT_PASSWORD": "The current password is not correct.",
+      "PASSWORD_UNCHANGED": "Choose a password different from the current one.",
+      "UPCOMING_BOOKINGS_EXIST": "You still have upcoming confirmed bookings, so the account cannot be deactivated yet.",
+      "ALREADY_DEACTIVATED": "This account is already deactivated."
+    }
+  },
+  "AdminAccounts": {
+    "eyebrow": "Administration",
+    "errorTitle": "This could not be loaded",
+    "retry": "Try again",
+    "roles": {
+      "USER": "Traveller",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline moderator",
+      "HOTEL_MODERATOR": "Hotel moderator"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "DEACTIVATED": "Deactivated"
+    },
+    "tabs": {
+      "label": "Administration sections",
+      "accounts": "Accounts",
+      "newModerator": "New moderator",
+      "providers": "Providers"
+    },
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "Account administration is only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot manage other accounts."
+    },
+    "temporaryPassword": {
+      "title": "Temporary password",
+      "description": "Give this password to <bdi>{email}</bdi>. They must replace it when they first sign in.",
+      "copy": "Copy password",
+      "copied": "Copied. It will not be shown again.",
+      "once": "This password is shown only now. To get another, reset the password again.",
+      "done": "Done"
+    },
+    "list": {
+      "title": "Accounts",
+      "description": "Search every account, suspend or reactivate it, and reset passwords.",
+      "loading": "Loading accounts",
+      "newModerator": "New moderator",
+      "emptyTitle": "No accounts found",
+      "emptyDescription": "Try another search or fewer filters.",
+      "count": "{count, plural, one {# account} other {# accounts}}",
+      "filtersLabel": "Search accounts",
+      "search": "Name or email",
+      "searchPlaceholder": "Search",
+      "role": "Role",
+      "anyRole": "Any role",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "apply": "Search",
+      "caption": "Accounts",
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "status": "Status",
+        "registered": "Registered",
+        "actions": "Actions"
+      },
+      "you": "(you)",
+      "mustChangePassword": "Must change password",
+      "actionsFor": "Actions for {name}",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "resetPassword": "Reset password",
+      "suspended": "{name} was suspended.",
+      "reactivated": "{name} was reactivated.",
+      "confirm": {
+        "suspend": {
+          "title": "Suspend this account?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) is signed out and cannot sign in until reactivated. Their bookings stay valid, and they are notified.",
+          "action": "Suspend"
+        },
+        "reactivate": {
+          "title": "Reactivate this account?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) can sign in again. A login lockout is cleared too.",
+          "action": "Reactivate"
+        },
+        "reset": {
+          "title": "Reset this password?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) is signed out everywhere and gets a temporary password, which you will see once.",
+          "action": "Reset password"
+        }
+      },
+      "pager": {
+        "label": "Account pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {total}"
+      }
+    },
+    "newModerator": {
+      "title": "New moderator",
+      "description": "Create an account that manages exactly one airline or hotel.",
+      "formTitle": "Moderator details",
+      "formDescription": "The moderator signs in with this email and a temporary password, and must replace the password at first sign-in.",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "airlineId": "Airline ID",
+      "hotelId": "Hotel ID",
+      "airlineIdHint": "The 24-character ID shown after creating the airline.",
+      "hotelIdHint": "The 24-character ID shown after creating the hotel.",
+      "password": "Temporary password (optional)",
+      "passwordHint": "Leave it empty to have one generated. At least 8 characters, with a letter and a digit.",
+      "submit": "Create moderator",
+      "cancel": "Cancel",
+      "created": "{name} was created.",
+      "createdTitle": "<bdi>{name}</bdi> was created",
+      "createdDescription": "The temporary password was shown once. The account must change it at first sign-in.",
+      "viewAccount": "View in accounts",
+      "problems": {
+        "required": "Fill in this field.",
+        "tooLong": "Use at most 100 characters.",
+        "emailFormat": "Enter a valid email address.",
+        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
+        "taken": "An account with this email already exists.",
+        "providerMissing": "No airline or hotel has this ID. Check the role and the ID.",
+        "providerDeactivated": "This provider is deactivated. Reactivate it first.",
+        "passwordRules": "Use at least 8 characters, with a letter and a digit.",
+        "rejected": "This value was not accepted. Check it and try again."
+      }
+    },
+    "providers": {
+      "pageTitle": "Providers",
+      "pageDescription": "Deactivate or reactivate an airline or hotel.",
+      "title": "Change a provider's status",
+      "description": "Name the airline or hotel by its ID. To suspend its moderators, use the accounts page.",
+      "type": "Type",
+      "types": {
+        "airline": "Airline",
+        "hotel": "Hotel"
+      },
+      "id": "ID",
+      "idHint": "The 24-character ID of the airline or hotel.",
+      "problems": {
+        "required": "Enter the ID.",
+        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
+        "notFound": "No provider of this type has this ID."
+      },
+      "effects": {
+        "hidden": "A deactivated provider disappears from search and cannot take new bookings.",
+        "bookings": "Its confirmed bookings stay valid.",
+        "notified": "Its moderators and every traveller with an upcoming booking are notified."
+      },
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "deactivated": "{name} was deactivated.",
+      "reactivated": "{name} was reactivated.",
+      "statuses": {
+        "ACTIVE": "Active",
+        "DEACTIVATED": "Deactivated"
+      },
+      "notified": "Accounts notified",
+      "deactivatedAt": "Deactivated on",
+      "confirm": {
+        "deactivate": {
+          "title": "Deactivate this {type}?",
+          "description": "It is hidden from search and new bookings at once. Confirmed bookings stay valid, and the people concerned are notified.",
+          "action": "Deactivate"
+        },
+        "reactivate": {
+          "title": "Reactivate this {type}?",
+          "description": "It appears in search and takes bookings again, and the people concerned are notified.",
+          "action": "Reactivate"
+        }
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "FORBIDDEN": "Only administrators can do this.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This account no longer exists.",
+      "CANNOT_TARGET_SELF": "You cannot do this to your own account.",
+      "CANNOT_TARGET_ADMIN": "Administrator accounts cannot be managed here.",
+      "ACCOUNT_DEACTIVATED": "Its owner deactivated this account, so it cannot be changed.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists.",
+      "PROVIDER_DEACTIVATED": "This provider is deactivated.",
+      "AIRLINE_NOT_FOUND": "No airline has this ID.",
+      "HOTEL_NOT_FOUND": "No hotel has this ID.",
+      "AIRLINE_ALREADY_ACTIVE": "This airline is already active.",
+      "AIRLINE_ALREADY_DEACTIVATED": "This airline is already deactivated.",
+      "HOTEL_ALREADY_ACTIVE": "This hotel is already active.",
+      "HOTEL_ALREADY_DEACTIVATED": "This hotel is already deactivated.",
+      "PROVIDER_TYPE_UNAVAILABLE": "This kind of provider is not available yet."
+    }
+  },
+  "AdminBookings": {
+    "eyebrow": "Administration",
+    "title": "All bookings",
+    "description": "Every flight booking and hotel reservation on the platform, newest first. Read-only.",
+    "loading": "Loading bookings",
+    "errorTitle": "Bookings could not be loaded",
+    "retry": "Try again",
+    "emptyTitle": "No bookings found",
+    "emptyDescription": "Try other filters, or clear them.",
+    "count": "{count, plural, one {# booking} other {# bookings}}",
+    "caption": "Bookings",
+    "types": {
+      "FLIGHT": "Flight",
+      "HOTEL": "Hotel"
+    },
+    "columns": {
+      "reference": "Reference",
+      "traveller": "Traveller",
+      "provider": "Airline or hotel",
+      "dates": "Trip dates (UTC)",
+      "amount": "Amount",
+      "status": "Status",
+      "bookedAt": "Booked on"
+    },
+    "noReference": "Not paid yet",
+    "deletedAccount": "Deleted account",
+    "removedProvider": "Removed provider",
+    "dateRange": "{start} – {end}",
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "The list of all bookings is only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot see other people's bookings."
+    },
+    "filters": {
+      "label": "Filter bookings",
+      "type": "Type",
+      "anyType": "Any type",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "from": "Booked from",
+      "to": "Booked until",
+      "rangeHint": "Booking days are in UTC; both days are included.",
+      "reference": "Reference",
+      "referencePlaceholder": "K7M2QX",
+      "referenceInvalid": "Use letters, digits and hyphens only.",
+      "apply": "Filter",
+      "reset": "Clear filters",
+      "problems": {
+        "fromInvalid": "Enter a valid start day.",
+        "toInvalid": "Enter a valid end day.",
+        "range": "The start day must be on or before the end day."
+      }
+    },
+    "pager": {
+      "label": "Booking pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some filters were not accepted. Check them and try again.",
+      "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
+    }
+  },
+  "Checkout": {
+    "eyebrow": "Checkout",
+    "title": "Pay for your booking",
+    "description": "Accept the provider's terms, then pay by card. Your booking is held while you pay.",
+    "invalidTitle": "This checkout link is incomplete",
+    "invalidDescription": "Open checkout again from your booking page.",
+    "signInTitle": "Sign in to pay",
+    "signInDescription": "Sign in with the account that made this booking.",
+    "signIn": "Sign in",
+    "errorTitle": "Checkout is not available right now",
+    "notConfigured": "Card payments are not set up on this site yet. Nothing was charged.",
+    "retry": "Try again",
+    "backToBooking": "Back to the booking",
+    "steps": {
+      "label": "Checkout steps",
+      "item": "{number}. {name}",
+      "policies": "Terms",
+      "paying": "Payment"
+    },
+    "summary": {
+      "flightTitle": "Flight booking",
+      "hotelTitle": "Hotel reservation",
+      "departure": "Departure",
+      "travellers": "Travellers",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "stay": "Stay",
+      "dateRange": "{start} – {end}",
+      "total": "Total",
+      "usdNote": "Charged in US dollars. The amount comes from your booking.",
+      "hold": "Held for <mono>{time}</mono>",
+      "holdWarning": "{minutes, plural, one {# minute} other {# minutes}} left to pay."
+    },
+    "policies": {
+      "title": "The provider's terms",
+      "descriptionFlight": "These are the airline's terms for this booking, as they were when you booked.",
+      "descriptionHotel": "These are the hotel's terms for this reservation, as they were when you booked.",
+      "changed": "The terms changed while you were reading them. Read the current version and accept it again.",
+      "cancellationTitle": "If you cancel",
+      "noRefund": "No refund if you cancel.",
+      "tierDeparture": "{days, plural, =0 {Up to departure} one {# day or more before departure} other {# days or more before departure}}",
+      "tierCheckIn": "{days, plural, =0 {Up to check-in} one {# day or more before check-in} other {# days or more before check-in}}",
+      "tierLateDeparture": "{days, plural, one {Less than # day before departure} other {Less than # days before departure}}",
+      "tierLateCheckIn": "{days, plural, one {Less than # day before check-in} other {Less than # days before check-in}}",
+      "percent": "{value}% refund",
+      "baggageTitle": "Baggage",
+      "freeBags": "{count, plural, =0 {No checked bag included} one {# checked bag included per passenger} other {# checked bags included per passenger}}",
+      "freeBagsWeight": "{count, plural, =0 {No checked bag included} one {# checked bag of up to {kg} kg included per passenger} other {# checked bags of up to {kg} kg each included per passenger}}",
+      "extraBagPrice": "Extra bag: <mono>{price}</mono> each",
+      "maxExtraBags": "{count, plural, =0 {No extra bags allowed} one {At most # extra bag per passenger} other {At most # extra bags per passenger}}",
+      "timesTitle": "Check-in and check-out",
+      "checkIn": "Check-in from <mono>{time}</mono>",
+      "checkOut": "Check-out by <mono>{time}</mono>",
+      "agree": "I have read these terms and accept them for this booking.",
+      "accept": "Accept and continue"
+    },
+    "payment": {
+      "title": "Card details",
+      "description": "Your card goes straight to Stripe, our payment provider. We never see or store it.",
+      "loadingForm": "Loading the card form",
+      "pay": "Pay <mono>{amount}</mono>",
+      "secureNote": "Your booking is confirmed once Stripe tells us the payment went through, usually within seconds.",
+      "testNote": "Test mode: use card <card>4242 4242 4242 4242</card> with any future date and any CVC.",
+      "failed": "The payment did not go through. Check the card details or use another card."
+    },
+    "confirming": {
+      "title": "Confirming your payment",
+      "description": "Stripe has your payment. We are waiting for its confirmation; this page updates by itself.",
+      "slowTitle": "The confirmation is taking longer than usual",
+      "slowDescription": "Your payment may still go through. Check again in a moment, or open your booking later. You will not be charged twice.",
+      "checkAgain": "Check again"
+    },
+    "confirmed": {
+      "title": "Booking confirmed",
+      "description": "Your payment went through and your booking is confirmed.",
+      "withReference": "Your payment went through. Your booking reference is <mono>{reference}</mono>.",
+      "viewBooking": "View the booking"
+    },
+    "closed": {
+      "paid": {
+        "title": "This booking is already paid",
+        "description": "There is nothing left to pay. Your booking page has the details."
+      },
+      "cancelled": {
+        "title": "This booking was cancelled",
+        "description": "A cancelled booking cannot be paid for."
+      },
+      "expired": {
+        "title": "The hold has ended",
+        "description": "The 10 minutes to pay have passed and the seats or rooms were released. Nothing was charged. Search again to book.",
+        "search": {
+          "FLIGHT": "Search flights",
+          "HOTEL": "Search hotels"
+        }
+      },
+      "other": {
+        "title": "This booking cannot be paid for",
+        "description": "Open the booking to see its current state."
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "The payment request was not accepted. Please try again.",
+      "FORBIDDEN": "Only the traveller who made this booking can pay for it.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This booking does not exist, or it belongs to another account.",
+      "POLICY_VERSION_MISMATCH": "The terms changed. Read them again and accept the current version.",
+      "POLICIES_NOT_ACCEPTED": "Accept the provider's terms before paying.",
+      "BOOKING_NOT_AWAITING_PAYMENT": "This booking is no longer waiting for payment.",
+      "HOLD_EXPIRED": "The hold on this booking has ended. Nothing was charged.",
+      "ALREADY_PAID": "This booking has already been paid for.",
+      "PAYMENT_ATTEMPT_CLOSED": "The last payment attempt was closed in another window. Finish it there, or wait for the hold to end and book again.",
+      "UNSUPPORTED_BOOKING_CURRENCY": "This booking cannot be paid online. Nothing was charged.",
+      "PAYMENTS_UNAVAILABLE": "Card payments are switched off right now. Nothing was charged.",
+      "STRIPE_UNAVAILABLE": "The payment provider cannot be reached. Nothing was charged; try again shortly.",
+      "REFUND_NOT_FAILED": "Only a failed refund can be retried."
+    }
+  },
+  "Refund": {
+    "eyebrow": "Bookings",
+    "title": "Refund",
+    "description": "What you get back for a cancelled booking, and where it stands.",
+    "signInTitle": "Sign in to see this refund",
+    "signInDescription": "Sign in with the account that made the booking.",
+    "signIn": "Sign in",
+    "errorTitle": "This refund could not be shown",
+    "notFound": "This refund does not exist, or it belongs to another account.",
+    "retryLoad": "Try again",
+    "statuses": {
+      "PENDING": "In progress",
+      "REFUNDED": "Refunded",
+      "FAILED": "Failed"
+    },
+    "statusHelp": {
+      "PENDING": "Stripe is returning the money to your card. Banks usually take 5 to 10 days to show it.",
+      "REFUNDED": "The money was sent back to the card you paid with.",
+      "FAILED": "Stripe could not return the money. Our team has been told and will retry it."
+    },
+    "kind": "Type",
+    "kinds": {
+      "CANCELLATION": "Cancellation",
+      "FARE_DIFFERENCE": "Lower fare after a change",
+      "UNCONFIRMED_PAYMENT": "Payment for a booking that could not be confirmed"
+    },
+    "cancelledBy": "Cancelled by",
+    "cancelledByValues": {
+      "USER": "You",
+      "PROVIDER": "The provider",
+      "SYSTEM": "Automatically"
+    },
+    "tier": "Refund rate",
+    "percent": "{value}%",
+    "requestedAt": "Requested",
+    "completedAt": "Completed",
+    "reason": "Reason",
+    "viewBooking": "View the booking",
+    "retry": "Retry refund",
+    "retryTitle": "Retry this refund?",
+    "retryDescription": "Stripe is asked again to return the same amount to the same payment.",
+    "retried": "The refund was sent to Stripe again."
+  },
+  "AdminAnalytics": {
+    "eyebrow": "Administration",
+    "title": "Analytics",
+    "description": "Bookings and revenue per airline and hotel over a period you choose.",
+    "loading": "Loading analytics",
+    "errorTitle": "Analytics could not be loaded",
+    "retry": "Try again",
+    "range": "{from} – {to} (UTC)",
+    "totals": "Totals",
+    "totalBookings": "Bookings",
+    "totalBookingsHint": "Every booking made in the period, whatever its status.",
+    "totalRevenue": "Revenue",
+    "totalRevenueHint": "Confirmed and completed bookings only.",
+    "byProvider": "By airline or hotel",
+    "providerCount": "{count, plural, one {# provider} other {# providers}}",
+    "emptyTitle": "No bookings in this period",
+    "emptyDescription": "Choose other days or another type.",
+    "caption": "Bookings and revenue per airline or hotel, highest revenue first",
+    "columns": {
+      "provider": "Airline or hotel",
+      "type": "Type",
+      "bookings": "Bookings",
+      "revenue": "Revenue",
+      "share": "Share of revenue"
+    },
+    "types": {
+      "FLIGHT": "Flights",
+      "HOTEL": "Hotels"
+    },
+    "removedProvider": "Removed provider",
+    "noShare": "–",
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "Analytics are only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot see platform analytics."
+    },
+    "form": {
+      "label": "Choose the period",
+      "from": "From",
+      "to": "To",
+      "type": "Type",
+      "anyType": "Flights and hotels",
+      "hint": "Days are in UTC; both days are included. Without a period, the last 30 days are shown.",
+      "apply": "Show",
+      "problems": {
+        "fromInvalid": "Enter a valid start day.",
+        "toInvalid": "Enter a valid end day.",
+        "range": "The start day must be on or before the end day."
+      }
+    },
+    "pager": {
+      "label": "Provider pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "A day in the period was not accepted. Check both days.",
+      "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
     }
   },
   "PasswordReset": {

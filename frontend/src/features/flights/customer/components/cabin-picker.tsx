@@ -14,6 +14,7 @@ import { formatPrice } from "../lib/format";
 import { flightRoutes } from "../lib/routes";
 import { bookingQuery } from "../lib/search-params";
 import type { CabinCategory, FlightDetails } from "../lib/types";
+import { CabinExplorer } from "./cabin-explorer/cabin-explorer";
 import { CabinTile } from "./cabin-tile";
 import { DataLabel } from "./page-shell";
 
@@ -53,7 +54,15 @@ export function CabinPicker({ flight, adults, children, infants }: CabinPickerPr
         </p>
       </div>
 
-      {/* Youssef's CabinExplorer goes here: <CabinExplorer cabins={...} value={cabin} onCabinChange={onCabinChange} />. */}
+      <CabinExplorer
+        cabins={flight.cabins.map((item) => ({
+          category: item.category,
+          pricePerSeat: item.pricePerSeat,
+          disabled: !bookable || item.seatsRemaining < seatsNeeded,
+        }))}
+        value={cabin}
+        onCabinChange={onCabinChange}
+      />
       <div role="group" aria-labelledby="flight-cabins-title" className="flex flex-col gap-2">
         {flight.cabins.map((item) => (
           <CabinTile
