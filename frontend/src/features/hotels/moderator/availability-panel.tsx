@@ -218,7 +218,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
           </div>
           <div className="flex justify-start md:justify-end gap-2">
             <Button onClick={() => openCreate()} disabled={viewLoading}>
-              <CalendarIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
+              <CalendarIcon data-icon="inline-start" />
               {t("availability.add")}
             </Button>
           </div>
@@ -292,7 +292,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                         </td>
                         <td className="p-3 text-end flex items-center gap-1">
                           <Button size="sm" variant="outline" onClick={() => openCreate(room.roomId)} disabled={submitting || !room.isActive}>
-                            <PlusIcon size="sm" />
+                            <PlusIcon />
                           </Button>
                         </td>
                       </tr>
@@ -325,10 +325,10 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
                         </td>
                         <td className="p-3 text-end">
                           <Button size="sm" variant="outline" onClick={() => openEdit({ roomId: form.roomId || "", startDate: row.startDate, endDate: row.endDate, status: row.status })}>
-                            <EditIcon size="sm" />
+                            <EditIcon />
                           </Button>
                           <Button size="sm" variant="destructive" onClick={() => handleDeleteRange(row._id, row.startDate, row.endDate)}>
-                            <Trash2Icon size="sm" />
+                            <Trash2Icon />
                           </Button>
                         </td>
                       </tr>
@@ -398,7 +398,7 @@ export function AvailabilityPanel({ hotelId }: { hotelId: string }) {
               {t("buttons.cancel")}
             </Button>
             <Button onClick={handleSave} disabled={submitting}>
-              <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
+              <SaveIcon data-icon="inline-start" />
               {openMode === "create" ? t("availability.dialog.create") : t("availability.dialog.save")}
             </Button>
           </DialogFooter>

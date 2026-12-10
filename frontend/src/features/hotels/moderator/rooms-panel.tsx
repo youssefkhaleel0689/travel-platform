@@ -209,7 +209,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
     </Badge>
   )
 
-  const isEmpty = rooms.length === 0
+  const isEmpty = !loading && rooms.length === 0
 
   return (
     <section className="flex flex-col gap-4">
@@ -221,7 +221,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
           </div>
           <div className="flex justify-start md:justify-end">
             <Button onClick={openCreate} disabled={loading}>
-              <PlusIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
+              <PlusIcon data-icon="inline-start" />
               {t("rooms.add")}
             </Button>
           </div>
@@ -235,7 +235,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
               </EmptyHeader>
               <EmptyContent>
                 <Button variant="outline" onClick={openCreate}>
-                  <PlusIcon size="sm" />
+                  <PlusIcon />
                   {t("rooms.add")}
                 </Button>
               </EmptyContent>
@@ -267,19 +267,19 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
                       <td className="p-3">{statusBadge(room.isActive)}</td>
                       <td className="p-3 text-end flex items-center gap-1">
                         <Button size="sm" variant="outline" onClick={() => openEdit(room)} disabled={submitting || loading}>
-                          <EditIcon size="sm" />
+                          <EditIcon />
                         </Button>
                         {room.isActive ? (
                           <Button size="sm" variant="destructive" onClick={() => handleDeactivate(room._id)} disabled={submitting || loading}>
-                            <PowerIcon size="sm" />
+                            <PowerIcon />
                           </Button>
                         ) : (
                           <Button size="sm" variant="secondary" onClick={() => handleActivate(room._id)} disabled={submitting || loading}>
-                            <PlayIcon size="sm" />
+                            <PlayIcon />
                           </Button>
                         )}
                         <Button size="sm" variant="outline" onClick={() => handleDelete(room._id, room.roomNumber)} disabled={submitting || loading}>
-                          <Trash2Icon size="sm" />
+                          <Trash2Icon />
                         </Button>
                       </td>
                     </tr>
@@ -374,7 +374,7 @@ export function RoomsPanel({ hotelId }: { hotelId: string }) {
               {t("buttons.cancel")}
             </Button>
             <Button onClick={handleSave} disabled={submitting}>
-              <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
+              <SaveIcon data-icon="inline-start" />
               {openMode === "create" ? t("rooms.dialog.create") : t("rooms.dialog.save")}
             </Button>
           </DialogFooter>

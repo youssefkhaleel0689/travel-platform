@@ -146,7 +146,7 @@ export function ReservationsPanel({ hotelId }: { hotelId: string }) {
               </EmptyHeader>
               <EmptyContent>
                 <Button variant="outline" onClick={() => { setStatusFilter(""); setPage(1) }}>
-                  <ClockIcon size="sm" />
+                  <ClockIcon />
                   {t("reservations.clearFilter")}
                 </Button>
               </EmptyContent>

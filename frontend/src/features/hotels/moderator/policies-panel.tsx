@@ -169,7 +169,7 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
               </EmptyHeader>
               <EmptyContent>
                 <Button variant="outline" onClick={handleSave}>
-                  <PlusIcon size="sm" />
+                  <PlusIcon />
                   {t("policies.createFirst")}
                 </Button>
               </EmptyContent>
@@ -188,7 +188,7 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
                 </Field>
                 <Field className="flex items-end">
                   <Button variant="outline" onClick={addTier} disabled={submitting || loading}>
-                    <PlusIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
+                    <PlusIcon data-icon="inline-start" />
                     {t("policies.addTier")}
                   </Button>
                 </Field>
@@ -218,7 +218,7 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
                         </td>
                         <td className="p-3 text-end">
                           <Button size="sm" variant="destructive" onClick={() => handleDeleteTier(index)} disabled={submitting || loading}>
-                            <Trash2Icon size="sm" />
+                            <Trash2Icon />
                           </Button>
                         </td>
                       </tr>
@@ -235,7 +235,7 @@ export function PoliciesPanel({ hotelId }: { hotelId: string }) {
         <CardFooter className="flex items-center justify-between">
           {!loading && policy && (
             <Button onClick={handleSave} disabled={submitting || loading}>
-              <SaveIcon className="me-2 rtl:me-0 rtl:ml-2" size="sm" />
+              <SaveIcon data-icon="inline-start" />
               {t("buttons.save")}
             </Button>
           )}
