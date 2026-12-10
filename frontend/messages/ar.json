@@ -27,6 +27,7 @@
     "myStays": "إقاماتي",
     "adminAccounts": "الحسابات",
     "adminProviders": "مزودو الخدمة",
+    "adminBookings": "الحجوزات",
     "blog": "مدونة السفر",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
@@ -2178,6 +2179,76 @@
       "HOTEL_ALREADY_ACTIVE": "هذا الفندق نشط بالفعل.",
       "HOTEL_ALREADY_DEACTIVATED": "هذا الفندق معطّل بالفعل.",
       "PROVIDER_TYPE_UNAVAILABLE": "هذا النوع من مقدّمي الخدمة غير متاح بعد."
+    }
+  },
+  "AdminBookings": {
+    "eyebrow": "الإدارة",
+    "title": "كل الحجوزات",
+    "description": "كل حجوزات الطيران والفنادق على المنصة، الأحدث أولًا. للعرض فقط.",
+    "loading": "جارٍ تحميل الحجوزات",
+    "errorTitle": "تعذّر تحميل الحجوزات",
+    "retry": "إعادة المحاولة",
+    "emptyTitle": "لا توجد حجوزات",
+    "emptyDescription": "جرّب عوامل تصفية أخرى أو امسحها.",
+    "count": "{count, plural, zero {لا حجوزات} one {حجز واحد} two {حجزان} few {# حجوزات} many {# حجزًا} other {# حجز}}",
+    "caption": "الحجوزات",
+    "types": {
+      "FLIGHT": "رحلة طيران",
+      "HOTEL": "فندق"
+    },
+    "columns": {
+      "reference": "المرجع",
+      "traveller": "المسافر",
+      "provider": "شركة الطيران أو الفندق",
+      "dates": "تواريخ الرحلة (UTC)",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "bookedAt": "تاريخ الحجز"
+    },
+    "noReference": "لم يُدفع بعد",
+    "deletedAccount": "حساب محذوف",
+    "removedProvider": "مقدّم خدمة محذوف",
+    "dateRange": "{start} – {end}",
+    "access": {
+      "signInTitle": "سجّل الدخول بحساب مسؤول",
+      "signInDescription": "قائمة كل الحجوزات متاحة للمسؤولين فقط.",
+      "signIn": "تسجيل الدخول",
+      "forbiddenTitle": "للمسؤولين فقط",
+      "forbiddenDescription": "لا يمكن لحسابك رؤية حجوزات الآخرين."
+    },
+    "filters": {
+      "label": "تصفية الحجوزات",
+      "type": "النوع",
+      "anyType": "كل الأنواع",
+      "status": "الحالة",
+      "anyStatus": "كل الحالات",
+      "from": "محجوز من",
+      "to": "محجوز حتى",
+      "rangeHint": "أيام الحجز بتوقيت UTC، واليومان مشمولان.",
+      "reference": "المرجع",
+      "referencePlaceholder": "K7M2QX",
+      "referenceInvalid": "استخدم الأحرف والأرقام والشرطات فقط.",
+      "apply": "تصفية",
+      "reset": "مسح عوامل التصفية",
+      "problems": {
+        "fromInvalid": "أدخل يوم بداية صالحًا.",
+        "toInvalid": "أدخل يوم نهاية صالحًا.",
+        "range": "يجب أن يكون يوم البداية قبل يوم النهاية أو مساويًا له."
+      }
+    },
+    "pager": {
+      "label": "صفحات الحجوزات",
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "الصفحة {page} من {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "تعذّر الوصول إلى الخادم. تحقّق من اتصالك وحاول مرة أخرى.",
+      "UNKNOWN_ERROR": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+      "INTERNAL_ERROR": "حدث خطأ من جهتنا. يُرجى المحاولة مرة أخرى.",
+      "VALIDATION_FAILED": "لم تُقبل بعض عوامل التصفية. تحقّق منها وحاول مرة أخرى.",
+      "INVALID_DATE_RANGE": "يجب أن يكون يوم البداية قبل يوم النهاية أو مساويًا له.",
+      "PASSWORD_CHANGE_REQUIRED": "عيّن كلمة مرور جديدة قبل المتابعة."
     }
   }
 }

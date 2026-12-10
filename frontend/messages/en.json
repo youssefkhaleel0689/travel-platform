@@ -27,6 +27,7 @@
     "myStays": "My stays",
     "adminAccounts": "Accounts",
     "adminProviders": "Providers",
+    "adminBookings": "Bookings",
     "blog": "Travel blog",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -2178,6 +2179,76 @@
       "HOTEL_ALREADY_ACTIVE": "This hotel is already active.",
       "HOTEL_ALREADY_DEACTIVATED": "This hotel is already deactivated.",
       "PROVIDER_TYPE_UNAVAILABLE": "This kind of provider is not available yet."
+    }
+  },
+  "AdminBookings": {
+    "eyebrow": "Administration",
+    "title": "All bookings",
+    "description": "Every flight booking and hotel reservation on the platform, newest first. Read-only.",
+    "loading": "Loading bookings",
+    "errorTitle": "Bookings could not be loaded",
+    "retry": "Try again",
+    "emptyTitle": "No bookings found",
+    "emptyDescription": "Try other filters, or clear them.",
+    "count": "{count, plural, one {# booking} other {# bookings}}",
+    "caption": "Bookings",
+    "types": {
+      "FLIGHT": "Flight",
+      "HOTEL": "Hotel"
+    },
+    "columns": {
+      "reference": "Reference",
+      "traveller": "Traveller",
+      "provider": "Airline or hotel",
+      "dates": "Trip dates (UTC)",
+      "amount": "Amount",
+      "status": "Status",
+      "bookedAt": "Booked on"
+    },
+    "noReference": "Not paid yet",
+    "deletedAccount": "Deleted account",
+    "removedProvider": "Removed provider",
+    "dateRange": "{start} – {end}",
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "The list of all bookings is only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot see other people's bookings."
+    },
+    "filters": {
+      "label": "Filter bookings",
+      "type": "Type",
+      "anyType": "Any type",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "from": "Booked from",
+      "to": "Booked until",
+      "rangeHint": "Booking days are in UTC; both days are included.",
+      "reference": "Reference",
+      "referencePlaceholder": "K7M2QX",
+      "referenceInvalid": "Use letters, digits and hyphens only.",
+      "apply": "Filter",
+      "reset": "Clear filters",
+      "problems": {
+        "fromInvalid": "Enter a valid start day.",
+        "toInvalid": "Enter a valid end day.",
+        "range": "The start day must be on or before the end day."
+      }
+    },
+    "pager": {
+      "label": "Booking pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some filters were not accepted. Check them and try again.",
+      "INVALID_DATE_RANGE": "The start day must be on or before the end day.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing."
     }
   }
 }

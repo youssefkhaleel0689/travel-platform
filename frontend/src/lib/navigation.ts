@@ -9,6 +9,7 @@ import {
   Bell,
   Building2,
   CalendarCheck,
+  ClipboardList,
   Hotel,
   House,
   Map as MapIcon,
@@ -66,6 +67,8 @@ export const mainNav: readonly NavItem[] = [
   // Admin: accounts and moderators (ACC-07a, ACC-13, ACC-14, ACC-16) and providers (ACC-15).
   { key: "adminAccounts", href: "/admin/accounts", icon: Users, roles: ["ADMIN"], inSideNav: true },
   { key: "adminProviders", href: "/admin/providers", icon: Shield, roles: ["ADMIN"], inSideNav: true },
+  // Admin: every flight booking and hotel reservation, read-only (ACC-17).
+  { key: "adminBookings", href: "/admin/bookings", icon: ClipboardList, roles: ["ADMIN"], inSideNav: true },
   // No HOTEL_MODERATOR entry yet: /hotels/manage/[hotelId] needs the moderator's own hotel id,
   // and no endpoint returns it yet (not even /auth/me).
   { key: "blog", href: "/blog", icon: Newspaper, roles: allRoles, inSideNav: false },
