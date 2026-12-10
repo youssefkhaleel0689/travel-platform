@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
+import { useSession } from "@/features/auth/components/session-provider";
 import { changePassword, deactivateAccount, type Profile } from "../lib/api";
 import { errorCodeOf, rejectedFields, type AccountErrorCode } from "../lib/errors";
 import { bookingListRoutes } from "../lib/routes";
@@ -144,6 +145,7 @@ function DeactivateCard({ profile }: { profile: Profile }) {
   const t = useTranslations("Account.deactivate");
   const tErrors = useTranslations("Account.errors");
   const router = useRouter();
+  const { reload } = useSession();
   const [blocked, setBlocked] = useState(false);
 
   async function onConfirm() {
@@ -157,7 +159,9 @@ function DeactivateCard({ profile }: { profile: Profile }) {
       throw error;
     }
     toast.success(t("done"));
-    // Every session has ended: leave the account pages for the home page.
+    // Every session has ended: the shell asks /auth/me again and drops to the visitor menus,
+    // then the user leaves the account pages for the home page.
+    await reload();
     router.replace("/");
     router.refresh();
   }

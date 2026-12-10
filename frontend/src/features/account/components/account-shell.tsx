@@ -12,6 +12,7 @@ import { ErrorState, SignInPrompt } from "@/components/common/state-panels";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
+import { useSession } from "@/features/auth/components/session-provider";
 import { getProfile, type Profile } from "../lib/api";
 import { errorCodeOf, isSignInError, type AccountErrorCode } from "../lib/errors";
 import { accountRoutes, signInHref } from "../lib/routes";
@@ -52,9 +53,14 @@ export function AccountShell({ tab, children }: AccountShellProps) {
 
   useEffect(() => load(), [load]);
 
+  // After a save, the header's account menu shows the new name too (same UserResponseDto).
+  const { setUser } = useSession();
   const setProfile = useCallback(
-    (profile: Profile) => setState({ kind: "loaded", profile }),
-    [],
+    (profile: Profile) => {
+      setState({ kind: "loaded", profile });
+      setUser(profile);
+    },
+    [setUser],
   );
 
   return (

@@ -1607,3 +1607,12 @@ Implement what is left of C2's requirements on the frontend: the account pages, 
 How the output was used:
 Claude built /account and /account/settings on their own branch, matching the backend's rules: only changed fields are sent, the phone and password checks follow the backend's order and limits, and deactivation goes through ConfirmDialog and explains UPCOMING_BOOKINGS_EXIST with links to both booking lists. I reviewed the forms and messages. tsc, lint and build pass; the browser check with a test_c2_ account is still to do.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: ACC-08, ACC-09, ACC-12, ACC-04
+Prompt:
+Review Taher's PR #107 (account profile, password change, deactivation) and make it mergeable now that sign-in (#105) is on develop.
+How the output was used:
+Claude checked the calls against the backend (GET, PATCH and DELETE /api/users/me with confirm true, change-password, the currencies list, the phone and password rules) and merged develop into the branch (the three message files and AI_PROMPTS.txt conflicted only because both sides appended at the end; both kept). The pages were written before the shared session existed, so it connected them to it: a saved profile also updates the header's account menu, and after deactivation the shell asks /auth/me again so it drops to the visitor menus before going home. With /account now a real page, the navigation test no longer lists it as missing. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
