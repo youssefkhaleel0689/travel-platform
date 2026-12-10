@@ -1,16 +1,18 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform, TransformFnParams } from 'class-transformer';
+import { Transform, TransformFnParams, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   IsArray,
   IsInt,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
   Matches,
   Max,
   MaxLength,
   Min,
+  ValidateNested,
 } from 'class-validator';
 import {
   COUNTRY_CODE,
@@ -49,6 +51,22 @@ const normalizeAmenities = ({ value }: TransformFnParams): unknown => {
   }
   return result;
 };
+
+// HTL-02: a hotel's map position as the API takes and returns it. The hotel
+// document stores it as a GeoJSON Point (coordinates [longitude, latitude]).
+export class HotelLocationDto {
+  @ApiProperty({ minimum: -90, maximum: 90, example: 30.0459 })
+  @IsNumber({ allowNaN: false, allowInfinity: false })
+  @Min(-90)
+  @Max(90)
+  latitude: number;
+
+  @ApiProperty({ minimum: -180, maximum: 180, example: 31.2313 })
+  @IsNumber({ allowNaN: false, allowInfinity: false })
+  @Min(-180)
+  @Max(180)
+  longitude: number;
+}
 
 // Body of POST /api/hotels (HTL-01). Admin only.
 // status, rating fields, createdBy and photos are never accepted from the
@@ -121,6 +139,16 @@ export class CreateHotelDto {
   @IsNotEmpty({ each: true })
   @MaxLength(HOTEL_AMENITY_MAX_LENGTH, { each: true })
   amenities?: string[];
+
+  @ApiPropertyOptional({
+    type: HotelLocationDto,
+    description:
+      'Optional map position (HTL-02), sent as latitude/longitude and stored as GeoJSON.',
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => HotelLocationDto)
+  location?: HotelLocationDto;
 }
 
 // ---- Response shapes (returned by every hotels endpoint) ----
@@ -188,6 +216,13 @@ export class HotelResponseDto {
 
   @ApiProperty({ type: [String], example: ['Free Wi-Fi', 'Pool'] })
   amenities: string[];
+
+  @ApiProperty({
+    type: HotelLocationDto,
+    nullable: true,
+    description: 'Map position (HTL-02); null when not set.',
+  })
+  location: HotelLocationDto | null;
 
   @ApiProperty({ example: '2026-11-08T10:00:00.000Z' })
   createdAt: string;
