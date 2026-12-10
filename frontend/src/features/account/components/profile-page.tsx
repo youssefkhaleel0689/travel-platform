@@ -59,10 +59,10 @@ function AccountSummary({ profile }: { profile: Profile }) {
     <Card>
       <CardHeader>
         <CardTitle>
-          <bdi>{profile.name}</bdi>
+          <bdi className="break-words">{profile.name}</bdi>
         </CardTitle>
         <CardDescription>
-          <span dir="ltr">{profile.email}</span>
+          <span dir="ltr" className="break-all">{profile.email}</span>
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
