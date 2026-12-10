@@ -1406,3 +1406,24 @@ Make Ahmed's hotel profile form PR (#94) mergeable without sending it back to hi
 How the output was used:
 Claude merged develop into feature/HTL-01-hotel-profile-form and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's Hotels namespace and Ahmed's HotelProfile namespace; nothing removed). It then removed export const instant = false from his moderator page (the shell no longer needs it since #97), pointed his pages at the shared page shell in components/common and deleted his copy, and made his API helper re-export the shared client from src/lib/api.ts; the shared client now leaves the Content-Type to the browser for FormData bodies, so his photo upload goes through it. tsc and lint pass in the cloud; the build there only fails to download Google Fonts, so I ran the build and tested his pages on my machine before merging.
 ================================================
+date:2026/12/8
+student:Abdelrahman Khaled 
+Tool: Claude
+Prompt: Using the latest develop and Frontend_Delivery_Plan_v2.1.pdf, write my whole D1 frontend
+(ITN-01, 03, 05, 07, 08, 09, 10, 12, 14, 16, 18, 20, 21, 25, 26, GEN-08, GEN-09) following
+frontend/CLAUDE.md and DESIGN.md, as a zip I can extract over the repo.
+Result: src/features/itineraries (lib + components + README), 6 pages under
+src/app/[locale]/(site)/itineraries, and an Itineraries namespace in messages en/ar/de.
+Stand-ins for Fares's MediaUploadField and ReportAction with the agreed props. Checked with
+tsc, lint, build, and a browser test against the real backend.
+Review: I read the code, ran the checks myself and tested the pages locally.
+================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (Claude Code session with the repository)
+Related Requirement: ITN-01 to ITN-26 (frontend), GEN-05, GEN-17
+Prompt:
+Make Abdelrahman's itineraries frontend PR (#93) mergeable without sending it back to him: merge the latest develop into his branch keeping everyone's work, and align it with what changed on develop since he branched (no instant = false on dynamic pages, shared API client, page shell, pager and state panels instead of copies), without changing what his pages do.
+How the output was used:
+Claude merged develop into feature/ITN-01-itineraries-frontend and resolved AI_PROMPTS.txt and the three message files by keeping both sides (develop's namespaces plus his Itineraries namespace; nothing removed; a closing separator added after his entry). It removed export const instant = false from his three dynamic pages, made his page-shell a re-export of components/common/page-shell, his pager and state panels thin wrappers of the shared ones with his Itineraries texts (like the flight pages), and his lib/api.ts a re-export of src/lib/api.ts plus his jsonBody and apiUrl helpers; apiSend (for 204 answers) moved into the shared client. tsc and lint pass in the cloud; I ran the build and tested his pages on my machine before merging.
+================================================
