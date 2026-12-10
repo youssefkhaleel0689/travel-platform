@@ -6,10 +6,14 @@
 import type { Messages } from "next-intl";
 import {
   BedDouble,
+  Building2,
+  Hotel,
   House,
   Map as MapIcon,
   Newspaper,
   Plane,
+  PlaneTakeoff,
+  ScrollText,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -39,6 +43,16 @@ export const mainNav: readonly NavItem[] = [
   { key: "hotels", href: "/hotels", icon: BedDouble, roles: ["GUEST", "USER"], inSideNav: true },
   { key: "itineraries", href: "/itineraries", icon: MapIcon, roles: ["GUEST", "USER"], inSideNav: true },
   { key: "account", href: "/account", icon: UserRound, roles: ["USER"], inSideNav: true },
+  // Airline moderator (A2). The area has its own Profile / Flights / Policies tabs, so only
+  // /airline goes on the rail; its sub-pages are in the full menu.
+  { key: "airline", href: "/airline", icon: Building2, roles: ["AIRLINE_MODERATOR"], inSideNav: true },
+  { key: "airlineFlights", href: "/airline/flights", icon: PlaneTakeoff, roles: ["AIRLINE_MODERATOR"], inSideNav: false },
+  { key: "airlinePolicies", href: "/airline/policies", icon: ScrollText, roles: ["AIRLINE_MODERATOR"], inSideNav: false },
+  // Admin: create providers (A2 airline form, B1 hotel form).
+  { key: "newAirline", href: "/admin/airlines/new", icon: Building2, roles: ["ADMIN"], inSideNav: true },
+  { key: "newHotel", href: "/admin/hotels/new", icon: Hotel, roles: ["ADMIN"], inSideNav: true },
+  // No HOTEL_MODERATOR entry yet: /hotels/manage/[hotelId] needs the moderator's own hotel id,
+  // and no endpoint returns it yet (not even /auth/me).
   { key: "blog", href: "/blog", icon: Newspaper, roles: allRoles, inSideNav: false },
 ];
 
