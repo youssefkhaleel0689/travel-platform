@@ -4,7 +4,7 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { first, type RawSearchParams } from "@/features/flights/customer/lib/search-params";
 import { AirlineAreaNav } from "@/features/flights/airline/components/area-nav";
 import { FlightsList } from "@/features/flights/airline/components/flights-list";

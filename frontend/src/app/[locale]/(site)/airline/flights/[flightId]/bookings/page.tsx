@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { first, type RawSearchParams } from "@/features/flights/customer/lib/search-params";
 import { FlightBookings } from "@/features/flights/airline/components/flight-bookings";
 import { airlineRoutes } from "@/features/flights/airline/lib/routes";
@@ -15,9 +15,6 @@ import {
   type AirlineBookingStatus,
 } from "@/features/flights/airline/lib/types";
 import { Link } from "@/i18n/navigation";
-
-// Per request only: see the note in flights/bookings/[bookingId]/page.tsx.
-export const instant = false;
 
 export default async function FlightBookingsPage({
   params,

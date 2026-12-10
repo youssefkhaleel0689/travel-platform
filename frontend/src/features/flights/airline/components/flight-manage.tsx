@@ -10,7 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FlightStatusBadge } from "@/features/flights/customer/components/flight-status-badge";
-import { DataLabel } from "@/features/flights/customer/components/page-shell";
+import { DataLabel } from "@/components/common/page-shell";
 import { formatPrice } from "@/features/flights/customer/lib/format";
 import { getAllAirports } from "@/features/flights/customer/lib/queries";
 import { Link } from "@/i18n/navigation";

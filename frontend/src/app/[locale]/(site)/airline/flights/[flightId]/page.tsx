@@ -6,14 +6,10 @@ import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { FlightManage } from "@/features/flights/airline/components/flight-manage";
 import { airlineRoutes } from "@/features/flights/airline/lib/routes";
 import { Link } from "@/i18n/navigation";
-
-// Per request only (the moderator's live flight data): see the note in
-// flights/bookings/[bookingId]/page.tsx about `instant = false`.
-export const instant = false;
 
 export default async function ManageFlightPage({
   params,

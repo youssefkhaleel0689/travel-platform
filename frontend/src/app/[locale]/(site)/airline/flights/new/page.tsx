@@ -4,7 +4,7 @@
 import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
-import { PageContainer, PageHeader } from "@/features/flights/customer/components/page-shell";
+import { PageContainer, PageHeader } from "@/components/common/page-shell";
 import { NewFlight } from "@/features/flights/airline/components/new-flight";
 import { airlineRoutes } from "@/features/flights/airline/lib/routes";
 import { Link } from "@/i18n/navigation";

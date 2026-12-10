@@ -18,7 +18,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { FlightStatusBadge } from "@/features/flights/customer/components/flight-status-badge";
-import { DataLabel } from "@/features/flights/customer/components/page-shell";
+import { DataLabel } from "@/components/common/page-shell";
 import { Pager } from "@/features/flights/customer/components/pager";
 import { formatInTimeZone } from "@/features/flights/customer/lib/format";
 import { getAllAirports } from "@/features/flights/customer/lib/queries";

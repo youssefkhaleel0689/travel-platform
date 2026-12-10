@@ -1517,3 +1517,12 @@ Test my airline dashboard pages yourself against my local backend in the browser
 How the output was used:
 I signed in myself and set the moderator's password. Every flow worked against the real API. The test found one RTL bug: in Arabic the seats-left text and the flight duration were in the wrong order because a translated sentence sat inside dir="ltr"; I removed that override in two places and re-checked the Arabic pages. tsc and lint pass. The screenshots are on docs/a2-frontend-evidence and linked from PRs #91 and #92.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: FLT-03, FLT-04, FLT-05, FLT-06, FLT-29, FLT-30
+Prompt:
+Review Marawan's PR #92 (airline flights, cabins, cancellation and bookings pages) and make it mergeable without sending it back to him.
+How the output was used:
+Claude read the new pages and components and checked them against the backend: the flight number rule, the local-time fields, the cancel body with confirm true and the fields of its answer, the cabin limits. It merged develop into the branch (only AI_PROMPTS.txt conflicted; Marawan's two entries were appended), pointed the pages at the shared page shell (components/common/page-shell), and removed export const instant = false from the two flight pages with an id, which the shell no longer needs since #97 (both read the id inside Suspense). tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================
