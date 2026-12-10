@@ -1720,3 +1720,12 @@ Build the read-only audit-log page. auditLogs has one owner (D2); other admin ac
 How the output was used:
 Codex used these requirements to implement the D2-owned community/blog pages, shared media uploader and report action, admin report queue, audit-log view, and English, Arabic and German translations. The work is prepared on Fares's team feature branch. Teammate-owned uploader and report-action integrations remain for their owners. No backend code or navigation was changed. Locale JSON parsing and Git whitespace checks passed. Lint and build could not run because frontend dependencies are not installed (eslint and next are unavailable); packages were not installed under the project rules.
 ================================================
+Date: 2026-12-10
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat with GitHub access to the repository)
+Related Requirement: BLG-01 to BLG-12, GEN-07 to GEN-10, ACC-11
+Prompt:
+Review Fares's PR #114 (community, uploads, reports and audit pages) and make it mergeable. His log says lint and build were not run.
+How the output was used:
+Claude merged develop into the branch (message files and AI_PROMPTS.txt: both sides kept) and ran the checks: tsc failed 17 times and lint 7 times. Error codes were plain strings, so `errors.${code}` was not a known message key; communityErrorCode now returns a typed code from Community.errors (unknown codes become UNKNOWN_ERROR) and the error states use that type. Seven pages set state synchronously inside an effect; each now has fetchData (started from a promise callback) and load (shows the skeleton, for Try again), and likes, comments and report decisions refresh with fetchData so the page no longer flashes a skeleton. It removed two unused imports and an unused function, checked the API paths and the report decisions against the backend, and added menu entries: Reports and Audit log for ADMIN, My posts for USER, with labels in en, ar and de and in the navigation test. npm test (47), tsc and lint pass in the cloud; next build and the browser check are run on my machine.
+================================================

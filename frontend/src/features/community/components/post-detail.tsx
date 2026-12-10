@@ -16,7 +16,7 @@ import { ErrorState } from "@/components/common/state-panels";
 import { API_URL, apiFetch, toQuery } from "@/lib/api";
 import { Link, useRouter } from "@/i18n/navigation";
 import { communityRoutes, formatDate } from "../lib/routes";
-import { communityErrorCode } from "../lib/errors";
+import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { Comment, PageResult, PostDetail as PostModel } from "../lib/types";
 import { ReportAction } from "@/features/shared/report/report-action";
 
@@ -35,12 +35,12 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
   const [editing, setEditing] = useState<string | null>(null);
   const [editBody, setEditBody] = useState("");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CommunityErrorCode | null>(null);
   const [pending, setPending] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  // Fetches and stores the answer. `load` shows the loading state first (Try again); actions
+  // refresh with fetchData so the page does not flash a skeleton.
+  const fetchData = useCallback(async () => {
     try {
       const [detail, me] = await Promise.all([
         apiFetch<PostModel>(`/api/posts/${encodeURIComponent(postId)}`),
@@ -56,21 +56,30 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
         setComments(page.items);
         setCommentsMeta(page.meta);
       }
+      setError(null);
     } catch (cause) {
       setError(communityErrorCode(cause));
     } finally {
       setLoading(false);
     }
   }, [commentsPage, postId]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    await fetchData();
+  }, [fetchData]);
 
-  useEffect(() => { void load(); }, [load]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   async function toggleLike() {
     if (!post) return;
     setPending(true);
     try {
       await apiFetch(`/api/posts/${encodeURIComponent(post.id)}/like`, { method: post.likedByMe ? "DELETE" : "POST" });
-      await load();
+      await fetchData();
     } catch (cause) {
       toast.error(t(`errors.${communityErrorCode(cause)}`));
     } finally {
@@ -85,7 +94,7 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
     try {
       await apiFetch(`/api/posts/${encodeURIComponent(post.id)}/comments`, { method: "POST", body: JSON.stringify({ body: draft.trim() }) });
       setDraft("");
-      await load();
+      await fetchData();
       toast.success(t("comments.added"));
     } catch (cause) {
       toast.error(t(`errors.${communityErrorCode(cause)}`));
@@ -100,7 +109,7 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
     try {
       await apiFetch(`/api/comments/${encodeURIComponent(comment.id)}`, { method: "PATCH", body: JSON.stringify({ body: editBody.trim() }) });
       setEditing(null);
-      await load();
+      await fetchData();
       toast.success(t("comments.updated"));
     } catch (cause) {
       toast.error(t(`errors.${communityErrorCode(cause)}`));
@@ -113,7 +122,7 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
     setPending(true);
     try {
       await apiFetch(`/api/comments/${encodeURIComponent(comment.id)}`, { method: "DELETE" });
-      await load();
+      await fetchData();
       toast.success(t("comments.deleted"));
     } catch (cause) {
       toast.error(t(`errors.${communityErrorCode(cause)}`));

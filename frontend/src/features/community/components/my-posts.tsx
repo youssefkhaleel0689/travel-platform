@@ -12,28 +12,37 @@ import { ErrorState } from "@/components/common/state-panels";
 import { Link } from "@/i18n/navigation";
 import { apiFetch, toQuery } from "@/lib/api";
 import { communityRoutes, formatDate } from "../lib/routes";
-import { communityErrorCode } from "../lib/errors";
+import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { MyPost, PageResult } from "../lib/types";
 
 export function MyPosts({ page }: { page: number }) {
   const t = useTranslations("Community");
   const locale = useLocale();
   const [result, setResult] = useState<PageResult<MyPost> | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CommunityErrorCode | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  // Fetches and stores the answer. `load` shows the loading state first (Try again); actions
+  // refresh with fetchData so the page does not flash a skeleton.
+  const fetchData = useCallback(async () => {
     try {
       setResult(await apiFetch<PageResult<MyPost>>(`/api/posts/mine${toQuery({ page })}`));
+      setError(null);
     } catch (cause) {
       setError(communityErrorCode(cause));
     } finally {
       setLoading(false);
     }
   }, [page]);
-  useEffect(() => { void load(); }, [load]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    await fetchData();
+  }, [fetchData]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-7 px-4 py-10 sm:px-6 md:py-16">

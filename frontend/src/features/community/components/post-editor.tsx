@@ -13,7 +13,7 @@ import { ErrorState } from "@/components/common/state-panels";
 import { apiFetch } from "@/lib/api";
 import { Link, useRouter } from "@/i18n/navigation";
 import { communityRoutes } from "../lib/routes";
-import { communityErrorCode } from "../lib/errors";
+import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { PostDetail } from "../lib/types";
 import { MediaUploadField } from "@/features/shared/media/media-upload-field";
 import type { UploadedMedia } from "@/features/shared/media/types";
@@ -30,13 +30,12 @@ export function PostEditor({ postId }: PostEditorProps) {
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">("DRAFT");
   const [images, setImages] = useState<UploadedMedia[]>([]);
   const [loading, setLoading] = useState(Boolean(postId));
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<CommunityErrorCode | null>(null);
   const [pending, setPending] = useState(false);
 
-  const load = useCallback(async () => {
+  // Loads the post being edited (nothing for a new post).
+  const fetchData = useCallback(async () => {
     if (!postId) return;
-    setLoading(true);
-    setLoadError(null);
     try {
       const detail = await apiFetch<PostDetail>(`/api/posts/${encodeURIComponent(postId)}`);
       if (!detail.isAuthor) {
@@ -49,6 +48,7 @@ export function PostEditor({ postId }: PostEditorProps) {
       setTagsText(detail.tags.join(", "));
       setStatus(detail.status);
       setImages(detail.images);
+      setLoadError(null);
     } catch (cause) {
       setLoadError(communityErrorCode(cause));
     } finally {
@@ -56,7 +56,10 @@ export function PostEditor({ postId }: PostEditorProps) {
     }
   }, [postId]);
 
-  useEffect(() => { void load(); }, [load]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

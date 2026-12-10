@@ -14,7 +14,7 @@ import { ErrorState } from "@/components/common/state-panels";
 import { Link } from "@/i18n/navigation";
 import { apiFetch, toQuery } from "@/lib/api";
 import { communityRoutes } from "@/features/community/lib/routes";
-import { communityErrorCode } from "@/features/community/lib/errors";
+import { communityErrorCode, type CommunityErrorCode } from "@/features/community/lib/errors";
 import type { PageResult, ReportItem, ReportStatus } from "@/features/community/lib/types";
 
 type ReportQueueProps = { page: number; status: ReportStatus | "" };
@@ -23,27 +23,36 @@ type Decision = "DISMISS" | "HIDE" | "DELETE";
 export function ReportQueue({ page, status }: ReportQueueProps) {
   const t = useTranslations("Community");
   const [result, setResult] = useState<PageResult<ReportItem> | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CommunityErrorCode | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  // Fetches and stores the answer. `load` shows the loading state first (Try again); actions
+  // refresh with fetchData so the page does not flash a skeleton.
+  const fetchData = useCallback(async () => {
     try {
       setResult(await apiFetch<PageResult<ReportItem>>(`/api/admin/reports${toQuery({ page, status: status || undefined })}`));
+      setError(null);
     } catch (cause) {
       setError(communityErrorCode(cause));
     } finally {
       setLoading(false);
     }
   }, [page, status]);
-  useEffect(() => { void load(); }, [load]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    await fetchData();
+  }, [fetchData]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   async function decide(report: ReportItem, decision: Decision) {
     try {
       await apiFetch(`/api/admin/reports/${encodeURIComponent(report.id)}`, { method: "PATCH", body: JSON.stringify({ decision }) });
       toast.success(t(`moderation.completed.${decision}`));
-      await load();
+      await fetchData();
     } catch (cause) {
       toast.error(t(`errors.${communityErrorCode(cause)}`));
       throw cause;

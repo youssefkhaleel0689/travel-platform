@@ -4,7 +4,8 @@ import { useState } from "react";
 import { FlagIcon, LoaderCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ApiError, apiFetch } from "@/lib/api";
+import { communityErrorCode } from "@/features/community/lib/errors";
+import { apiFetch } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -36,7 +37,7 @@ export function ReportAction({ targetType, targetId, label }: ReportActionProps)
       setOpen(false);
       setDetails("");
     } catch (error) {
-      toast.error(t(error instanceof ApiError ? `errors.${error.code}` : "errors.UNKNOWN_ERROR"));
+      toast.error(t(`errors.${communityErrorCode(error)}`));
     } finally {
       setPending(false);
     }

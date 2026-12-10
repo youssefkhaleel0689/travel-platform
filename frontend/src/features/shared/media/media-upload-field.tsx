@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { communityErrorCode } from "@/features/community/lib/errors";
 import { API_URL, ApiError } from "@/lib/api";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { MEDIA_LIMITS, type MediaTarget, type UploadedMedia } from "./types";
@@ -107,7 +108,7 @@ export function MediaUploadField({
       onChange(target.type === "POST" || target.type === "ACTIVITY" ? [...value, ...updated] : updated);
       toast.success(t("uploaded"));
     } catch (error) {
-      toast.error(t(error instanceof ApiError ? `errors.${error.code}` : "errors.UNKNOWN_ERROR"));
+      toast.error(t(`errors.${communityErrorCode(error)}`));
     } finally {
       setBusy(false);
       if (input.current) input.current.value = "";
@@ -121,7 +122,7 @@ export function MediaUploadField({
       onChange(updated ?? value.filter((entry) => entry.id !== item.id));
       toast.success(t("removed"));
     } catch (error) {
-      toast.error(t(error instanceof ApiError ? `errors.${error.code}` : "errors.UNKNOWN_ERROR"));
+      toast.error(t(`errors.${communityErrorCode(error)}`));
       throw error;
     } finally {
       setBusy(false);

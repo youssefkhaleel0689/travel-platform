@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Pager } from "@/components/common/pager";
 import { apiFetch, toQuery } from "@/lib/api";
 import { communityRoutes } from "../lib/routes";
-import { communityErrorCode } from "../lib/errors";
+import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { PageResult, PostSummary } from "../lib/types";
 import { PostCard } from "./post-card-client";
 
@@ -26,22 +26,31 @@ export function CommunityFeed({ initialPage, initialKeyword, initialTag }: Commu
   const page = initialPage;
   const [result, setResult] = useState<PageResult<PostSummary> | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CommunityErrorCode | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  // Fetches and stores the answer. `load` shows the loading state first (Try again); actions
+  // refresh with fetchData so the page does not flash a skeleton.
+  const fetchData = useCallback(async () => {
     try {
       const data = await apiFetch<PageResult<PostSummary>>(`/api/posts${toQuery({ page, keyword: keyword || undefined, tag: tag || undefined })}`);
       setResult(data);
+      setError(null);
     } catch (cause) {
       setError(communityErrorCode(cause));
     } finally {
       setLoading(false);
     }
   }, [keyword, page, tag]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    await fetchData();
+  }, [fetchData]);
 
-  useEffect(() => { void load(); }, [load]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   function applySearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

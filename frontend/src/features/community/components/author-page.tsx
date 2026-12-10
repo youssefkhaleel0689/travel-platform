@@ -10,8 +10,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Pager } from "@/components/common/pager";
 import { ErrorState } from "@/components/common/state-panels";
 import { apiFetch, toQuery } from "@/lib/api";
-import { communityRoutes, formatDate } from "../lib/routes";
-import { communityErrorCode } from "../lib/errors";
+import { formatDate } from "../lib/routes";
+import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { AuthorPage as AuthorModel } from "../lib/types";
 import { PostCard } from "./post-card-client";
 
@@ -21,21 +21,30 @@ export function AuthorPage({ authorId, postsPage, itinerariesPage }: AuthorPageP
   const t = useTranslations("Community");
   const locale = useLocale();
   const [author, setAuthor] = useState<AuthorModel | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CommunityErrorCode | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  // Fetches and stores the answer. `load` shows the loading state first (Try again); actions
+  // refresh with fetchData so the page does not flash a skeleton.
+  const fetchData = useCallback(async () => {
     try {
       setAuthor(await apiFetch<AuthorModel>(`/api/authors/${encodeURIComponent(authorId)}${toQuery({ page: postsPage, itinerariesPage })}`));
+      setError(null);
     } catch (cause) {
       setError(communityErrorCode(cause));
     } finally {
       setLoading(false);
     }
   }, [authorId, itinerariesPage, postsPage]);
-  useEffect(() => { void load(); }, [load]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    await fetchData();
+  }, [fetchData]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   if (loading) return <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-10"><Skeleton className="h-24 w-2/3" /><Skeleton className="h-52 w-full" /></div>;
   if (error || !author) return <div className="mx-auto w-full max-w-5xl px-4 py-12"><ErrorState title={t("states.errorTitle")} description={t(`errors.${error ?? "UNKNOWN_ERROR"}`)} action={<Button variant="outline" onClick={() => void load()}>{t("states.retry")}</Button>} /></div>;

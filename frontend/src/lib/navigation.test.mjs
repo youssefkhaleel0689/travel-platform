@@ -26,6 +26,7 @@ const expected = {
       "/account",
       "/notifications",
       "/blog",
+      "/blog/mine",
     ],
   },
   AIRLINE_MODERATOR: {
@@ -42,6 +43,7 @@ const expected = {
       "/admin/providers",
       "/admin/bookings",
       "/admin/analytics",
+      "/admin/reports",
     ],
     menu: [
       "/",
@@ -53,6 +55,8 @@ const expected = {
       "/admin/providers",
       "/admin/bookings",
       "/admin/analytics",
+      "/admin/reports",
+      "/admin/audit-logs",
       "/blog",
     ],
   },
@@ -82,6 +86,9 @@ test("moderator and admin pages are never offered to other roles", () => {
     "/admin/providers": "ADMIN",
     "/admin/bookings": "ADMIN",
     "/admin/analytics": "ADMIN",
+    "/admin/reports": "ADMIN",
+    "/admin/audit-logs": "ADMIN",
+    "/blog/mine": "USER",
     "/flights/bookings": "USER",
     "/hotels/bookings": "USER",
   };

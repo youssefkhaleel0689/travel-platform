@@ -12,7 +12,7 @@ import { Pager } from "@/components/common/pager";
 import { ErrorState } from "@/components/common/state-panels";
 import { apiFetch, toQuery } from "@/lib/api";
 import { Link, useRouter } from "@/i18n/navigation";
-import { communityErrorCode } from "@/features/community/lib/errors";
+import { communityErrorCode, type CommunityErrorCode } from "@/features/community/lib/errors";
 import type { AuditAction, AuditEntity, AuditLog, PageResult } from "@/features/community/lib/types";
 
 export type AuditFilters = { action?: string; entityType?: string; entityId?: string; actorId?: string; from?: string; to?: string };
@@ -42,7 +42,7 @@ export function AuditLogList({ page, filters }: AuditLogListProps) {
   const locale = useLocale();
   const router = useRouter();
   const [data, setData] = useState<PageResult<AuditLog> | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CommunityErrorCode | null>(null);
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState({
     action: filters.action ?? "",
@@ -53,18 +53,27 @@ export function AuditLogList({ page, filters }: AuditLogListProps) {
     to: asLocalDateTime(filters.to),
   });
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  // Fetches and stores the answer. `load` shows the loading state first (Try again); actions
+  // refresh with fetchData so the page does not flash a skeleton.
+  const fetchData = useCallback(async () => {
     try {
       setData(await apiFetch<PageResult<AuditLog>>(`/api/admin/audit-logs${toQuery({ page, action: filters.action, entityType: filters.entityType, entityId: filters.entityId, actorId: filters.actorId, from: filters.from, to: filters.to })}`));
+      setError(null);
     } catch (cause) {
       setError(communityErrorCode(cause));
     } finally {
       setLoading(false);
     }
   }, [filters.action, filters.actorId, filters.entityId, filters.entityType, filters.from, filters.to, page]);
-  useEffect(() => { void load(); }, [load]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    await fetchData();
+  }, [fetchData]);
+  // Started from a promise callback: the effect body itself never sets state.
+  useEffect(() => {
+    void Promise.resolve().then(fetchData);
+  }, [fetchData]);
 
   function applyFilters(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
