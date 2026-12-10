@@ -1699,5 +1699,196 @@
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
     }
+  },
+  "AdminAccounts": {
+    "eyebrow": "Verwaltung",
+    "errorTitle": "Das konnte nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "roles": {
+      "USER": "Reisende(r)",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline-Moderator",
+      "HOTEL_MODERATOR": "Hotelmoderator"
+    },
+    "statuses": {
+      "ACTIVE": "Aktiv",
+      "SUSPENDED": "Gesperrt",
+      "DEACTIVATED": "Deaktiviert"
+    },
+    "tabs": {
+      "label": "Verwaltungsbereiche",
+      "accounts": "Konten",
+      "newModerator": "Neuer Moderator",
+      "providers": "Anbieter"
+    },
+    "access": {
+      "signInTitle": "Als Administrator anmelden",
+      "signInDescription": "Die Kontoverwaltung steht nur Administratoren zur Verfügung.",
+      "signIn": "Anmelden",
+      "forbiddenTitle": "Nur für Administratoren",
+      "forbiddenDescription": "Ihr Konto kann keine anderen Konten verwalten."
+    },
+    "temporaryPassword": {
+      "title": "Temporäres Passwort",
+      "description": "Geben Sie dieses Passwort an <bdi>{email}</bdi> weiter. Es muss bei der ersten Anmeldung ersetzt werden.",
+      "copy": "Passwort kopieren",
+      "copied": "Kopiert. Es wird nicht erneut angezeigt.",
+      "once": "Dieses Passwort wird nur jetzt angezeigt. Für ein neues setzen Sie das Passwort erneut zurück.",
+      "done": "Fertig"
+    },
+    "list": {
+      "title": "Konten",
+      "description": "Alle Konten durchsuchen, sperren oder wieder aktivieren und Passwörter zurücksetzen.",
+      "loading": "Konten werden geladen",
+      "newModerator": "Neuer Moderator",
+      "emptyTitle": "Keine Konten gefunden",
+      "emptyDescription": "Versuchen Sie eine andere Suche oder weniger Filter.",
+      "count": "{count, plural, one {# Konto} other {# Konten}}",
+      "filtersLabel": "Konten durchsuchen",
+      "search": "Name oder E-Mail",
+      "searchPlaceholder": "Suchen",
+      "role": "Rolle",
+      "anyRole": "Alle Rollen",
+      "status": "Status",
+      "anyStatus": "Alle Status",
+      "apply": "Suchen",
+      "caption": "Konten",
+      "columns": {
+        "name": "Name",
+        "role": "Rolle",
+        "status": "Status",
+        "registered": "Registriert",
+        "actions": "Aktionen"
+      },
+      "you": "(Sie)",
+      "mustChangePassword": "Muss Passwort ändern",
+      "actionsFor": "Aktionen für {name}",
+      "suspend": "Sperren",
+      "reactivate": "Wieder aktivieren",
+      "resetPassword": "Passwort zurücksetzen",
+      "suspended": "{name} wurde gesperrt.",
+      "reactivated": "{name} wurde wieder aktiviert.",
+      "confirm": {
+        "suspend": {
+          "title": "Dieses Konto sperren?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) wird abgemeldet und kann sich bis zur Reaktivierung nicht anmelden. Buchungen bleiben gültig; die Person wird benachrichtigt.",
+          "action": "Sperren"
+        },
+        "reactivate": {
+          "title": "Dieses Konto wieder aktivieren?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) kann sich wieder anmelden. Eine Anmeldesperre wird ebenfalls aufgehoben.",
+          "action": "Wieder aktivieren"
+        },
+        "reset": {
+          "title": "Dieses Passwort zurücksetzen?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) wird überall abgemeldet und erhält ein temporäres Passwort, das Sie einmal sehen.",
+          "action": "Zurücksetzen"
+        }
+      },
+      "pager": {
+        "label": "Kontoseiten",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "page": "Seite {page} von {total}"
+      }
+    },
+    "newModerator": {
+      "title": "Neuer Moderator",
+      "description": "Legen Sie ein Konto an, das genau eine Airline oder ein Hotel verwaltet.",
+      "formTitle": "Moderatordaten",
+      "formDescription": "Der Moderator meldet sich mit dieser E-Mail und einem temporären Passwort an und muss es bei der ersten Anmeldung ersetzen.",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "airlineId": "Airline-ID",
+      "hotelId": "Hotel-ID",
+      "airlineIdHint": "Die 24-stellige ID, die nach dem Anlegen der Airline angezeigt wird.",
+      "hotelIdHint": "Die 24-stellige ID, die nach dem Anlegen des Hotels angezeigt wird.",
+      "password": "Temporäres Passwort (optional)",
+      "passwordHint": "Leer lassen, um eines erzeugen zu lassen. Mindestens 8 Zeichen, mit einem Buchstaben und einer Ziffer.",
+      "submit": "Moderator anlegen",
+      "cancel": "Abbrechen",
+      "created": "{name} wurde angelegt.",
+      "createdTitle": "<bdi>{name}</bdi> wurde angelegt",
+      "createdDescription": "Das temporäre Passwort wurde einmal angezeigt. Es muss bei der ersten Anmeldung geändert werden.",
+      "viewAccount": "In den Konten anzeigen",
+      "problems": {
+        "required": "Füllen Sie dieses Feld aus.",
+        "tooLong": "Verwenden Sie höchstens 100 Zeichen.",
+        "emailFormat": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "idFormat": "Geben Sie die 24-stellige ID ein (Buchstaben a–f und Ziffern).",
+        "taken": "Mit dieser E-Mail gibt es bereits ein Konto.",
+        "providerMissing": "Keine Airline und kein Hotel hat diese ID. Prüfen Sie Rolle und ID.",
+        "providerDeactivated": "Dieser Anbieter ist deaktiviert. Aktivieren Sie ihn zuerst wieder.",
+        "passwordRules": "Verwenden Sie mindestens 8 Zeichen, mit einem Buchstaben und einer Ziffer.",
+        "rejected": "Dieser Wert wurde nicht angenommen. Prüfen Sie ihn und versuchen Sie es erneut."
+      }
+    },
+    "providers": {
+      "pageTitle": "Anbieter",
+      "pageDescription": "Eine Airline oder ein Hotel deaktivieren oder wieder aktivieren.",
+      "title": "Status eines Anbieters ändern",
+      "description": "Geben Sie die ID der Airline oder des Hotels an. Moderatoren sperren Sie auf der Kontenseite.",
+      "type": "Art",
+      "types": {
+        "airline": "Airline",
+        "hotel": "Hotel"
+      },
+      "id": "ID",
+      "idHint": "Die 24-stellige ID der Airline oder des Hotels.",
+      "problems": {
+        "required": "Geben Sie die ID ein.",
+        "idFormat": "Geben Sie die 24-stellige ID ein (Buchstaben a–f und Ziffern).",
+        "notFound": "Kein Anbieter dieser Art hat diese ID."
+      },
+      "effects": {
+        "hidden": "Ein deaktivierter Anbieter verschwindet aus der Suche und nimmt keine neuen Buchungen an.",
+        "bookings": "Seine bestätigten Buchungen bleiben gültig.",
+        "notified": "Seine Moderatoren und alle Reisenden mit einer bevorstehenden Buchung werden benachrichtigt."
+      },
+      "deactivate": "Deaktivieren",
+      "reactivate": "Wieder aktivieren",
+      "deactivated": "{name} wurde deaktiviert.",
+      "reactivated": "{name} wurde wieder aktiviert.",
+      "statuses": {
+        "ACTIVE": "Aktiv",
+        "DEACTIVATED": "Deaktiviert"
+      },
+      "notified": "Benachrichtigte Konten",
+      "deactivatedAt": "Deaktiviert am",
+      "confirm": {
+        "deactivate": {
+          "title": "Diesen Anbieter ({type}) deaktivieren?",
+          "description": "Er wird sofort aus Suche und neuen Buchungen genommen. Bestätigte Buchungen bleiben gültig, und die Betroffenen werden benachrichtigt.",
+          "action": "Deaktivieren"
+        },
+        "reactivate": {
+          "title": "Diesen Anbieter ({type}) wieder aktivieren?",
+          "description": "Er erscheint wieder in der Suche und nimmt Buchungen an, und die Betroffenen werden benachrichtigt.",
+          "action": "Wieder aktivieren"
+        }
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN_ERROR": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "VALIDATION_FAILED": "Einige Angaben wurden nicht angenommen. Prüfen Sie sie und versuchen Sie es erneut.",
+      "FORBIDDEN": "Das können nur Administratoren.",
+      "PASSWORD_CHANGE_REQUIRED": "Legen Sie zuerst ein neues Passwort fest.",
+      "NOT_FOUND": "Dieses Konto gibt es nicht mehr.",
+      "CANNOT_TARGET_SELF": "Das können Sie mit Ihrem eigenen Konto nicht tun.",
+      "CANNOT_TARGET_ADMIN": "Administratorkonten können hier nicht verwaltet werden.",
+      "ACCOUNT_DEACTIVATED": "Dieses Konto wurde von seinem Inhaber deaktiviert und kann nicht geändert werden.",
+      "EMAIL_ALREADY_REGISTERED": "Mit dieser E-Mail gibt es bereits ein Konto.",
+      "PROVIDER_DEACTIVATED": "Dieser Anbieter ist deaktiviert.",
+      "AIRLINE_NOT_FOUND": "Keine Airline hat diese ID.",
+      "HOTEL_NOT_FOUND": "Kein Hotel hat diese ID.",
+      "AIRLINE_ALREADY_ACTIVE": "Diese Airline ist bereits aktiv.",
+      "AIRLINE_ALREADY_DEACTIVATED": "Diese Airline ist bereits deaktiviert.",
+      "HOTEL_ALREADY_ACTIVE": "Dieses Hotel ist bereits aktiv.",
+      "HOTEL_ALREADY_DEACTIVATED": "Dieses Hotel ist bereits deaktiviert.",
+      "PROVIDER_TYPE_UNAVAILABLE": "Diese Art von Anbieter ist noch nicht verfügbar."
+    }
   }
 }

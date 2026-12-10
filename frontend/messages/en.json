@@ -1699,5 +1699,196 @@
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
     }
+  },
+  "AdminAccounts": {
+    "eyebrow": "Administration",
+    "errorTitle": "This could not be loaded",
+    "retry": "Try again",
+    "roles": {
+      "USER": "Traveller",
+      "ADMIN": "Administrator",
+      "AIRLINE_MODERATOR": "Airline moderator",
+      "HOTEL_MODERATOR": "Hotel moderator"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "DEACTIVATED": "Deactivated"
+    },
+    "tabs": {
+      "label": "Administration sections",
+      "accounts": "Accounts",
+      "newModerator": "New moderator",
+      "providers": "Providers"
+    },
+    "access": {
+      "signInTitle": "Sign in as an administrator",
+      "signInDescription": "Account administration is only available to administrators.",
+      "signIn": "Sign in",
+      "forbiddenTitle": "Administrators only",
+      "forbiddenDescription": "Your account cannot manage other accounts."
+    },
+    "temporaryPassword": {
+      "title": "Temporary password",
+      "description": "Give this password to <bdi>{email}</bdi>. They must replace it when they first sign in.",
+      "copy": "Copy password",
+      "copied": "Copied. It will not be shown again.",
+      "once": "This password is shown only now. To get another, reset the password again.",
+      "done": "Done"
+    },
+    "list": {
+      "title": "Accounts",
+      "description": "Search every account, suspend or reactivate it, and reset passwords.",
+      "loading": "Loading accounts",
+      "newModerator": "New moderator",
+      "emptyTitle": "No accounts found",
+      "emptyDescription": "Try another search or fewer filters.",
+      "count": "{count, plural, one {# account} other {# accounts}}",
+      "filtersLabel": "Search accounts",
+      "search": "Name or email",
+      "searchPlaceholder": "Search",
+      "role": "Role",
+      "anyRole": "Any role",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "apply": "Search",
+      "caption": "Accounts",
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "status": "Status",
+        "registered": "Registered",
+        "actions": "Actions"
+      },
+      "you": "(you)",
+      "mustChangePassword": "Must change password",
+      "actionsFor": "Actions for {name}",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "resetPassword": "Reset password",
+      "suspended": "{name} was suspended.",
+      "reactivated": "{name} was reactivated.",
+      "confirm": {
+        "suspend": {
+          "title": "Suspend this account?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) is signed out and cannot sign in until reactivated. Their bookings stay valid, and they are notified.",
+          "action": "Suspend"
+        },
+        "reactivate": {
+          "title": "Reactivate this account?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) can sign in again. A login lockout is cleared too.",
+          "action": "Reactivate"
+        },
+        "reset": {
+          "title": "Reset this password?",
+          "description": "<bdi>{name}</bdi> (<bdi>{email}</bdi>) is signed out everywhere and gets a temporary password, which you will see once.",
+          "action": "Reset password"
+        }
+      },
+      "pager": {
+        "label": "Account pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {total}"
+      }
+    },
+    "newModerator": {
+      "title": "New moderator",
+      "description": "Create an account that manages exactly one airline or hotel.",
+      "formTitle": "Moderator details",
+      "formDescription": "The moderator signs in with this email and a temporary password, and must replace the password at first sign-in.",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "airlineId": "Airline ID",
+      "hotelId": "Hotel ID",
+      "airlineIdHint": "The 24-character ID shown after creating the airline.",
+      "hotelIdHint": "The 24-character ID shown after creating the hotel.",
+      "password": "Temporary password (optional)",
+      "passwordHint": "Leave it empty to have one generated. At least 8 characters, with a letter and a digit.",
+      "submit": "Create moderator",
+      "cancel": "Cancel",
+      "created": "{name} was created.",
+      "createdTitle": "<bdi>{name}</bdi> was created",
+      "createdDescription": "The temporary password was shown once. The account must change it at first sign-in.",
+      "viewAccount": "View in accounts",
+      "problems": {
+        "required": "Fill in this field.",
+        "tooLong": "Use at most 100 characters.",
+        "emailFormat": "Enter a valid email address.",
+        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
+        "taken": "An account with this email already exists.",
+        "providerMissing": "No airline or hotel has this ID. Check the role and the ID.",
+        "providerDeactivated": "This provider is deactivated. Reactivate it first.",
+        "passwordRules": "Use at least 8 characters, with a letter and a digit.",
+        "rejected": "This value was not accepted. Check it and try again."
+      }
+    },
+    "providers": {
+      "pageTitle": "Providers",
+      "pageDescription": "Deactivate or reactivate an airline or hotel.",
+      "title": "Change a provider's status",
+      "description": "Name the airline or hotel by its ID. To suspend its moderators, use the accounts page.",
+      "type": "Type",
+      "types": {
+        "airline": "Airline",
+        "hotel": "Hotel"
+      },
+      "id": "ID",
+      "idHint": "The 24-character ID of the airline or hotel.",
+      "problems": {
+        "required": "Enter the ID.",
+        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
+        "notFound": "No provider of this type has this ID."
+      },
+      "effects": {
+        "hidden": "A deactivated provider disappears from search and cannot take new bookings.",
+        "bookings": "Its confirmed bookings stay valid.",
+        "notified": "Its moderators and every traveller with an upcoming booking are notified."
+      },
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "deactivated": "{name} was deactivated.",
+      "reactivated": "{name} was reactivated.",
+      "statuses": {
+        "ACTIVE": "Active",
+        "DEACTIVATED": "Deactivated"
+      },
+      "notified": "Accounts notified",
+      "deactivatedAt": "Deactivated on",
+      "confirm": {
+        "deactivate": {
+          "title": "Deactivate this {type}?",
+          "description": "It is hidden from search and new bookings at once. Confirmed bookings stay valid, and the people concerned are notified.",
+          "action": "Deactivate"
+        },
+        "reactivate": {
+          "title": "Reactivate this {type}?",
+          "description": "It appears in search and takes bookings again, and the people concerned are notified.",
+          "action": "Reactivate"
+        }
+      }
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "Some details were not accepted. Check them and try again.",
+      "FORBIDDEN": "Only administrators can do this.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This account no longer exists.",
+      "CANNOT_TARGET_SELF": "You cannot do this to your own account.",
+      "CANNOT_TARGET_ADMIN": "Administrator accounts cannot be managed here.",
+      "ACCOUNT_DEACTIVATED": "Its owner deactivated this account, so it cannot be changed.",
+      "EMAIL_ALREADY_REGISTERED": "An account with this email already exists.",
+      "PROVIDER_DEACTIVATED": "This provider is deactivated.",
+      "AIRLINE_NOT_FOUND": "No airline has this ID.",
+      "HOTEL_NOT_FOUND": "No hotel has this ID.",
+      "AIRLINE_ALREADY_ACTIVE": "This airline is already active.",
+      "AIRLINE_ALREADY_DEACTIVATED": "This airline is already deactivated.",
+      "HOTEL_ALREADY_ACTIVE": "This hotel is already active.",
+      "HOTEL_ALREADY_DEACTIVATED": "This hotel is already deactivated.",
+      "PROVIDER_TYPE_UNAVAILABLE": "This kind of provider is not available yet."
+    }
   }
 }
