@@ -6,6 +6,8 @@ export const authRoutes = {
   login: "/login",
   /** Create a traveller account (ACC-01). Takes `returnTo`. */
   register: "/register",
+  /** Ask for a password reset code by email (bonus ACC-07). */
+  forgotPassword: "/forgot-password",
 } as const;
 
 /** A link to an auth page that comes back to `returnTo` afterwards ("/" needs no query). */

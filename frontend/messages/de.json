@@ -1740,7 +1740,8 @@
       "submit": "Anmelden",
       "submitting": "Anmeldung läuft…",
       "noAccount": "Neu hier?",
-      "registerLink": "Konto erstellen"
+      "registerLink": "Konto erstellen",
+      "forgotPassword": "Passwort vergessen?"
     },
     "register": {
       "title": "Konto erstellen",

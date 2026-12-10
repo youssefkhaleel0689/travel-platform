@@ -1740,7 +1740,8 @@
       "submit": "Sign in",
       "submitting": "Signing in…",
       "noAccount": "New here?",
-      "registerLink": "Create an account"
+      "registerLink": "Create an account",
+      "forgotPassword": "Forgot password?"
     },
     "register": {
       "title": "Create an account",

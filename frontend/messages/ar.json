@@ -1740,7 +1740,8 @@
       "submit": "تسجيل الدخول",
       "submitting": "جارٍ تسجيل الدخول…",
       "noAccount": "جديد هنا؟",
-      "registerLink": "أنشئ حسابًا"
+      "registerLink": "أنشئ حسابًا",
+      "forgotPassword": "نسيت كلمة المرور؟"
     },
     "register": {
       "title": "إنشاء حساب",
