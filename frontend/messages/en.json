@@ -1699,5 +1699,64 @@
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
     }
+  },
+  "Notifications": {
+    "eyebrow": "Account",
+    "title": "Notifications",
+    "description": "Bookings, refunds, schedule changes and account notices, newest first.",
+    "loading": "Loading notifications",
+    "filters": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "markAll": "Mark all as read",
+    "allMarked": "All notifications are marked as read.",
+    "markRead": "Mark as read",
+    "open": "Open",
+    "unread": "Unread",
+    "retry": "Try again",
+    "errorTitle": "Notifications could not be loaded",
+    "empty": {
+      "title": "No notifications yet",
+      "description": "Booking confirmations, refunds and changes to your trips will appear here.",
+      "unreadTitle": "You're all caught up",
+      "unreadDescription": "Every notification has been read."
+    },
+    "signIn": {
+      "title": "Sign in to see your notifications",
+      "description": "Your notifications belong to your account.",
+      "action": "Sign in"
+    },
+    "bell": {
+      "label": "Notifications",
+      "labelUnread": "Notifications, {count, plural, one {# unread} other {# unread}}"
+    },
+    "pager": {
+      "label": "Notification pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "types": {
+      "BOOKING_CONFIRMED": "Booking confirmed",
+      "BOOKING_CANCELLED": "Booking cancelled",
+      "REFUND_ISSUED": "Refund issued",
+      "FLIGHT_SCHEDULE_CHANGED": "Flight schedule changed",
+      "FLIGHT_CANCELLED": "Flight cancelled",
+      "ACCOUNT_SUSPENDED": "Account suspended",
+      "PROVIDER_SUSPENDED": "Provider deactivated",
+      "PROVIDER_REACTIVATED": "Provider reactivated",
+      "other": "Notice"
+    },
+    "errors": {
+      "NETWORK_ERROR": "The server could not be reached. Check your connection and try again.",
+      "UNKNOWN_ERROR": "Something went wrong. Please try again.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+      "VALIDATION_FAILED": "This page link is not valid.",
+      "FORBIDDEN": "Your account cannot see notifications.",
+      "PASSWORD_CHANGE_REQUIRED": "Set a new password before continuing.",
+      "NOT_FOUND": "This notification no longer exists."
+    }
   }
 }
