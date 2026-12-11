@@ -102,11 +102,9 @@ export function LandingHero() {
   }, []);
 
   return (
-    // md and up: the (site) layout pads <main> with md:ps-24 for the SideNav rail. The hero
-    // reaches back under the rail (md:-ms-24, 6rem wider) and pads its content by the same
-    // 6rem, so the greeting stays centred in the visible area. The rail (fixed, z-40) paints
-    // above the video: isolate keeps the hero's -z layers inside this section.
-    <section className="relative isolate flex min-h-[calc(100svh-4rem)] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 py-24 text-center text-white md:-ms-24 md:w-[calc(100%+6rem)] md:ps-30">
+    // Full width under the top bar, the greeting centred. isolate keeps the hero's -z layers
+    // inside this section, below the fixed bars.
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 py-24 text-center text-white">
       {showVideo ? (
         <video
           ref={videoRef}
@@ -148,9 +146,8 @@ export function LandingHero() {
       </div>
 
       {showVideo ? (
-        // bottom-24 on phones clears the fixed bottom tab bar (SideNav); md:start-30 clears the
-        // desktop rail (6rem) plus the usual 1.5rem gutter.
-        <div className="absolute inset-x-6 bottom-24 flex items-center justify-between gap-4 md:start-30 md:bottom-6">
+        // bottom-24 on phones clears the fixed bottom tab bar (SideNav).
+        <div className="absolute inset-x-6 bottom-24 flex items-center justify-between gap-4 md:bottom-6">
           <span aria-live="off" dir="auto" className="font-mono text-xs tracking-wide text-white/80 uppercase">
             {t(`labels.${place}`)}
           </span>

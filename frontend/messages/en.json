@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "description": "Plan trips, book flights and hotels, and keep your itinerary in one place."
   },
   "Home": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "tagline": "Plan the trip. Book the seat."
   },
   "Landing": {
@@ -109,7 +109,7 @@
       "routeCta": "Search"
     },
     "film": {
-      "label1": "Travel Platform",
+      "label1": "Safarny",
       "title1": "Plan the trip.",
       "title2": "Every cabin, every seat.",
       "title3": "Book the seat.",
@@ -122,7 +122,7 @@
       "toLight": "Switch to light mode",
       "toDark": "Switch to dark mode"
     },
-    "brandLine": "Travel Platform / {year}",
+    "brandLine": "Safarny / {year}",
     "location": "Cairo, Egypt"
   },
   "LocaleSwitcher": {
@@ -171,7 +171,7 @@
     "notifications": "Notifications",
     "settings": "Settings",
     "currency": "Prices in USD",
-    "copyright": "© {year} Travel Platform. Student project, GIU Software Project I."
+    "copyright": "© {year} Safarny. Student project, GIU Software Project I."
   },
   "Placeholder": {
     "title": "Coming soon",

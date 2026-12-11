@@ -1,17 +1,20 @@
 "use client";
 
-// App shell top navigation: fixed header (wordmark, notification slot, language menu, theme switch,
-// hamburger) and a full-screen menu panel that wipes open with a GSAP clip-path timeline.
+// App shell top navigation: fixed header (Safarny logo, the main links on md and up, notification
+// slot, language menu, theme switch, hamburger) and a full-screen menu panel that wipes open with
+// a GSAP clip-path timeline. Phones get the main links from SideNav's bottom tab bar instead.
 // Adapted from the 21st.dev "immersive full screen nav" (Hyperiux); links come from
 // src/lib/navigation.ts, never hard-coded here.
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Link } from "@/i18n/navigation";
-import { getNavItems, isNavItemActive, type Role } from "@/lib/navigation";
+import { getNavItems, isNavItemActive, type NavItem, type Role } from "@/lib/navigation";
 import { COPYRIGHT_YEAR } from "@/lib/site";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
@@ -219,13 +222,14 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
           <Link
             href="/"
             onClick={closeIfOpen}
-            className="flex items-center gap-2 rounded-sm text-sm font-semibold tracking-[0.15em] uppercase outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex shrink-0 items-center rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <span aria-hidden="true" className="size-3 bg-brand" />
-            Travel Platform
+            <SafarnyLogo />
           </Link>
 
-          <div className="flex items-center gap-1">
+          <DesktopNav items={getNavItems(role, "side")} label={t("quickNav")} />
+
+          <div className="flex shrink-0 items-center gap-1">
             {notificationSlot}
             <LocaleSwitcher />
             <ThemeToggle />
@@ -385,5 +389,121 @@ function HoverRevealLabel({ label, locale }: { label: string; locale: string }) 
         ))}
       </span>
     </>
+  );
+}
+
+/**
+ * The logo in the bar, 32px tall: the full logo (mark and wordmark) from sm up, the mark alone
+ * below sm so it never crowds the icons at 360px. The light and dark files are switched by the
+ * theme class on <html> (dark: variant), not by JavaScript: the server HTML already holds both,
+ * so there is no hydration mismatch and no flash. Sizes are the rendered ones (the files are
+ * 192px and 256px tall), so the srcset stays small.
+ */
+function SafarnyLogo() {
+  return (
+    <>
+      <span className="flex sm:hidden">
+        <Image
+          src="/brand/safarny-mark-light.png"
+          alt="Safarny"
+          width={32}
+          height={32}
+          preload
+          className="size-8 dark:hidden"
+        />
+        <Image
+          src="/brand/safarny-mark-dark.png"
+          alt="Safarny"
+          width={32}
+          height={32}
+          preload
+          className="hidden size-8 dark:block"
+        />
+      </span>
+      <span className="hidden sm:flex">
+        <Image
+          src="/brand/safarny-logo-light.png"
+          alt="Safarny"
+          width={148}
+          height={32}
+          preload
+          className="h-8 w-auto dark:hidden"
+        />
+        <Image
+          src="/brand/safarny-logo-dark.png"
+          alt="Safarny"
+          width={149}
+          height={32}
+          preload
+          className="hidden h-8 w-auto dark:block"
+        />
+      </span>
+    </>
+  );
+}
+
+/** Of the items whose page this is, the one with the longest href: "/flights/bookings" beats "/flights". */
+function activeHref(items: readonly NavItem[], pathname: string | null): string | null {
+  if (pathname === null) return null;
+  let best: string | null = null;
+  for (const item of items) {
+    if (isNavItemActive(pathname, item.href) && (best === null || item.href.length > best.length)) {
+      best = item.href;
+    }
+  }
+  return best;
+}
+
+/**
+ * The main links in the bar on md and up (the same items as the phone tab bar): icon and
+ * label from lg, icon only from md to lg with the label as tooltip and accessible name. The
+ * active page gets a pill. Too many items for the bar scroll inside it instead of overflowing;
+ * the full menu still lists everything.
+ */
+function DesktopNav({ items, label }: { items: NavItem[]; label: string }) {
+  const t = useTranslations("Nav");
+  return (
+    <nav aria-label={label} className="hidden min-w-0 flex-1 justify-center md:flex">
+      <WithPathname>
+        {(pathname) => {
+          const active = activeHref(items, pathname);
+          return (
+            <ul className="flex max-w-full items-center gap-1 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {items.map((item) => {
+                const Icon = item.icon;
+                const itemLabel = t(item.key);
+                const current = item.href === active;
+                return (
+                  <li key={item.key} className="shrink-0">
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Link
+                          href={item.href}
+                          aria-label={itemLabel}
+                          aria-current={current ? "page" : undefined}
+                          className={cn(
+                            "flex h-9 items-center gap-2 rounded-full px-2.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none lg:px-3.5",
+                            current
+                              ? "bg-accent text-foreground"
+                              : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                          )}
+                        >
+                          <Icon aria-hidden="true" className="size-4 shrink-0" />
+                          <span className="hidden lg:inline">{itemLabel}</span>
+                        </Link>
+                      </TooltipTrigger>
+                      {/* The label is on screen from lg up: the tooltip is for md only. */}
+                      <TooltipContent side="bottom" className="lg:hidden">
+                        {itemLabel}
+                      </TooltipContent>
+                    </Tooltip>
+                  </li>
+                );
+              })}
+            </ul>
+          );
+        }}
+      </WithPathname>
+    </nav>
   );
 }
