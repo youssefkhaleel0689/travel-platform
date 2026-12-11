@@ -281,7 +281,9 @@ function NotificationRow({ notification, onMarkRead }: NotificationRowProps) {
   return (
     <article
       className={cn(
-        "flex gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground",
+        // On a phone the buttons wrap under the text (lined up with it, past the icon), so the
+        // message keeps the card's full width; from sm up they sit on the side.
+        "flex flex-wrap gap-x-4 gap-y-3 rounded-xl border border-border bg-card p-5 text-card-foreground sm:flex-nowrap",
         !notification.read && "bg-accent",
       )}
     >
@@ -304,7 +306,7 @@ function NotificationRow({ notification, onMarkRead }: NotificationRowProps) {
           <time dateTime={notification.createdAt}>{when}</time>
         </p>
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-start">
+      <div className="flex w-full flex-wrap items-center gap-2 ps-9 sm:w-auto sm:shrink-0 sm:items-start sm:ps-0">
         {href ? (
           <Button variant="secondary" size="sm" onClick={open} aria-label={t("openLabel", { title })}>
             {t("open")}

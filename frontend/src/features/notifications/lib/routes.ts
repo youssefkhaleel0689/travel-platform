@@ -20,9 +20,9 @@ export function signInHref(returnTo: string) {
 
 /**
  * Where a notice leads, when the thing it is about has a page every recipient can open: their
- * flight booking, their hotel stay or their account. An AIRLINE or HOTEL notice (provider
- * suspended) reaches travellers as well as moderators, so it links nowhere rather than to a
- * moderator page; a payment or a refund has no page of its own.
+ * flight booking, their hotel stay, their refund (/refunds/[refundId]) or their account. An
+ * AIRLINE or HOTEL notice (provider suspended) reaches travellers as well as moderators, so it
+ * links nowhere rather than to a moderator page; a payment has no page of its own.
  */
 export function resourceHref(
   resourceType: NotificationResourceType | null | undefined,
