@@ -3,6 +3,9 @@
 // (src/lib/navigation.ts); nothing here is a shell link.
 
 export const hotelProfileRoutes = {
+  /** Hotel moderator menu entry (ACC-11): opens the moderator's own hotel, found through
+   * GET /api/my-hotel, so the link needs no hotel id. */
+  manage: "/hotels/manage",
   /** Admin: create a hotel profile (HTL-01). */
   adminNewHotel: "/admin/hotels/new",
   /** Hotel moderator: edit the hotel's profile and photos (HTL-01, GEN-08). Sits next to

@@ -1288,6 +1288,16 @@
       "detailsDescription": "Change any field and save. Photos are saved as soon as you add or remove them.",
       "hotelId": "Hotel ID"
     },
+    "myHotel": {
+      "eyebrow": "Hotel dashboard",
+      "title": "Your hotel",
+      "description": "Opens the dashboard of the hotel you manage.",
+      "opening": "Opening your hotel…",
+      "noHotelTitle": "No hotel assigned yet",
+      "noHotelDescription": "Your account is not linked to a hotel. Ask an admin to assign you to one.",
+      "notModeratorTitle": "This page is for hotel moderators",
+      "notModeratorDescription": "Your account does not manage a hotel. Sign in with a hotel moderator account to open one."
+    },
     "form": {
       "label": "Hotel profile",
       "sections": {
@@ -1375,6 +1385,7 @@
       "PASSWORD_CHANGE_REQUIRED": "Set a new password before you continue.",
       "HOTEL_NOT_FOUND": "This hotel does not exist.",
       "HOTEL_NOT_ASSIGNED": "You can only change the hotel you are assigned to.",
+      "NO_HOTEL_ASSIGNED": "You are not assigned to a hotel. Ask an admin to assign you to one.",
       "INVALID_REFERENCE": "Choose the country and city from the lists.",
       "CITY_COUNTRY_MISMATCH": "This city is not in the chosen country.",
       "FILE_REQUIRED": "Choose an image to upload.",

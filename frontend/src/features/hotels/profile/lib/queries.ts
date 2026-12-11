@@ -14,6 +14,14 @@ const json = (method: string, body: unknown): RequestInit => ({
 
 // HTL-01: the hotel profile.
 
+/**
+ * GET /api/my-hotel (hotel moderator): the hotel the signed-in moderator is assigned to,
+ * also when it is DEACTIVATED. 403 NO_HOTEL_ASSIGNED without an assignment.
+ */
+export function getMyHotel(): Promise<Hotel> {
+  return apiFetch<Hotel>("/api/my-hotel");
+}
+
 /** GET /api/hotels/:id. A DEACTIVATED hotel is only returned to admins and its moderator. */
 export function getHotel(hotelId: string): Promise<Hotel> {
   return apiFetch<Hotel>(`/api/hotels/${id(hotelId)}`);
