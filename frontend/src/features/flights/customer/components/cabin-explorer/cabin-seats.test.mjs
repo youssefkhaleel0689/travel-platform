@@ -7,8 +7,10 @@ import {
   CABIN_INNER_HALF_WIDTH,
   CABIN_LAYOUTS,
   interiorLightZs,
+  rowAisles,
   rowSeatXs,
   seatPositionsFor,
+  seatsPerUnit,
 } from "./cabin-seats.ts";
 import { CABIN_ORDER, layoutCabinZones } from "./cabin-zones.ts";
 
@@ -36,8 +38,8 @@ test("every seat stays inside its zone (z) and inside the cabin walls (x), size 
   }
 });
 
-test("each row has the layout's seat count: 10, 8, 4 and 3", () => {
-  const expected = { ECONOMY: 10, PREMIUM_ECONOMY: 8, BUSINESS: 4, FIRST: 3 };
+test("each row has the layout's count: Economy 10 seats, Premium 8, Business 3 pairs, First 2 pairs", () => {
+  const expected = { ECONOMY: 10, PREMIUM_ECONOMY: 8, BUSINESS: 3, FIRST: 2 };
   for (const cabinZone of allZones) {
     for (const row of rows(seatPositionsFor(cabinZone))) {
       assert.equal(row.length, expected[cabinZone.category], cabinZone.category);
@@ -82,7 +84,7 @@ test("a longer zone gives more rows", () => {
 
 test("an empty or tiny zone gives no seats", () => {
   assert.deepEqual(seatPositionsFor(zone("FIRST", 5, 5)).seats, []);
-  assert.deepEqual(seatPositionsFor(zone("FIRST", 5, 3)).seats, [], "shorter than one 2.4 m pitch");
+  assert.deepEqual(seatPositionsFor(zone("FIRST", 5, 3)).seats, [], "shorter than one 2.6 m pitch");
   assert.deepEqual(seatPositionsFor(zone("ECONOMY", 0, 1)).seats, [], "inverted");
 });
 
@@ -102,7 +104,45 @@ test("the soft lights: 3 to 5, evenly spread inside the zone", () => {
 
 test("seatPositionsFor reports the cabin's kind, width and pitch", () => {
   const layout = seatPositionsFor(zone("BUSINESS", 10, 0));
-  assert.equal(layout.kind, "flat");
-  assert.equal(layout.seatWidth, 0.9);
-  assert.equal(layout.pitch, 1.9);
+  assert.equal(layout.kind, "pair");
+  assert.equal(layout.seatWidth, 1.55);
+  assert.equal(layout.pitch, 2.0);
+  const economy = seatPositionsFor(zone("ECONOMY", 10, 0));
+  assert.equal(economy.kind, "single");
+  assert.equal(economy.seatWidth, 0.46);
+  assert.equal(economy.pitch, 0.82);
+});
+
+test("the real layouts: First 2-2 pairs, Business 2-2-2 pairs, Premium 2-4-2, Economy 3-4-3", () => {
+  const seatsAcross = (category) => {
+    const { groups, kind } = CABIN_LAYOUTS[category];
+    return groups.map((count) => count * seatsPerUnit(kind));
+  };
+  assert.deepEqual(seatsAcross("FIRST"), [2, 2]);
+  assert.deepEqual(seatsAcross("BUSINESS"), [2, 2, 2]);
+  assert.deepEqual(seatsAcross("PREMIUM_ECONOMY"), [2, 4, 2]);
+  assert.deepEqual(seatsAcross("ECONOMY"), [3, 4, 3]);
+  assert.equal(CABIN_LAYOUTS.FIRST.pitch, 2.6);
+  assert.equal(CABIN_LAYOUTS.PREMIUM_ECONOMY.seatWidth, 0.55);
+  assert.equal(CABIN_LAYOUTS.PREMIUM_ECONOMY.pitch, 1.0);
+  // First's single aisle is the widest of all.
+  const widest = Math.max(...Object.keys(CABIN_LAYOUTS).flatMap((category) => rowAisles(category).map((aisle) => aisle.width)));
+  assert.equal(rowAisles("FIRST").length, 1);
+  assert.equal(rowAisles("FIRST")[0].width, widest);
+  assert.ok(widest > 1.2, `First's aisle is ${widest}`);
+});
+
+test("rowAisles: one per gap between groups, centred between the seats either side", () => {
+  for (const [category, layout] of Object.entries(CABIN_LAYOUTS)) {
+    const aisles = rowAisles(category);
+    assert.equal(aisles.length, layout.groups.length - 1, category);
+    const xs = rowSeatXs(layout);
+    for (const aisle of aisles) {
+      assert.ok(aisle.width >= 0.4, `${category} aisle width`);
+      for (const x of xs) {
+        assert.ok(Math.abs(x - aisle.x) >= aisle.width / 2 + layout.seatWidth / 2 - EPSILON, `${category}: no seat in the aisle`);
+      }
+    }
+  }
+  assert.deepEqual(rowAisles("FIRST").map((aisle) => aisle.x), [0], "First's aisle is on the centre line");
 });

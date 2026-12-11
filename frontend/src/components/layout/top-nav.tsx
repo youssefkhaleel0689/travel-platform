@@ -1,6 +1,6 @@
 "use client";
 
-// App shell top navigation: fixed header (wordmark, notification slot, language menu,
+// App shell top navigation: fixed header (wordmark, notification slot, language menu, theme switch,
 // hamburger) and a full-screen menu panel that wipes open with a GSAP clip-path timeline.
 // Adapted from the 21st.dev "immersive full screen nav" (Hyperiux); links come from
 // src/lib/navigation.ts, never hard-coded here.
@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getNavItems, isNavItemActive, type Role } from "@/lib/navigation";
+import { COPYRIGHT_YEAR } from "@/lib/site";
 import { LocaleSwitcher } from "./locale-switcher";
+import { ThemeToggle } from "./theme-toggle";
 import { useFocusTrap } from "./use-focus-trap";
 import { WithPathname } from "./with-pathname";
 
@@ -61,6 +63,7 @@ type TopNavProps = {
 export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
   const t = useTranslations("Nav");
   const tHome = useTranslations("Home");
+  const tMenu = useTranslations("Menu");
   const locale = useLocale();
   const reducedMotion = usePrefersReducedMotion();
   const panelId = useId();
@@ -225,6 +228,7 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
           <div className="flex items-center gap-1">
             {notificationSlot}
             <LocaleSwitcher />
+            <ThemeToggle />
             <Button
               ref={toggleRef}
               variant="ghost"
@@ -272,44 +276,83 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
       >
         <div
           ref={contentRef}
-          className="mx-auto flex min-h-dvh w-full max-w-[1200px] flex-col justify-center gap-10 px-6 pt-28 pb-16"
+          className="mx-auto flex min-h-dvh w-full max-w-[1200px] flex-col gap-10 px-6 pt-24 pb-10"
         >
-          <ul className="flex flex-col items-start gap-2">
-            {items.map((item) => {
-              const label = t(item.key);
-              return (
-                // The <li> stays in the static shell (GSAP animates it); only the link
-                // inside waits for the pathname to show its active dot (with-pathname.tsx).
-                <li key={item.key} data-menu-reveal>
-                  <WithPathname>
-                    {(pathname) => {
-                      const active = pathname !== null && isNavItemActive(pathname, item.href);
-                      return (
-                        <Link
-                          href={item.href}
-                          onClick={closeIfOpen}
-                          aria-current={active ? "page" : undefined}
-                          className="group/link-hover inline-flex items-center rounded-sm text-5xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-7xl"
-                        >
-                          {active ? (
-                            <span aria-hidden="true" className="me-4 inline-block size-2 shrink-0 rounded-full bg-brand" />
-                          ) : null}
-                          {reducedMotion ? (
-                            label
-                          ) : (
-                            <HoverRevealLabel label={label} locale={locale} />
-                          )}
-                        </Link>
-                      );
-                    }}
-                  </WithPathname>
-                </li>
-              );
-            })}
-          </ul>
-          <p data-menu-reveal className="max-w-md text-lg text-muted-foreground">
-            {tHome("tagline")}
-          </p>
+          {/* Top row: the brand line at the start, the tagline at the end. */}
+          <div className="flex items-start justify-between gap-6">
+            <p data-menu-reveal className="text-xs tracking-[0.15em] text-muted-foreground uppercase">
+              {tMenu("brandLine", { year: COPYRIGHT_YEAR })}
+            </p>
+            <p data-menu-reveal className="max-w-xs text-end text-sm text-muted-foreground md:text-base">
+              {tHome("tagline")}
+            </p>
+          </div>
+
+          {/* Middle: the links at the start, two decorative pictures at the end (md and up). */}
+          <div className="flex flex-1 items-center justify-between gap-10">
+            <ul className="flex flex-col items-start gap-2">
+              {items.map((item) => {
+                const label = t(item.key);
+                return (
+                  // The <li> stays in the static shell (GSAP animates it); only the link
+                  // inside waits for the pathname to show its active dot (with-pathname.tsx).
+                  <li key={item.key} data-menu-reveal>
+                    <WithPathname>
+                      {(pathname) => {
+                        const active = pathname !== null && isNavItemActive(pathname, item.href);
+                        return (
+                          <Link
+                            href={item.href}
+                            onClick={closeIfOpen}
+                            aria-current={active ? "page" : undefined}
+                            className="group/link-hover inline-flex items-center rounded-sm text-5xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-7xl"
+                          >
+                            {active ? (
+                              <span aria-hidden="true" className="me-4 inline-block size-2 shrink-0 rounded-full bg-brand" />
+                            ) : null}
+                            {reducedMotion ? (
+                              label
+                            ) : (
+                              <HoverRevealLabel label={label} locale={locale} />
+                            )}
+                          </Link>
+                        );
+                      }}
+                    </WithPathname>
+                  </li>
+                );
+              })}
+            </ul>
+            <div aria-hidden="true" className="hidden shrink-0 items-start gap-4 md:flex">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                data-menu-reveal
+                src="/landing/menu-flight.jpg"
+                alt=""
+                loading="lazy"
+                width={600}
+                height={900}
+                className="aspect-[2/3] w-40 rounded-2xl object-cover lg:w-64"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                data-menu-reveal
+                src="/landing/menu-hotel.jpg"
+                alt=""
+                loading="lazy"
+                width={600}
+                height={800}
+                className="mt-10 aspect-[3/4] w-40 rounded-2xl object-cover lg:w-64"
+              />
+            </div>
+          </div>
+
+          {/* Bottom row: the location at the end. */}
+          <div className="flex justify-end">
+            <p data-menu-reveal className="text-sm text-muted-foreground">
+              {tMenu("location")}
+            </p>
+          </div>
         </div>
       </nav>
     </div>

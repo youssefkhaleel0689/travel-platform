@@ -7,6 +7,58 @@
     "title": "Travel Platform",
     "tagline": "خطّط لرحلتك. احجز مقعدك."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "أهلًا بك",
+      "morning": "صباح الخير",
+      "afternoon": "مساء الخير",
+      "evening": "مساء الخير",
+      "withName": "{greeting}، {name}"
+    },
+    "tagline": "خطّط لرحلتك. واحجز مقعدك.",
+    "ctaFlights": "ابحث عن رحلات",
+    "ctaPlan": "خطّط لرحلة",
+    "pause": "إيقاف الفيديو مؤقتًا",
+    "play": "تشغيل الفيديو",
+    "labels": {
+      "landing": "CAI · الهبوط",
+      "hotel": "الفندق",
+      "shopping": "التسوق",
+      "pyramids": "أهرامات الجيزة"
+    },
+    "story": {
+      "title": "لماذا تحجز معنا",
+      "word": "سافر",
+      "cardLabel": "فوق السحاب",
+      "imageAlt": "طائرة ركاب فوق السحاب عند الغروب",
+      "fact1Title": "احجز في دقائق.",
+      "fact1Detail": "ذهاب فقط أو ذهاب وعودة، في حجز واحد",
+      "fact2Title": "احجز مقعدك مؤقتًا.",
+      "fact2Detail": "نحتفظ بالمقاعد ١٠ دقائق أثناء الدفع",
+      "fact3Title": "ادفع بأمان.",
+      "fact3Detail": "الدفع بالبطاقة عبر Stripe",
+      "routeFrom": "القاهرة",
+      "routeTo": "الرياض",
+      "routeLabel": "من {from} إلى {to}",
+      "routeCta": "ابحث"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "خطّط لرحلتك.",
+      "title2": "كل درجة، وكل مقعد.",
+      "title3": "واحجز مقعدك.",
+      "note": "رحلات وفنادق وخطط سفر في مكان واحد.",
+      "scroll": "مرّر"
+    }
+  },
+  "Menu": {
+    "theme": {
+      "toLight": "التبديل إلى الوضع الفاتح",
+      "toDark": "التبديل إلى الوضع الداكن"
+    },
+    "brandLine": "Travel Platform / {year}",
+    "location": "القاهرة، مصر"
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",
@@ -601,10 +653,10 @@
       "back": "العودة إلى الطائرة",
       "done": "تم",
       "noSeats": "لا توجد مقاعد كافية",
-      "credit": "النموذج ثلاثي الأبعاد:",
-      "modified": "معدّل: تم تغيير الألوان",
+      "credit": "النماذج ثلاثية الأبعاد:",
+      "modified": "جميعها معدّلة (مضغوطة؛ تم تغيير ألوان A380 وتبسيط المقعد)",
       "cabinsLabel": "الدرجات",
-      "attribution": "<model>\"Qatar Airways 380\"</model> من <author>50HAM</author>، <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> من <authorLink>{author}</authorLink>، <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {

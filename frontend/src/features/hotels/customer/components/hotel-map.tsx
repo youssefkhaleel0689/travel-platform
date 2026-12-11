@@ -11,6 +11,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import { MapPinOffIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "../lib/format";
 import type { HotelLocation } from "../lib/types";
@@ -106,6 +107,10 @@ export function HotelMap({ hotels, selectedHotelId, onSelect, className }: Hotel
   const [failed, setFailed] = useState(() => !TOKEN || !mapboxgl.supported());
 
   const signature = signatureOf(hotels);
+  // Mapbox Standard's light follows the site's theme (dark until next-themes knows).
+  const { resolvedTheme } = useTheme();
+  const lightPreset = resolvedTheme === "light" ? "day" : "night";
+  const currentPreset = useEffectEvent(() => lightPreset);
 
   const fail = useEffectEvent(() => setFailed(true));
 
@@ -120,8 +125,8 @@ export function HotelMap({ hotels, selectedHotelId, onSelect, className }: Hotel
         accessToken: TOKEN,
         style: STYLE,
         config: {
-          // Mapbox Standard's import is called "basemap". The app is dark by default.
-          basemap: { lightPreset: "night", show3dObjects: true },
+          // Mapbox Standard's import is called "basemap"; its light follows the theme.
+          basemap: { lightPreset: currentPreset(), show3dObjects: true },
         },
         pitch: PITCH,
         center: [0, 20],
@@ -167,6 +172,21 @@ export function HotelMap({ hotels, selectedHotelId, onSelect, className }: Hotel
     // locale never changes for a mounted map (another language is another page), and failed
     // only turns true after the map is gone, so this still runs once per mount.
   }, [locale, failed]);
+
+  // A theme change while the map is open: the same map, a new light.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => map.setConfigProperty("basemap", "lightPreset", lightPreset);
+    if (map.isStyleLoaded()) {
+      apply();
+      return;
+    }
+    map.once("style.load", apply);
+    return () => {
+      map.off("style.load", apply);
+    };
+  }, [lightPreset]);
 
   const onMarkerClick = useEffectEvent((hotelId: string) => {
     const map = mapRef.current;

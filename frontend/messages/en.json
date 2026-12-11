@@ -7,6 +7,58 @@
     "title": "Travel Platform",
     "tagline": "Plan the trip. Book the seat."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "Welcome",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "withName": "{greeting}, {name}"
+    },
+    "tagline": "Plan the trip. Book the seat.",
+    "ctaFlights": "Search flights",
+    "ctaPlan": "Plan a trip",
+    "pause": "Pause the video",
+    "play": "Play the video",
+    "labels": {
+      "landing": "CAI · Landing",
+      "hotel": "Hotel",
+      "shopping": "Shopping",
+      "pyramids": "Giza Pyramids"
+    },
+    "story": {
+      "title": "Why book with us",
+      "word": "FLY",
+      "cardLabel": "Above the clouds",
+      "imageAlt": "An airliner above the clouds at dusk",
+      "fact1Title": "Book in minutes.",
+      "fact1Detail": "One way or round trip, one booking",
+      "fact2Title": "Hold your seat.",
+      "fact2Detail": "Seats held for 10 minutes while you pay",
+      "fact3Title": "Pay safely.",
+      "fact3Detail": "Card payments through Stripe",
+      "routeFrom": "Cairo",
+      "routeTo": "Riyadh",
+      "routeLabel": "{from} to {to}",
+      "routeCta": "Search"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "Plan the trip.",
+      "title2": "Every cabin, every seat.",
+      "title3": "Book the seat.",
+      "note": "Flights, hotels and itineraries in one place.",
+      "scroll": "Scroll"
+    }
+  },
+  "Menu": {
+    "theme": {
+      "toLight": "Switch to light mode",
+      "toDark": "Switch to dark mode"
+    },
+    "brandLine": "Travel Platform / {year}",
+    "location": "Cairo, Egypt"
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",
@@ -601,10 +653,10 @@
       "back": "Back to plane",
       "done": "Done",
       "noSeats": "Not enough seats",
-      "credit": "3D model:",
-      "modified": "modified: livery changed",
+      "credit": "3D models:",
+      "modified": "all modified (compressed; the A380's livery changed, the chair decimated)",
       "cabinsLabel": "Cabins",
-      "attribution": "<model>\"Qatar Airways 380\"</model> by <author>50HAM</author>, <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> by <authorLink>{author}</authorLink>, <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {
