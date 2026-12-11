@@ -856,6 +856,61 @@ paths:
       summary: Remove a hotel photo (assigned hotel moderator) - HTL-01, GEN-08
       tags:
         - Hotels
+  /api/my-hotel:
+    get:
+      description: The profile of the hotel you are assigned to, also when it is DEACTIVATED, so the dashboard knows its id and status. The hotel always comes from your assignment (ACC-11), never from the request. Edit it with PATCH /api/hotels/{id}.
+      operationId: MyHotelController_hotel
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelResponseDto'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/my-hotel
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: Not a hotel moderator (FORBIDDEN), or a moderator with no hotel assigned (NO_HOTEL_ASSIGNED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/my-hotel
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                NO_HOTEL_ASSIGNED:
+                  summary: You are not assigned to a hotel
+                  value:
+                    statusCode: 403
+                    code: NO_HOTEL_ASSIGNED
+                    error: Forbidden
+                    message: You are not assigned to a hotel
+                    path: /api/my-hotel
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: The hotel you manage (HTL-01, hotel moderator)
+      tags:
+        - My hotel
   /api/airports:
     get:
       operationId: ReferenceDataController_listAirports
