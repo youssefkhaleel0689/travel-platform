@@ -41,6 +41,14 @@
       "routeTo": "Riad",
       "routeLabel": "{from} nach {to}",
       "routeCta": "Suchen"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "Plane die Reise.",
+      "title2": "Jede Kabine, jeder Platz.",
+      "title3": "Buche den Platz.",
+      "note": "Flüge, Hotels und Reisepläne an einem Ort.",
+      "scroll": "Scrollen"
     }
   },
   "Menu": {

@@ -41,6 +41,14 @@
       "routeTo": "Riyadh",
       "routeLabel": "{from} to {to}",
       "routeCta": "Search"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "Plan the trip.",
+      "title2": "Every cabin, every seat.",
+      "title3": "Book the seat.",
+      "note": "Flights, hotels and itineraries in one place.",
+      "scroll": "Scroll"
     }
   },
   "Menu": {

@@ -41,6 +41,14 @@
       "routeTo": "الرياض",
       "routeLabel": "من {from} إلى {to}",
       "routeCta": "ابحث"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "خطّط لرحلتك.",
+      "title2": "كل درجة، وكل مقعد.",
+      "title3": "واحجز مقعدك.",
+      "note": "رحلات وفنادق وخطط سفر في مكان واحد.",
+      "scroll": "مرّر"
     }
   },
   "Menu": {

@@ -42,7 +42,8 @@ import {
   type CabinZone,
 } from "./cabin-zones";
 
-const MODEL_URL = "/models/cabin-plane.glb";
+/** The plane model (shared with the home page's film, sky-film-scene.tsx). */
+export const MODEL_URL = "/models/cabin-plane.glb";
 // No Draco (the model uses Meshopt, whose decoder ships with three-stdlib): nothing is fetched
 // from a CDN. The module itself is lazy, so preloading here costs the page nothing.
 useGLTF.preload(MODEL_URL, false, true);
@@ -63,17 +64,29 @@ const CUT_OPEN_Y = 6.9;
 const CUT_SECONDS = 0.6;
 
 /**
- * The cutaway planes. With clipIntersection, a fragment of the plane is removed only when it is
- * above the cut height AND behind the zone's nose end AND in front of its tail end. Every
- * material of the plane copy shares these three objects, and <Cutaway> moves them in place each
- * frame of the animation (three.js expects that; nothing is recreated). They live in this
- * module, not in React state or props, because they are changed in place; the explorer shows at
- * most one stage at a time, and <Cutaway> resets them when it mounts.
+ * The cutaway planes of one Canvas. With clipIntersection, a fragment of the plane is removed
+ * only when it is above the cut height AND behind the nose end of the cut AND in front of its
+ * tail end. Every material of that Canvas' plane copy shares these three objects, which are
+ * moved in place (three.js expects that; nothing is recreated). Each Canvas creates its own set
+ * (useState in CabinStage and in the home page's film), so two scenes never share them.
  */
-const CUT = new ClipPlane(new Vector3(0, -1, 0), CUT_OFF_Y);
-const CUT_FRONT = new ClipPlane(new Vector3(0, 0, 1), -ZONE_Z_FRONT);
-const CUT_BACK = new ClipPlane(new Vector3(0, 0, -1), ZONE_Z_BACK);
-const CLIPPING_PLANES = [CUT, CUT_FRONT, CUT_BACK];
+export class CutawayPlanes {
+  readonly cut = new ClipPlane(new Vector3(0, -1, 0), CUT_OFF_Y);
+  readonly front = new ClipPlane(new Vector3(0, 0, 1), -ZONE_Z_FRONT);
+  readonly back = new ClipPlane(new Vector3(0, 0, -1), ZONE_Z_BACK);
+  readonly all: ClipPlane[] = [this.cut, this.front, this.back];
+
+  /** Cut everything above this height (inside the z range). */
+  setCutHeight(y: number): void {
+    this.cut.constant = y;
+  }
+
+  /** The z range of the cut: from the nose-side end (larger z) to the tail-side end. */
+  setRange(zStart: number, zEnd: number): void {
+    this.front.constant = -zStart;
+    this.back.constant = zEnd;
+  }
+}
 
 /** Zone labels float this far above the top of the zone tube. */
 const LABEL_Y = FUSELAGE_CENTER_Y + ZONE_TUBE_HALF_HEIGHT + 2.5;
@@ -122,6 +135,8 @@ export default function CabinStage({
    */
   const labelLayerRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
+  // This Canvas' own cutaway planes, created once.
+  const [planes] = useState(() => new CutawayPlanes());
   const focusedZone = zones.find((zone) => zone.category === focused) ?? null;
 
   return (
@@ -139,36 +154,12 @@ export default function CabinStage({
         }}
       >
         <color attach="background" args={["#000000"]} />
-        <ambientLight intensity={0.15} />
-        {/* Studio light built in the scene: no Environment preset, no HDR file to download. */}
-        <Environment resolution={256}>
-          <Lightformer
-            form="rect"
-            intensity={2.5}
-            position={[0, 60, 0]}
-            rotation-x={Math.PI / 2}
-            scale={[80, 80, 1]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.2}
-            position={[-50, 12, 0]}
-            rotation-y={Math.PI / 2}
-            scale={[120, 6, 1]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.2}
-            position={[50, 12, 0]}
-            rotation-y={-Math.PI / 2}
-            scale={[120, 6, 1]}
-          />
-        </Environment>
+        <CabinLighting />
 
         {/* No Html fallback here: it would mount and unmount a React root. The loading text is
             in the DOM layer below until the plane is in. */}
         <Suspense fallback={null}>
-          <Plane onLoaded={() => setLoaded(true)} />
+          <CabinPlaneModel planes={planes} onLoaded={() => setLoaded(true)} />
           <ContactShadows
             position={[0, GROUND_Y, 0]}
             scale={140}
@@ -182,7 +173,7 @@ export default function CabinStage({
 
         {/* Not clipped: floors and seats stay whole inside the cut-away cabin. */}
         <CabinInterior zones={zones} value={value} focused={focused} />
-        <Cutaway zone={focusedZone} reducedMotion={reducedMotion} />
+        <Cutaway planes={planes} zone={focusedZone} reducedMotion={reducedMotion} />
 
         {zones.map((zone) => (
           <Zone
@@ -218,22 +209,62 @@ export default function CabinStage({
   );
 }
 
-/** The cached glTF scene, shown as it is (its materials are not changed). */
-type PlaneProps = { onLoaded: () => void };
+/**
+ * The scene's light, built in the scene: a faint ambient light and an environment of three
+ * Lightformers (no Environment preset, no HDR file to download). Shared with the home page's film.
+ */
+export function CabinLighting() {
+  return (
+    <>
+      <ambientLight intensity={0.15} />
+      <Environment resolution={256}>
+        <Lightformer
+          form="rect"
+          intensity={2.5}
+          position={[0, 60, 0]}
+          rotation-x={Math.PI / 2}
+          scale={[80, 80, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.2}
+          position={[-50, 12, 0]}
+          rotation-y={Math.PI / 2}
+          scale={[120, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.2}
+          position={[50, 12, 0]}
+          rotation-y={-Math.PI / 2}
+          scale={[120, 6, 1]}
+        />
+      </Environment>
+    </>
+  );
+}
+
+type CabinPlaneModelProps = {
+  /** The cutaway planes of this Canvas. */
+  planes: CutawayPlanes;
+  /** Called once the model has loaded (the component suspends until then). */
+  onLoaded?: () => void;
+};
 
 /**
  * The plane, as a copy of the cached glTF scene whose materials are copies too (the cache is
  * never changed): each one gets the cutaway planes, and both sides drawn so the inside walls
  * show where the roof is cut. The copies are disposed on unmount; textures stay shared.
+ * Shared with the home page's film.
  */
-function Plane({ onLoaded }: PlaneProps) {
+export function CabinPlaneModel({ planes, onLoaded }: CabinPlaneModelProps) {
   const { scene } = useGLTF(MODEL_URL, false, true);
   const clipped = useMemo(() => {
     const copy = scene.clone(true);
     const materials: Material[] = [];
     const clipMaterial = (source: Material) => {
       const material = source.clone();
-      material.clippingPlanes = CLIPPING_PLANES;
+      material.clippingPlanes = planes.all;
       material.clipIntersection = true;
       material.side = DoubleSide;
       materials.push(material);
@@ -246,7 +277,7 @@ function Plane({ onLoaded }: PlaneProps) {
       }
     });
     return { copy, materials };
-  }, [scene]);
+  }, [scene, planes]);
 
   useEffect(
     () => () => {
@@ -255,7 +286,7 @@ function Plane({ onLoaded }: PlaneProps) {
     [clipped],
   );
 
-  const loaded = useEffectEvent(onLoaded);
+  const loaded = useEffectEvent(() => onLoaded?.());
   // Runs once the model has resolved (this component suspends until then).
   useEffect(() => {
     loaded();
@@ -264,38 +295,38 @@ function Plane({ onLoaded }: PlaneProps) {
 }
 
 type CutawayProps = {
+  planes: CutawayPlanes;
   zone: CabinZone | null;
   reducedMotion: boolean;
 };
 
 /** Moves the cutaway planes in place: no cut in the overview, an opening roof in a cabin. */
-function Cutaway({ zone, reducedMotion }: CutawayProps) {
+function Cutaway({ planes, zone, reducedMotion }: CutawayProps) {
   /** performance.now() when the roof started to open; null when nothing is moving. */
   const openingSince = useRef<number | null>(null);
 
   useEffect(() => {
     if (!zone) {
-      CUT.constant = CUT_OFF_Y;
+      planes.setCutHeight(CUT_OFF_Y);
       openingSince.current = null;
       return;
     }
-    CUT_FRONT.constant = -zone.zStart;
-    CUT_BACK.constant = zone.zEnd;
+    planes.setRange(zone.zStart, zone.zEnd);
     if (reducedMotion) {
-      CUT.constant = CUT_OPEN_Y;
+      planes.setCutHeight(CUT_OPEN_Y);
       openingSince.current = null;
     } else {
-      CUT.constant = CUT_START_Y;
+      planes.setCutHeight(CUT_START_Y);
       openingSince.current = performance.now();
     }
-  }, [zone, reducedMotion]);
+  }, [planes, zone, reducedMotion]);
 
   useFrame(() => {
     const since = openingSince.current;
     if (since === null) return;
     const progress = Math.min(1, (performance.now() - since) / (CUT_SECONDS * 1000));
     const eased = 1 - (1 - progress) ** 3;
-    CUT.constant = CUT_START_Y + (CUT_OPEN_Y - CUT_START_Y) * eased;
+    planes.setCutHeight(CUT_START_Y + (CUT_OPEN_Y - CUT_START_Y) * eased);
     if (progress >= 1) openingSince.current = null;
   });
 
