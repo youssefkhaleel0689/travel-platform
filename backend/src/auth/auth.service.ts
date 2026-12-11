@@ -24,6 +24,7 @@ import {
   setRefreshTokenCookie,
 } from './tokens/auth-cookie';
 import { UserProfile, UsersService } from './users/users.service';
+import { verificationLink } from './verification-link';
 
 // The refresh_token cookie, or '' when it is missing or not a string. cookie-parser sets
 // request.cookies and types it loosely, so it is narrowed here (as in JwtAuthGuard).
@@ -97,7 +98,7 @@ export class AuthService {
         subject: 'Verify your Travel Platform email',
         text:
           `Open this link to verify your email:\n` +
-          `${publicApiUrl()}/api/auth/verify-email?token=${token}\n` +
+          `${verificationLink(token)}\n` +
           `The link expires in 30 minutes.`,
       });
     }

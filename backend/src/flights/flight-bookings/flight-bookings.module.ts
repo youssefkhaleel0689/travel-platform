@@ -17,6 +17,8 @@ import { Flight, FlightSchema } from '../schemas/flight.schema';
 import { FlightsModule } from '../flights.module';
 import { FlightBookingPolicyReader } from './flight-booking-policy.reader';
 import { FlightBookingsPortAdapter } from './flight-bookings-port.adapter';
+import { BookingSeatsController } from './booking-seats.controller';
+import { BookingSeatsService } from './booking-seats.service';
 import { ChangeFlightController } from './change-flight.controller';
 import { ChangeFlightService } from './change-flight.service';
 import { FlightBookingsController } from './flight-bookings.controller';
@@ -57,6 +59,8 @@ import { SeatSelectionService } from './seat-selection.service';
     FlightBookingsController,
     SeatSelectionController,
     ChangeFlightController,
+    // FLT-27, FLT-28: the read side of seats and pending changes (add-only).
+    BookingSeatsController,
   ],
   providers: [
     FlightBookingsService,
@@ -67,6 +71,7 @@ import { SeatSelectionService } from './seat-selection.service';
     FlightHoldExpiryService,
     SeatSelectionService,
     ChangeFlightService,
+    BookingSeatsService,
   ],
   exports: [FLIGHT_BOOKINGS_PORT, FlightBookingsService],
 })
