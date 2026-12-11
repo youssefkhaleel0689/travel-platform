@@ -5,7 +5,7 @@
 
 import { API_URL } from "@/lib/api";
 
-export { API_URL, ApiError, apiFetch, apiSend, toQuery } from "@/lib/api";
+export { API_URL, ApiError, apiFetch, apiFetchBlob, apiSend, toQuery } from "@/lib/api";
 export type { FieldError } from "@/lib/api";
 
 /** JSON body helper: apiFetch(path, jsonBody("POST", { ... })). */

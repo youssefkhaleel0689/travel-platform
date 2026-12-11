@@ -1580,7 +1580,11 @@
       "INVALID_DAY_RANGE": "Die Mindestzahl an Tagen darf nicht größer als die Höchstzahl sein.",
       "CANNOT_REPORT_OWN_CONTENT": "Du kannst deinen eigenen Reiseplan nicht melden.",
       "ALREADY_REPORTED": "Du hast diesen Reiseplan bereits gemeldet. Unsere Moderation prüft ihn.",
-      "CONTENT_NOT_FOUND": "Dieser Reiseplan ist nicht mehr verfügbar."
+      "CONTENT_NOT_FOUND": "Dieser Reiseplan ist nicht mehr verfügbar.",
+      "BOOKING_NOT_FOUND": "Diese Buchung wurde in deinem Konto nicht gefunden.",
+      "BOOKING_NOT_CONFIRMED": "Nur eine bestätigte oder abgeschlossene Buchung kann verknüpft werden.",
+      "BOOKING_ALREADY_LINKED": "Diese Buchung ist bereits mit einem Tag dieses Reiseplans verknüpft.",
+      "LINK_NOT_FOUND": "Diese Buchung ist nicht mehr mit dem Tag verknüpft."
     },
     "visibility": {
       "private": "Privat",
@@ -1886,6 +1890,37 @@
       "emptyDescription": "Versuche weniger Filter oder eine andere Suche.",
       "count": "{count, plural, one {# Reiseplan} other {# Reisepläne}}",
       "pagesLabel": "Seiten öffentlicher Reisepläne"
+    },
+    "bookings": {
+      "title": "Buchungen",
+      "add": "Buchung hinzufügen",
+      "none": "Keine Buchungen mit diesem Tag verknüpft.",
+      "dialogTitle": "Buchung mit Tag {number} verknüpfen",
+      "dialogDescription": "Deine anstehenden bestätigten Flüge und Hotelaufenthalte. Der Betrag einer verknüpften Buchung zählt zum Budget: ein Hotel als Unterkunft, ein Flug als Fernverkehr.",
+      "loading": "Deine Buchungen werden geladen …",
+      "loadFailed": "Deine Buchungen konnten nicht geladen werden.",
+      "empty": "Du hast keine anstehenden bestätigten Buchungen zum Verknüpfen. Bereits verknüpfte Buchungen werden nicht angezeigt.",
+      "myFlights": "Meine Flüge",
+      "myStays": "Meine Aufenthalte",
+      "types": {
+        "FLIGHT": "Flug",
+        "HOTEL": "Hotelaufenthalt"
+      },
+      "link": "Verknüpfen",
+      "linkLabel": "{name} mit diesem Tag verknüpfen",
+      "linked": "Buchung verknüpft",
+      "unlink": "Verknüpfung lösen",
+      "unlinkLabel": "Verknüpfung von {name} lösen",
+      "unlinkTitle": "Verknüpfung dieser Buchung lösen?",
+      "unlinkDescription": "Die Buchung selbst bleibt bestehen; nur die Verknüpfung und ihre Kosten im Budget dieses Reiseplans werden entfernt.",
+      "unlinked": "Verknüpfung gelöst",
+      "unlinkFailed": "Die Verknüpfung konnte nicht gelöst werden"
+    },
+    "pdf": {
+      "download": "PDF herunterladen",
+      "preparing": "PDF wird erstellt …",
+      "hint": "Das PDF zeigt die Summen in {currency}",
+      "failed": "Das PDF konnte nicht heruntergeladen werden"
     }
   },
   "Auth": {

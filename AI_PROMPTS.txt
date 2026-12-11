@@ -1846,3 +1846,13 @@ Bonus UIs, part 1, frontend only (the backends already exist): a heart button to
 How the output was used:
 Claude (chat) checked on my laptop that every bonus already had a backend, split the bonuses into three PRs and wrote the prompt; I told the owners of the touched pages (Zeyad, Fares, Abdelrahman) first. Claude Code read the backend controllers and DTOs and built the three UIs with 12 new tests (favourite state, reply form). I accepted its reported limits: the favourites list has no pager because the backend returns the whole list, an itinerary can be attached only to a saved post, and the moderator list shows only visible reviews. I approved the navigation and messages changes as team leader and tested the pages in the browser before the commit. Type check, lint, 116 tests and the build passed.
 ================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: ITN-27 (bookings linked to an itinerary), ITN-28 (itinerary PDF)
+Prompt:
+Bonus UIs, part 2, frontend only on the itinerary planner (the backends already exist): on each day an "Add a booking" dialog that lists my confirmed flight and hotel bookings and links one to that day, with unlink, so its price feeds the budget (ITN-27); and a "Download PDF" button in the planner header that exports the itinerary in the currency chosen in the totals card (ITN-28). Translate every backend error and add node tests for the logic.
+How the output was used:
+I told Abdelrahman, whose planner this is, that I would build these two instead of him. Claude Code read the backend first and followed its real contract: the link endpoint includes the day, a label is required, and unlinking exists. I accepted that linked bookings show no dates (the stored link has none), that only upcoming bookings are offered, and that the frontend names the PDF file after the itinerary title. Type check, lint, 121 tests and the build passed.
+================================================

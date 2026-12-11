@@ -3,7 +3,8 @@
 // The itinerary planner (ITN-03 … ITN-18, ITN-20, ITN-25, ITN-26): the owner's view of one
 // itinerary. Days on a timeline with activities, images and costs; intercity transport;
 // totals in a chosen currency; city groups with hotel search; flight search for the trip;
-// the public / private switch; edit and delete.
+// the public / private switch; edit and delete. Bonus: linked bookings on each day (ITN-27,
+// booking-links.tsx) and the PDF export in the chosen display currency (ITN-28).
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -55,6 +56,7 @@ import { DayFormDialog } from "./day-forms";
 import { DayTimeline } from "./day-timeline";
 import { FindFlightsPanel } from "./find-flights";
 import { PageHeader, SectionHeading } from "./page-shell";
+import { PdfDownloadButton } from "./pdf-download";
 import { PlannerProvider, useFailureToast } from "./planner-context";
 import { ErrorState, NotFoundState, SignInPrompt } from "./state-panels";
 import { TransportSection } from "./transport";
@@ -255,6 +257,8 @@ function LoadedPlanner({
                   </Link>
                 </Button>
               ) : null}
+              {/* ITN-28: in the currency chosen in the totals card. */}
+              <PdfDownloadButton itineraryId={itinerary.id} title={itinerary.title} currency={currency} />
               <Button asChild variant="ghost">
                 <Link href={itineraryRoutes.edit(itinerary.id)}>
                   <PencilIcon data-icon="inline-start" />
