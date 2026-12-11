@@ -92,14 +92,15 @@ export const FILM_KEYFRAMES: readonly FilmKeyframe[] = [
 
 /**
  * Clouds around the cockpit, in scene coordinates: ahead of the nose at about its height, and a
- * deck below it. All far above the A380 and every A380 camera (cloud-layout.ts has the A380's).
+ * deck far below it. All far above the A380 and every A380 camera (cloud-layout.ts has the A380's).
  */
 export const COCKPIT_CLOUDS: readonly CloudSpec[] = [
-  { seed: 101, position: [-28, 297, 110], bounds: [28, 5, 18], volume: 26, segments: 14 },
-  { seed: 113, position: [42, 304, 165], bounds: [32, 6, 22], volume: 30, segments: 14 },
-  { seed: 127, position: [0, 289, 235], bounds: [80, 6, 35], volume: 36, segments: 16 },
-  { seed: 131, position: [-75, 302, 300], bounds: [50, 8, 30], volume: 40, segments: 12 },
-  { seed: 139, position: [10, 245, 130], bounds: [100, 4, 90], volume: 42, segments: 18 },
+  { seed: 101, position: [-40, 296, 150], bounds: [50, 5, 30], volume: 50, segments: 6, opacity: 0.5, shade: 0 },
+  { seed: 113, position: [60, 302, 215], bounds: [60, 6, 35], volume: 55, segments: 6, opacity: 0.5, shade: 0 },
+  { seed: 127, position: [0, 290, 300], bounds: [120, 6, 50], volume: 65, segments: 7, opacity: 0.45, shade: 0 },
+  // The deck far below the cockpit, and its faint base.
+  { seed: 139, position: [10, 215, 180], bounds: [160, 4, 140], volume: 85, segments: 9, opacity: 0.45, shade: 0 },
+  { seed: 149, position: [0, 192, 200], bounds: [220, 4, 200], volume: 95, segments: 8, opacity: 0.3, shade: 1 },
 ];
 
 /** p limited to 0..1 (NaN counts as 0). */
@@ -208,6 +209,26 @@ export function cutHeightAt(p: number): number {
   if (x < CUT_OPENING[0] || x > CUT_CLOSING[1]) return CUT_CLOSED_Y;
   const opened = smoothstep(CUT_OPENING[0], CUT_OPENING[1], x) * (1 - smoothstep(CUT_CLOSING[0], CUT_CLOSING[1], x));
   return CUT_START_Y + (CUT_OPEN_Y - CUT_START_Y) * opened;
+}
+
+/** The A380's passenger cabin (as in cabin-zones.ts and cabin-seats.ts; a test keeps them equal). */
+export const FILM_CABIN = { topY: 10, halfWidth: 3.2, zFront: 28.6, zBack: -15.6 } as const;
+
+/**
+ * Whether the overhead bins and ceiling strips show: only while the camera is inside the A380's
+ * cabin (inside the fuselage, below its top) under a closed roof. From the rise onwards the roof
+ * is cut open and the camera looks down: they would hide the seats.
+ */
+export function ceilingShownAt(p: number): boolean {
+  const x = clampProgress(p);
+  if (x < SCENE_SWITCH_AT || cutHeightAt(x) !== CUT_CLOSED_Y) return false;
+  const [cx, cy, cz] = filmPoseAt(x).position;
+  return (
+    cy < FILM_CABIN.topY &&
+    Math.abs(cx) < FILM_CABIN.halfWidth &&
+    cz < FILM_CABIN.zFront &&
+    cz > FILM_CABIN.zBack
+  );
 }
 
 /** The cabin lights are on while the camera is in or just above the cabin. */

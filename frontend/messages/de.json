@@ -52,6 +52,10 @@
     }
   },
   "Menu": {
+    "theme": {
+      "toLight": "Zum hellen Modus wechseln",
+      "toDark": "Zum dunklen Modus wechseln"
+    },
     "brandLine": "Travel Platform / {year}",
     "location": "Kairo, Ägypten"
   },

@@ -2,8 +2,9 @@
 
 // The 3D scene of the cabin explorer (FLT-19): the plane, one see-through tube per cabin and a
 // camera that moves between the overview and a cabin. A focused cabin opens as a cutaway: the
-// plane's roof above it is clipped away and its seats (cabin-interior.tsx) show. The plane flies
-// in a sunset sky above a deck of clouds (cabin-sky.tsx). Loaded only when the explorer opens
+// plane's roof above it is clipped away and its seats (cabin-interior.tsx) show. The scene follows
+// the site's theme: light, the plane flies in a sunset sky above a deck of clouds (cabin-sky.tsx);
+// dark, it stands on a black stage with a soft ground shadow. Loaded only when the explorer opens
 // (next/dynamic with ssr: false in cabin-explorer.tsx), so three.js stays out of the page's
 // first JavaScript. The DOM cabin control in the dialog is the accessible path; everything
 // here is extra. Unmounted with the dialog content, which stops the render loop.
@@ -18,10 +19,12 @@ import {
   type RefObject,
 } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { useTheme } from "next-themes";
 import { DoubleSide, FrontSide, Mesh, Plane as ClipPlane, Vector3, type Material } from "three";
 import {
   CameraControls,
   CameraControlsImpl,
+  ContactShadows,
   Environment,
   Html,
   Lightformer,
@@ -32,7 +35,15 @@ import { cn } from "@/lib/utils";
 import type { CabinCategory } from "../../lib/types";
 import { GALLEY_DEPTH } from "./cabin-fittings";
 import { CabinInterior } from "./cabin-interior";
-import { CloudBank, SUN_COLOR, SUN_DIRECTION, SunsetSky } from "./cabin-sky";
+import {
+  CloudBank,
+  MOON_COLOR,
+  MOON_DIRECTION,
+  SUN_COLOR,
+  SUN_DIRECTION,
+  SunsetSky,
+  type SkyMode,
+} from "./cabin-sky";
 import { EXPLORER_CLOUDS } from "./cloud-layout";
 import {
   CAMERA_FOV,
@@ -51,9 +62,11 @@ export const MODEL_URL = "/models/cabin-plane.glb";
 // from a CDN. The module itself is lazy, so preloading here costs the page nothing.
 useGLTF.preload(MODEL_URL, false, true);
 
-/** The fog starts past every explorer camera's distance to the plane (78 m and more). */
-const FOG_NEAR = 260;
-const FOG_FAR = 1500;
+/** Light fog: far past every explorer camera's distance to the plane (78 m and more). */
+const FOG_NEAR = 500;
+const FOG_FAR = 2800;
+/** The dark stage: the model stands on y ≈ -1 (its lowest point), with a soft shadow there. */
+const GROUND_Y = -1;
 /** Past the sky dome's corners (cabin-sky.tsx) from any explorer camera. */
 const CAMERA_FAR = 2000;
 /** How far the pointer can move the overview camera, in metres. */
@@ -144,6 +157,9 @@ export default function CabinStage({
   // This Canvas' own cutaway planes, created once.
   const [planes] = useState(() => new CutawayPlanes());
   const focusedZone = zones.find((zone) => zone.category === focused) ?? null;
+  // The site's theme (dark until next-themes knows; this module only runs in the browser).
+  const { resolvedTheme } = useTheme();
+  const light = resolvedTheme === "light";
 
   return (
     <div className="absolute inset-0">
@@ -159,15 +175,32 @@ export default function CabinStage({
           gl.localClippingEnabled = true;
         }}
       >
-        <SunsetSky fogNear={FOG_NEAR} fogFar={FOG_FAR} />
-        <CabinLighting />
-        {/* All below the plane: they never come between the camera and the plane. */}
-        <CloudBank clouds={EXPLORER_CLOUDS} />
+        {light ? (
+          <>
+            <SunsetSky fogNear={FOG_NEAR} fogFar={FOG_FAR} />
+            {/* All below the plane: they never come in front of it (cloud tests). */}
+            <CloudBank clouds={EXPLORER_CLOUDS} mode="sunset" />
+          </>
+        ) : (
+          <color attach="background" args={["#000000"]} />
+        )}
+        <CabinLighting mode={light ? "sunset" : "plain"} />
 
         {/* No Html fallback here: it would mount and unmount a React root. The loading text is
             in the DOM layer below until the plane is in. */}
         <Suspense fallback={null}>
           <CabinPlaneModel planes={planes} onLoaded={() => setLoaded(true)} />
+          {light ? null : (
+            <ContactShadows
+              position={[0, GROUND_Y, 0]}
+              scale={140}
+              far={30}
+              blur={2.5}
+              opacity={0.55}
+              resolution={512}
+              color="#000000"
+            />
+          )}
         </Suspense>
 
         {/* Not clipped: floors and seats stay whole inside the cut-away cabin. */}
@@ -208,30 +241,49 @@ export default function CabinStage({
   );
 }
 
-/** The sun light is placed this far along the sun's direction (only its direction matters). */
-const SUN_LIGHT_DISTANCE = 200;
-const SUN_POSITION: [number, number, number] = [
-  SUN_DIRECTION[0] * SUN_LIGHT_DISTANCE,
-  SUN_DIRECTION[1] * SUN_LIGHT_DISTANCE,
-  SUN_DIRECTION[2] * SUN_LIGHT_DISTANCE,
+/** Directional lights are placed this far along their direction (only the direction matters). */
+const LIGHT_DISTANCE = 200;
+const along = ([x, y, z]: readonly number[]): [number, number, number] => [
+  x * LIGHT_DISTANCE,
+  y * LIGHT_DISTANCE,
+  z * LIGHT_DISTANCE,
 ];
 // Scene colours (three.js, not CSS): a warm sky above, a cool blue below the cloud deck.
 const SKY_LIGHT_COLOR = "#ffd9bb";
 const GROUND_LIGHT_COLOR = "#6d7b99";
 
 /**
- * The scene's light, built in the scene: a faint ambient light, an environment of three
- * Lightformers (no Environment preset, no HDR file to download), a warm directional light from
- * the low sun (cabin-sky.tsx), and a sky/ground hemisphere light that also lights the clouds'
- * shaded sides. No shadows. Shared with the home page's film.
+ * Per look: the ambient light, the environment's strength, and the directional light. The
+ * sunset is rendered at a lower exposure (cabin-sky.tsx), so its lights are raised to match.
  */
-export function CabinLighting() {
+const LIGHTING = {
+  plain: { ambient: 0.15, environment: 1 },
+  sunset: { ambient: 0.25, environment: 1.6 },
+  night: { ambient: 0.12, environment: 0.55 },
+} as const;
+
+/**
+ * The scene's light, built in the scene: a faint ambient light and an environment of three
+ * Lightformers (no Environment preset, no HDR file to download); "sunset" adds a warm light from
+ * the low sun and a sky/ground hemisphere light (which also lights the clouds' shaded sides),
+ * "night" a cool moon light; "plain" is the dark explorer's stage. No shadows. Shared with the
+ * home page's film.
+ */
+export function CabinLighting({ mode }: { mode: "plain" | SkyMode }) {
+  const look = LIGHTING[mode];
   return (
     <>
-      <ambientLight intensity={0.15} />
-      <directionalLight position={SUN_POSITION} color={SUN_COLOR} intensity={2} />
-      <hemisphereLight args={[SKY_LIGHT_COLOR, GROUND_LIGHT_COLOR, 0.8]} />
-      <Environment resolution={256}>
+      <ambientLight intensity={look.ambient} />
+      {mode === "sunset" ? (
+        <>
+          <directionalLight position={along(SUN_DIRECTION)} color={SUN_COLOR} intensity={3.4} />
+          <hemisphereLight args={[SKY_LIGHT_COLOR, GROUND_LIGHT_COLOR, 0.7]} />
+        </>
+      ) : null}
+      {mode === "night" ? (
+        <directionalLight position={along(MOON_DIRECTION)} color={MOON_COLOR} intensity={0.8} />
+      ) : null}
+      <Environment resolution={256} environmentIntensity={look.environment}>
         <Lightformer
           form="rect"
           intensity={2.5}

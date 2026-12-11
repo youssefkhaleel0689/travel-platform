@@ -1,7 +1,8 @@
 "use client";
 
-// The scroll story under the hero (PR 13, part 2), from the Figma frame: a rounded image card
-// centred on a black stage, a giant outlined word over it, three facts and a route bar. The
+// The scroll story under the hero (PR 13, part 2), from the Figma frame: a large rounded image
+// card centred on the page's background (theme tokens; the card itself is a photo, so what sits
+// on it stays light), a giant outlined word over it, three facts and a route bar. The
 // stage is pinned with CSS sticky while the section scrolls by; a GSAP timeline is scrubbed by
 // that scroll.
 //
@@ -139,7 +140,7 @@ export function ScrollStory() {
       ref={sectionRef}
       aria-labelledby="landing-story-title"
       // Full bleed under the md rail, like the hero. 300vh of scroll only in the motion version.
-      className="relative w-full bg-black text-white md:-ms-24 md:w-[calc(100%+6rem)] md:motion-safe:h-[300vh]"
+      className="relative w-full bg-background text-foreground md:-ms-24 md:w-[calc(100%+6rem)] md:motion-safe:h-[300vh]"
     >
       <h2 id="landing-story-title" className="sr-only">
         {t("title")}
@@ -147,13 +148,16 @@ export function ScrollStory() {
 
       {/* The stage. md:ps-24 keeps its content centred in the area beside the rail. */}
       <div className="md:ps-24 md:motion-safe:sticky md:motion-safe:top-16 md:motion-safe:h-[calc(100svh-4rem)] md:motion-safe:overflow-hidden">
-        {/* --card-w: the card's width in the motion version. 80% of the stage, at most max-w-6xl,
-            and at most as wide as a 16:9 card 78% of the stage height. The card and the facts
-            both use it, so the facts always sit over the card's start half. */}
-        <div className="flex flex-col gap-12 px-6 py-16 md:motion-safe:relative md:motion-safe:size-full md:motion-safe:items-center md:motion-safe:justify-center md:motion-safe:p-0 md:motion-safe:[--card-w:min(80%,72rem,calc((100svh-4rem)*0.78*16/9))]">
+        {/* --card-w and --card-h: the card's size in the motion version, 94% of the stage's width
+            and 90% of its height, centred (a small gap under the top bar). The card, the facts
+            and the route bar all use them, so the facts sit over the card's start half and the
+            bar in its bottom end corner. */}
+        <div className="flex flex-col gap-12 px-6 py-16 md:motion-safe:relative md:motion-safe:size-full md:motion-safe:items-center md:motion-safe:justify-center md:motion-safe:p-0 md:motion-safe:[--card-h:90%] md:motion-safe:[--card-w:94%]">
           {/* The card and the word over it. */}
-          {/* A size container: the word is sized in cqw, so it fits the card at any width. */}
-          <div className="@container relative mx-auto aspect-video w-full max-w-6xl md:motion-safe:w-(--card-w)">
+          {/* A container: the word is sized in container units, so it fits the card at any size.
+              Phones keep a 16:9 card; the motion version fills --card-w by --card-h (any ratio,
+              the photo covers it) and is a size container, so the word can use its height too. */}
+          <div className="@container relative mx-auto aspect-video w-full max-w-6xl md:motion-safe:aspect-auto md:motion-safe:h-(--card-h) md:motion-safe:w-(--card-w) md:motion-safe:max-w-none md:motion-safe:@container-size">
             <div className="absolute inset-0 overflow-hidden rounded-2xl border border-border">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -163,7 +167,7 @@ export function ScrollStory() {
                 className="size-full object-cover"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
-              <p className="absolute start-4 top-4 text-xs tracking-widest text-muted-foreground uppercase md:start-6 md:top-6">
+              <p className="absolute start-4 top-4 text-xs tracking-widest text-white/70 uppercase md:start-6 md:top-6">
                 <span className="sr-only">{t("cardLabel")}</span>
                 <span aria-hidden="true">{routeCodes}</span>
               </p>
@@ -177,7 +181,9 @@ export function ScrollStory() {
                 // Sized from the card's width (cqw); scaled from its own centre by the timeline.
                 // Arabic: Noto Sans Arabic at 700 is wide and its joined letters overlap, so the
                 // stroke shows on the overlaps; it gets weight 400 and a 1.25px stroke instead.
-                className="text-[22cqw] leading-none font-bold text-transparent [-webkit-text-stroke:2px_var(--muted-foreground)] md:motion-safe:text-[26cqw] [&:lang(ar)]:font-normal [&:lang(ar)]:[-webkit-text-stroke-width:1.25px]"
+                // On the photo in both themes, so a light stroke (it was the dark theme's grey).
+                // In the motion version at most 70% of the card's height, for very wide cards.
+                className="text-[22cqw] leading-none font-bold text-transparent [-webkit-text-stroke:2px_rgb(255_255_255/0.6)] md:motion-safe:text-[min(26cqw,70cqh)] [&:lang(ar)]:font-normal [&:lang(ar)]:[-webkit-text-stroke-width:1.25px]"
               >
                 {t("word")}
               </span>
@@ -185,7 +191,8 @@ export function ScrollStory() {
           </div>
 
           {/* The facts: in one place over the card's start half in the motion version. */}
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 md:motion-safe:absolute md:motion-safe:inset-y-0 md:motion-safe:start-[calc((100%-var(--card-w))/2)] md:motion-safe:mx-0 md:motion-safe:grid md:motion-safe:w-[calc(var(--card-w)/2)] md:motion-safe:content-center md:motion-safe:ps-8">
+          {/* Over the photo there, so light text in both themes; below the card on phones, tokens. */}
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 md:motion-safe:absolute md:motion-safe:inset-y-0 md:motion-safe:start-[calc((100%-var(--card-w))/2)] md:motion-safe:mx-0 md:motion-safe:grid md:motion-safe:w-[calc(var(--card-w)/2)] md:motion-safe:max-w-none md:motion-safe:content-center md:motion-safe:ps-10 md:motion-safe:text-white">
             {FACTS.map((fact) => (
               <div
                 key={fact.title}
@@ -197,17 +204,17 @@ export function ScrollStory() {
                   {t(fact.title)}
                 </h2>
                 {/* Mono spaces Arabic words oddly: the sans font in Arabic. */}
-                <p className="font-mono text-sm text-white/70 md:text-base [&:lang(ar)]:font-sans">
+                <p className="font-mono text-sm text-muted-foreground md:text-base md:motion-safe:text-white/70 [&:lang(ar)]:font-sans">
                   {t(fact.detail)}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* The route bar, bottom end. */}
+          {/* The route bar, in the card's bottom end corner. */}
           <div
             data-story="route"
-            className="mx-auto flex w-full max-w-6xl justify-start md:justify-end md:motion-safe:absolute md:motion-safe:end-6 md:motion-safe:bottom-6 md:motion-safe:w-auto md:motion-safe:opacity-0"
+            className="mx-auto flex w-full max-w-6xl justify-start md:justify-end md:motion-safe:absolute md:motion-safe:end-[calc((100%-var(--card-w))/2+1.5rem)] md:motion-safe:bottom-[calc((100%-var(--card-h))/2+1.5rem)] md:motion-safe:w-auto md:motion-safe:opacity-0"
           >
             <div className="flex items-center gap-4 rounded-full border border-border bg-card py-2 ps-5 pe-2 text-card-foreground">
               <p className="text-sm">

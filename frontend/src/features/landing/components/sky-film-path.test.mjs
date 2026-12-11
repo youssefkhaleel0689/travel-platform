@@ -19,7 +19,9 @@ import {
   SCENE_SWITCH_AT,
   WHITEOUT_IN,
   WHITEOUT_OUT,
+  FILM_CABIN,
   beatAt,
+  ceilingShownAt,
   cabinLightsOn,
   cabinProgress,
   cutHeightAt,
@@ -182,8 +184,8 @@ test("clouds fill the windshield view, and none is near the cockpit or near the 
       }),
     );
     assert.ok(gap >= 15, `${cloud.seed} is ${gap.toFixed(1)} m from the cockpit`);
-    // Far above every A380 camera (at most y 60) and the plane itself.
-    assert.ok(cloudBottomY(cloud) > 200, `above the A380 part: ${cloudBottomY(cloud)}`);
+    // Above every A380 camera (at most y 60) and the plane itself.
+    assert.ok(cloudBottomY(cloud) > 70, `above the A380 part: ${cloudBottomY(cloud)}`);
   }
 });
 
@@ -309,6 +311,22 @@ test("the roof: closed in the cockpit and at the start of the A380 part, open at
 test("the cut range is the whole passenger section", () => {
   assert.equal(ZONE_Z_FRONT, 28.6);
   assert.equal(ZONE_Z_BACK, -15.6);
+});
+
+test("bins and ceiling strips: shown in the aisle shots only, hidden in the cockpit and from the rise on", () => {
+  assert.deepEqual(FILM_CABIN, { topY: CABIN_TOP_Y, halfWidth: CABIN_INNER_HALF_WIDTH, zFront: ZONE_Z_FRONT, zBack: ZONE_Z_BACK });
+  assert.equal(ceilingShownAt(0.1), false, "the cockpit");
+  for (const p of range(SCENE_SWITCH_AT, cabinProgress(0.2) - 0.001, 0.005)) assert.equal(ceilingShownAt(p), true, `aisle at ${p}`);
+  for (const p of range(cabinProgress(0.2) + 0.001, 1, 0.005)) {
+    assert.equal(ceilingShownAt(p), false, `rise and after at ${p}`);
+  }
+  // Never shown with the roof open or the camera above the fuselage.
+  for (const p of range(0, 1, 0.002)) {
+    if (ceilingShownAt(p)) {
+      assert.equal(cutHeightAt(p), CUT_CLOSED_Y);
+      assert.ok(filmPoseAt(p).position[1] < CABIN_TOP_Y);
+    }
+  }
 });
 
 test("the cabin lights: off in the cockpit, on from the switch until the camera is well above the cabin", () => {

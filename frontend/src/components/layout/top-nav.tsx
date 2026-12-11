@@ -1,6 +1,6 @@
 "use client";
 
-// App shell top navigation: fixed header (wordmark, notification slot, language menu,
+// App shell top navigation: fixed header (wordmark, notification slot, language menu, theme switch,
 // hamburger) and a full-screen menu panel that wipes open with a GSAP clip-path timeline.
 // Adapted from the 21st.dev "immersive full screen nav" (Hyperiux); links come from
 // src/lib/navigation.ts, never hard-coded here.
@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { getNavItems, isNavItemActive, type Role } from "@/lib/navigation";
 import { COPYRIGHT_YEAR } from "@/lib/site";
 import { LocaleSwitcher } from "./locale-switcher";
+import { ThemeToggle } from "./theme-toggle";
 import { useFocusTrap } from "./use-focus-trap";
 import { WithPathname } from "./with-pathname";
 
@@ -227,6 +228,7 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
           <div className="flex items-center gap-1">
             {notificationSlot}
             <LocaleSwitcher />
+            <ThemeToggle />
             <Button
               ref={toggleRef}
               variant="ghost"

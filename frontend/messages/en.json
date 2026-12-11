@@ -52,6 +52,10 @@
     }
   },
   "Menu": {
+    "theme": {
+      "toLight": "Switch to light mode",
+      "toDark": "Switch to dark mode"
+    },
     "brandLine": "Travel Platform / {year}",
     "location": "Cairo, Egypt"
   },

@@ -3,7 +3,8 @@
 // The inside of the cabins for the cutaway view (FLT-19), shared by the explorer and the home
 // page's film: carpet with lighter aisle runners, seat rows, overhead bins, warm ceiling strips,
 // bulkheads between the cabins and galleys at both ends, and soft warm light in the focused
-// cabin. Hidden by the fuselage until the roof is cut away. The seats are decorative (see
+// cabin. The bins and strips show only while the camera is inside the cabin (showCeiling): from
+// above, through the cut-away roof, they would hide the seats. Hidden by the fuselage until the roof is cut away. The seats are decorative (see
 // cabin-seats.ts): none of them is a real seat.
 //
 // Seats have two levels of detail, chosen per zone (only that zone's seats change):
@@ -162,11 +163,22 @@ type CabinInteriorProps = {
   /** The cabin the camera is in: it gets the warm light. */
   focused: CabinCategory | null;
   detail?: InteriorDetail;
+  /**
+   * The bins and ceiling strips: only while the camera is inside the cabin under a closed roof.
+   * The explorer's cameras always look down through the cut, so it leaves this off.
+   */
+  showCeiling?: boolean;
 };
 
 const FOCUSED_DETAIL: InteriorDetail = { mode: "focused" };
 
-export function CabinInterior({ zones, value, focused, detail = FOCUSED_DETAIL }: CabinInteriorProps) {
+export function CabinInterior({
+  zones,
+  value,
+  focused,
+  detail = FOCUSED_DETAIL,
+  showCeiling = false,
+}: CabinInteriorProps) {
   const resources = useMemo(() => createResources(), []);
   // Created here, so disposed here (dispose={null} on the meshes keeps fiber from doing it twice).
   useEffect(() => () => disposeResources(resources), [resources]);
@@ -205,6 +217,7 @@ export function CabinInterior({ zones, value, focused, detail = FOCUSED_DETAIL }
           selected={value === zone.category}
           lit={focused === zone.category}
           detail={detail}
+          showCeiling={showCeiling}
         />
       ))}
       <BoxInstances boxes={fittings.panels} geometry={resources.box} material={resources.cabinWall} />
@@ -221,9 +234,10 @@ type ZoneInteriorProps = {
   selected: boolean;
   lit: boolean;
   detail: InteriorDetail;
+  showCeiling: boolean;
 };
 
-function ZoneInterior({ zone, resources, selected, lit, detail }: ZoneInteriorProps) {
+function ZoneInterior({ zone, resources, selected, lit, detail, showCeiling }: ZoneInteriorProps) {
   const layout = useMemo(() => seatPositionsFor(zone), [zone]);
   const lightZs = useMemo(() => interiorLightZs(zone), [zone]);
   const length = zone.zStart - zone.zEnd;
@@ -279,8 +293,11 @@ function ZoneInterior({ zone, resources, selected, lit, detail }: ZoneInteriorPr
       )}
       <BoxInstances boxes={boxes.walls} geometry={resources.box} material={resources.cabinWall} />
 
-      <BinRows rows={boxes.bins} length={boxes.inner} centerZ={zone.centerZ} material={resources.bin} />
-      <BoxInstances boxes={boxes.strips} geometry={resources.box} material={resources.ceilingStrip} />
+      {/* Hidden, not unmounted: they come and go as the camera enters and leaves the cabin. */}
+      <group visible={showCeiling}>
+        <BinRows rows={boxes.bins} length={boxes.inner} centerZ={zone.centerZ} material={resources.bin} />
+        <BoxInstances boxes={boxes.strips} geometry={resources.box} material={resources.ceilingStrip} />
+      </group>
 
       {/* Only in the cabin the camera is in; reaching a little past the cabin's length. */}
       {lit

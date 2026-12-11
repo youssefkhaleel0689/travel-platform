@@ -52,6 +52,10 @@
     }
   },
   "Menu": {
+    "theme": {
+      "toLight": "التبديل إلى الوضع الفاتح",
+      "toDark": "التبديل إلى الوضع الداكن"
+    },
     "brandLine": "Travel Platform / {year}",
     "location": "القاهرة، مصر"
   },

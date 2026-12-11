@@ -127,7 +127,7 @@ export function CabinExplorer({ cabins, value, onCabinChange }: CabinExplorerPro
       }}
     >
       {/* Always stacked: the card is narrow (about 380px) whatever the viewport. */}
-      <div className="flex flex-col gap-4 rounded-lg bg-black p-4 text-white">
+      <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground">
         <div className="flex items-start gap-3">
           <PlaneIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           <div className="flex flex-col gap-1">
@@ -145,11 +145,12 @@ export function CabinExplorer({ cabins, value, onCabinChange }: CabinExplorerPro
       {/* The built-in close button has an untranslated label: Done and Escape close instead.
           A full-screen grid: title, cabin control, stage, bottom bar on md and up; on phones
           title, stage, control, bar (the `order` classes). Only the stage row stretches, so the
-          bar always fits. No zoom on open or close here (fade only); Radix locks the page
+          bar always fits. Theme tokens throughout, so it reads in light and dark; the 3D stage
+          follows the theme itself. No zoom on open or close here (fade only); Radix locks the page
           scroll behind the modal, and nothing inside scrolls but the control, sideways. */}
       <DialogContent
         showCloseButton={false}
-        className="inset-0 top-0 start-0 grid h-dvh w-screen max-w-none translate-x-0 translate-y-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-0 overflow-hidden overscroll-none rounded-none bg-black p-0 text-white ring-0 sm:max-w-none md:grid-rows-[auto_auto_minmax(0,1fr)_auto] rtl:translate-x-0 data-open:zoom-in-100! data-closed:zoom-out-100!"
+        className="inset-0 top-0 start-0 grid h-dvh w-screen max-w-none translate-x-0 translate-y-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-0 overflow-hidden overscroll-none rounded-none bg-background p-0 text-foreground ring-0 sm:max-w-none md:grid-rows-[auto_auto_minmax(0,1fr)_auto] rtl:translate-x-0 data-open:zoom-in-100! data-closed:zoom-out-100!"
       >
         <div className="flex min-h-12 items-center justify-between gap-3 px-4 pt-3 md:px-6">
           <DialogTitle className="text-sm font-medium text-muted-foreground">

@@ -1,7 +1,8 @@
 "use client";
 
-// The 3D scene of the home page's film (PR 13, part 3): a 737 cockpit high above a sunset cloud
-// deck, then the explorer's A380 with all four cabins' fittings and seats. The scroll moves the
+// The 3D scene of the home page's film (PR 13, part 3): a 737 cockpit high above a cloud deck,
+// then the explorer's A380 with all four cabins' fittings and seats. It follows the site's
+// theme: a sunset in light mode, a starry night with dark clouds and a cool moon in dark mode. The scroll moves the
 // camera along sky-film-path.ts and opens and closes the A380's roof; the switch from cockpit to
 // cabin happens under the page's white "cloud" layer. Loaded with next/dynamic (ssr: false) by
 // sky-film.tsx, so three.js stays out of the page's first JavaScript. Renders on demand only:
@@ -13,6 +14,7 @@
 
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTheme } from "next-themes";
 import { useGLTF } from "@react-three/drei";
 import { Box3, BufferAttribute, BufferGeometry, InstancedMesh, Mesh, Vector3, type Object3D } from "three";
 import {
@@ -21,7 +23,11 @@ import {
   CutawayPlanes,
 } from "@/features/flights/customer/components/cabin-explorer/cabin-stage";
 import { CabinInterior, type InteriorDetail } from "@/features/flights/customer/components/cabin-explorer/cabin-interior";
-import { CloudBank, SunsetSky } from "@/features/flights/customer/components/cabin-explorer/cabin-sky";
+import {
+  CloudBank,
+  NightSky,
+  SunsetSky,
+} from "@/features/flights/customer/components/cabin-explorer/cabin-sky";
 import { GALLEY_DEPTH } from "@/features/flights/customer/components/cabin-explorer/cabin-fittings";
 import { EXPLORER_CLOUDS } from "@/features/flights/customer/components/cabin-explorer/cloud-layout";
 import {
@@ -35,6 +41,7 @@ import {
   COCKPIT_OFFSET,
   FILM_FOV,
   cabinLightsOn,
+  ceilingShownAt,
   cutHeightAt,
   filmPoseAt,
 } from "./sky-film-path";
@@ -43,9 +50,12 @@ import {
 const COCKPIT_URL = "/models/cockpit.glb";
 useGLTF.preload(COCKPIT_URL, false, true);
 
-/** The fog starts past the A380 in the widest view and blends the far clouds into the horizon. */
-const FOG_NEAR = 260;
-const FOG_FAR = 1500;
+/** Light fog, far past the A380 in the widest view, so the sky's gradient shows. */
+const FOG_NEAR = 500;
+const FOG_FAR = 2800;
+/** The night's fog hides the far edge of the cloud deck. */
+const NIGHT_FOG_NEAR = 300;
+const NIGHT_FOG_FAR = 1600;
 /** The cockpit's nearest panels are about 30 cm from the eye; the far plane passes the sky dome. */
 const CAMERA_NEAR = 0.1;
 const CAMERA_FAR = 2000;
@@ -76,6 +86,9 @@ export default function SkyFilmScene({ progress, onInvalidate }: SkyFilmScenePro
     return created;
   });
   const start = filmPoseAt(0);
+  // The site's theme (dark until next-themes knows; this module only runs in the browser).
+  const { resolvedTheme } = useTheme();
+  const mode = resolvedTheme === "light" ? "sunset" : "night";
 
   return (
     <Canvas
@@ -91,10 +104,14 @@ export default function SkyFilmScene({ progress, onInvalidate }: SkyFilmScenePro
       // Decorative: the titles in the DOM carry the meaning.
       aria-hidden="true"
     >
-      {/* No stars: they do not belong in a sunset sky this bright. */}
-      <SunsetSky fogNear={FOG_NEAR} fogFar={FOG_FAR} />
-      <CabinLighting />
-      <CloudBank clouds={FILM_CLOUDS} />
+      {/* Stars only at night: they do not belong in a sunset sky this bright. */}
+      {mode === "sunset" ? (
+        <SunsetSky fogNear={FOG_NEAR} fogFar={FOG_FAR} />
+      ) : (
+        <NightSky fogNear={NIGHT_FOG_NEAR} fogFar={NIGHT_FOG_FAR} />
+      )}
+      <CabinLighting mode={mode} />
+      <CloudBank clouds={FILM_CLOUDS} mode={mode} />
       <Suspense fallback={null}>
         <CabinPlaneModel planes={planes} />
       </Suspense>
@@ -192,6 +209,9 @@ function FilmRig({ zones, planes, progress, onInvalidate }: FilmRigProps) {
   /** Economy's lights: on from the switch to the cabin until the camera is well above it. */
   const [lit, setLit] = useState(false);
   const litRef = useRef(false);
+  /** The bins and ceiling strips: only in the aisle shots (they would hide the seats from above). */
+  const [ceiling, setCeiling] = useState(false);
+  const ceilingRef = useRef(false);
 
   useEffect(() => {
     onInvalidate(invalidate);
@@ -214,8 +234,21 @@ function FilmRig({ zones, planes, progress, onInvalidate }: FilmRigProps) {
       litRef.current = shouldLight;
       setLit(shouldLight);
     }
+    const shouldShowCeiling = ceilingShownAt(p);
+    if (shouldShowCeiling !== ceilingRef.current) {
+      ceilingRef.current = shouldShowCeiling;
+      setCeiling(shouldShowCeiling);
+    }
   });
 
   // Not clipped: floors and seats stay whole under the open roof.
-  return <CabinInterior zones={zones} value={null} focused={lit ? "ECONOMY" : null} detail={FILM_DETAIL} />;
+  return (
+    <CabinInterior
+      zones={zones}
+      value={null}
+      focused={lit ? "ECONOMY" : null}
+      detail={FILM_DETAIL}
+      showCeiling={ceiling}
+    />
+  );
 }
