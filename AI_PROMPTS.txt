@@ -1806,3 +1806,12 @@ Rename the site from "Travel Platform" to "Safarny" and use our new logo (made b
 How the output was used:
 I made the logo in Picsart. Claude (chat) removed the white and black backgrounds, cropped and resized the files (wordmark 192px tall, mark 256px tall, plus a dark-theme mark) and placed them in frontend/public/brand; I chose to keep red as the only accent and to keep the phone tab bar. Claude Code made the code changes from a prompt Claude (chat) and I prepared: the logo switches with the theme class so there is no hydration mismatch, the nav items come from the existing navigation list so every role keeps the same links, and DESIGN.md describes the new shell. I checked the result in the browser in light and dark, English and Arabic, desktop and phone before the commit. Type check, lint, 104 tests and the build passed, and three.js stayed out of the initial JS.
 ================================================
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-09, ACC-11, GEN-07, ACC-14, ACC-15, ACC-16
+Prompt:
+Can you also make it so the hotel moderators can see what hotel they are moderating in their profile / my hotel, same thing for airline if that's an issue. Also in the admin audit log it doesn't exactly say which account gets activated / reactivated / created / etc. Open a PR and make sure all edge cases are covered.
+How the output was used:
+Claude found that My hotel and My airline already show the provider's name, so it added a "Hotel you manage" / "Airline you manage" row to the Profile page, read from GET /api/my-hotel and GET /api/my-airline. The row handles a deactivated provider, a moderator with no assignment, errors with retry, and a temporary password not yet changed. For the audit log it added entityName and entityDetail to each row on the backend (account name and email, hotel name and address, airline name and IATA code; null for other kinds or when it no longer exists), with 4 unit tests, and the page now shows them. Tried in the browser in English and Arabic; the moderator states were simulated in the tab, so no test accounts were created. Backend: 1854 tests and the build pass; frontend: tsc, lint, 104 tests and the build pass.
+================================================
