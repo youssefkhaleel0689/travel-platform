@@ -19,6 +19,7 @@ import { communityRoutes, formatDate } from "../lib/routes";
 import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { Comment, PageResult, PostDetail as PostModel } from "../lib/types";
 import { ReportAction } from "@/features/shared/report/report-action";
+import { AttachedItinerary } from "./attached-itinerary";
 
 type UserBrief = { id: string; name: string };
 type PostDetailProps = { postId: string; commentsPage: number };
@@ -175,6 +176,9 @@ export function PostDetail({ postId, commentsPage }: PostDetailProps) {
       </ul> : null}
 
       <div className="whitespace-pre-wrap text-base leading-8 text-foreground sm:text-lg">{post.body}</div>
+
+      {/* BLG-13: the author's public itinerary, when one is attached and still public. */}
+      {post.itineraryId ? <AttachedItinerary itineraryId={post.itineraryId} /> : null}
 
       <div className="flex flex-wrap items-center gap-3 border-y border-border py-4">
         <Button variant={post.likedByMe ? "secondary" : "outline"} disabled={pending} onClick={() => void toggleLike()}><ThumbsUpIcon />{post.likedByMe ? t("post.unlike") : t("post.like")}</Button>

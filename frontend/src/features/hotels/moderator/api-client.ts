@@ -13,6 +13,8 @@ import type {
   UpsertHotelPolicyInput,
   ReservationsPage,
   RoomStatusView,
+  ModeratorReviewsPage,
+  ReviewReplyResponse,
 } from "./types"
 import { ApiError as HotelApiError, apiFetch as fetchApi } from "@/lib/api"
 
@@ -102,6 +104,18 @@ export function createHotelApi(hotelId: string) {
           status ? `&status=${encodeURIComponent(status)}` : ""
         }`,
       ),
+
+    // -------- Reviews (HTL-24 list, HTL-26 reply) --------
+    // The public list of the hotel's visible reviews, newest first, 10 per page.
+    listReviews: (page: number) =>
+      fetchApi<ModeratorReviewsPage>(`/api/hotels/${hotelId}/reviews?page=${page}`),
+    // One reply per review: posting again replaces it. The backend checks that the
+    // moderator is assigned to the review's hotel.
+    replyToReview: (reviewId: string, body: string) =>
+      fetchApi<ReviewReplyResponse>(`/api/reviews/${encodeURIComponent(reviewId)}/reply`, {
+        method: "POST",
+        body: JSON.stringify({ body }),
+      }),
   }
 }
 

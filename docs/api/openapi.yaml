@@ -4116,6 +4116,94 @@ paths:
       summary: Create an airline profile (FLT-01, admin only)
       tags:
         - Airlines
+    get:
+      description: Includes DEACTIVATED airlines. Page size 10. The admin picks an airline here when creating its moderator or changing its status.
+      operationId: AirlinesController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          description: Page number, starting at 1. Page size is fixed at 10.
+          schema:
+            minimum: 1
+            maximum: 100000
+            default: 1
+            example: 1
+            type: integer
+      responses:
+        '200':
+          description: A page of results (page size 10).
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageDto'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/AirlineDto'
+        '400':
+          description: page is not a positive integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 400
+                code: VALIDATION_FAILED
+                error: Bad Request
+                message: Validation failed
+                errors:
+                  - field: page
+                    messages:
+                      - page must not be less than 1
+                path: /api/airlines
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '401':
+          description: Not logged in, the cookie is missing or invalid, or the account is not active (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              example:
+                statusCode: 401
+                code: UNAUTHENTICATED
+                error: Unauthorized
+                message: Authentication required
+                path: /api/airlines
+                timestamp: '2026-11-12T10:00:00.000Z'
+        '403':
+          description: The role is not allowed (FORBIDDEN), or a password change is pending (PASSWORD_CHANGE_REQUIRED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+              examples:
+                FORBIDDEN:
+                  summary: You do not have permission to do this
+                  value:
+                    statusCode: 403
+                    code: FORBIDDEN
+                    error: Forbidden
+                    message: You do not have permission to do this
+                    path: /api/airlines
+                    timestamp: '2026-11-12T10:00:00.000Z'
+                PASSWORD_CHANGE_REQUIRED:
+                  summary: A new password must be set before continuing
+                  value:
+                    statusCode: 403
+                    code: PASSWORD_CHANGE_REQUIRED
+                    error: Forbidden
+                    message: A new password must be set before continuing
+                    path: /api/airlines
+                    timestamp: '2026-11-12T10:00:00.000Z'
+      security:
+        - access_token: []
+      summary: List every airline, by name (admin) - ACC-13, ACC-15, GEN-05
+      tags:
+        - Airlines
   /api/airlines/{id}:
     get:
       description: Public for ACTIVE airlines. A DEACTIVATED airline is visible only to an admin or its assigned moderator; others get 404.

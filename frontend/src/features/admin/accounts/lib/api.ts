@@ -120,6 +120,57 @@ export function setProviderActive(type: ProviderType, id: string, active: boolea
   );
 }
 
+/** An airline or hotel the admin can pick for a new moderator (ACC-13). */
+export type ProviderOption = {
+  id: string;
+  name: string;
+  /** What tells two providers with the same name apart: the IATA code, or the address. */
+  detail: string;
+  active: boolean;
+};
+
+/** AirlineDto and HotelResponseDto, the fields the picker shows. */
+type AirlineRow = { id: string; name: string; iataCode: string; status: "ACTIVE" | "DEACTIVATED" };
+type HotelRow = { id: string; name: string; address: string; status: "ACTIVE" | "DEACTIVATED" };
+
+/** Lists come 10 per page; the picker reads at most this many pages (500 providers). */
+const MAX_PROVIDER_PAGES = 50;
+
+/** Every page of an admin list: the first one says how many more there are. */
+async function allPages<T>(path: string): Promise<T[]> {
+  const first = await apiFetch<Page<T>>(`${path}${toQuery({ page: 1 })}`);
+  const last = Math.min(first.meta.totalPages, MAX_PROVIDER_PAGES);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, last - 1) }, (_, index) =>
+      apiFetch<Page<T>>(`${path}${toQuery({ page: index + 2 })}`),
+    ),
+  );
+  return [first, ...rest].flatMap((page) => page.items);
+}
+
+/**
+ * Every airline (GET /api/airlines) or hotel (GET /api/hotels) for the moderator's role, by
+ * name. Both lists are admin only and include deactivated providers, which the picker shows
+ * but does not offer: the backend refuses a moderator for them (PROVIDER_DEACTIVATED).
+ */
+export async function getProviderOptions(role: ModeratorRole): Promise<ProviderOption[]> {
+  const options =
+    role === "AIRLINE_MODERATOR"
+      ? (await allPages<AirlineRow>("/api/airlines")).map((row) => ({
+          id: row.id,
+          name: row.name,
+          detail: row.iataCode,
+          active: row.status === "ACTIVE",
+        }))
+      : (await allPages<HotelRow>("/api/hotels")).map((row) => ({
+          id: row.id,
+          name: row.name,
+          detail: row.address,
+          active: row.status === "ACTIVE",
+        }));
+  return options.sort((a, b) => a.name.localeCompare(b.name) || a.detail.localeCompare(b.detail));
+}
+
 /** GET /api/auth/me: the signed-in admin's own id, whose row gets no actions. */
 export async function getOwnAccountId(): Promise<string> {
   const me = await apiFetch<{ id: string }>("/api/auth/me");

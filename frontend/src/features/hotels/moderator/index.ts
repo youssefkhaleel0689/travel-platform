@@ -18,6 +18,8 @@ export type {
   ApiError,
   AvailabilityStatus,
   RoomStatusSegmentStatus,
+  ModeratorReview,
+  ModeratorReviewsPage,
 } from "./types"
 export { createHotelApi, HotelApiError, errorMessage } from "./api-client"
 export { API_URL } from "./env"

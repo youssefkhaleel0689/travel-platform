@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import {
   ApiBody,
   ApiCookieAuth,
@@ -15,7 +15,11 @@ import {
 } from '../../common/auth/current-user.decorator';
 import { Public } from '../../common/auth/public.decorator';
 import { Roles } from '../../common/auth/roles.decorator';
+import { ApiPaginatedResponse } from '../../common/pagination/api-paginated-response.decorator';
+import { PageDto } from '../../common/pagination/dto/page.dto';
+import { PaginationQueryDto } from '../../common/pagination/dto/pagination-query.dto';
 import { ApiErrorResponse } from '../../common/swagger/api-error-response.decorator';
+import { forbidden, unauthenticated } from '../../common/swagger/standard-errors';
 import { AirlinesService } from './airlines.service';
 import { AirlineIdParamDto } from './dto/airline-id-param.dto';
 import { AirlineDto } from './dto/airline.dto';
@@ -25,6 +29,8 @@ import { UpdateAirlineDto } from './dto/update-airline.dto';
 // FLT-01: airline profiles. POST needs ADMIN, PATCH needs ADMIN or AIRLINE_MODERATOR (a
 // moderator only for the airline they are assigned to, checked in the service), GET is
 // public. The logged-in user comes from @CurrentUser() / @OptionalUser().
+const AIRLINES_PATH = '/api/airlines';
+
 @ApiTags('Airlines')
 @Controller('airlines')
 export class AirlinesController {
@@ -97,6 +103,37 @@ export class AirlinesController {
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<AirlineDto> {
     return this.airlines.create(dto, user);
+  }
+
+  @Get()
+  @Roles(Role.ADMIN)
+  @ApiCookieAuth('access_token')
+  @ApiOperation({
+    summary: 'List every airline, by name (admin) - ACC-13, ACC-15, GEN-05',
+    description:
+      'Includes DEACTIVATED airlines. Page size 10. The admin picks an airline here ' +
+      'when creating its moderator or changing its status.',
+  })
+  @ApiPaginatedResponse(AirlineDto)
+  @ApiErrorResponse({
+    status: 400,
+    description: 'page is not a positive integer',
+    examples: [
+      {
+        code: 'VALIDATION_FAILED',
+        message: 'Validation failed',
+        path: AIRLINES_PATH,
+        errors: [{ field: 'page', messages: ['page must not be less than 1'] }],
+      },
+    ],
+  })
+  @ApiErrorResponse(unauthenticated(AIRLINES_PATH))
+  @ApiErrorResponse(forbidden(AIRLINES_PATH))
+  list(
+    @Query() query: PaginationQueryDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<PageDto<AirlineDto>> {
+    return this.airlines.list(query.page, user);
   }
 
   @Get(':id')

@@ -1826,6 +1826,47 @@ What's the point of notifying an account that it is suspended when it can't open
 How the output was used:
 Claude found that every notification, the suspension notice included, is already mirrored to email when SMTP_ENABLE=true, so email on suspension needs only the SMTP settings, not code. It added an ACCOUNT_REACTIVATED notification that reactivating a suspended account sends (and emails when SMTP is on); reactivating an active account stays silent. Backend: the enum, admin-accounts.service.ts, two unit tests and the regenerated openapi.yaml (one line). Frontend: the type, its icon, the translated title and body in en, ar and de, and a test for the body text. Backend: 1852 tests pass and the build passes; frontend: tsc, lint, 105 tests and the build pass.
 ================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-04, ACC-11
+Prompt:
+When someone is signed out the navbar doesn't refresh; clicking it still says I'm signed in. Then: yes, fix it.
+How the output was used:
+Claude found that the session provider asked GET /api/auth/me only once per page load, so a sign-out in another tab, an expired session or a suspension never reached the menus until a reload. It now asks again when the tab comes back into view (at most every 5 seconds, and a failed check keeps the current state) and passes sign-ins and sign-outs to the site's other tabs with a BroadcastChannel, without making those tabs refresh the rotating cookie. tsc, lint, the 104 unit tests and the build pass.
+================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: BON-02 (favourites), HTL-26 (moderator reply to reviews), BLG-13 (itinerary on a blog post)
+Prompt:
+Bonus UIs, part 1, frontend only (the backends already exist): a heart button to save hotels and public itineraries with a /favourites page and a menu entry for travellers (BON-02); a Reviews tab in the hotel moderator dashboard to reply to each review, one reply per review (HTL-26); and an optional attached public itinerary in the blog post editor, shown as a card on the post (BLG-13). Load the saved state once per page, translate every backend error, and add node tests for the logic.
+How the output was used:
+Claude (chat) checked on my laptop that every bonus already had a backend, split the bonuses into three PRs and wrote the prompt; I told the owners of the touched pages (Zeyad, Fares, Abdelrahman) first. Claude Code read the backend controllers and DTOs and built the three UIs with 12 new tests (favourite state, reply form). I accepted its reported limits: the favourites list has no pager because the backend returns the whole list, an itinerary can be attached only to a saved post, and the moderator list shows only visible reviews. I approved the navigation and messages changes as team leader and tested the pages in the browser before the commit. Type check, lint, 116 tests and the build passed.
+================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: ITN-27 (bookings linked to an itinerary), ITN-28 (itinerary PDF)
+Prompt:
+Bonus UIs, part 2, frontend only on the itinerary planner (the backends already exist): on each day an "Add a booking" dialog that lists my confirmed flight and hotel bookings and links one to that day, with unlink, so its price feeds the budget (ITN-27); and a "Download PDF" button in the planner header that exports the itinerary in the currency chosen in the totals card (ITN-28). Translate every backend error and add node tests for the logic.
+How the output was used:
+I told Abdelrahman, whose planner this is, that I would build these two instead of him. Claude Code read the backend first and followed its real contract: the link endpoint includes the day, a label is required, and unlinking exists. I accepted that linked bookings show no dates (the stored link has none), that only upcoming bookings are offered, and that the frontend names the PDF file after the itinerary title. Type check, lint, 121 tests and the build passed.
+================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-13, ACC-15, GEN-05
+Prompt:
+How am I supposed to see the airline / hotel IDs to create a new moderator account? Then: replace the ID box with a dropdown menu.
+How the output was used:
+Claude found that hotels already had an admin list (GET /api/hotels) but airlines had none, so it added GET /api/airlines (admin only, every airline by name, 10 per page, deactivated ones included) with unit tests, and regenerated openapi.yaml. On the New moderator page the ID box became a dropdown of names (airlines with their code, hotels with their address), loading every page for the chosen role. Deactivated providers are shown but cannot be picked, entries with the same name and detail show the end of their id, a ?providerId= link still preselects, and an unknown id is dropped. Tested in the browser as admin in English and Arabic; the layout was fixed for very long names and right-to-left. Backend: 1853 tests and the build pass; frontend: tsc, lint, 104 tests and the build pass.
+================================================
+
 Date: 2026-12-11
 Student: Taher Khalaf
 Tool: Claude Code

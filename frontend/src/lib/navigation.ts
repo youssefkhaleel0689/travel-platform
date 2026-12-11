@@ -12,6 +12,7 @@ import {
   ChartColumn,
   ClipboardList,
   Flag,
+  Heart,
   Hotel,
   House,
   Map as MapIcon,
@@ -57,6 +58,8 @@ export const mainNav: readonly NavItem[] = [
   // Signed-in traveller: their bookings (Khaled's and Youssef's lists) are in the full menu.
   { key: "myFlights", href: "/flights/bookings", icon: Ticket, roles: ["USER"], inSideNav: false },
   { key: "myStays", href: "/hotels/bookings", icon: CalendarCheck, roles: ["USER"], inSideNav: false },
+  // Saved hotels and public itineraries (bonus BON-02).
+  { key: "favourites", href: "/favourites", icon: Heart, roles: ["USER"], inSideNav: false },
   // Every signed-in role has a profile, password and notifications (C2: ACC-08, ACC-09, GEN-01).
   { key: "account", href: "/account", icon: UserRound, roles: signedInRoles, inSideNav: true },
   { key: "notifications", href: "/notifications", icon: Bell, roles: signedInRoles, inSideNav: false },

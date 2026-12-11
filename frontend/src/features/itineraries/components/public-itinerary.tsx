@@ -9,6 +9,8 @@ import { CopyIcon, FlagIcon, Loader2Icon, PencilIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { FavouriteToggle } from "@/features/favourites/components/favourite-toggle";
+import { FavouritesProvider } from "@/features/favourites/components/favourites-provider";
 import { ReportAction } from "@/features/shared/report/report-action";
 import { Link, useRouter } from "@/i18n/navigation";
 import { errorCodeOf, isNotFoundError, isSignInError, type ItineraryErrorCode } from "../lib/errors";
@@ -140,6 +142,10 @@ export function PublicItineraryView({ itineraryId }: { itineraryId: string }) {
             </Button>
           ) : (
             <>
+              {/* BON-02: save it (travellers), or sign in first (visitors). */}
+              <FavouritesProvider>
+                <FavouriteToggle type="ITINERARY" targetId={itinerary.id} name={itinerary.title} />
+              </FavouritesProvider>
               <CloneButton itineraryId={itinerary.id} signedIn={me !== null} returnTo={returnTo} />
               {me === null ? (
                 // The shared ReportAction has no guest state: guests sign in first, as before.

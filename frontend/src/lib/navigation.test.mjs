@@ -23,6 +23,7 @@ const expected = {
       "/itineraries",
       "/flights/bookings",
       "/hotels/bookings",
+      "/favourites",
       "/account",
       "/notifications",
       "/blog",
@@ -91,6 +92,7 @@ test("moderator and admin pages are never offered to other roles", () => {
     "/blog/mine": "USER",
     "/flights/bookings": "USER",
     "/hotels/bookings": "USER",
+    "/favourites": "USER",
   };
   for (const [href, owner] of Object.entries(gated)) {
     const item = mainNav.find((entry) => entry.href === href);

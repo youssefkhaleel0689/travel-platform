@@ -1,10 +1,12 @@
 // One hotel in the search results (HTL-11, HTL-12): its first photo, name, star class,
 // address and city, guest rating, the nightly price of its cheapest qualifying room, the free
-// rooms, and a link to its rooms for the searched stay.
+// rooms, and a link to its rooms for the searched stay. BON-02: the heart saves it to the
+// traveller's favourites (needs a FavouritesProvider around the list, see results-board.tsx).
 
 import { BedDoubleIcon, ChevronRightIcon, StarIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { FavouriteToggle } from "@/features/favourites/components/favourite-toggle";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { formatPrice, hasRating } from "../lib/format";
@@ -67,9 +69,12 @@ export function HotelResultCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <h3 id={titleId} className="text-lg font-semibold tracking-tight">
-          <bdi>{hotel.name}</bdi>
-        </h3>
+        <div className="flex items-start justify-between gap-3">
+          <h3 id={titleId} className="text-lg font-semibold tracking-tight">
+            <bdi>{hotel.name}</bdi>
+          </h3>
+          <FavouriteToggle type="HOTEL" targetId={hotel.hotelId} name={hotel.name} className="shrink-0" />
+        </div>
         <p className="flex items-center gap-0.5">
           <span className="sr-only">{t("stars", { count: hotel.starClass })}</span>
           {Array.from({ length: hotel.starClass }, (_, index) => (

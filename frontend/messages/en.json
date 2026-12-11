@@ -157,7 +157,8 @@
     "notifications": "Notifications",
     "language": "Language",
     "mainMenu": "Main menu",
-    "quickNav": "Quick navigation"
+    "quickNav": "Quick navigation",
+    "favourites": "Favourites"
   },
   "Footer": {
     "explore": "Explore",
@@ -199,7 +200,8 @@
       "rooms": "Rooms",
       "availability": "Availability",
       "policies": "Policies",
-      "reservations": "Reservations"
+      "reservations": "Reservations",
+      "reviews": "Reviews"
     },
     "common": {
       "loading": "Loading…"
@@ -398,6 +400,25 @@
       "next": "Next",
       "previousAria": "Go to previous page",
       "nextAria": "Go to next page"
+    },
+    "reviews": {
+      "heading": "Guest reviews",
+      "description": "Visible reviews of your hotel, newest first. Each review has one reply; saving again replaces it.",
+      "empty": {
+        "title": "No reviews yet",
+        "description": "Guests' reviews appear here once they post them."
+      },
+      "noComment": "Rating only, no comment.",
+      "reply": "Reply",
+      "editReply": "Edit reply",
+      "replyLabel": "Your reply",
+      "replaces": "Saving replaces the current reply.",
+      "required": "Write a reply before saving.",
+      "tooLong": "A reply can have at most {max} characters.",
+      "saved": "Reply saved",
+      "tryAgain": "Try again",
+      "pagesLabel": "Review pages",
+      "pageOf": "Page {page} of {total}"
     }
   },
   "Flights": {
@@ -1559,7 +1580,11 @@
       "INVALID_DAY_RANGE": "The minimum number of days can't be more than the maximum.",
       "CANNOT_REPORT_OWN_CONTENT": "You can't report your own itinerary.",
       "ALREADY_REPORTED": "You have already reported this itinerary. Our moderators will review it.",
-      "CONTENT_NOT_FOUND": "This itinerary is no longer available."
+      "CONTENT_NOT_FOUND": "This itinerary is no longer available.",
+      "BOOKING_NOT_FOUND": "This booking was not found in your account.",
+      "BOOKING_NOT_CONFIRMED": "Only a confirmed or completed booking can be linked.",
+      "BOOKING_ALREADY_LINKED": "This booking is already linked to a day of this itinerary.",
+      "LINK_NOT_FOUND": "This booking is no longer linked to the day."
     },
     "visibility": {
       "private": "Private",
@@ -1865,6 +1890,37 @@
       "emptyDescription": "Try fewer filters or another search.",
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
+    },
+    "bookings": {
+      "title": "Bookings",
+      "add": "Add a booking",
+      "none": "No bookings linked to this day.",
+      "dialogTitle": "Link a booking to day {number}",
+      "dialogDescription": "Your upcoming confirmed flights and hotel stays. A linked booking's total counts in the budget: a hotel as accommodation, a flight as intercity transport.",
+      "loading": "Loading your bookings…",
+      "loadFailed": "Your bookings could not be loaded.",
+      "empty": "You have no upcoming confirmed bookings to link. Bookings already linked to a day are not listed.",
+      "myFlights": "My flights",
+      "myStays": "My stays",
+      "types": {
+        "FLIGHT": "Flight",
+        "HOTEL": "Hotel stay"
+      },
+      "link": "Link",
+      "linkLabel": "Link {name} to this day",
+      "linked": "Booking linked",
+      "unlink": "Unlink",
+      "unlinkLabel": "Unlink {name}",
+      "unlinkTitle": "Unlink this booking?",
+      "unlinkDescription": "The booking itself is kept; only its link and its cost in this itinerary's budget are removed.",
+      "unlinked": "Booking unlinked",
+      "unlinkFailed": "Couldn't unlink the booking"
+    },
+    "pdf": {
+      "download": "Download PDF",
+      "preparing": "Preparing PDF…",
+      "hint": "The PDF shows the totals in {currency}",
+      "failed": "Couldn't download the PDF"
     }
   },
   "Auth": {
@@ -2266,10 +2322,22 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "airlineId": "Airline ID",
-      "hotelId": "Hotel ID",
-      "airlineIdHint": "The 24-character ID shown after creating the airline.",
-      "hotelIdHint": "The 24-character ID shown after creating the hotel.",
+      "airline": "Airline",
+      "hotel": "Hotel",
+      "airlineHint": "The airline this moderator manages. Deactivated airlines cannot be picked.",
+      "hotelHint": "The hotel this moderator manages. Deactivated hotels cannot be picked.",
+      "provider": {
+        "loading": "Loading…",
+        "pickAirline": "Choose an airline",
+        "pickHotel": "Choose a hotel",
+        "deactivated": "Deactivated",
+        "loadFailed": "The list could not be loaded. {reason}",
+        "retry": "Try again",
+        "noAirlines": "There are no airlines yet.",
+        "noHotels": "There are no hotels yet.",
+        "createAirline": "Create an airline",
+        "createHotel": "Create a hotel"
+      },
       "password": "Temporary password (optional)",
       "passwordHint": "Leave it empty to have one generated. At least 8 characters, with a letter and a digit.",
       "submit": "Create moderator",
@@ -2282,9 +2350,8 @@
         "required": "Fill in this field.",
         "tooLong": "Use at most 100 characters.",
         "emailFormat": "Enter a valid email address.",
-        "idFormat": "Enter the 24-character ID (letters a–f and digits).",
         "taken": "An account with this email already exists.",
-        "providerMissing": "No airline or hotel has this ID. Check the role and the ID.",
+        "providerMissing": "This airline or hotel no longer exists. Pick another one.",
         "providerDeactivated": "This provider is deactivated. Reactivate it first.",
         "passwordRules": "Use at least 8 characters, with a letter and a digit.",
         "rejected": "This value was not accepted. Check it and try again."
@@ -2769,7 +2836,12 @@
         "DRAFT": "Draft",
         "PUBLISHED": "Published"
       },
-      "unlike": "Unlike"
+      "unlike": "Unlike",
+      "itinerary": {
+        "label": "Attached itinerary",
+        "open": "View the itinerary",
+        "days": "{count, plural, one {# day} other {# days}}"
+      }
     },
     "comments": {
       "addLabel": "Add a comment",
@@ -2806,7 +2878,22 @@
       "tagsPlaceholder": "egypt, food, weekend",
       "titleCount": "{count}/150 characters",
       "titleLabel": "Title",
-      "tooManyTags": "Use no more than 5 tags, each 30 characters or fewer."
+      "tooManyTags": "Use no more than 5 tags, each 30 characters or fewer.",
+      "itinerary": {
+        "label": "Attached itinerary",
+        "none": "No itinerary",
+        "current": "Current itinerary",
+        "remove": "Remove",
+        "help": "Optional. Only your own public itineraries can be attached; readers get a link to it.",
+        "saveFirst": "Save the post first to attach an itinerary.",
+        "attached": "Itinerary attached",
+        "removed": "Itinerary removed from the post",
+        "notOwner": "You can attach only your own itinerary.",
+        "loadFailed": "Your itineraries could not be loaded.",
+        "retry": "Try again",
+        "noneAvailable": "You have no public itineraries yet. Make one public to attach it.",
+        "openPlanner": "Open my itineraries"
+      }
     },
     "mine": {
       "description": "Manage your drafts and published stories.",
@@ -3065,5 +3152,45 @@
     "title": "Admin home",
     "description": "Accounts, providers, bookings, reports and the platform figures, in one place.",
     "sectionsLabel": "Admin pages"
+  },
+  "Favourites": {
+    "toggle": {
+      "save": "Save {name} to favourites",
+      "signIn": "Sign in to save {name} to favourites",
+      "saveHint": "Save to favourites",
+      "savedHint": "Saved. Select to remove from favourites"
+    },
+    "toast": {
+      "saved": "Saved to favourites",
+      "removed": "Removed from favourites"
+    },
+    "page": {
+      "eyebrow": "Your account",
+      "title": "Favourites",
+      "description": "Hotels and itineraries you saved, newest first.",
+      "hotelsTitle": "Saved hotels",
+      "itinerariesTitle": "Saved itineraries",
+      "count": "{count, plural, =0 {No items} one {# item} other {# items}}",
+      "hotelsEmptyTitle": "No saved hotels yet",
+      "hotelsEmptyDescription": "Select the heart on a hotel to keep it here.",
+      "itinerariesEmptyTitle": "No saved itineraries yet",
+      "itinerariesEmptyDescription": "Select the heart on a public itinerary to keep it here.",
+      "browseHotels": "Find hotels",
+      "browseItineraries": "Discover itineraries",
+      "savedOn": "Saved {date}",
+      "remove": "Remove",
+      "removeLabel": "Remove {name} from favourites",
+      "errorTitle": "Favourites could not be loaded",
+      "tryAgain": "Try again"
+    },
+    "errors": {
+      "FORBIDDEN": "Only traveller accounts can save favourites.",
+      "HOTEL_NOT_FOUND": "This hotel is no longer available.",
+      "INVALID_ID": "This item cannot be saved.",
+      "ITINERARY_NOT_FOUND": "This itinerary is no longer public.",
+      "NETWORK_ERROR": "The service could not be reached. Check your connection and try again.",
+      "UNAUTHENTICATED": "Sign in to save favourites.",
+      "UNKNOWN_ERROR": "Your favourites could not be updated. Try again."
+    }
   }
 }
