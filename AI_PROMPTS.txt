@@ -1866,3 +1866,13 @@ How am I supposed to see the airline / hotel IDs to create a new moderator accou
 How the output was used:
 Claude found that hotels already had an admin list (GET /api/hotels) but airlines had none, so it added GET /api/airlines (admin only, every airline by name, 10 per page, deactivated ones included) with unit tests, and regenerated openapi.yaml. On the New moderator page the ID box became a dropdown of names (airlines with their code, hotels with their address), loading every page for the chosen role. Deactivated providers are shown but cannot be picked, entries with the same name and detail show the end of their id, a ?providerId= link still preselects, and an unknown id is dropped. Tested in the browser as admin in English and Arabic; the layout was fixed for very long names and right-to-left. Backend: 1853 tests and the build pass; frontend: tsc, lint, 104 tests and the build pass.
 ================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-09, ACC-11, GEN-07, ACC-14, ACC-15, ACC-16
+Prompt:
+Can you also make it so the hotel moderators can see what hotel they are moderating in their profile / my hotel, same thing for airline if that's an issue. Also in the admin audit log it doesn't exactly say which account gets activated / reactivated / created / etc. Open a PR and make sure all edge cases are covered.
+How the output was used:
+Claude found that My hotel and My airline already show the provider's name, so it added a "Hotel you manage" / "Airline you manage" row to the Profile page, read from GET /api/my-hotel and GET /api/my-airline. The row handles a deactivated provider, a moderator with no assignment, errors with retry, and a temporary password not yet changed. For the audit log it added entityName and entityDetail to each row on the backend (account name and email, hotel name and address, airline name and IATA code; null for other kinds or when it no longer exists), with 4 unit tests, and the page now shows them. Tried in the browser in English and Arabic; the moderator states were simulated in the tab, so no test accounts were created. Backend: 1854 tests and the build pass; frontend: tsc, lint, 104 tests and the build pass.
+================================================

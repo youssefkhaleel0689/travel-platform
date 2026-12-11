@@ -2133,6 +2133,20 @@
         "ACTIVE": "Active",
         "SUSPENDED": "Suspended",
         "DEACTIVATED": "Deactivated"
+      },
+      "provider": {
+        "airline": "Airline you manage",
+        "hotel": "Hotel you manage",
+        "loading": "Loading…",
+        "retry": "Try again",
+        "deactivated": "Deactivated",
+        "noAirline": "You are not assigned to an airline yet. Ask an administrator to assign you.",
+        "noHotel": "You are not assigned to a hotel yet. Ask an administrator to assign you.",
+        "airlineDeactivatedHint": "An administrator deactivated this airline: it is hidden from search and its flights cannot be changed.",
+        "hotelDeactivatedHint": "An administrator deactivated this hotel: it is hidden from search and cannot be booked.",
+        "openAirline": "Open my airline",
+        "openHotel": "Open my hotel",
+        "afterPassword": "Set a new password to see what you manage."
       }
     },
     "profileForm": {
@@ -3076,6 +3090,7 @@
       "anyEntity": "Any entity",
       "applyFilters": "Apply filters",
       "before": "Before",
+      "by": "By {name}",
       "clearFilters": "Clear filters",
       "emptyDescription": "No audit events match these filters.",
       "emptyTitle": "No audit events found",
@@ -3092,6 +3107,7 @@
         "REVIEW": "Review"
       },
       "entityFilter": "Entity type",
+      "entityGone": "no longer exists",
       "entityId": "Entity ID",
       "from": "From",
       "noSnapshot": "No recorded snapshot",

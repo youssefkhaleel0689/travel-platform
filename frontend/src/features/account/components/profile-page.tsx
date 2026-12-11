@@ -1,6 +1,7 @@
 "use client";
 
-// Profile (ACC-09): the account's email, role, status and registration date, and a form for
+// Profile (ACC-09): the account's email, role, status, managed airline or hotel (moderators)
+// and registration date, and a form for
 // name, phone and preferred currency. Only what changed is sent; clearing phone or currency
 // sends null. The preferred currency applies to itinerary budgets only (PAY-04): bookings,
 // payments and refunds stay in USD.
@@ -30,6 +31,7 @@ import { getCurrencies, updateProfile, type Profile, type ProfileChanges } from 
 import { errorCodeOf, rejectedFields, type AccountErrorCode } from "../lib/errors";
 import { NAME_MAX, isValidPhone, normalizePhone } from "../lib/validation";
 import { AccountShell, FormAlert } from "./account-shell";
+import { ManagedProvider } from "./managed-provider";
 
 /** Select has no empty value, so "no preferred currency" gets its own. */
 const NO_CURRENCY = "none";
@@ -74,6 +76,7 @@ function AccountSummary({ profile }: { profile: Profile }) {
           <DataLabel>{t("status")}</DataLabel>
           <p>{t(`statuses.${profile.status}`)}</p>
         </div>
+        <ManagedProvider profile={profile} />
         <div>
           <DataLabel>{t("registered")}</DataLabel>
           <p>

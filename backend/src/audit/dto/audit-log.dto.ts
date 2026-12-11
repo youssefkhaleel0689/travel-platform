@@ -27,6 +27,26 @@ export class AuditLogDto {
   entityId: string;
 
   @ApiProperty({
+    example: 'Nile View Hotel',
+    nullable: true,
+    type: String,
+    description:
+      'Name of the account, hotel or airline the row is about; null for other entity ' +
+      'types, or when it no longer exists',
+  })
+  entityName: string | null;
+
+  @ApiProperty({
+    example: '12 Corniche El Nil, Garden City',
+    nullable: true,
+    type: String,
+    description:
+      "What tells it apart from others of the same name: an account's email, an airline's " +
+      "IATA code or a hotel's address; null whenever entityName is null",
+  })
+  entityDetail: string | null;
+
+  @ApiProperty({
     type: 'object',
     additionalProperties: true,
     nullable: true,
@@ -48,7 +68,11 @@ export class AuditLogDto {
   @ApiProperty({ example: '2026-11-18T10:00:00.000Z' })
   createdAt: string;
 
-  static from(row: LeanDoc<AuditLog>, actorName: string | null): AuditLogDto {
+  static from(
+    row: LeanDoc<AuditLog>,
+    actorName: string | null,
+    entity: { name: string; detail: string } | null = null,
+  ): AuditLogDto {
     const dto = new AuditLogDto();
     dto.id = row._id.toString();
     dto.actorId = row.actorId.toString();
@@ -56,6 +80,8 @@ export class AuditLogDto {
     dto.action = row.action;
     dto.entityType = row.entityType;
     dto.entityId = row.entityId.toString();
+    dto.entityName = entity?.name ?? null;
+    dto.entityDetail = entity?.detail ?? null;
     dto.before = row.before ?? null;
     dto.after = row.after ?? null;
     dto.createdAt = row.createdAt.toISOString();

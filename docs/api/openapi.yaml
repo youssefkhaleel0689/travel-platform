@@ -17468,6 +17468,16 @@ components:
         entityId:
           type: string
           example: 6720f1c2a1b2c3d4e5f60718
+        entityName:
+          type: string
+          example: Nile View Hotel
+          nullable: true
+          description: Name of the account, hotel or airline the row is about; null for other entity types, or when it no longer exists
+        entityDetail:
+          type: string
+          example: 12 Corniche El Nil, Garden City
+          nullable: true
+          description: 'What tells it apart from others of the same name: an account''s email, an airline''s IATA code or a hotel''s address; null whenever entityName is null'
         before:
           type: object
           additionalProperties: true
@@ -17491,6 +17501,8 @@ components:
         - action
         - entityType
         - entityId
+        - entityName
+        - entityDetail
         - before
         - after
         - createdAt

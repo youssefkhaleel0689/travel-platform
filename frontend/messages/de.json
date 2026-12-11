@@ -2133,6 +2133,20 @@
         "ACTIVE": "Aktiv",
         "SUSPENDED": "Gesperrt",
         "DEACTIVATED": "Deaktiviert"
+      },
+      "provider": {
+        "airline": "Ihre Fluggesellschaft",
+        "hotel": "Ihr Hotel",
+        "loading": "Wird geladen…",
+        "retry": "Erneut versuchen",
+        "deactivated": "Deaktiviert",
+        "noAirline": "Sie sind noch keiner Fluggesellschaft zugewiesen. Bitten Sie einen Administrator darum.",
+        "noHotel": "Sie sind noch keinem Hotel zugewiesen. Bitten Sie einen Administrator darum.",
+        "airlineDeactivatedHint": "Ein Administrator hat diese Fluggesellschaft deaktiviert: Sie erscheint nicht in der Suche, und ihre Flüge können nicht geändert werden.",
+        "hotelDeactivatedHint": "Ein Administrator hat dieses Hotel deaktiviert: Es erscheint nicht in der Suche und kann nicht gebucht werden.",
+        "openAirline": "Meine Fluggesellschaft öffnen",
+        "openHotel": "Mein Hotel öffnen",
+        "afterPassword": "Legen Sie ein neues Passwort fest, um zu sehen, was Sie verwalten."
       }
     },
     "profileForm": {
@@ -3075,6 +3089,7 @@
       "anyEntity": "Alle Entitäten",
       "applyFilters": "Filter anwenden",
       "before": "Davor",
+      "by": "Von {name}",
       "clearFilters": "Filter zurücksetzen",
       "emptyDescription": "Keine Protokolleinträge entsprechen diesen Filtern.",
       "emptyTitle": "Keine Protokolleinträge gefunden",
@@ -3091,6 +3106,7 @@
         "REVIEW": "Bewertung"
       },
       "entityFilter": "Entitätstyp",
+      "entityGone": "existiert nicht mehr",
       "entityId": "Entitäts-ID",
       "from": "Von",
       "noSnapshot": "Kein gespeicherter Stand",
