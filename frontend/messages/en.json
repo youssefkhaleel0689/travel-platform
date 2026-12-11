@@ -16,6 +16,72 @@
       "withName": "{greeting}, {name}"
     },
     "tagline": "Plan the trip. Book the seat.",
+    "summary": "{trips, plural, =0 {No upcoming trips} one {# upcoming trip} other {# upcoming trips}}{pending, plural, =0 {} one { · # payment pending} other { · # payments pending}}",
+    "dashboard": {
+      "title": "Your trips.",
+      "error": "This could not be loaded. It tries again when you come back to this tab.",
+      "guest": {
+        "title": "Sign in to see your trips",
+        "description": "Your next flight, your stays, your itineraries and your notifications, in one place.",
+        "signIn": "Sign in"
+      },
+      "nextFlight": {
+        "label": "Next flight",
+        "route": "{from} to {to}",
+        "open": "View booking",
+        "emptyTitle": "No upcoming flights",
+        "emptyDescription": "Book a flight and it shows up here.",
+        "search": "Search flights"
+      },
+      "hold": {
+        "label": "Finish your booking",
+        "hotel": "Hotel",
+        "dates": "{checkIn} to {checkOut}",
+        "left": "left to pay",
+        "leftMinutes": "{minutes, plural, one {# minute} other {# minutes}} left to pay",
+        "expired": "The hold has run out. Book again to get the rooms.",
+        "open": "View booking",
+        "pay": "Pay"
+      },
+      "stats": {
+        "flights": "Upcoming flights",
+        "stays": "Upcoming stays",
+        "itineraries": "Itineraries",
+        "unread": "Unread notifications",
+        "unavailable": "Not available"
+      },
+      "itinerary": {
+        "label": "Latest itinerary",
+        "dates": "{start} – {end}",
+        "day": "Day {number} · {date}",
+        "more": "{count, plural, one {# more day} other {# more days}}",
+        "noDays": "No days planned yet.",
+        "open": "Open the planner",
+        "emptyTitle": "No itineraries yet",
+        "emptyDescription": "Plan a trip day by day, with cities, activities and a budget.",
+        "plan": "Plan a trip"
+      },
+      "notifications": {
+        "label": "Notifications",
+        "unread": "Unread:",
+        "empty": "Nothing new. Booking updates show up here.",
+        "seeAll": "All notifications"
+      },
+      "stays": {
+        "title": "Stay somewhere good.",
+        "shelfLabel": "Your hotels",
+        "previous": "Previous hotels",
+        "next": "More hotels",
+        "listLabel": "Your hotel bookings",
+        "dates": "{checkIn} to {checkOut}",
+        "rooms": "{count, plural, one {# room} other {# rooms}}",
+        "unknownHotel": "Hotel",
+        "seeAll": "See all",
+        "emptyTitle": "No hotel stays yet",
+        "emptyDescription": "Book a hotel and your stays show up here.",
+        "find": "Find a hotel"
+      }
+    },
     "ctaFlights": "Search flights",
     "ctaPlan": "Plan a trip",
     "pause": "Pause the video",
@@ -95,21 +161,14 @@
   "Footer": {
     "explore": "Explore",
     "account": "Account",
-    "company": "Company",
-    "legal": "Legal",
     "flights": "Flights",
     "hotels": "Hotels",
     "itineraries": "Itineraries",
     "blog": "Travel blog",
-    "myBookings": "My bookings",
+    "myFlights": "My flights",
+    "myStays": "My stays",
     "notifications": "Notifications",
     "settings": "Settings",
-    "help": "Help",
-    "about": "About",
-    "contact": "Contact",
-    "terms": "Terms",
-    "privacy": "Privacy",
-    "cancellationPolicy": "Cancellation policy",
     "currency": "Prices in USD",
     "copyright": "© {year} Travel Platform. Student project, GIU Software Project I."
   },

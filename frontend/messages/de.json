@@ -16,6 +16,72 @@
       "withName": "{greeting}, {name}"
     },
     "tagline": "Plane die Reise. Buche den Platz.",
+    "summary": "{trips, plural, =0 {Keine anstehenden Reisen} one {# anstehende Reise} other {# anstehende Reisen}}{pending, plural, =0 {} one { · # Zahlung offen} other { · # Zahlungen offen}}",
+    "dashboard": {
+      "title": "Deine Reisen.",
+      "error": "Das konnte nicht geladen werden. Es wird erneut versucht, wenn du zu diesem Tab zurückkehrst.",
+      "guest": {
+        "title": "Melde dich an, um deine Reisen zu sehen",
+        "description": "Dein nächster Flug, deine Aufenthalte, deine Reisepläne und deine Benachrichtigungen an einem Ort.",
+        "signIn": "Anmelden"
+      },
+      "nextFlight": {
+        "label": "Nächster Flug",
+        "route": "{from} nach {to}",
+        "open": "Buchung ansehen",
+        "emptyTitle": "Keine anstehenden Flüge",
+        "emptyDescription": "Buche einen Flug, dann erscheint er hier.",
+        "search": "Flüge suchen"
+      },
+      "hold": {
+        "label": "Schließe deine Buchung ab",
+        "hotel": "Hotel",
+        "dates": "{checkIn} bis {checkOut}",
+        "left": "zum Bezahlen",
+        "leftMinutes": "Noch {minutes, plural, one {# Minute} other {# Minuten}} zum Bezahlen",
+        "expired": "Die Reservierung ist abgelaufen. Buche erneut, um die Zimmer zu erhalten.",
+        "open": "Buchung ansehen",
+        "pay": "Bezahlen"
+      },
+      "stats": {
+        "flights": "Anstehende Flüge",
+        "stays": "Anstehende Aufenthalte",
+        "itineraries": "Reisepläne",
+        "unread": "Ungelesene Benachrichtigungen",
+        "unavailable": "Nicht verfügbar"
+      },
+      "itinerary": {
+        "label": "Neuester Reiseplan",
+        "dates": "{start} – {end}",
+        "day": "Tag {number} · {date}",
+        "more": "{count, plural, one {# weiterer Tag} other {# weitere Tage}}",
+        "noDays": "Noch keine Tage geplant.",
+        "open": "Planer öffnen",
+        "emptyTitle": "Noch keine Reisepläne",
+        "emptyDescription": "Plane eine Reise Tag für Tag, mit Städten, Aktivitäten und Budget.",
+        "plan": "Reise planen"
+      },
+      "notifications": {
+        "label": "Benachrichtigungen",
+        "unread": "Ungelesen:",
+        "empty": "Nichts Neues. Updates zu deinen Buchungen erscheinen hier.",
+        "seeAll": "Alle Benachrichtigungen"
+      },
+      "stays": {
+        "title": "Gut übernachten.",
+        "shelfLabel": "Deine Hotels",
+        "previous": "Vorherige Hotels",
+        "next": "Weitere Hotels",
+        "listLabel": "Deine Hotelbuchungen",
+        "dates": "{checkIn} bis {checkOut}",
+        "rooms": "{count, plural, one {# Zimmer} other {# Zimmer}}",
+        "unknownHotel": "Hotel",
+        "seeAll": "Alle ansehen",
+        "emptyTitle": "Noch keine Hotelaufenthalte",
+        "emptyDescription": "Buche ein Hotel, dann erscheinen deine Aufenthalte hier.",
+        "find": "Hotel finden"
+      }
+    },
     "ctaFlights": "Flüge suchen",
     "ctaPlan": "Reise planen",
     "pause": "Video anhalten",
@@ -95,21 +161,14 @@
   "Footer": {
     "explore": "Entdecken",
     "account": "Konto",
-    "company": "Unternehmen",
-    "legal": "Rechtliches",
     "flights": "Flüge",
     "hotels": "Hotels",
     "itineraries": "Reisepläne",
     "blog": "Reiseblog",
-    "myBookings": "Meine Buchungen",
+    "myFlights": "Meine Flüge",
+    "myStays": "Meine Aufenthalte",
     "notifications": "Benachrichtigungen",
     "settings": "Einstellungen",
-    "help": "Hilfe",
-    "about": "Über uns",
-    "contact": "Kontakt",
-    "terms": "AGB",
-    "privacy": "Datenschutz",
-    "cancellationPolicy": "Stornierungsbedingungen",
     "currency": "Preise in USD",
     "copyright": "© {year} Travel Platform. Studentisches Projekt, GIU Software Project I."
   },

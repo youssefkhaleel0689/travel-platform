@@ -36,6 +36,14 @@ const SkyFilmScene = dynamic(() => import("./sky-film-scene"), { ssr: false, loa
 
 const STILL_SRC = "/landing/story-plane.jpg";
 
+/**
+ * The still's slow "Ken Burns" drift on phones: transform only, so the compositor runs it. The
+ * stage clips the overflow; at 1.08 the picture has 4% to spare on each side, more than the 1.5%
+ * shift, so no edge ever shows.
+ */
+const STILL_DRIFT_KEYFRAMES =
+  "@keyframes sky-still-drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.5%,-1%,0)}}";
+
 /** The same condition as Tailwind's md:motion-safe: (md is 48rem; media queries use 16px). */
 const FILM_QUERY = "(min-width: 48rem) and (prefers-reduced-motion: no-preference)";
 
@@ -204,13 +212,15 @@ export function SkyFilm() {
         style={START_VARS}
         className="relative h-[calc(100svh-4rem)] overflow-hidden md:motion-safe:group-data-[film=on]/film:sticky md:motion-safe:group-data-[film=on]/film:top-16"
       >
-        {/* The still: phones, reduced motion, no WebGL. Lazy, so the film never downloads it. */}
+        {/* The still: phones, reduced motion, no WebGL. Lazy, so the film never downloads it.
+            On phones, with motion allowed, it drifts slowly (21 s each way, alternate). */}
+        <style>{STILL_DRIFT_KEYFRAMES}</style>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={STILL_SRC}
           alt=""
           loading="lazy"
-          className="absolute inset-0 size-full object-cover md:motion-safe:group-data-[film=on]/film:hidden"
+          className="absolute inset-0 size-full object-cover max-md:motion-safe:animate-[sky-still-drift_21s_ease-in-out_infinite_alternate] md:motion-safe:group-data-[film=on]/film:hidden"
         />
         <div
           aria-hidden="true"
