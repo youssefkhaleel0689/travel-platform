@@ -3040,5 +3040,11 @@
       "UNSUPPORTED_CURRENCY": "Diese Währung wird nicht unterstützt.",
       "VALIDATION_FAILED": "Prüfe die Angaben und versuche es erneut."
     }
+  },
+  "AdminHome": {
+    "eyebrow": "Verwaltung",
+    "title": "Verwaltung – Übersicht",
+    "description": "Konten, Anbieter, Buchungen, Meldungen und die Zahlen der Plattform an einem Ort.",
+    "sectionsLabel": "Verwaltungsseiten"
   }
 }
