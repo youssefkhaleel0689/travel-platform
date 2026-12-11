@@ -1,6 +1,8 @@
-# Travel Platform frontend
+# Safarny frontend
 
-Next.js 16 frontend of the Travel Planning & Booking Platform (GIU Software Project I).
+Next.js 16 frontend of Safarny, the travel planning and booking platform (GIU Software Project I).
+
+To run the whole platform (backend, frontend and Stripe payments), follow the [Quick start](../README.md#quick-start) in the root README.
 
 - Design system: [DESIGN.md](DESIGN.md)
 - Rules for Claude Code sessions: [CLAUDE.md](CLAUDE.md)
@@ -15,11 +17,16 @@ Next.js 16 frontend of the Travel Planning & Booking Platform (GIU Software Proj
 ```bash
 cd frontend
 npm install
+cp .env.example .env.local    # Windows PowerShell: Copy-Item .env.example .env.local
 npm run dev
 ```
 
 The app runs on http://localhost:3001; `/` redirects to `/en`, `/ar` or `/de` based on the browser language (English by default). The backend's default CORS origin is `http://localhost:3001`, so keep this port.
-The hotel search map (Mapbox) needs a public token. Create `frontend/.env.local` (git ignores it) with one line, `NEXT_PUBLIC_MAPBOX_TOKEN=<your pk. token>`, then restart `npm run dev`. Without it the page still works and the map shows "Map unavailable". Ask Youssef for the team's token instead of creating a new account.
+[`.env.example`](.env.example) lists every variable the frontend reads, with a comment each and no values. Fill them in `.env.local` (git ignores it), then restart `npm run dev`:
+
+- `NEXT_PUBLIC_API_URL`: the backend origin, e.g. http://localhost:3000. Fill it in or delete the line: an empty value breaks every API call, and only a missing line falls back to http://localhost:3000.
+- `NEXT_PUBLIC_MAPBOX_TOKEN`: the public token of the hotel search map. Without it the page still works and the map shows "Map unavailable". Ask Youssef for the team's token instead of creating a new account.
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`: the Stripe test-mode publishable key (`pk_test_...`) for the checkout card form. Paying also needs the backend's Stripe keys and `stripe listen` (root [Quick start](../README.md#quick-start), step 3).
 
 ## Scripts
 
