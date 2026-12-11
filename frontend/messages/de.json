@@ -1998,6 +1998,7 @@
       "FLIGHT_SCHEDULE_CHANGED": "Flugplan geändert",
       "FLIGHT_CANCELLED": "Flug gestrichen",
       "ACCOUNT_SUSPENDED": "Konto gesperrt",
+      "ACCOUNT_REACTIVATED": "Konto wieder aktiv",
       "PROVIDER_SUSPENDED": "Anbieter deaktiviert",
       "PROVIDER_REACTIVATED": "Anbieter wieder aktiv",
       "other": "Hinweis"
@@ -2021,6 +2022,7 @@
       "flightCancelled": "Flug <m>{flight}</m> am {date} (<m>{from}</m> nach <m>{to}</m>) wurde von der Airline gestrichen. Die Buchung <m>{reference}</m> ist storniert und du erhältst den vollen Betrag zurück.",
       "flightCancelledReason": "Flug <m>{flight}</m> am {date} (<m>{from}</m> nach <m>{to}</m>) wurde von der Airline gestrichen. Die Buchung <m>{reference}</m> ist storniert und du erhältst den vollen Betrag zurück. Grund: <u>{reason}</u>.",
       "accountSuspended": "Ein Administrator hat dein Konto gesperrt. Du kannst dich erst wieder anmelden, wenn es reaktiviert wurde. Bestehende Buchungen bleiben gültig.",
+      "accountReactivated": "Ein Administrator hat dein Konto reaktiviert. Du kannst dich wieder anmelden und es nutzen.",
       "providerDeactivatedModerator": "Ein Administrator hat <u>{name}</u> deaktiviert. {kind, select, hotel {Die Zimmer sind} other {Die Flüge sind}} in der Suche ausgeblendet und können erst nach der Reaktivierung wieder gebucht werden. Bestätigte Buchungen bleiben gültig.",
       "providerDeactivatedTraveller": "<u>{name}</u> wurde von einem Administrator deaktiviert und nimmt keine neuen Buchungen an. Deine bestätigte Buchung bleibt gültig.",
       "providerReactivatedModerator": "Ein Administrator hat <u>{name}</u> reaktiviert. {kind, select, hotel {Die Zimmer können} other {Die Flüge können}} wieder gesucht und gebucht werden.",

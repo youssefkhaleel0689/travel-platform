@@ -19,8 +19,9 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { deleteActivity, deleteBudgetEntry, deleteDay, reorderDay } from "../lib/queries";
+import { MediaUploadField } from "@/features/shared/media/media-upload-field";
 import { MAX_ACTIVITY_IMAGES, type Activity, type BudgetEntry, type ItineraryDay } from "../lib/types";
-import { MediaUploadField } from "./activity-images";
+import { ActivityImageList, toUploadedMedia } from "./activity-images";
 import { DateText, Money } from "./bits";
 import { ActivityFormDialog, BudgetEntryFormDialog } from "./cost-forms";
 import { DayFormDialog } from "./day-forms";
@@ -292,15 +293,7 @@ function ActivityRow({
       {editable ? (
         <EditableImages activity={activity} />
       ) : (
-        <MediaUploadField
-          targetType="ACTIVITY"
-          targetId={activity.id}
-          maxFiles={MAX_ACTIVITY_IMAGES}
-          value={activity.images}
-          onChange={() => undefined}
-          readOnly
-          label={activity.name}
-        />
+        <ActivityImageList images={activity.images} label={activity.name} />
       )}
     </li>
   );
@@ -308,11 +301,10 @@ function ActivityRow({
 
 function EditableImages({ activity }: { activity: Activity }) {
   const { reload } = usePlanner();
-  const [images, setImages] = useState(activity.images);
+  const [images, setImages] = useState(() => activity.images.map(toUploadedMedia));
   return (
     <MediaUploadField
-      targetType="ACTIVITY"
-      targetId={activity.id}
+      target={{ type: "ACTIVITY", id: activity.id }}
       maxFiles={MAX_ACTIVITY_IMAGES}
       value={images}
       onChange={(next) => {

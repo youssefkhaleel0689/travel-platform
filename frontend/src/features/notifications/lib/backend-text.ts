@@ -13,7 +13,7 @@
 // - REFUND_ISSUED: payments/refunds.service.ts (refundNotice).
 // - FLIGHT_SCHEDULE_CHANGED: flights/flights/flights.service.ts (notifyScheduleChange).
 // - FLIGHT_CANCELLED: flights/flight-cancellation/flight-cancellation.service.ts (notifyAll).
-// - ACCOUNT_SUSPENDED: administration/admin-accounts.service.ts.
+// - ACCOUNT_SUSPENDED, ACCOUNT_REACTIVATED: administration/admin-accounts.service.ts.
 // - PROVIDER_SUSPENDED, PROVIDER_REACTIVATED: administration/admin-providers.service.ts (notice).
 
 /** A flight PNR (6 of A-Z without I and O, 2-9) or a hotel reference ("HTL-" + 10 hex). */
@@ -53,6 +53,7 @@ export type BodyKey =
   | "flightCancelled"
   | "flightCancelledReason"
   | "accountSuspended"
+  | "accountReactivated"
   | "providerDeactivatedModerator"
   | "providerDeactivatedTraveller"
   | "providerReactivatedModerator"
@@ -261,6 +262,9 @@ function flightCancelled(message: string): NotificationBody | null {
   return { key: "flightCancelledReason", values: { flight, date, from, to, reference, reason } };
 }
 
+const ACCOUNT_REACTIVATED_TEXT =
+  "An administrator reactivated your account. You can sign in and use it again.";
+
 const ACCOUNT_SUSPENDED_TEXT =
   "An administrator suspended your account. You cannot sign in until it is reactivated. Existing bookings remain valid.";
 
@@ -314,6 +318,8 @@ export function notificationBody(type: string, message: string): NotificationBod
       return flightCancelled(message);
     case "ACCOUNT_SUSPENDED":
       return message === ACCOUNT_SUSPENDED_TEXT ? { key: "accountSuspended", values: {} } : null;
+    case "ACCOUNT_REACTIVATED":
+      return message === ACCOUNT_REACTIVATED_TEXT ? { key: "accountReactivated", values: {} } : null;
     case "PROVIDER_SUSPENDED":
       return provider(message, true);
     case "PROVIDER_REACTIVATED":
