@@ -1796,3 +1796,12 @@ A moderator who opens an admin page gets a 404; shouldn't it be a 403? Then: yes
 How the output was used:
 Claude found that the real admin pages already show moderators an access-denied state, and that the 404 came from /admin itself, which had no page for anyone. A redirect to Accounts failed Next.js's instant-navigation check, so Claude made /admin an admin home that links to every admin page from the menu's own list (getNavItems). The admin layout's role guard now answers /admin like any other admin page. Texts are in en, ar and de. tsc, lint, the 104 unit tests and the build pass.
 ================================================
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-15, ACC-16, GEN-01
+Prompt:
+What's the point of notifying an account that it is suspended when it can't open notifications? Then: email on suspension, and notify the person in notifications when they are unsuspended.
+How the output was used:
+Claude found that every notification, the suspension notice included, is already mirrored to email when SMTP_ENABLE=true, so email on suspension needs only the SMTP settings, not code. It added an ACCOUNT_REACTIVATED notification that reactivating a suspended account sends (and emails when SMTP is on); reactivating an active account stays silent. Backend: the enum, admin-accounts.service.ts, two unit tests and the regenerated openapi.yaml (one line). Frontend: the type, its icon, the translated title and body in en, ar and de, and a test for the body text. Backend: 1852 tests pass and the build passes; frontend: tsc, lint, 105 tests and the build pass.
+================================================
