@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api";
+import { VERIFY_EMAIL_PATH } from "@/features/email-verification/lib/api";
 import { errorCodeOf, isSignInError, type HotelErrorCode } from "../lib/errors";
 import { formatPrice, formatStayDates } from "../lib/format";
 import {
@@ -299,6 +300,12 @@ export function HoldForm({
           <InlineAlert>
             <p>{t(`errors.${failure.code}`)}</p>
             {failure.code === "ROOM_UNAVAILABLE" ? chooseAgain : null}
+            {/* ACC-02: the page where the traveller can resend the verification email. */}
+            {failure.code === "EMAIL_NOT_VERIFIED" ? (
+              <Button asChild variant="outline" className="w-fit">
+                <Link href={VERIFY_EMAIL_PATH}>{t("book.verifyEmail")}</Link>
+              </Button>
+            ) : null}
           </InlineAlert>
         ) : null}
 

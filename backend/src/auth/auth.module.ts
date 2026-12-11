@@ -9,6 +9,8 @@ import { ReferenceDataModule } from '../common/reference-data/reference-data.mod
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { EmailTokenService } from './email-token.service';
+import { EmailVerificationController } from './email-verification.controller';
+import { EmailVerificationService } from './email-verification.service';
 import { EmailVerifiedGuard } from './guards/email-verified.guard';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { RolesGuard } from './guards/roles.guard';
@@ -53,7 +55,8 @@ import { UsersService } from './users/users.service';
     BookingsModule,
     EmailModule,
   ],
-  controllers: [AuthController, UsersController],
+  // ACC-02: EmailVerificationController adds the status and resend routes (add-only).
+  controllers: [AuthController, UsersController, EmailVerificationController],
   providers: [
     PasswordService,
     UsersService,
@@ -61,6 +64,7 @@ import { UsersService } from './users/users.service';
     SessionsService,
     EmailVerifiedGuard,
     EmailTokenService,
+    EmailVerificationService,
     AuthService,
     AccessTokenService,
     // Used only by the seed:admin script (ACC-18); not exported.

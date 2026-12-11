@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/footer";
 import { PasswordChangeGate } from "@/features/auth/components/password-change-gate";
+import { EmailVerificationBanner } from "@/features/email-verification/components/email-verification-banner";
 import { SessionProvider } from "@/features/auth/components/session-provider";
 import { SessionSideNav, SessionTopNav } from "@/features/auth/components/session-nav";
 
@@ -14,6 +15,8 @@ export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
       <SessionTopNav />
       {/* pt-16 clears TopNav. */}
       <main className="flex flex-1 flex-col pt-16">
+        {/* ACC-02 (Ahmed): only for a signed-in account whose email is not verified. */}
+        <EmailVerificationBanner />
         <PasswordChangeGate>{children}</PasswordChangeGate>
       </main>
       <Footer />
