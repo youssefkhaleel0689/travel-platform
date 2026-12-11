@@ -1796,6 +1796,37 @@ A moderator who opens an admin page gets a 404; shouldn't it be a 403? Then: yes
 How the output was used:
 Claude found that the real admin pages already show moderators an access-denied state, and that the 404 came from /admin itself, which had no page for anyone. A redirect to Accounts failed Next.js's instant-navigation check, so Claude made /admin an admin home that links to every admin page from the menu's own list (getNavItems). The admin layout's role guard now answers /admin like any other admin page. Texts are in en, ar and de. tsc, lint, the 104 unit tests and the build pass.
 ================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Picsart (logo images), Claude (chat) and Claude Code
+Related Requirement: GEN-17 (Milestone 2 presentation layer)
+Prompt:
+Rename the site from "Travel Platform" to "Safarny" and use our new logo (made by me in Picsart, a light and a dark version) in the top bar, the footer and as the site icon, keeping the red accent of the design system (only the logo is green). Move the desktop navigation from the vertical side rail into a horizontal row in the top bar (icon and label from lg, icon with tooltip from md), keep the bottom tab bar on phones, and remove every layout offset that existed only for the rail (main and footer padding, the home page sections that reached under the rail).
+How the output was used:
+I made the logo in Picsart. Claude (chat) removed the white and black backgrounds, cropped and resized the files (wordmark 192px tall, mark 256px tall, plus a dark-theme mark) and placed them in frontend/public/brand; I chose to keep red as the only accent and to keep the phone tab bar. Claude Code made the code changes from a prompt Claude (chat) and I prepared: the logo switches with the theme class so there is no hydration mismatch, the nav items come from the existing navigation list so every role keeps the same links, and DESIGN.md describes the new shell. I checked the result in the browser in light and dark, English and Arabic, desktop and phone before the commit. Type check, lint, 104 tests and the build passed, and three.js stayed out of the initial JS.
+================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: GEN-08 (uploads), GEN-09 (reports), ITN-12 (activity images)
+Prompt:
+Replace the local stand-ins with Fares's shared components from #114: the activity image picker in the itinerary planner and the itinerary report button use the shared MediaUploadField and ReportAction, the airline logo field uses the shared uploader, and every hotel review gets the shared report button in its empty actions slot. Frontend only; do not change the shared components, and keep a stand-in when the shared component cannot serve its caller.
+How the output was used:
+Claude Code swapped the components and reported what the shared ones cannot do. I reviewed each part: kept the planner images and the itinerary report on the shared components (same endpoints and limits; the old itinerary report stand-in was deleted), and restored the airline logo field to its own single-logo component, because the multi-image uploader made it worse ("Add image (0 left)" instead of "Replace logo", cropped logo, no alt text). For hotel reviews I asked for a follow-up so visitors see a small sign-in link instead of a form that fails on submit; signed-in users get the shared form, and the backend refuses reports on one's own review with a translated message. Claude (chat) updated the hotels README line. Type check, lint, 104 tests and the build passed, and I checked the pages in the browser before the commit.
+================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-15, ACC-16, GEN-01
+Prompt:
+What's the point of notifying an account that it is suspended when it can't open notifications? Then: email on suspension, and notify the person in notifications when they are unsuspended.
+How the output was used:
+Claude found that every notification, the suspension notice included, is already mirrored to email when SMTP_ENABLE=true, so email on suspension needs only the SMTP settings, not code. It added an ACCOUNT_REACTIVATED notification that reactivating a suspended account sends (and emails when SMTP is on); reactivating an active account stays silent. Backend: the enum, admin-accounts.service.ts, two unit tests and the regenerated openapi.yaml (one line). Frontend: the type, its icon, the translated title and body in en, ar and de, and a test for the body text. Backend: 1852 tests pass and the build passes; frontend: tsc, lint, 105 tests and the build pass.
+================================================
+
 Date: 2026-12-11
 Student: Taher Khalaf
 Tool: Claude Code

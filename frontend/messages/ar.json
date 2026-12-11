@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "description": "خطّط رحلاتك، واحجز الطيران والفنادق، واحتفظ بخط سير رحلتك في مكان واحد."
   },
   "Home": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "tagline": "خطّط لرحلتك. احجز مقعدك."
   },
   "Landing": {
@@ -109,7 +109,7 @@
       "routeCta": "ابحث"
     },
     "film": {
-      "label1": "Travel Platform",
+      "label1": "Safarny",
       "title1": "خطّط لرحلتك.",
       "title2": "كل درجة، وكل مقعد.",
       "title3": "واحجز مقعدك.",
@@ -122,7 +122,7 @@
       "toLight": "التبديل إلى الوضع الفاتح",
       "toDark": "التبديل إلى الوضع الداكن"
     },
-    "brandLine": "Travel Platform / {year}",
+    "brandLine": "Safarny / {year}",
     "location": "القاهرة، مصر"
   },
   "LocaleSwitcher": {
@@ -171,7 +171,7 @@
     "notifications": "الإشعارات",
     "settings": "الإعدادات",
     "currency": "الأسعار بالدولار الأمريكي",
-    "copyright": "© {year} Travel Platform. مشروع طلابي، GIU Software Project I."
+    "copyright": "© {year} Safarny. مشروع طلابي، GIU Software Project I."
   },
   "Placeholder": {
     "title": "قريبًا",
@@ -1998,6 +1998,7 @@
       "FLIGHT_SCHEDULE_CHANGED": "تغيّر موعد الرحلة",
       "FLIGHT_CANCELLED": "تم إلغاء الرحلة",
       "ACCOUNT_SUSPENDED": "تم إيقاف الحساب",
+      "ACCOUNT_REACTIVATED": "أُعيد تفعيل الحساب",
       "PROVIDER_SUSPENDED": "تم إيقاف مقدّم الخدمة",
       "PROVIDER_REACTIVATED": "أُعيد تفعيل مقدّم الخدمة",
       "other": "إشعار"
@@ -2021,6 +2022,7 @@
       "flightCancelled": "ألغت شركة الطيران الرحلة <m>{flight}</m> بتاريخ {date} (من <m>{from}</m> إلى <m>{to}</m>). تم إلغاء الحجز <m>{reference}</m> وسيُسترد لك المبلغ كاملًا.",
       "flightCancelledReason": "ألغت شركة الطيران الرحلة <m>{flight}</m> بتاريخ {date} (من <m>{from}</m> إلى <m>{to}</m>). تم إلغاء الحجز <m>{reference}</m> وسيُسترد لك المبلغ كاملًا. السبب: <u>{reason}</u>.",
       "accountSuspended": "علّق أحد المسؤولين حسابك. لا يمكنك تسجيل الدخول حتى يُعاد تفعيله. تظل الحجوزات الحالية سارية.",
+      "accountReactivated": "أعاد أحد المسؤولين تفعيل حسابك. يمكنك تسجيل الدخول واستخدامه من جديد.",
       "providerDeactivatedModerator": "عطّل أحد المسؤولين <u>{name}</u>. {kind, select, hotel {غرفه مخفية} other {رحلاته مخفية}} من البحث ولا يمكن حجزها حتى يُعاد تفعيله. تظل الحجوزات المؤكدة سارية.",
       "providerDeactivatedTraveller": "عطّل أحد المسؤولين <u>{name}</u> ولم يعد يقبل حجوزات جديدة. يظل حجزك المؤكد ساريًا.",
       "providerReactivatedModerator": "أعاد أحد المسؤولين تفعيل <u>{name}</u>. يمكن البحث عن {kind, select, hotel {غرفه} other {رحلاته}} وحجزها من جديد.",

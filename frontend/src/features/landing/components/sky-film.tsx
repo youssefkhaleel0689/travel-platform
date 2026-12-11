@@ -202,8 +202,8 @@ export function SkyFilm() {
     <section
       ref={sectionRef}
       data-film={webGL ? "on" : "off"}
-      // Full bleed under the md rail, like the hero. 600svh of scroll only for the film.
-      className="group/film relative w-full text-white md:-ms-24 md:w-[calc(100%+6rem)] md:motion-safe:data-[film=on]:h-[600svh]"
+      // Full width, like the hero. 600svh of scroll only for the film.
+      className="group/film relative w-full text-white md:motion-safe:data-[film=on]:h-[600svh]"
       // The dusk of the scene's first frame, so the swap to the loaded scene does not show.
       style={{ backgroundColor: DUSK_BACKDROP }}
     >
@@ -244,7 +244,7 @@ export function SkyFilm() {
         />
 
         {/* Beat 1: visible from the first paint. */}
-        <div className={`absolute start-6 end-6 top-[14%] flex max-w-4xl flex-col gap-4 md:start-30 ${FILM_BEAT1}`}>
+        <div className={`absolute start-6 end-6 top-[14%] flex max-w-4xl flex-col gap-4 ${FILM_BEAT1}`}>
           <p className="text-xs font-medium tracking-[0.2em] text-white/70 uppercase md:text-sm">
             {t("label1")}
           </p>
@@ -252,12 +252,12 @@ export function SkyFilm() {
         </div>
 
         {/* Beat 2: the film only. */}
-        <div className={`absolute start-6 end-6 top-[42%] hidden max-w-4xl md:start-30 md:motion-safe:group-data-[film=on]/film:block ${FILM_BEAT2}`}>
+        <div className={`absolute start-6 end-6 top-[42%] hidden max-w-4xl md:motion-safe:group-data-[film=on]/film:block ${FILM_BEAT2}`}>
           <h2 className={HEADLINE}>{t("title2")}</h2>
         </div>
 
         {/* Beat 3: stays at the end of the film; always shown in the still. */}
-        <div className={`absolute start-6 end-6 bottom-28 flex max-w-4xl flex-col gap-4 md:start-30 md:bottom-[14%] ${FILM_BEAT3}`}>
+        <div className={`absolute start-6 end-6 bottom-28 flex max-w-4xl flex-col gap-4 md:bottom-[14%] ${FILM_BEAT3}`}>
           <h2 className={HEADLINE}>{t("title3")}</h2>
           <p className="text-base text-white/75 md:text-lg">{t("note")}</p>
           {/* The film only (the still shows no models); hidden with the beat. */}
@@ -267,7 +267,7 @@ export function SkyFilm() {
         {/* The scroll cue: the film only, gone after the first few pixels of scroll. */}
         <div
           aria-hidden="true"
-          className="absolute start-6 bottom-6 hidden items-center gap-2 text-xs tracking-[0.2em] text-white/70 uppercase opacity-(--cue) md:start-30 md:motion-safe:group-data-[film=on]/film:flex"
+          className="absolute start-6 bottom-6 hidden items-center gap-2 text-xs tracking-[0.2em] text-white/70 uppercase opacity-(--cue) md:motion-safe:group-data-[film=on]/film:flex"
         >
           <ArrowDown className="size-4" />
           {t("scroll")}

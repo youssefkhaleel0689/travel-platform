@@ -4,9 +4,22 @@ The design system as built in `frontend/`. Live reference: **/en/ui** (developme
 
 ## Identity
 
-- Dark, Apple-style: black and white, with red as the only accent.
+- The site is called **Safarny** (always in Latin letters, in every language).
+- Dark, Apple-style: black and white, with red as the only accent. Only the logo image is green; it is never used as a UI colour.
 - Dark is the default theme. `next-themes` sets the `dark` class on `<html>` (`defaultTheme="dark"`, `enableSystem={false}`, see `src/components/providers.tsx`).
-- Light tokens exist in `:root`, but no theme switcher exists yet, so users always see dark.
+- Light tokens exist in `:root`; the theme switch in TopNav (`theme-toggle.tsx`) moves between them.
+
+## Logo
+
+Files in `public/brand/` (transparent PNG, do not edit):
+
+| File | Content | Use |
+|---|---|---|
+| `safarny-logo-light.png` / `safarny-logo-dark.png` | Mark and wordmark, 192px tall | TopNav from `sm` up (32px tall), Footer (40px tall) |
+| `safarny-mark-light.png` / `safarny-mark-dark.png` | Mark only, 256px tall | TopNav below `sm` (32px), site icon (`src/app/icon.png`) |
+
+- Render with `next/image` and the rendered `width`/`height`, `alt="Safarny"`, `preload` in TopNav.
+- The `-light` file is for the light theme and the `-dark` file for the dark theme. Render both and switch them with the theme class (`dark:hidden` on the light one, `hidden dark:block` on the dark one), never with JavaScript, so there is no hydration mismatch and no flash.
 
 ## Colour tokens
 
@@ -119,8 +132,11 @@ Booking states (GEN-11): render `<BookingStatusBadge status={...} />` from `@/co
 ## App shell
 
 - Pages inside the `src/app/[locale]/(site)/` route group get the shell from `(site)/layout.tsx`: `SideNav`, `TopNav`, `<main>` and `Footer` (`src/components/layout/`). The group does not appear in URLs.
-- `<main>` has `pt-16` (TopNav height) and `md:ps-24` (desktop rail). The footer has `pb-28 md:pb-0` (mobile bottom bar).
-- TopNav: fixed header with wordmark, language menu and a full-screen menu (GSAP). SideNav: icon rail on desktop, bottom tab bar on mobile. Footer: link groups, copyright, currency, language.
+- `<main>` has `pt-16` (TopNav height) and no side offset: pages are full width at every size. The footer has `pb-28 md:pb-0` (mobile bottom bar).
+- TopNav: fixed 64px header with the Safarny logo, the main links (md and up), the notification bell and account menu, the language menu, the theme switch and the full-screen menu (GSAP).
+  - The main links are `getNavItems(role, "side")` in a row: icon and label from `lg`, icon only from `md` to `lg` (label as tooltip and `aria-label`). The active page (the most specific match only) gets a `bg-accent` pill. If they do not fit, the row scrolls inside the bar; the full menu still lists everything (`getNavItems(role, "menu")`).
+- SideNav: the bottom tab bar on phones (below `md`), with the same items; hidden from `md` up.
+- Footer: the Safarny logo, link groups, copyright, currency, language.
 - Links come only from `src/lib/navigation.ts`: `mainNav` (`roles`, `inSideNav`), `getNavItems(role, "side" | "menu")`, `footerNav`, `isNavItemActive`. Never hard-code navigation links in components.
 - The role is `"GUEST"` everywhere until auth is wired. Taher (C2) owns the admin and moderator entries and the route guards.
 - Placeholder pages to be replaced by their owners: `flights` (Khaled, A1), `hotels` (Youssef, B2), `itineraries` (Abdelrahman, D1), `blog` (Fares, D2).

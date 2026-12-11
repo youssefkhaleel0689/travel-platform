@@ -8,11 +8,12 @@ import { SessionSideNav, SessionTopNav } from "@/features/auth/components/sessio
 export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
   return (
     <SessionProvider>
-      {/* SideNav first: both are z-40, so TopNav's full-screen menu panel paints over the rail. */}
+      {/* SideNav (the phone tab bar) first: both are z-40, so TopNav's full-screen menu panel
+          paints over it. On md and up the main links are in TopNav. */}
       <SessionSideNav />
       <SessionTopNav />
-      {/* pt-16 clears TopNav; md:ps-24 clears the desktop rail. */}
-      <main className="flex flex-1 flex-col pt-16 md:ps-24">
+      {/* pt-16 clears TopNav. */}
+      <main className="flex flex-1 flex-col pt-16">
         <PasswordChangeGate>{children}</PasswordChangeGate>
       </main>
       <Footer />

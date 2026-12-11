@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "description": "Plan trips, book flights and hotels, and keep your itinerary in one place."
   },
   "Home": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "tagline": "Plan the trip. Book the seat."
   },
   "Landing": {
@@ -109,7 +109,7 @@
       "routeCta": "Search"
     },
     "film": {
-      "label1": "Travel Platform",
+      "label1": "Safarny",
       "title1": "Plan the trip.",
       "title2": "Every cabin, every seat.",
       "title3": "Book the seat.",
@@ -122,7 +122,7 @@
       "toLight": "Switch to light mode",
       "toDark": "Switch to dark mode"
     },
-    "brandLine": "Travel Platform / {year}",
+    "brandLine": "Safarny / {year}",
     "location": "Cairo, Egypt"
   },
   "LocaleSwitcher": {
@@ -171,7 +171,7 @@
     "notifications": "Notifications",
     "settings": "Settings",
     "currency": "Prices in USD",
-    "copyright": "© {year} Travel Platform. Student project, GIU Software Project I."
+    "copyright": "© {year} Safarny. Student project, GIU Software Project I."
   },
   "Placeholder": {
     "title": "Coming soon",
@@ -1998,6 +1998,7 @@
       "FLIGHT_SCHEDULE_CHANGED": "Flight schedule changed",
       "FLIGHT_CANCELLED": "Flight cancelled",
       "ACCOUNT_SUSPENDED": "Account suspended",
+      "ACCOUNT_REACTIVATED": "Account reactivated",
       "PROVIDER_SUSPENDED": "Provider deactivated",
       "PROVIDER_REACTIVATED": "Provider reactivated",
       "other": "Notice"
@@ -2021,6 +2022,7 @@
       "flightCancelled": "Flight <m>{flight}</m> on {date} (<m>{from}</m> to <m>{to}</m>) was cancelled by the airline. Booking <m>{reference}</m> is cancelled and you will be refunded in full.",
       "flightCancelledReason": "Flight <m>{flight}</m> on {date} (<m>{from}</m> to <m>{to}</m>) was cancelled by the airline. Booking <m>{reference}</m> is cancelled and you will be refunded in full. Reason: <u>{reason}</u>.",
       "accountSuspended": "An administrator suspended your account. You cannot sign in until it is reactivated. Existing bookings remain valid.",
+      "accountReactivated": "An administrator reactivated your account. You can sign in and use it again.",
       "providerDeactivatedModerator": "An administrator deactivated <u>{name}</u>. {kind, select, hotel {Its rooms} other {Its flights}} are hidden from search and cannot be booked until it is reactivated. Confirmed bookings remain valid.",
       "providerDeactivatedTraveller": "<u>{name}</u> has been deactivated by an administrator and takes no new bookings. Your confirmed booking remains valid.",
       "providerReactivatedModerator": "An administrator reactivated <u>{name}</u>. {kind, select, hotel {Its rooms} other {Its flights}} can be searched and booked again.",

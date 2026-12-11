@@ -21,7 +21,7 @@ import { errorCodeOf } from "../lib/errors";
 import { hotelRoutes } from "../lib/routes";
 import type { HotelReviewList } from "../lib/types";
 import { detailsQuery, type DetailsStay } from "./details-query";
-import { ReviewCard } from "./review-card";
+import { ReviewCard, ReviewReportSlot } from "./review-card";
 
 type HotelReviewsProps = {
   hotelId: string;
@@ -74,8 +74,16 @@ export async function HotelReviews({ hotelId, reviews, stay }: HotelReviewsProps
           <ol className="flex flex-col gap-3">
             {result.value.items.map((review) => (
               <li key={review.id}>
-                {/* GEN-09: pass Fares's ReportAction as `actions` here once it exists. */}
-                <ReviewCard review={review} />
+                {/*
+                  GEN-09: Fares's shared ReportAction (#114) for signed-in users, a sign-in link
+                  for visitors. The list does not say who wrote a review, so it shows on every
+                  review; the backend refuses a report of one's own review
+                  (CANNOT_REPORT_OWN_CONTENT), which the shared component translates.
+                */}
+                <ReviewCard
+                  review={review}
+                  actions={<ReviewReportSlot reviewId={review.id} hotelId={hotelId} />}
+                />
               </li>
             ))}
           </ol>
