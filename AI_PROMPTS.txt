@@ -1836,3 +1836,13 @@ When someone is signed out the navbar doesn't refresh; clicking it still says I'
 How the output was used:
 Claude found that the session provider asked GET /api/auth/me only once per page load, so a sign-out in another tab, an expired session or a suspension never reached the menus until a reload. It now asks again when the tab comes back into view (at most every 5 seconds, and a failed check keeps the current state) and passes sign-ins and sign-outs to the site's other tabs with a BroadcastChannel, without making those tabs refresh the rotating cookie. tsc, lint, the 104 unit tests and the build pass.
 ================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: BON-02 (favourites), HTL-26 (moderator reply to reviews), BLG-13 (itinerary on a blog post)
+Prompt:
+Bonus UIs, part 1, frontend only (the backends already exist): a heart button to save hotels and public itineraries with a /favourites page and a menu entry for travellers (BON-02); a Reviews tab in the hotel moderator dashboard to reply to each review, one reply per review (HTL-26); and an optional attached public itinerary in the blog post editor, shown as a card on the post (BLG-13). Load the saved state once per page, translate every backend error, and add node tests for the logic.
+How the output was used:
+Claude (chat) checked on my laptop that every bonus already had a backend, split the bonuses into three PRs and wrote the prompt; I told the owners of the touched pages (Zeyad, Fares, Abdelrahman) first. Claude Code read the backend controllers and DTOs and built the three UIs with 12 new tests (favourite state, reply form). I accepted its reported limits: the favourites list has no pager because the backend returns the whole list, an itinerary can be attached only to a saved post, and the moderator list shows only visible reviews. I approved the navigation and messages changes as team leader and tested the pages in the browser before the commit. Type check, lint, 116 tests and the build passed.
+================================================

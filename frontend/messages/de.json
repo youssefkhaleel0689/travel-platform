@@ -157,7 +157,8 @@
     "notifications": "Benachrichtigungen",
     "language": "Sprache",
     "mainMenu": "Hauptmenü",
-    "quickNav": "Schnellnavigation"
+    "quickNav": "Schnellnavigation",
+    "favourites": "Favoriten"
   },
   "Footer": {
     "explore": "Entdecken",
@@ -199,7 +200,8 @@
       "rooms": "Zimmer",
       "availability": "Verfügbarkeit",
       "policies": "Richtlinien",
-      "reservations": "Reservierungen"
+      "reservations": "Reservierungen",
+      "reviews": "Bewertungen"
     },
     "common": {
       "loading": "Wird geladen…"
@@ -398,6 +400,25 @@
       "next": "Weiter",
       "previousAria": "Zur vorherigen Seite",
       "nextAria": "Zur nächsten Seite"
+    },
+    "reviews": {
+      "heading": "Gästebewertungen",
+      "description": "Sichtbare Bewertungen deines Hotels, neueste zuerst. Jede Bewertung hat eine Antwort; erneutes Speichern ersetzt sie.",
+      "empty": {
+        "title": "Noch keine Bewertungen",
+        "description": "Bewertungen von Gästen erscheinen hier, sobald sie veröffentlicht sind."
+      },
+      "noComment": "Nur Sterne, kein Kommentar.",
+      "reply": "Antworten",
+      "editReply": "Antwort bearbeiten",
+      "replyLabel": "Deine Antwort",
+      "replaces": "Speichern ersetzt die aktuelle Antwort.",
+      "required": "Schreibe vor dem Speichern eine Antwort.",
+      "tooLong": "Eine Antwort darf höchstens {max} Zeichen haben.",
+      "saved": "Antwort gespeichert",
+      "tryAgain": "Erneut versuchen",
+      "pagesLabel": "Bewertungsseiten",
+      "pageOf": "Seite {page} von {total}"
     }
   },
   "Flights": {
@@ -2755,7 +2776,12 @@
         "DRAFT": "Entwurf",
         "PUBLISHED": "Veröffentlicht"
       },
-      "unlike": "Gefällt mir nicht mehr"
+      "unlike": "Gefällt mir nicht mehr",
+      "itinerary": {
+        "label": "Angehängter Reiseplan",
+        "open": "Reiseplan ansehen",
+        "days": "{count, plural, one {# Tag} other {# Tage}}"
+      }
     },
     "comments": {
       "addLabel": "Kommentar hinzufügen",
@@ -2792,7 +2818,22 @@
       "tagsPlaceholder": "ägypten, essen, wochenende",
       "titleCount": "{count}/150 Zeichen",
       "titleLabel": "Titel",
-      "tooManyTags": "Verwende höchstens 5 Schlagwörter mit jeweils maximal 30 Zeichen."
+      "tooManyTags": "Verwende höchstens 5 Schlagwörter mit jeweils maximal 30 Zeichen.",
+      "itinerary": {
+        "label": "Angehängter Reiseplan",
+        "none": "Kein Reiseplan",
+        "current": "Aktueller Reiseplan",
+        "remove": "Entfernen",
+        "help": "Optional. Nur deine eigenen öffentlichen Reisepläne lassen sich anhängen; Leser erhalten einen Link dazu.",
+        "saveFirst": "Speichere den Beitrag zuerst, um einen Reiseplan anzuhängen.",
+        "attached": "Reiseplan angehängt",
+        "removed": "Reiseplan vom Beitrag entfernt",
+        "notOwner": "Du kannst nur deinen eigenen Reiseplan anhängen.",
+        "loadFailed": "Deine Reisepläne konnten nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "noneAvailable": "Du hast noch keine öffentlichen Reisepläne. Mache einen öffentlich, um ihn anzuhängen.",
+        "openPlanner": "Meine Reisepläne öffnen"
+      }
     },
     "mine": {
       "description": "Verwalte deine Entwürfe und veröffentlichten Berichte.",
@@ -3048,5 +3089,45 @@
     "title": "Verwaltung – Übersicht",
     "description": "Konten, Anbieter, Buchungen, Meldungen und die Zahlen der Plattform an einem Ort.",
     "sectionsLabel": "Verwaltungsseiten"
+  },
+  "Favourites": {
+    "toggle": {
+      "save": "{name} zu den Favoriten hinzufügen",
+      "signIn": "Melde dich an, um {name} zu den Favoriten hinzuzufügen",
+      "saveHint": "Zu den Favoriten hinzufügen",
+      "savedHint": "Gespeichert. Auswählen, um aus den Favoriten zu entfernen"
+    },
+    "toast": {
+      "saved": "Zu den Favoriten hinzugefügt",
+      "removed": "Aus den Favoriten entfernt"
+    },
+    "page": {
+      "eyebrow": "Dein Konto",
+      "title": "Favoriten",
+      "description": "Hotels und Reisepläne, die du gespeichert hast, neueste zuerst.",
+      "hotelsTitle": "Gespeicherte Hotels",
+      "itinerariesTitle": "Gespeicherte Reisepläne",
+      "count": "{count, plural, =0 {Keine Einträge} one {# Eintrag} other {# Einträge}}",
+      "hotelsEmptyTitle": "Noch keine gespeicherten Hotels",
+      "hotelsEmptyDescription": "Wähle das Herz bei einem Hotel, um es hier zu behalten.",
+      "itinerariesEmptyTitle": "Noch keine gespeicherten Reisepläne",
+      "itinerariesEmptyDescription": "Wähle das Herz bei einem öffentlichen Reiseplan, um ihn hier zu behalten.",
+      "browseHotels": "Hotels finden",
+      "browseItineraries": "Reisepläne entdecken",
+      "savedOn": "Gespeichert am {date}",
+      "remove": "Entfernen",
+      "removeLabel": "{name} aus den Favoriten entfernen",
+      "errorTitle": "Favoriten konnten nicht geladen werden",
+      "tryAgain": "Erneut versuchen"
+    },
+    "errors": {
+      "FORBIDDEN": "Nur Reisenden-Konten können Favoriten speichern.",
+      "HOTEL_NOT_FOUND": "Dieses Hotel ist nicht mehr verfügbar.",
+      "INVALID_ID": "Dieser Eintrag kann nicht gespeichert werden.",
+      "ITINERARY_NOT_FOUND": "Dieser Reiseplan ist nicht mehr öffentlich.",
+      "NETWORK_ERROR": "Der Dienst ist nicht erreichbar. Prüfe deine Verbindung.",
+      "UNAUTHENTICATED": "Melde dich an, um Favoriten zu speichern.",
+      "UNKNOWN_ERROR": "Deine Favoriten konnten nicht aktualisiert werden. Versuche es erneut."
+    }
   }
 }

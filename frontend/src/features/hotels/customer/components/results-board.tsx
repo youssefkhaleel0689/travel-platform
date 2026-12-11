@@ -57,6 +57,7 @@ import {
   type SortOrder,
 } from "../lib/types";
 import type { MappedHotel } from "./hotel-map";
+import { FavouritesProvider } from "@/features/favourites/components/favourites-provider";
 import { HotelResultCard } from "./hotel-result-card";
 
 /** The map's height, below lg (opened with the toggle) and on lg screens. */
@@ -345,28 +346,31 @@ export function HotelResultsBoard({
               ) : null}
             </Empty>
           ) : (
-            <ol className="flex flex-col gap-3">
-              {results.items.map((hotel) => {
-                // Only hotels with a marker on a shown map select one.
-                const onMap = mapShown && hotel.location !== null;
-                const select = onMap ? () => setSelectedHotelId(hotel.hotelId) : undefined;
-                return (
-                  <li key={hotel.hotelId} id={resultId(hotel.hotelId)}>
-                    <HotelResultCard
-                      hotel={hotel}
-                      cityName={cityNames[hotel.cityId] ?? hotel.cityId}
-                      detailsHref={{
-                        pathname: hotelRoutes.details(hotel.hotelId),
-                        query: stayQuery,
-                      }}
-                      selected={onMap && hotel.hotelId === selected}
-                      onMouseEnter={select}
-                      onFocus={select}
-                    />
-                  </li>
-                );
-              })}
-            </ol>
+            // BON-02: one favourites list for every heart on the page (not one per card).
+            <FavouritesProvider>
+              <ol className="flex flex-col gap-3">
+                {results.items.map((hotel) => {
+                  // Only hotels with a marker on a shown map select one.
+                  const onMap = mapShown && hotel.location !== null;
+                  const select = onMap ? () => setSelectedHotelId(hotel.hotelId) : undefined;
+                  return (
+                    <li key={hotel.hotelId} id={resultId(hotel.hotelId)}>
+                      <HotelResultCard
+                        hotel={hotel}
+                        cityName={cityNames[hotel.cityId] ?? hotel.cityId}
+                        detailsHref={{
+                          pathname: hotelRoutes.details(hotel.hotelId),
+                          query: stayQuery,
+                        }}
+                        selected={onMap && hotel.hotelId === selected}
+                        onMouseEnter={select}
+                        onFocus={select}
+                      />
+                    </li>
+                  );
+                })}
+              </ol>
+            </FavouritesProvider>
           )}
 
           <Pager
