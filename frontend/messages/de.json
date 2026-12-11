@@ -7,6 +7,26 @@
     "title": "Travel Platform",
     "tagline": "Plane die Reise. Buche deinen Platz."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "Willkommen",
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend",
+      "withName": "{greeting}, {name}"
+    },
+    "tagline": "Plane die Reise. Buche den Platz.",
+    "ctaFlights": "Flüge suchen",
+    "ctaPlan": "Reise planen",
+    "pause": "Video anhalten",
+    "play": "Video abspielen",
+    "labels": {
+      "landing": "CAI · Landung",
+      "hotel": "Hotel",
+      "shopping": "Shopping",
+      "pyramids": "Pyramiden von Gizeh"
+    }
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",

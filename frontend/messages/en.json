@@ -7,6 +7,26 @@
     "title": "Travel Platform",
     "tagline": "Plan the trip. Book the seat."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "Welcome",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "withName": "{greeting}, {name}"
+    },
+    "tagline": "Plan the trip. Book the seat.",
+    "ctaFlights": "Search flights",
+    "ctaPlan": "Plan a trip",
+    "pause": "Pause the video",
+    "play": "Play the video",
+    "labels": {
+      "landing": "CAI · Landing",
+      "hotel": "Hotel",
+      "shopping": "Shopping",
+      "pyramids": "Giza Pyramids"
+    }
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",

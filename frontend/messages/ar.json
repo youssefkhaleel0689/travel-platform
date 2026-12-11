@@ -7,6 +7,26 @@
     "title": "Travel Platform",
     "tagline": "خطّط لرحلتك. احجز مقعدك."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "أهلًا بك",
+      "morning": "صباح الخير",
+      "afternoon": "مساء الخير",
+      "evening": "مساء الخير",
+      "withName": "{greeting}، {name}"
+    },
+    "tagline": "خطّط لرحلتك. واحجز مقعدك.",
+    "ctaFlights": "ابحث عن رحلات",
+    "ctaPlan": "خطّط لرحلة",
+    "pause": "إيقاف الفيديو مؤقتًا",
+    "play": "تشغيل الفيديو",
+    "labels": {
+      "landing": "CAI · الهبوط",
+      "hotel": "الفندق",
+      "shopping": "التسوق",
+      "pyramids": "أهرامات الجيزة"
+    }
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",
