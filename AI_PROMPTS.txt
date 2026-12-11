@@ -1826,3 +1826,13 @@ What's the point of notifying an account that it is suspended when it can't open
 How the output was used:
 Claude found that every notification, the suspension notice included, is already mirrored to email when SMTP_ENABLE=true, so email on suspension needs only the SMTP settings, not code. It added an ACCOUNT_REACTIVATED notification that reactivating a suspended account sends (and emails when SMTP is on); reactivating an active account stays silent. Backend: the enum, admin-accounts.service.ts, two unit tests and the regenerated openapi.yaml (one line). Frontend: the type, its icon, the translated title and body in en, ar and de, and a test for the body text. Backend: 1852 tests pass and the build passes; frontend: tsc, lint, 105 tests and the build pass.
 ================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-04, ACC-11
+Prompt:
+When someone is signed out the navbar doesn't refresh; clicking it still says I'm signed in. Then: yes, fix it.
+How the output was used:
+Claude found that the session provider asked GET /api/auth/me only once per page load, so a sign-out in another tab, an expired session or a suspension never reached the menus until a reload. It now asks again when the tab comes back into view (at most every 5 seconds, and a failed check keeps the current state) and passes sign-ins and sign-outs to the site's other tabs with a BroadcastChannel, without making those tabs refresh the rotating cookie. tsc, lint, the 104 unit tests and the build pass.
+================================================
