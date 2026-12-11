@@ -2,7 +2,7 @@
 
 // The hero greeting, drawn like a signature: the outline of the text is traced (a white stroke
 // whose dash offset runs to 0), then the letters fill in. The visible SVG is decorative; the
-// real heading is the sr-only h1 with the same words.
+// real heading is the sr-only h2 with the same words (the page's h1 is the film's first title).
 //
 // The time of day is read only in the browser (useSyncExternalStore, server snapshot
 // "welcome"), so the prerender never calls new Date() and hydration does not mismatch.
@@ -159,7 +159,7 @@ export function SignatureGreeting({ start }: Props) {
 
   return (
     <div onPointerEnter={redraw} className="flex max-w-full justify-center">
-      <h1 className="sr-only">{text}</h1>
+      <h2 className="sr-only">{text}</h2>
       <svg
         ref={svgRef}
         aria-hidden="true"

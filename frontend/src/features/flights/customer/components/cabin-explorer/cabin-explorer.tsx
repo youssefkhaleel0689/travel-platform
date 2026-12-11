@@ -23,11 +23,7 @@ import { formatPrice } from "../../lib/format";
 import type { CabinCategory } from "../../lib/types";
 import type { CabinZoneLabel } from "./cabin-stage";
 import { CABIN_ORDER, layoutCabinZones } from "./cabin-zones";
-
-const MODEL_LINK =
-  "https://sketchfab.com/3d-models/qatar-airways-380-006924d0c082403a85d71e133783c299";
-const AUTHOR_LINK = "https://sketchfab.com/50HAM";
-const LICENSE_LINK = "http://creativecommons.org/licenses/by/4.0/";
+import { ModelCredits } from "./model-credits";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -242,32 +238,10 @@ export function CabinExplorer({ cabins, value, onCabinChange }: CabinExplorerPro
               </Button>
             </DialogClose>
           </div>
-          <p className="text-xs text-muted-foreground">
-            {t("credit")}{" "}
-            {t.rich("attribution", {
-              model: (chunks) => <CreditLink href={MODEL_LINK}>{chunks}</CreditLink>,
-              author: (chunks) => <CreditLink href={AUTHOR_LINK}>{chunks}</CreditLink>,
-              license: (chunks) => <CreditLink href={LICENSE_LINK}>{chunks}</CreditLink>,
-            })}
-            <span aria-hidden="true"> · </span>
-            {t("modified")}
-          </p>
+          <ModelCredits tone="dialog" className="text-xs text-muted-foreground" />
         </div>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function CreditLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline underline-offset-2 hover:text-foreground"
-    >
-      <bdi>{children}</bdi>
-    </a>
   );
 }
 

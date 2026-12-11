@@ -649,10 +649,10 @@
       "back": "Zurück zum Flugzeug",
       "done": "Fertig",
       "noSeats": "Nicht genügend Plätze",
-      "credit": "3D-Modell:",
-      "modified": "geändert: Lackierung angepasst",
+      "credit": "3D-Modelle:",
+      "modified": "alle geändert (komprimiert; Lackierung des A380 angepasst, Sitz vereinfacht)",
       "cabinsLabel": "Kabinen",
-      "attribution": "<model>\"Qatar Airways 380\"</model> von <author>50HAM</author>, <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> von <authorLink>{author}</authorLink>, <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {

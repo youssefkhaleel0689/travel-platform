@@ -2,7 +2,8 @@
 
 // The 3D scene of the cabin explorer (FLT-19): the plane, one see-through tube per cabin and a
 // camera that moves between the overview and a cabin. A focused cabin opens as a cutaway: the
-// plane's roof above it is clipped away and its seats (cabin-interior.tsx) show. Loaded only when the explorer opens
+// plane's roof above it is clipped away and its seats (cabin-interior.tsx) show. The plane flies
+// in a sunset sky above a deck of clouds (cabin-sky.tsx). Loaded only when the explorer opens
 // (next/dynamic with ssr: false in cabin-explorer.tsx), so three.js stays out of the page's
 // first JavaScript. The DOM cabin control in the dialog is the accessible path; everything
 // here is extra. Unmounted with the dialog content, which stops the render loop.
@@ -21,7 +22,6 @@ import { DoubleSide, FrontSide, Mesh, Plane as ClipPlane, Vector3, type Material
 import {
   CameraControls,
   CameraControlsImpl,
-  ContactShadows,
   Environment,
   Html,
   Lightformer,
@@ -30,7 +30,10 @@ import {
 } from "@react-three/drei";
 import { cn } from "@/lib/utils";
 import type { CabinCategory } from "../../lib/types";
+import { GALLEY_DEPTH } from "./cabin-fittings";
 import { CabinInterior } from "./cabin-interior";
+import { CloudBank, SUN_COLOR, SUN_DIRECTION, SunsetSky } from "./cabin-sky";
+import { EXPLORER_CLOUDS } from "./cloud-layout";
 import {
   CAMERA_FOV,
   FUSELAGE_CENTER_Y,
@@ -48,8 +51,11 @@ export const MODEL_URL = "/models/cabin-plane.glb";
 // from a CDN. The module itself is lazy, so preloading here costs the page nothing.
 useGLTF.preload(MODEL_URL, false, true);
 
-/** The model stands on y ≈ -1 (its lowest point). */
-const GROUND_Y = -1;
+/** The fog starts past every explorer camera's distance to the plane (78 m and more). */
+const FOG_NEAR = 260;
+const FOG_FAR = 1500;
+/** Past the sky dome's corners (cabin-sky.tsx) from any explorer camera. */
+const CAMERA_FAR = 2000;
 /** How far the pointer can move the overview camera, in metres. */
 const PARALLAX = 0.6;
 /** camera-controls' damping: about 1.3 s from one view to the next. */
@@ -145,7 +151,7 @@ export default function CabinStage({
         dpr={[1, 2]}
         shadows={false}
         gl={{ antialias: true }}
-        camera={{ fov: CAMERA_FOV, near: 0.5, far: 1000, position: start.position }}
+        camera={{ fov: CAMERA_FOV, near: 0.5, far: CAMERA_FAR, position: start.position }}
         // Fills the stage cell; Canvas' own wrapper is position: relative by default.
         style={{ position: "absolute", inset: 0 }}
         onCreated={({ gl }) => {
@@ -153,27 +159,20 @@ export default function CabinStage({
           gl.localClippingEnabled = true;
         }}
       >
-        <color attach="background" args={["#000000"]} />
+        <SunsetSky fogNear={FOG_NEAR} fogFar={FOG_FAR} />
         <CabinLighting />
+        {/* All below the plane: they never come between the camera and the plane. */}
+        <CloudBank clouds={EXPLORER_CLOUDS} />
 
         {/* No Html fallback here: it would mount and unmount a React root. The loading text is
             in the DOM layer below until the plane is in. */}
         <Suspense fallback={null}>
           <CabinPlaneModel planes={planes} onLoaded={() => setLoaded(true)} />
-          <ContactShadows
-            position={[0, GROUND_Y, 0]}
-            scale={140}
-            far={30}
-            blur={2.5}
-            opacity={0.55}
-            resolution={512}
-            color="#000000"
-          />
         </Suspense>
 
         {/* Not clipped: floors and seats stay whole inside the cut-away cabin. */}
         <CabinInterior zones={zones} value={value} focused={focused} />
-        <Cutaway planes={planes} zone={focusedZone} reducedMotion={reducedMotion} />
+        <Cutaway planes={planes} zones={zones} zone={focusedZone} reducedMotion={reducedMotion} />
 
         {zones.map((zone) => (
           <Zone
@@ -209,14 +208,29 @@ export default function CabinStage({
   );
 }
 
+/** The sun light is placed this far along the sun's direction (only its direction matters). */
+const SUN_LIGHT_DISTANCE = 200;
+const SUN_POSITION: [number, number, number] = [
+  SUN_DIRECTION[0] * SUN_LIGHT_DISTANCE,
+  SUN_DIRECTION[1] * SUN_LIGHT_DISTANCE,
+  SUN_DIRECTION[2] * SUN_LIGHT_DISTANCE,
+];
+// Scene colours (three.js, not CSS): a warm sky above, a cool blue below the cloud deck.
+const SKY_LIGHT_COLOR = "#ffd9bb";
+const GROUND_LIGHT_COLOR = "#6d7b99";
+
 /**
- * The scene's light, built in the scene: a faint ambient light and an environment of three
- * Lightformers (no Environment preset, no HDR file to download). Shared with the home page's film.
+ * The scene's light, built in the scene: a faint ambient light, an environment of three
+ * Lightformers (no Environment preset, no HDR file to download), a warm directional light from
+ * the low sun (cabin-sky.tsx), and a sky/ground hemisphere light that also lights the clouds'
+ * shaded sides. No shadows. Shared with the home page's film.
  */
 export function CabinLighting() {
   return (
     <>
       <ambientLight intensity={0.15} />
+      <directionalLight position={SUN_POSITION} color={SUN_COLOR} intensity={2} />
+      <hemisphereLight args={[SKY_LIGHT_COLOR, GROUND_LIGHT_COLOR, 0.8]} />
       <Environment resolution={256}>
         <Lightformer
           form="rect"
@@ -296,12 +310,14 @@ export function CabinPlaneModel({ planes, onLoaded }: CabinPlaneModelProps) {
 
 type CutawayProps = {
   planes: CutawayPlanes;
+  /** All zones, nose to tail: the first and last zones' cuts also open their galleys. */
+  zones: CabinZone[];
   zone: CabinZone | null;
   reducedMotion: boolean;
 };
 
 /** Moves the cutaway planes in place: no cut in the overview, an opening roof in a cabin. */
-function Cutaway({ planes, zone, reducedMotion }: CutawayProps) {
+function Cutaway({ planes, zones, zone, reducedMotion }: CutawayProps) {
   /** performance.now() when the roof started to open; null when nothing is moving. */
   const openingSince = useRef<number | null>(null);
 
@@ -311,7 +327,10 @@ function Cutaway({ planes, zone, reducedMotion }: CutawayProps) {
       openingSince.current = null;
       return;
     }
-    planes.setRange(zone.zStart, zone.zEnd);
+    // The galleys are just past the ends of the cabins (cabin-fittings.ts).
+    const first = zones[0]?.category === zone.category;
+    const last = zones.at(-1)?.category === zone.category;
+    planes.setRange(zone.zStart + (first ? GALLEY_DEPTH : 0), zone.zEnd - (last ? GALLEY_DEPTH : 0));
     if (reducedMotion) {
       planes.setCutHeight(CUT_OPEN_Y);
       openingSince.current = null;
@@ -319,7 +338,7 @@ function Cutaway({ planes, zone, reducedMotion }: CutawayProps) {
       planes.setCutHeight(CUT_START_Y);
       openingSince.current = performance.now();
     }
-  }, [planes, zone, reducedMotion]);
+  }, [planes, zones, zone, reducedMotion]);
 
   useFrame(() => {
     const since = openingSince.current;

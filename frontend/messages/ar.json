@@ -649,10 +649,10 @@
       "back": "العودة إلى الطائرة",
       "done": "تم",
       "noSeats": "لا توجد مقاعد كافية",
-      "credit": "النموذج ثلاثي الأبعاد:",
-      "modified": "معدّل: تم تغيير الألوان",
+      "credit": "النماذج ثلاثية الأبعاد:",
+      "modified": "جميعها معدّلة (مضغوطة؛ تم تغيير ألوان A380 وتبسيط المقعد)",
       "cabinsLabel": "الدرجات",
-      "attribution": "<model>\"Qatar Airways 380\"</model> من <author>50HAM</author>، <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> من <authorLink>{author}</authorLink>، <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {

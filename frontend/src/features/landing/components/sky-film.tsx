@@ -1,10 +1,12 @@
 "use client";
 
-// The home page's opening film (PR 13, part 3): a tall section whose sticky stage shows the
-// plane model in 3D while the scroll moves the camera from an Economy seat, up through the
-// opening roof, out to the plane small in a night sky. Three title beats come and go over it.
+// The home page's opening film (PR 13, part 3): a tall section whose sticky stage shows a 3D
+// flight while the scroll moves the camera: from a cockpit above the clouds, through a white
+// cloud (a layer in the page, under which the scene switches), into an Economy seat, up through
+// the opening roof, out to the plane small in a sunset sky. Three title beats come and go over
+// it; the model credits close it.
 //
-// - md and up without reduced motion, with WebGL ("film"): a 500svh section, a sticky stage,
+// - md and up without reduced motion, with WebGL ("film"): a 600svh section, a sticky stage,
 //   the scene (sky-film-scene.tsx, loaded with next/dynamic and ssr: false, so three.js stays
 //   out of the page's first JavaScript) and the titles driven by the eased scroll progress.
 // - otherwise ("still"): one screen-high still (the story picture) with the first and last
@@ -12,20 +14,22 @@
 // The layout follows CSS (md:motion-safe: and the section's data-film), so the server HTML is
 // already right for phones and desktops; only a missing WebGL switches it after hydration.
 // One requestAnimationFrame loop, running only while the section is on screen and the eased
-// value still moves, writes the progress for the camera and the titles' CSS variables (no
-// React state per frame) and asks the scene for a new frame.
+// value still moves, writes the progress for the camera and the CSS variables of the titles and
+// the white layer (no React state per frame) and asks the scene for a new frame.
 
 import { useCallback, useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import { ArrowDown } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ModelCredits } from "@/features/flights/customer/components/cabin-explorer/model-credits";
 import {
   BEATS,
-  NIGHT_SKY,
+  DUSK_BACKDROP,
   beatAt,
   follow,
   scrollCueAt,
   sectionProgress,
+  whiteoutAt,
 } from "./sky-film-path";
 
 const SkyFilmScene = dynamic(() => import("./sky-film-scene"), { ssr: false, loading: () => null });
@@ -60,7 +64,10 @@ const filmQueryMatches = () => window.matchMedia(FILM_QUERY).matches;
 /** Below this change the eased progress is at rest (about 1/20 of a pixel of scroll). */
 const SETTLED = 1e-5;
 
-/** The titles' CSS variables at p = 0: the first beat in, the others not yet. */
+/**
+ * The stage's CSS variables at p = 0: the first beat in, the others not yet, no white, and the
+ * credits (in the last beat) hidden, so their links cannot be reached while they are invisible.
+ */
 const START_VARS = {
   "--b1": 1,
   "--b1y": 0,
@@ -68,18 +75,22 @@ const START_VARS = {
   "--b2y": 1,
   "--b3": 0,
   "--b3y": 1,
+  "--b3v": "hidden",
   "--cue": 1,
+  "--white": 0,
 } as CSSProperties;
 
-/** Writes the titles' CSS variables for progress p on the stage. */
-function writeTitleVars(stage: HTMLElement, p: number): void {
+/** Writes the stage's CSS variables for progress p. */
+function writeStageVars(stage: HTMLElement, p: number): void {
   for (const [name, timing] of Object.entries(BEATS)) {
     const { shown, rise } = beatAt(p, timing);
     const short = name.replace("beat", "--b");
     stage.style.setProperty(short, shown.toFixed(4));
     stage.style.setProperty(`${short}y`, rise.toFixed(4));
   }
+  stage.style.setProperty("--b3v", beatAt(p, BEATS.beat3).shown > 0.01 ? "visible" : "hidden");
   stage.style.setProperty("--cue", scrollCueAt(p).toFixed(4));
+  stage.style.setProperty("--white", whiteoutAt(p).toFixed(4));
 }
 
 // The film-only classes. Each title comes out of focus (8px blur to 0, a 12px rise) and leaves
@@ -127,7 +138,7 @@ export function SkyFilm() {
     };
     const write = (p: number) => {
       progressRef.current = p;
-      writeTitleVars(stage, p);
+      writeStageVars(stage, p);
       invalidateRef.current?.();
     };
 
@@ -183,10 +194,10 @@ export function SkyFilm() {
     <section
       ref={sectionRef}
       data-film={webGL ? "on" : "off"}
-      // Full bleed under the md rail, like the hero. 500svh of scroll only for the film.
-      className="group/film relative w-full text-white md:-ms-24 md:w-[calc(100%+6rem)] md:motion-safe:data-[film=on]:h-[500svh]"
-      // The night sky of the scene, so the swap to the loaded scene does not show.
-      style={{ backgroundColor: NIGHT_SKY }}
+      // Full bleed under the md rail, like the hero. 600svh of scroll only for the film.
+      className="group/film relative w-full text-white md:-ms-24 md:w-[calc(100%+6rem)] md:motion-safe:data-[film=on]:h-[600svh]"
+      // The dusk of the scene's first frame, so the swap to the loaded scene does not show.
+      style={{ backgroundColor: DUSK_BACKDROP }}
     >
       <div
         ref={stageRef}
@@ -211,6 +222,16 @@ export function SkyFilm() {
             <SkyFilmScene progress={progressRef} onInvalidate={handleInvalidate} />
           </div>
         ) : null}
+        {/* The film only: a soft shade at the top and bottom keeps the white titles readable
+            over bright sky and clouds, then the white "cloud" the scene switches under. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden bg-linear-to-b from-black/45 via-transparent via-40% to-black/45 md:motion-safe:group-data-[film=on]/film:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden bg-white opacity-(--white) md:motion-safe:group-data-[film=on]/film:block"
+        />
 
         {/* Beat 1: visible from the first paint. */}
         <div className={`absolute start-6 end-6 top-[14%] flex max-w-4xl flex-col gap-4 md:start-30 ${FILM_BEAT1}`}>
@@ -229,6 +250,8 @@ export function SkyFilm() {
         <div className={`absolute start-6 end-6 bottom-28 flex max-w-4xl flex-col gap-4 md:start-30 md:bottom-[14%] ${FILM_BEAT3}`}>
           <h2 className={HEADLINE}>{t("title3")}</h2>
           <p className="text-base text-white/75 md:text-lg">{t("note")}</p>
+          {/* The film only (the still shows no models); hidden with the beat. */}
+          <ModelCredits className="hidden text-xs text-white/60 md:motion-safe:group-data-[film=on]/film:block md:motion-safe:group-data-[film=on]/film:[visibility:var(--b3v)]" />
         </div>
 
         {/* The scroll cue: the film only, gone after the first few pixels of scroll. */}

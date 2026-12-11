@@ -649,10 +649,10 @@
       "back": "Back to plane",
       "done": "Done",
       "noSeats": "Not enough seats",
-      "credit": "3D model:",
-      "modified": "modified: livery changed",
+      "credit": "3D models:",
+      "modified": "all modified (compressed; the A380's livery changed, the chair decimated)",
       "cabinsLabel": "Cabins",
-      "attribution": "<model>\"Qatar Airways 380\"</model> by <author>50HAM</author>, <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> by <authorLink>{author}</authorLink>, <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {
