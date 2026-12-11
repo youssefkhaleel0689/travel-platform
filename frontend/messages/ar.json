@@ -7,6 +7,124 @@
     "title": "Travel Platform",
     "tagline": "خطّط لرحلتك. احجز مقعدك."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "أهلًا بك",
+      "morning": "صباح الخير",
+      "afternoon": "مساء الخير",
+      "evening": "مساء الخير",
+      "withName": "{greeting}، {name}"
+    },
+    "tagline": "خطّط لرحلتك. واحجز مقعدك.",
+    "summary": "{trips, plural, =0 {لا رحلات قادمة} one {رحلة قادمة واحدة} two {رحلتان قادمتان} few {# رحلات قادمة} many {# رحلة قادمة} other {# رحلة قادمة}}{pending, plural, =0 {} one { · دفعة واحدة معلّقة} two { · دفعتان معلّقتان} few { · # دفعات معلّقة} many { · # دفعة معلّقة} other { · # دفعة معلّقة}}",
+    "dashboard": {
+      "title": "رحلاتك.",
+      "error": "تعذّر تحميل هذا الجزء. ستُعاد المحاولة عند عودتك إلى هذه الصفحة.",
+      "guest": {
+        "title": "سجّل الدخول لرؤية رحلاتك",
+        "description": "رحلتك الجوية القادمة وإقاماتك وخطط رحلاتك وإشعاراتك، في مكان واحد.",
+        "signIn": "تسجيل الدخول"
+      },
+      "nextFlight": {
+        "label": "الرحلة الجوية القادمة",
+        "route": "من {from} إلى {to}",
+        "open": "عرض الحجز",
+        "emptyTitle": "لا رحلات جوية قادمة",
+        "emptyDescription": "احجز رحلة جوية وستظهر هنا.",
+        "search": "ابحث عن رحلات"
+      },
+      "hold": {
+        "label": "أكمل حجزك",
+        "hotel": "فندق",
+        "dates": "من {checkIn} إلى {checkOut}",
+        "left": "متبقية للدفع",
+        "leftMinutes": "{minutes, plural, one {دقيقة واحدة متبقية} two {دقيقتان متبقيتان} few {# دقائق متبقية} many {# دقيقة متبقية} other {# دقيقة متبقية}} للدفع",
+        "expired": "انتهت مدة الحجز المؤقت. احجز من جديد للحصول على الغرف.",
+        "open": "عرض الحجز",
+        "pay": "ادفع"
+      },
+      "stats": {
+        "flights": "رحلات جوية قادمة",
+        "stays": "إقامات قادمة",
+        "itineraries": "خطط الرحلات",
+        "unread": "إشعارات غير مقروءة",
+        "unavailable": "غير متاح"
+      },
+      "itinerary": {
+        "label": "أحدث خطة رحلة",
+        "dates": "{start} – {end}",
+        "day": "اليوم {number} · {date}",
+        "more": "{count, plural, one {يوم آخر} two {يومان آخران} few {# أيام أخرى} many {# يومًا آخر} other {# يوم آخر}}",
+        "noDays": "لم تُخطَّط أي أيام بعد.",
+        "open": "افتح المخطِّط",
+        "emptyTitle": "لا خطط رحلات بعد",
+        "emptyDescription": "خطّط رحلتك يومًا بيوم، بالمدن والأنشطة والميزانية.",
+        "plan": "خطّط لرحلة"
+      },
+      "notifications": {
+        "label": "الإشعارات",
+        "unread": "غير مقروء:",
+        "empty": "لا جديد. ستظهر تحديثات حجوزاتك هنا.",
+        "seeAll": "كل الإشعارات"
+      },
+      "stays": {
+        "title": "أقِم في مكان جميل.",
+        "shelfLabel": "فنادقك",
+        "previous": "الفنادق السابقة",
+        "next": "المزيد من الفنادق",
+        "listLabel": "حجوزاتك الفندقية",
+        "dates": "من {checkIn} إلى {checkOut}",
+        "rooms": "{count, plural, zero {لا غرف} one {غرفة واحدة} two {غرفتان} few {# غرف} many {# غرفة} other {# غرفة}}",
+        "unknownHotel": "فندق",
+        "seeAll": "عرض الكل",
+        "emptyTitle": "لا إقامات فندقية بعد",
+        "emptyDescription": "احجز فندقًا وستظهر إقاماتك هنا.",
+        "find": "ابحث عن فندق"
+      }
+    },
+    "ctaFlights": "ابحث عن رحلات",
+    "ctaPlan": "خطّط لرحلة",
+    "pause": "إيقاف الفيديو مؤقتًا",
+    "play": "تشغيل الفيديو",
+    "labels": {
+      "landing": "CAI · الهبوط",
+      "hotel": "الفندق",
+      "shopping": "التسوق",
+      "pyramids": "أهرامات الجيزة"
+    },
+    "story": {
+      "title": "لماذا تحجز معنا",
+      "word": "سافر",
+      "cardLabel": "فوق السحاب",
+      "imageAlt": "طائرة ركاب فوق السحاب عند الغروب",
+      "fact1Title": "احجز في دقائق.",
+      "fact1Detail": "ذهاب فقط أو ذهاب وعودة، في حجز واحد",
+      "fact2Title": "احجز مقعدك مؤقتًا.",
+      "fact2Detail": "نحتفظ بالمقاعد ١٠ دقائق أثناء الدفع",
+      "fact3Title": "ادفع بأمان.",
+      "fact3Detail": "الدفع بالبطاقة عبر Stripe",
+      "routeFrom": "القاهرة",
+      "routeTo": "الرياض",
+      "routeLabel": "من {from} إلى {to}",
+      "routeCta": "ابحث"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "خطّط لرحلتك.",
+      "title2": "كل درجة، وكل مقعد.",
+      "title3": "واحجز مقعدك.",
+      "note": "رحلات وفنادق وخطط سفر في مكان واحد.",
+      "scroll": "مرّر"
+    }
+  },
+  "Menu": {
+    "theme": {
+      "toLight": "التبديل إلى الوضع الفاتح",
+      "toDark": "التبديل إلى الوضع الداكن"
+    },
+    "brandLine": "Travel Platform / {year}",
+    "location": "القاهرة، مصر"
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",
@@ -43,21 +161,14 @@
   "Footer": {
     "explore": "استكشف",
     "account": "الحساب",
-    "company": "الشركة",
-    "legal": "قانوني",
     "flights": "الطيران",
     "hotels": "الفنادق",
     "itineraries": "خطط الرحلات",
     "blog": "مدونة السفر",
-    "myBookings": "حجوزاتي",
+    "myFlights": "رحلاتي",
+    "myStays": "إقاماتي",
     "notifications": "الإشعارات",
     "settings": "الإعدادات",
-    "help": "المساعدة",
-    "about": "من نحن",
-    "contact": "اتصل بنا",
-    "terms": "الشروط والأحكام",
-    "privacy": "الخصوصية",
-    "cancellationPolicy": "سياسة الإلغاء",
     "currency": "الأسعار بالدولار الأمريكي",
     "copyright": "© {year} Travel Platform. مشروع طلابي، GIU Software Project I."
   },
@@ -601,10 +712,10 @@
       "back": "العودة إلى الطائرة",
       "done": "تم",
       "noSeats": "لا توجد مقاعد كافية",
-      "credit": "النموذج ثلاثي الأبعاد:",
-      "modified": "معدّل: تم تغيير الألوان",
+      "credit": "النماذج ثلاثية الأبعاد:",
+      "modified": "جميعها معدّلة (مضغوطة؛ تم تغيير ألوان A380 وتبسيط المقعد)",
       "cabinsLabel": "الدرجات",
-      "attribution": "<model>\"Qatar Airways 380\"</model> من <author>50HAM</author>، <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> من <authorLink>{author}</authorLink>، <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {

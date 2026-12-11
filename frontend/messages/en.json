@@ -7,6 +7,124 @@
     "title": "Travel Platform",
     "tagline": "Plan the trip. Book the seat."
   },
+  "Landing": {
+    "greeting": {
+      "welcome": "Welcome",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "withName": "{greeting}, {name}"
+    },
+    "tagline": "Plan the trip. Book the seat.",
+    "summary": "{trips, plural, =0 {No upcoming trips} one {# upcoming trip} other {# upcoming trips}}{pending, plural, =0 {} one { · # payment pending} other { · # payments pending}}",
+    "dashboard": {
+      "title": "Your trips.",
+      "error": "This could not be loaded. It tries again when you come back to this tab.",
+      "guest": {
+        "title": "Sign in to see your trips",
+        "description": "Your next flight, your stays, your itineraries and your notifications, in one place.",
+        "signIn": "Sign in"
+      },
+      "nextFlight": {
+        "label": "Next flight",
+        "route": "{from} to {to}",
+        "open": "View booking",
+        "emptyTitle": "No upcoming flights",
+        "emptyDescription": "Book a flight and it shows up here.",
+        "search": "Search flights"
+      },
+      "hold": {
+        "label": "Finish your booking",
+        "hotel": "Hotel",
+        "dates": "{checkIn} to {checkOut}",
+        "left": "left to pay",
+        "leftMinutes": "{minutes, plural, one {# minute} other {# minutes}} left to pay",
+        "expired": "The hold has run out. Book again to get the rooms.",
+        "open": "View booking",
+        "pay": "Pay"
+      },
+      "stats": {
+        "flights": "Upcoming flights",
+        "stays": "Upcoming stays",
+        "itineraries": "Itineraries",
+        "unread": "Unread notifications",
+        "unavailable": "Not available"
+      },
+      "itinerary": {
+        "label": "Latest itinerary",
+        "dates": "{start} – {end}",
+        "day": "Day {number} · {date}",
+        "more": "{count, plural, one {# more day} other {# more days}}",
+        "noDays": "No days planned yet.",
+        "open": "Open the planner",
+        "emptyTitle": "No itineraries yet",
+        "emptyDescription": "Plan a trip day by day, with cities, activities and a budget.",
+        "plan": "Plan a trip"
+      },
+      "notifications": {
+        "label": "Notifications",
+        "unread": "Unread:",
+        "empty": "Nothing new. Booking updates show up here.",
+        "seeAll": "All notifications"
+      },
+      "stays": {
+        "title": "Stay somewhere good.",
+        "shelfLabel": "Your hotels",
+        "previous": "Previous hotels",
+        "next": "More hotels",
+        "listLabel": "Your hotel bookings",
+        "dates": "{checkIn} to {checkOut}",
+        "rooms": "{count, plural, one {# room} other {# rooms}}",
+        "unknownHotel": "Hotel",
+        "seeAll": "See all",
+        "emptyTitle": "No hotel stays yet",
+        "emptyDescription": "Book a hotel and your stays show up here.",
+        "find": "Find a hotel"
+      }
+    },
+    "ctaFlights": "Search flights",
+    "ctaPlan": "Plan a trip",
+    "pause": "Pause the video",
+    "play": "Play the video",
+    "labels": {
+      "landing": "CAI · Landing",
+      "hotel": "Hotel",
+      "shopping": "Shopping",
+      "pyramids": "Giza Pyramids"
+    },
+    "story": {
+      "title": "Why book with us",
+      "word": "FLY",
+      "cardLabel": "Above the clouds",
+      "imageAlt": "An airliner above the clouds at dusk",
+      "fact1Title": "Book in minutes.",
+      "fact1Detail": "One way or round trip, one booking",
+      "fact2Title": "Hold your seat.",
+      "fact2Detail": "Seats held for 10 minutes while you pay",
+      "fact3Title": "Pay safely.",
+      "fact3Detail": "Card payments through Stripe",
+      "routeFrom": "Cairo",
+      "routeTo": "Riyadh",
+      "routeLabel": "{from} to {to}",
+      "routeCta": "Search"
+    },
+    "film": {
+      "label1": "Travel Platform",
+      "title1": "Plan the trip.",
+      "title2": "Every cabin, every seat.",
+      "title3": "Book the seat.",
+      "note": "Flights, hotels and itineraries in one place.",
+      "scroll": "Scroll"
+    }
+  },
+  "Menu": {
+    "theme": {
+      "toLight": "Switch to light mode",
+      "toDark": "Switch to dark mode"
+    },
+    "brandLine": "Travel Platform / {year}",
+    "location": "Cairo, Egypt"
+  },
   "LocaleSwitcher": {
     "en": "English",
     "ar": "العربية",
@@ -43,21 +161,14 @@
   "Footer": {
     "explore": "Explore",
     "account": "Account",
-    "company": "Company",
-    "legal": "Legal",
     "flights": "Flights",
     "hotels": "Hotels",
     "itineraries": "Itineraries",
     "blog": "Travel blog",
-    "myBookings": "My bookings",
+    "myFlights": "My flights",
+    "myStays": "My stays",
     "notifications": "Notifications",
     "settings": "Settings",
-    "help": "Help",
-    "about": "About",
-    "contact": "Contact",
-    "terms": "Terms",
-    "privacy": "Privacy",
-    "cancellationPolicy": "Cancellation policy",
     "currency": "Prices in USD",
     "copyright": "© {year} Travel Platform. Student project, GIU Software Project I."
   },
@@ -601,10 +712,10 @@
       "back": "Back to plane",
       "done": "Done",
       "noSeats": "Not enough seats",
-      "credit": "3D model:",
-      "modified": "modified: livery changed",
+      "credit": "3D models:",
+      "modified": "all modified (compressed; the A380's livery changed, the chair decimated)",
       "cabinsLabel": "Cabins",
-      "attribution": "<model>\"Qatar Airways 380\"</model> by <author>50HAM</author>, <license>CC BY 4.0</license>"
+      "attribution": "<model>\"{title}\"</model> by <authorLink>{author}</authorLink>, <licenseLink>{license}</licenseLink>"
     }
   },
   "Airline": {

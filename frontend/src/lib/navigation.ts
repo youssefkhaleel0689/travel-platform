@@ -116,26 +116,16 @@ export const footerNav: readonly FooterGroup[] = [
   },
   {
     key: "account",
+    // The traveller's two booking lists (the same pages as myFlights and myStays in mainNav).
+    // The footer is rendered on the server without the session, so every visitor sees these;
+    // a guest who follows one gets the page's own sign-in prompt.
     links: [
-      { key: "myBookings", href: "/account/bookings" },
+      { key: "myFlights", href: "/flights/bookings" },
+      { key: "myStays", href: "/hotels/bookings" },
       { key: "notifications", href: "/notifications" },
       { key: "settings", href: "/account/settings" },
-      { key: "help", href: "/help" },
     ],
   },
-  {
-    key: "company",
-    links: [
-      { key: "about", href: "/about" },
-      { key: "contact", href: "/contact" },
-    ],
-  },
-  {
-    key: "legal",
-    links: [
-      { key: "terms", href: "/terms" },
-      { key: "privacy", href: "/privacy" },
-      { key: "cancellationPolicy", href: "/cancellation-policy" },
-    ],
-  },
+  // Help, About, Contact and the legal pages come back here once those pages exist: the
+  // footer links only to pages that are built.
 ];

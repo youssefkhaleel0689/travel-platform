@@ -84,4 +84,11 @@ messages/                  en.json, ar.json, de.json
 
 GSAP is used under GSAP's "Standard 'no charge' license" (https://gsap.com/standard-license). It is free, including for commercial use, but it is not MIT.
 
-3D model credit: "Qatar Airways 380" by 50HAM (Sketchfab, https://sketchfab.com/3d-models/qatar-airways-380-006924d0c082403a85d71e133783c299), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified (livery changed, logos removed, compressed). Used in the flight cabin explorer (`public/models/cabin-plane.glb`).
+3D model credits (all from Sketchfab, all modified; shown in the flight cabin explorer and at the end of the home page's film):
+
+- "Qatar Airways 380" by 50HAM (https://sketchfab.com/3d-models/qatar-airways-380-006924d0c082403a85d71e133783c299), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified (livery changed, logos removed, compressed). `public/models/cabin-plane.glb`.
+- "Seat" by shah_max (https://sketchfab.com/3d-models/seat-8336f7cd7d1d438182d349e8e7bdb085), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified (compressed). `public/models/seat-economy.glb`.
+- "Airplane chair" by Yulia_19033 (https://sketchfab.com/3d-models/airplane-chair-7accf751187d4a92a4c5b7de92746314), CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/), modified (decimated, compressed). `public/models/seat-premium.glb`; the modified file stays under CC BY-SA 4.0.
+- "Boeing 737-800 Cockpit" by hakai315 (https://sketchfab.com/3d-models/boeing-737-800-cockpit-d463256f98654b36af019d2d88bd5bbe), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified (compressed). `public/models/cockpit.glb`.
+
+The cloud sprite (`public/landing/cloud.png`) is our own.
