@@ -1,13 +1,66 @@
-# Travel Planning & Booking Platform
+# Safarny - Travel Planning & Booking Platform
 
-Software Project I, Winter 2026 (German International University). A web platform to search and book flights and hotels, plan day-by-day itineraries with budgets, and share trips on a blog.
+Safarny is a web platform to search and book flights and hotels, plan day-by-day itineraries with budgets, and share trips on a blog. Software Project I, Winter 2026 (German International University).
+
+- **Backend:** NestJS with MongoDB Atlas (Mongoose), a REST API documented with Swagger.
+- **Frontend:** Next.js 16 (React, TypeScript), in English, Arabic (right to left) and German.
+- **Payments:** Stripe in test mode; card details go straight to Stripe and never reach the backend.
+- **Roles:** guest, traveller, airline moderator, hotel moderator and admin.
 
 | Part | Technology | Status |
 | --- | --- | --- |
-| Backend (Milestone 1) | NestJS + MongoDB Atlas (Mongoose), REST API documented with Swagger | In progress |
-| Frontend (Milestone 2) | Next.js (React, TypeScript) | Not started |
+| Backend (Milestone 1) | NestJS + MongoDB Atlas (Mongoose), REST API documented with Swagger | Done |
+| Frontend (Milestone 2) | Next.js 16 (React, TypeScript) | Done |
 
-Milestone 1 is due 20 November 2026 and is graded through **Swagger UI**: an endpoint that cannot be demonstrated in Swagger does not count. Milestone 2 is due 11 December 2026.
+Milestone 1 was due 20 November 2026 and was graded through **Swagger UI**. Milestone 2 is due 11 December 2026.
+
+## Quick start
+
+Run the three parts in this order, each in its own terminal.
+
+1. **Backend** on http://localhost:3000: follow [Run the backend locally](#run-the-backend-locally) (Node.js 24.9 or newer, `backend/.env` from `backend/.env.example`).
+2. **Frontend** on http://localhost:3001:
+
+   ~~~bash
+   cd frontend
+   npm install
+   cp .env.example .env.local    # Windows PowerShell: Copy-Item .env.example .env.local
+   # fill in .env.local (see the comments in .env.example)
+   npm run dev
+   ~~~
+
+   Open http://localhost:3001. Keep port 3001: it is the backend's default CORS origin.
+3. **Payments** (needed to confirm a booking): install the [Stripe CLI](https://docs.stripe.com/stripe-cli), then:
+
+   ~~~bash
+   stripe login
+   stripe listen --api-key <your STRIPE_SECRET_KEY> --events payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,refund.updated,refund.failed,charge.refund.updated --forward-to localhost:3000/api/payments/webhook
+   ~~~
+
+   `stripe listen` prints a webhook signing secret (`whsec_...`). Put it in `STRIPE_WEBHOOK_SECRET` in `backend/.env` and restart the backend. Keep `stripe listen` running while you pay. Pay with the test card `4242 4242 4242 4242`, any future expiry date and any CVC. More in [Environment and running it locally](#environment-and-running-it-locally).
+
+Never commit a `.env` or `.env.local` file, and never paste keys or secrets into issues, pull requests or chat.
+
+## Swagger UI
+
+- Interactive API documentation: http://localhost:3000/api/docs (while the backend runs).
+- The same contract as a file: [docs/api/openapi.yaml](docs/api/openapi.yaml), generated from the decorators by `npm run openapi` in `backend/` (see [API document (OpenAPI)](#api-document-openapi)).
+
+## Bonus features implemented
+
+Details and rules: [Optional bonus features](#optional-bonus-features-all-11-acc-02-acc-07-flt-27-flt-28-htl-26-itn-27-itn-28-blg-13-gen-01-b-bon-01-bon-02).
+
+- **ACC-02:** email verification; when it is turned on, creating a booking needs a verified email.
+- **ACC-07:** forgot and reset password with a single-use emailed code.
+- **GEN-01-B:** notifications also sent by email when SMTP is configured.
+- **FLT-27:** change a confirmed flight booking to another flight on the same route and cabin, paying or refunding the fare difference.
+- **FLT-28:** choose seats, with each seat held by one booking only.
+- **HTL-26:** the hotel's moderator replies to guest reviews.
+- **ITN-27:** link confirmed flight and hotel bookings to itinerary days; they count in the budget.
+- **ITN-28:** export an itinerary as a PDF in a chosen currency.
+- **BLG-13:** attach one of your own public itineraries to a blog post.
+- **BON-01:** admin analytics of bookings and revenue per airline and hotel.
+- **BON-02:** favourite hotels and public itineraries.
 
 ## Repository layout
 
