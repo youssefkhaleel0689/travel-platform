@@ -7,7 +7,10 @@ import { PageDto, PageMetaDto } from '../common/pagination/dto/page.dto';
 import { Role, UserStatus } from '../common/auth/auth.enums';
 import { SessionsService } from '../auth/sessions/sessions.service';
 import { UsersService } from '../auth/users/users.service';
-import { NotificationType } from '../notifications/notification-type.enum';
+import {
+  NotificationResourceType,
+  NotificationType,
+} from '../notifications/notification-type.enum';
 import { NotificationsService } from '../notifications/notifications.service';
 import { AuditAction, AuditEntityType } from '../audit/audit-action.enum';
 import { AuditService } from '../audit/audit.service';
@@ -235,6 +238,37 @@ describe('AdminAccountsService', () => {
           after: { status: UserStatus.ACTIVE },
         }),
       );
+    });
+
+    // The suspension notice can only be read once the account works again.
+    it('notifies the owner that the account is active again', async () => {
+      users.findByIdOrThrow.mockResolvedValue(
+        account({ status: UserStatus.SUSPENDED }) as never,
+      );
+      users.setStatus.mockResolvedValue(
+        account({ status: UserStatus.ACTIVE }) as never,
+      );
+
+      await service.reactivate(ADMIN_ID, TARGET_ID);
+
+      expect(notifications.notify).toHaveBeenCalledTimes(1);
+      expect(notifications.notify).toHaveBeenCalledWith(
+        expect.objectContaining({
+          userId: TARGET_ID,
+          type: NotificationType.ACCOUNT_REACTIVATED,
+          resourceType: NotificationResourceType.ACCOUNT,
+          resourceId: TARGET_ID,
+        }),
+      );
+    });
+
+    it('is idempotent: reactivating an active account sends no notice', async () => {
+      users.setStatus.mockResolvedValue(null as never);
+
+      await service.reactivate(ADMIN_ID, TARGET_ID);
+
+      expect(notifications.notify).not.toHaveBeenCalled();
+      expect(audit.record).not.toHaveBeenCalled();
     });
 
     // ACC-12 is the owner's decision, so an admin does not undo it.

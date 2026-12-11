@@ -131,6 +131,19 @@ export class AdminAccountsService {
 
     const updated = await this.users.setStatus(targetUserId, UserStatus.ACTIVE);
     if (updated) {
+      // The suspension notice can only be read after this, so the owner also
+      // learns that the account works again (and by email when SMTP is on).
+      // Only a real change notifies: reactivating an active account is silent.
+      await this.notifications.notify({
+        userId: updated.id,
+        type: NotificationType.ACCOUNT_REACTIVATED,
+        title: 'Account reactivated',
+        message:
+          'An administrator reactivated your account. You can sign in and ' +
+          'use it again.',
+        resourceType: NotificationResourceType.ACCOUNT,
+        resourceId: updated.id,
+      });
       await this.audit.record({
         actorId,
         action: AuditAction.ACCOUNT_REACTIVATED,
