@@ -60,10 +60,9 @@ const expected = {
       "/blog",
     ],
   },
-  // No hotel moderator dashboard entry yet: it needs the moderator's own hotel id.
   HOTEL_MODERATOR: {
-    side: ["/", "/account"],
-    menu: ["/", "/account", "/notifications", "/blog"],
+    side: ["/", "/account", "/hotels/manage"],
+    menu: ["/", "/account", "/notifications", "/hotels/manage", "/blog"],
   },
 };
 
@@ -88,6 +87,7 @@ test("moderator and admin pages are never offered to other roles", () => {
     "/admin/analytics": "ADMIN",
     "/admin/reports": "ADMIN",
     "/admin/audit-logs": "ADMIN",
+    "/hotels/manage": "HOTEL_MODERATOR",
     "/blog/mine": "USER",
     "/flights/bookings": "USER",
     "/hotels/bookings": "USER",

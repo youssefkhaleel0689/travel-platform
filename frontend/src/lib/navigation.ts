@@ -78,8 +78,9 @@ export const mainNav: readonly NavItem[] = [
   // Admin: the report queue (GEN-09, GEN-10) and the read-only audit log (GEN-07), D2's pages.
   { key: "adminReports", href: "/admin/reports", icon: Flag, roles: ["ADMIN"], inSideNav: true },
   { key: "adminAuditLogs", href: "/admin/audit-logs", icon: ShieldCheck, roles: ["ADMIN"], inSideNav: false },
-  // No HOTEL_MODERATOR entry yet: /hotels/manage/[hotelId] needs the moderator's own hotel id,
-  // and no endpoint returns it yet (not even /auth/me).
+  // Hotel moderator (B1/B2): /hotels/manage looks up the moderator's own hotel through
+  // GET /api/my-hotel and opens its dashboard (HTL-01, ACC-11).
+  { key: "myHotel", href: "/hotels/manage", icon: Hotel, roles: ["HOTEL_MODERATOR"], inSideNav: true },
   { key: "blog", href: "/blog", icon: Newspaper, roles: allRoles, inSideNav: false },
   // A traveller's own posts, drafts included (BLG-03, BLG-04).
   { key: "myPosts", href: "/blog/mine", icon: NotebookPen, roles: ["USER"], inSideNav: false },
