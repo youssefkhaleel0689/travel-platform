@@ -23,6 +23,7 @@ import { MediaUploadField } from "@/features/shared/media/media-upload-field";
 import { MAX_ACTIVITY_IMAGES, type Activity, type BudgetEntry, type ItineraryDay } from "../lib/types";
 import { ActivityImageList, toUploadedMedia } from "./activity-images";
 import { DateText, Money } from "./bits";
+import { DayBookings } from "./booking-links";
 import { ActivityFormDialog, BudgetEntryFormDialog } from "./cost-forms";
 import { DayFormDialog } from "./day-forms";
 import { DataLabel } from "./page-shell";
@@ -162,6 +163,9 @@ function DayCard({ day, index, count, cityName, editable, total, totalCurrency }
           </ul>
         )}
       </section>
+
+      {/* ITN-27: the owner's linked bookings. The public view has none (the API leaves them out). */}
+      {editable ? <DayBookings day={day} /> : null}
     </article>
   );
 }

@@ -87,6 +87,26 @@ export type ItineraryDay = {
   notes: string | null;
   activities: Activity[];
   budgetEntries: BudgetEntry[];
+  /** ITN-27: the owner's linked bookings. The public view leaves them out. */
+  bookingLinks?: BookingLink[];
+};
+
+/** ITN-27: the two kinds of booking a day can link (BookingType in the backend). */
+export const BOOKING_TYPES = ["FLIGHT", "HOTEL"] as const;
+export type BookingType = (typeof BOOKING_TYPES)[number];
+
+/**
+ * ITN-27: a confirmed booking linked to a day. `amount` and `currency` are a snapshot of the
+ * booking's total when it was linked; it counts in the budget (hotel as accommodation, flight
+ * as intercity transport).
+ */
+export type BookingLink = {
+  bookingType: BookingType;
+  bookingId: string;
+  amount: string;
+  currency: string;
+  reference: string | null;
+  label: string | null;
 };
 
 export type TransportCost = {

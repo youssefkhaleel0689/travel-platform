@@ -1,13 +1,14 @@
 // Every itinerary endpoint the pages use, typed. Called from Client Components: the owner's
 // data needs the signed-in user's cookie, which the browser attaches.
 
-import { apiFetch, apiSend, jsonBody, toQuery } from "./api";
+import { apiFetch, apiFetchBlob, apiSend, jsonBody, toQuery } from "./api";
 import type {
   Activity,
   ActivityImage,
   BudgetCategory,
   BudgetEntry,
   BudgetSummary,
+  BookingType,
   CurrentUser,
   Itinerary,
   ItinerarySummary,
@@ -181,3 +182,25 @@ export type ReportInput = {
 
 export const reportContent = (input: ReportInput) =>
   apiFetch<unknown>("/api/reports", jsonBody("POST", input));
+
+// ---------- linked bookings (ITN-27) and PDF export (ITN-28) ----------
+
+export type LinkBookingInput = { bookingType: BookingType; bookingId: string; label: string };
+
+/**
+ * POST /api/itineraries/:id/days/:dayId/bookings. The booking must be the owner's and
+ * CONFIRMED or COMPLETED, and not linked to any day yet. `label` is sent every time: the DTO
+ * marks it optional, but its validator has no @IsOptional, so an absent label fails.
+ */
+export const linkBooking = (id: string, dayId: string, input: LinkBookingInput) =>
+  apiFetch<unknown>(`/api/itineraries/${enc(id)}/days/${enc(dayId)}/bookings`, jsonBody("POST", input));
+
+/** DELETE /api/itineraries/:id/days/:dayId/bookings/:bookingType/:bookingId (the booking stays). */
+export const unlinkBooking = (id: string, dayId: string, bookingType: BookingType, bookingId: string) =>
+  apiSend(`/api/itineraries/${enc(id)}/days/${enc(dayId)}/bookings/${enc(bookingType)}/${enc(bookingId)}`, {
+    method: "DELETE",
+  });
+
+/** GET /api/itineraries/:id/pdf?currency=: the owner's itinerary as a PDF, totals in `currency`. */
+export const getItineraryPdf = (id: string, currency: string) =>
+  apiFetchBlob(`/api/itineraries/${enc(id)}/pdf${toQuery({ currency })}`);

@@ -1580,7 +1580,11 @@
       "INVALID_DAY_RANGE": "The minimum number of days can't be more than the maximum.",
       "CANNOT_REPORT_OWN_CONTENT": "You can't report your own itinerary.",
       "ALREADY_REPORTED": "You have already reported this itinerary. Our moderators will review it.",
-      "CONTENT_NOT_FOUND": "This itinerary is no longer available."
+      "CONTENT_NOT_FOUND": "This itinerary is no longer available.",
+      "BOOKING_NOT_FOUND": "This booking was not found in your account.",
+      "BOOKING_NOT_CONFIRMED": "Only a confirmed or completed booking can be linked.",
+      "BOOKING_ALREADY_LINKED": "This booking is already linked to a day of this itinerary.",
+      "LINK_NOT_FOUND": "This booking is no longer linked to the day."
     },
     "visibility": {
       "private": "Private",
@@ -1886,6 +1890,37 @@
       "emptyDescription": "Try fewer filters or another search.",
       "count": "{count, plural, one {# itinerary} other {# itineraries}}",
       "pagesLabel": "Public itineraries pages"
+    },
+    "bookings": {
+      "title": "Bookings",
+      "add": "Add a booking",
+      "none": "No bookings linked to this day.",
+      "dialogTitle": "Link a booking to day {number}",
+      "dialogDescription": "Your upcoming confirmed flights and hotel stays. A linked booking's total counts in the budget: a hotel as accommodation, a flight as intercity transport.",
+      "loading": "Loading your bookings…",
+      "loadFailed": "Your bookings could not be loaded.",
+      "empty": "You have no upcoming confirmed bookings to link. Bookings already linked to a day are not listed.",
+      "myFlights": "My flights",
+      "myStays": "My stays",
+      "types": {
+        "FLIGHT": "Flight",
+        "HOTEL": "Hotel stay"
+      },
+      "link": "Link",
+      "linkLabel": "Link {name} to this day",
+      "linked": "Booking linked",
+      "unlink": "Unlink",
+      "unlinkLabel": "Unlink {name}",
+      "unlinkTitle": "Unlink this booking?",
+      "unlinkDescription": "The booking itself is kept; only its link and its cost in this itinerary's budget are removed.",
+      "unlinked": "Booking unlinked",
+      "unlinkFailed": "Couldn't unlink the booking"
+    },
+    "pdf": {
+      "download": "Download PDF",
+      "preparing": "Preparing PDF…",
+      "hint": "The PDF shows the totals in {currency}",
+      "failed": "Couldn't download the PDF"
     }
   },
   "Auth": {
