@@ -13,7 +13,6 @@ import {
 import {
   ApiCookieAuth,
   ApiCreatedResponse,
-  ApiExcludeEndpoint,
   ApiHeader,
   ApiOkResponse,
   ApiOperation,
@@ -302,9 +301,10 @@ export class PaymentsController {
    * the bytes and break the signature. The global validation pipe therefore
    * never touches this route either.
    *
-   * It is excluded from Swagger because it cannot be driven from the browser:
-   * a request without Stripe's signature is rejected. Drive it with the Stripe
-   * CLI (stripe listen --forward-to localhost:3000/api/payments/webhook).
+   * It is listed in Swagger for reference only: it cannot be driven from the
+   * browser, because a request without Stripe's signature is rejected. Drive it
+   * with the Stripe CLI (stripe listen --forward-to
+   * localhost:3000/api/payments/webhook).
    */
   @Post('payments/webhook')
   // @Public: Stripe has no cookie, so the global JwtAuthGuard would answer 401
@@ -313,8 +313,81 @@ export class PaymentsController {
   // session cookie for this purpose.
   @Public()
   @HttpCode(HttpStatus.OK)
-  @ApiExcludeEndpoint()
-  @ApiHeader({ name: 'stripe-signature', required: true })
+  @ApiOperation({
+    summary: 'Stripe webhook (PAY-01)',
+    description:
+      'Called by Stripe only; no user, cookie or session. The backend verifies ' +
+      'the Stripe-Signature header over the raw request body with the ' +
+      'webhook signing secret, and only a verified ' +
+      '`payment_intent.succeeded` event confirms a booking.\n\n' +
+      'Handled events: `payment_intent.succeeded`, ' +
+      '`payment_intent.payment_failed`, `payment_intent.canceled`, ' +
+      '`refund.updated`, `refund.failed`, `charge.refund.updated`. Any other ' +
+      'verified event is recorded and answered with status IGNORED, and a ' +
+      'repeat delivery of an event already seen is answered with PROCESSED ' +
+      'without being handled again.\n\n' +
+      'Calling it from Swagger without a valid signature returns 400 (no ' +
+      'header) or 401 (invalid signature). Test it with the Stripe CLI: ' +
+      '`stripe listen --forward-to localhost:3000/api/payments/webhook`.',
+  })
+  @ApiHeader({
+    name: 'stripe-signature',
+    required: true,
+    description:
+      "Stripe's signature of the raw body (t=<timestamp>,v1=<signature>), " +
+      'checked against the webhook signing secret',
+  })
+  @ApiOkResponse({
+    description:
+      'The event was verified and recorded. PROCESSED: handled now, or a ' +
+      'repeat delivery already handled. IGNORED: a type this backend does ' +
+      'not act on.',
+    schema: {
+      type: 'object',
+      properties: {
+        received: { type: 'boolean', enum: [true], example: true },
+        status: {
+          type: 'string',
+          enum: ['PROCESSED', 'IGNORED'],
+          example: 'PROCESSED',
+        },
+        eventId: { type: 'string', example: 'evt_3QabcdEFghIJklMN0a1b2c3d' },
+      },
+      required: ['received', 'status', 'eventId'],
+    },
+  })
+  @ApiErrorResponse({
+    status: 400,
+    description:
+      'The stripe-signature header is missing (MISSING_WEBHOOK_SIGNATURE), ' +
+      'or the server was started without the raw body (RAW_BODY_UNAVAILABLE)',
+    examples: [
+      {
+        code: 'MISSING_WEBHOOK_SIGNATURE',
+        message: 'The stripe-signature header is required',
+        path: '/api/payments/webhook',
+      },
+      {
+        code: 'RAW_BODY_UNAVAILABLE',
+        message:
+          'The raw request body is not available, so the signature cannot be ' +
+          'verified',
+        path: '/api/payments/webhook',
+      },
+    ],
+  })
+  @ApiErrorResponse({
+    status: 401,
+    description:
+      'The signature does not match the raw body (INVALID_WEBHOOK_SIGNATURE)',
+    examples: [
+      {
+        code: 'INVALID_WEBHOOK_SIGNATURE',
+        message: 'Invalid webhook signature',
+        path: '/api/payments/webhook',
+      },
+    ],
+  })
   async webhook(
     @Req() request: RawBodyRequest,
     @Headers('stripe-signature') signature?: string,

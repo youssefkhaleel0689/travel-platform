@@ -47,6 +47,15 @@ function query<R>(result: R) {
   return chain;
 }
 
+// The find() chain paginateQuery uses: sort, skip and limit, then lean() and exec().
+interface ListQuery {
+  sort: jest.Mock<ListQuery, [Record<string, 1 | -1>]>;
+  skip: jest.Mock<ListQuery, [number]>;
+  limit: jest.Mock<ListQuery, [number]>;
+  lean: () => ListQuery;
+  exec: () => Promise<Airline[]>;
+}
+
 // Fake models; the casts to Model are done only here. `assigned` is the airline id the
 // moderator is assigned to (or null when there is no assignment document).
 function setup(options: {
@@ -63,6 +72,18 @@ function setup(options: {
       }),
     ),
     findById: jest.fn(() => query(stored)),
+    // GET /api/airlines (list): one page of the stored airline, and the total count.
+    find: jest.fn(() => {
+      const chain: ListQuery = {
+        sort: jest.fn((_sort: Record<string, 1 | -1>) => chain),
+        skip: jest.fn((_skip: number) => chain),
+        limit: jest.fn((_limit: number) => chain),
+        lean: () => chain,
+        exec: () => Promise.resolve(stored ? [stored] : []),
+      };
+      return chain;
+    }),
+    countDocuments: jest.fn(() => query(stored ? 1 : 0)),
     exists: jest.fn(() => query(stored ? { _id: stored._id } : null)),
     findByIdAndUpdate: jest.fn(
       (_id: Types.ObjectId, update: { $set: Partial<Airline> }) =>
@@ -140,6 +161,42 @@ describe('AirlinesService.create (FLT-01)', () => {
       expect(airlineModel.create).not.toHaveBeenCalled();
     },
   );
+});
+
+describe('AirlinesService.list (ACC-13, ACC-15)', () => {
+  it('gives an admin every airline, deactivated ones too, sorted by name', async () => {
+    const { service, airlineModel } = setup({
+      stored: airline({ status: AirlineStatus.DEACTIVATED }),
+    });
+
+    const page = await service.list(1, admin);
+
+    expect(airlineModel.find).toHaveBeenCalledWith({});
+    const chain = airlineModel.find.mock.results[0].value as ListQuery;
+    expect(chain.sort).toHaveBeenCalledWith({ name: 1, _id: 1 });
+    expect(page.items).toEqual([
+      expect.objectContaining({
+        id: AIRLINE_ID.toString(),
+        name: 'EgyptAir',
+        status: AirlineStatus.DEACTIVATED,
+      }),
+    ]);
+    expect(page.meta.totalItems).toBe(1);
+    // The public fields only: createdBy never leaves the service.
+    expect(page.items[0]).not.toHaveProperty('createdBy');
+  });
+
+  it.each([
+    ['an airline moderator', moderator],
+    ['a traveller', traveller],
+  ])('refuses %s (403)', async (_label, actor) => {
+    const { service, airlineModel } = setup({});
+
+    const error = await failure(service.list(1, actor));
+
+    expect(error.getStatus()).toBe(403);
+    expect(airlineModel.find).not.toHaveBeenCalled();
+  });
 });
 
 describe('AirlinesService.findOne (FLT-01)', () => {

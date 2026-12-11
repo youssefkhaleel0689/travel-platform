@@ -200,6 +200,28 @@ export class UsersService {
     return user ? this.toUserProfile(user) : null;
   }
 
+  // GEN-07: name and email of many accounts in one query, so the admin audit log can say
+  // which account a row is about. Admin-only data: never use it for public pages.
+  async findNamesAndEmailsByIds(
+    ids: string[],
+  ): Promise<Map<string, { name: string; email: string }>> {
+    const unique = [...new Set(ids)].filter((id) => OBJECT_ID.test(id));
+    if (unique.length === 0) {
+      return new Map();
+    }
+    const users = await this.userModel
+      .find({ _id: { $in: unique.map((id) => new Types.ObjectId(id)) } })
+      .select('name email')
+      .lean<Pick<User, '_id' | 'name' | 'email'>[]>()
+      .exec();
+    return new Map(
+      users.map((user) => [
+        user._id.toString(),
+        { name: user.name, email: user.email },
+      ]),
+    );
+  }
+
   // D2: names of many accounts in one query (post authors, audit actors).
   async findBriefsByIds(ids: string[]): Promise<Map<string, UserBrief>> {
     const unique = [...new Set(ids)].filter((id) => OBJECT_ID.test(id));

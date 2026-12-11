@@ -89,6 +89,32 @@ export class ReviewsService {
   }
 
   /**
+   * HTL-23: the current user's review of one of their hotel bookings, so the
+   * traveller's page can find it to edit or delete it (the booking carries no
+   * review id). Returned as a document, like create, so the response goes
+   * through the same toJSON transform (HotelReviewResponseDto), whatever its
+   * moderationState. ACC-11: a malformed id, a missing booking and another
+   * user's booking all answer the same 404 as create's missing booking.
+   */
+  async findMineForBooking(user: AuthenticatedUser, bookingId: string) {
+    // Checked here rather than with oid(), whose 404 says "Resource not found".
+    if (!Types.ObjectId.isValid(bookingId))
+      throw new NotFoundException('Hotel booking not found');
+    const booking = await this.bookingModel
+      .exists({
+        _id: new Types.ObjectId(bookingId),
+        userId: oid(user.userId),
+      })
+      .exec();
+    if (!booking) throw new NotFoundException('Hotel booking not found');
+    const review = await this.reviewModel
+      .findOne({ bookingId: booking._id, userId: oid(user.userId) })
+      .exec();
+    if (!review) throw new NotFoundException('Review not found');
+    return review;
+  }
+
+  /**
    * The user's own review, while it is VISIBLE. Once an admin has hidden or
    * deleted it (GEN-10), the author can no longer edit it back or remove the
    * moderation record: it answers the same 404 as a review that is not theirs.

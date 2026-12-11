@@ -16,11 +16,16 @@ import { Country } from '../common/reference-data/schemas/country.schema';
 import type { AuthenticatedUser } from '../common/auth/authenticated-user';
 import { MediaTargetType } from '../media/media.constants';
 import { ImageFile, MediaService, UploadedImage } from '../media/media.service';
-import { CreateHotelDto, HotelResponseDto } from './dto/create-hotel.dto';
+import {
+  CreateHotelDto,
+  HotelLocationDto,
+  HotelResponseDto,
+} from './dto/create-hotel.dto';
 import { UpdateHotelDto } from './dto/update-hotel.dto';
 import { HotelModeratorAssignment } from './schemas/hotel-moderator-assignment.schema';
 import {
   Hotel,
+  HotelGeoPoint,
   HOTEL_MAX_PHOTOS,
   HotelPhoto,
   HotelStatus,
@@ -59,6 +64,20 @@ export interface HotelBrief {
   photos: HotelPhoto[];
   ratingAverage: number | null;
   ratingCount: number;
+  // HTL-02: GeoJSON Point; absent on hotels without a map position.
+  location?: HotelGeoPoint;
+}
+
+/**
+ * HTL-02: a stored GeoJSON Point as { latitude, longitude }, or null when the
+ * hotel has no map position. Hotel search maps its results the same way.
+ */
+export function toLocationDto(
+  location: HotelGeoPoint | null | undefined,
+): HotelLocationDto | null {
+  if (!location || location.coordinates?.length !== 2) return null;
+  const [longitude, latitude] = location.coordinates;
+  return { latitude, longitude };
 }
 
 @Injectable()
@@ -93,6 +112,7 @@ export class HotelsService {
       description: dto.description ?? '',
       starClass: dto.starClass,
       amenities: dto.amenities ?? [],
+      ...(dto.location ? { location: this.toGeoPoint(dto.location) } : {}),
       createdBy: new Types.ObjectId(actor.id),
     });
     return this.toResponse(hotel.toObject());
@@ -175,6 +195,8 @@ export class HotelsService {
     if (dto.description !== undefined) set.description = dto.description;
     if (dto.starClass !== undefined) set.starClass = dto.starClass;
     if (dto.amenities !== undefined) set.amenities = dto.amenities;
+    if (dto.location !== undefined)
+      set.location = this.toGeoPoint(dto.location);
 
     if (Object.keys(set).length === 0) return this.toResponse(current);
 
@@ -563,8 +585,17 @@ export class HotelsService {
         sizeBytes: photo.sizeBytes,
       })),
       amenities: hotel.amenities ?? [],
+      location: toLocationDto(hotel.location),
       createdAt: new Date(hotel.createdAt).toISOString(),
       updatedAt: new Date(hotel.updatedAt).toISOString(),
+    };
+  }
+
+  // HTL-02: the API sends { latitude, longitude }; GeoJSON stores longitude first.
+  private toGeoPoint(location: HotelLocationDto): HotelGeoPoint {
+    return {
+      type: 'Point',
+      coordinates: [location.longitude, location.latitude],
     };
   }
 
