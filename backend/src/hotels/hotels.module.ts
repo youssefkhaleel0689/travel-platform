@@ -8,6 +8,7 @@ import {
 import { MediaModule } from '../media/media.module';
 import { HotelsController } from './hotels.controller';
 import { HotelsService } from './hotels.service';
+import { MyHotelController } from './my-hotel.controller';
 import {
   HotelModeratorAssignment,
   HotelModeratorAssignmentSchema,
@@ -28,7 +29,8 @@ import { Hotel, HotelSchema } from './schemas/hotel.schema';
     ]),
     MediaModule,
   ],
-  controllers: [HotelsController],
+  // MyHotelController: GET /api/my-hotel, the moderator's own hotel (HTL-01).
+  controllers: [HotelsController, MyHotelController],
   providers: [HotelsService],
   // Other modules (administration / C2, hotel side / B2) use the service,
   // never the models (README: module conventions).

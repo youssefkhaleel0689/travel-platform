@@ -1399,6 +1399,16 @@
       "detailsDescription": "Ändern Sie beliebige Felder und speichern Sie. Fotos werden sofort beim Hinzufügen oder Entfernen gespeichert.",
       "hotelId": "Hotel-ID"
     },
+    "myHotel": {
+      "eyebrow": "Hotel-Dashboard",
+      "title": "Ihr Hotel",
+      "description": "Öffnet das Dashboard des Hotels, das Sie verwalten.",
+      "opening": "Ihr Hotel wird geöffnet…",
+      "noHotelTitle": "Noch kein Hotel zugewiesen",
+      "noHotelDescription": "Ihr Konto ist mit keinem Hotel verknüpft. Bitten Sie einen Administrator, Sie einem Hotel zuzuweisen.",
+      "notModeratorTitle": "Diese Seite ist für Hotelmoderatoren",
+      "notModeratorDescription": "Ihr Konto verwaltet kein Hotel. Melden Sie sich mit einem Hotelmoderator-Konto an, um eines zu öffnen."
+    },
     "form": {
       "label": "Hotelprofil",
       "sections": {
@@ -1486,6 +1496,7 @@
       "PASSWORD_CHANGE_REQUIRED": "Legen Sie ein neues Passwort fest, bevor Sie fortfahren.",
       "HOTEL_NOT_FOUND": "Dieses Hotel existiert nicht.",
       "HOTEL_NOT_ASSIGNED": "Sie können nur das Hotel ändern, dem Sie zugewiesen sind.",
+      "NO_HOTEL_ASSIGNED": "Sie sind keinem Hotel zugewiesen. Bitten Sie einen Administrator, Sie einem Hotel zuzuweisen.",
       "INVALID_REFERENCE": "Wählen Sie Land und Stadt aus den Listen.",
       "CITY_COUNTRY_MISMATCH": "Diese Stadt liegt nicht im gewählten Land.",
       "FILE_REQUIRED": "Wählen Sie ein Bild zum Hochladen.",

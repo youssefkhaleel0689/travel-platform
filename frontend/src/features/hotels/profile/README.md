@@ -11,6 +11,7 @@ Requirement IDs: HTL-01; shared: GEN-08 (photos), GEN-12 (seeded countries and c
 | Route | Page | API |
 | --- | --- | --- |
 | `/admin/hotels/new` | Admin creates a hotel (HTL-01) | `GET /api/countries`, `GET /api/cities`, `POST /api/hotels` |
+| `/hotels/manage` | Hotel moderator menu entry: opens the moderator's own hotel dashboard (HTL-01, ACC-11) | `GET /api/my-hotel` |
 | `/hotels/manage/[hotelId]/profile` | Moderator edits the profile and photos (HTL-01, GEN-08) | `GET /api/hotels/:id`, `PATCH /api/hotels/:id`, `POST /api/hotels/:id/photos`, `DELETE /api/hotels/:id/photos/:photoId`, `GET /api/countries`, `GET /api/cities` |
 
 Both pages need the signed-in user's cookie, so their data loads in the browser
@@ -42,9 +43,12 @@ links to it.
 ## Contracts with other people
 
 **Navigation and admin entry (Taher, C2).** Please add to `src/lib/navigation.ts`: an
-`ADMIN` menu entry to `/admin/hotels/new`, and a `HOTEL_MODERATOR` entry to the moderator's
-hotel (`/hotels/manage/<hotelId>/profile`, next to Ziad's dashboard). After creating a
-hotel the admin page shows its id for the moderator account (ACC-13).
+`ADMIN` menu entry to `/admin/hotels/new`, and a `HOTEL_MODERATOR` entry to `/hotels/manage`.
+That page needs no hotel id: it asks `GET /api/my-hotel` for the moderator's own hotel
+(always from the assignment, also when DEACTIVATED) and replaces itself with
+`/hotels/manage/<hotelId>` (Ziad's dashboard). Signed out it shows the sign-in prompt; an
+account with no hotel (`NO_HOTEL_ASSIGNED`) or another role (`FORBIDDEN`) gets a short
+message. After creating a hotel the admin page shows its id for the moderator account (ACC-13).
 
 **Photo uploader (Fares, D2, GEN-08).** `components/hotel-photos-field.tsx` is a local stub
 of `MediaUploadField` (JPG/PNG, max 5 MB each, max 5 per hotel, same endpoints). Swap it for
