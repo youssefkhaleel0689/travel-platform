@@ -160,28 +160,27 @@ export function ScrollStory() {
     <section
       ref={sectionRef}
       aria-labelledby="landing-story-title"
-      // Full bleed under the md rail, like the hero. 300vh of scroll only in the motion version;
-      // phones use svh, so the address bar showing or hiding does not change it.
-      className="relative w-full bg-background text-foreground md:-ms-24 md:w-[calc(100%+6rem)] md:motion-safe:h-[300vh] max-md:motion-safe:h-[300svh]"
+      // Full width, like the hero. 300vh of scroll only in the motion version; phones use svh,
+      // so the address bar showing or hiding does not change it.
+      className="relative w-full bg-background text-foreground md:motion-safe:h-[300vh] max-md:motion-safe:h-[300svh]"
     >
       <h2 id="landing-story-title" className="sr-only">
         {t("title")}
       </h2>
 
-      {/* The stage. md:ps-24 keeps its content centred in the area beside the rail. On phones
-          with motion, the same sticky stage under the top bar. */}
-      <div className="max-md:motion-safe:sticky max-md:motion-safe:top-16 max-md:motion-safe:h-[calc(100svh-4rem)] max-md:motion-safe:overflow-hidden md:ps-24 md:motion-safe:sticky md:motion-safe:top-16 md:motion-safe:h-[calc(100svh-4rem)] md:motion-safe:overflow-hidden">
+      {/* The stage, sticky under the top bar in both motion versions. */}
+      <div className="max-md:motion-safe:sticky max-md:motion-safe:top-16 max-md:motion-safe:h-[calc(100svh-4rem)] max-md:motion-safe:overflow-hidden md:motion-safe:sticky md:motion-safe:top-16 md:motion-safe:h-[calc(100svh-4rem)] md:motion-safe:overflow-hidden">
         {/* --card-w and --card-h: the card's resting size in the motion version, from the Figma
             "FLY" frame: a 1.87:1 card centred in the stage with open background around it.
-            md: 90vw wide, but never wider than the stage beside the 6rem rail minus a 1.5rem
-            gutter each side, and at most 80svh tall; lg and up: min(70vw, 1584px), at most 79svh
+            md: 90vw wide (the stage is the full width, so 5vw is left each side), at most 80svh
+            tall; lg and up: min(70vw, 1584px), at most 79svh
             tall (the width shrinks with it, so the ratio holds). The height always follows the width. The card, the facts
             and the route bar all use them, so the facts sit over the card's start half and the
             bar in its bottom end corner. The card never changes size while scrolling (only the
             photo and the word inside it scale), so the timeline needs no change. */}
         {/* Phones with motion: a column filling the stage, the card on top, the fact area taking
             the rest, the route bar at the bottom. */}
-        <div className="flex flex-col gap-12 px-6 py-16 max-md:motion-safe:h-full max-md:motion-safe:gap-6 max-md:motion-safe:py-6 md:motion-safe:relative md:motion-safe:size-full md:motion-safe:items-center md:motion-safe:justify-center md:motion-safe:p-0 md:motion-safe:[--card-h:calc(var(--card-w)/1.87)] md:motion-safe:[--card-w:min(90vw,calc(100vw-9rem),calc(80svh*1.87))] lg:motion-safe:[--card-w:min(70vw,1584px,calc(79svh*1.87))]">
+        <div className="flex flex-col gap-12 px-6 py-16 max-md:motion-safe:h-full max-md:motion-safe:gap-6 max-md:motion-safe:py-6 md:motion-safe:relative md:motion-safe:size-full md:motion-safe:items-center md:motion-safe:justify-center md:motion-safe:p-0 md:motion-safe:[--card-h:calc(var(--card-w)/1.87)] md:motion-safe:[--card-w:min(90vw,calc(80svh*1.87))] lg:motion-safe:[--card-w:min(70vw,1584px,calc(79svh*1.87))]">
           {/* The card and the word over it. */}
           {/* A container: the word is sized in container units, so it fits the card at any size.
               Phones keep a 16:9 card (16:10 in the phone motion version, which leaves room for the

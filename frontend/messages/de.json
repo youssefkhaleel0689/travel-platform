@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "description": "Reisen planen, Flüge und Hotels buchen und die Reiseroute an einem Ort behalten."
   },
   "Home": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "tagline": "Plane die Reise. Buche deinen Platz."
   },
   "Landing": {
@@ -109,7 +109,7 @@
       "routeCta": "Suchen"
     },
     "film": {
-      "label1": "Travel Platform",
+      "label1": "Safarny",
       "title1": "Plane die Reise.",
       "title2": "Jede Kabine, jeder Platz.",
       "title3": "Buche den Platz.",
@@ -122,7 +122,7 @@
       "toLight": "Zum hellen Modus wechseln",
       "toDark": "Zum dunklen Modus wechseln"
     },
-    "brandLine": "Travel Platform / {year}",
+    "brandLine": "Safarny / {year}",
     "location": "Kairo, Ägypten"
   },
   "LocaleSwitcher": {
@@ -171,7 +171,7 @@
     "notifications": "Benachrichtigungen",
     "settings": "Einstellungen",
     "currency": "Preise in USD",
-    "copyright": "© {year} Travel Platform. Studentisches Projekt, GIU Software Project I."
+    "copyright": "© {year} Safarny. Studentisches Projekt, GIU Software Project I."
   },
   "Placeholder": {
     "title": "Demnächst",

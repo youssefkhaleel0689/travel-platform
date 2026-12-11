@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "description": "خطّط رحلاتك، واحجز الطيران والفنادق، واحتفظ بخط سير رحلتك في مكان واحد."
   },
   "Home": {
-    "title": "Travel Platform",
+    "title": "Safarny",
     "tagline": "خطّط لرحلتك. احجز مقعدك."
   },
   "Landing": {
@@ -109,7 +109,7 @@
       "routeCta": "ابحث"
     },
     "film": {
-      "label1": "Travel Platform",
+      "label1": "Safarny",
       "title1": "خطّط لرحلتك.",
       "title2": "كل درجة، وكل مقعد.",
       "title3": "واحجز مقعدك.",
@@ -122,7 +122,7 @@
       "toLight": "التبديل إلى الوضع الفاتح",
       "toDark": "التبديل إلى الوضع الداكن"
     },
-    "brandLine": "Travel Platform / {year}",
+    "brandLine": "Safarny / {year}",
     "location": "القاهرة، مصر"
   },
   "LocaleSwitcher": {
@@ -171,7 +171,7 @@
     "notifications": "الإشعارات",
     "settings": "الإعدادات",
     "currency": "الأسعار بالدولار الأمريكي",
-    "copyright": "© {year} Travel Platform. مشروع طلابي، GIU Software Project I."
+    "copyright": "© {year} Safarny. مشروع طلابي، GIU Software Project I."
   },
   "Placeholder": {
     "title": "قريبًا",

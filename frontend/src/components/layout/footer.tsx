@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
@@ -5,22 +6,36 @@ import { footerNav } from "@/lib/navigation";
 import { COPYRIGHT_YEAR } from "@/lib/site";
 import { LocaleSwitcher } from "./locale-switcher";
 
-/** Site footer: wordmark, link groups from footerNav, copyright, currency and language. */
+/** Site footer: the Safarny logo, link groups from footerNav, copyright, currency and language. */
 export async function Footer() {
   const t = await getTranslations("Footer");
   const tHome = await getTranslations("Home");
 
   return (
-    // md:ps-24 clears the desktop rail; pb-28 clears the mobile bottom bar.
-    <footer className="border-t border-border pb-28 text-xs text-muted-foreground md:ps-24 md:pb-0">
+    // pb-28 clears the mobile bottom bar.
+    <footer className="border-t border-border pb-28 text-xs text-muted-foreground md:pb-0">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-6 py-12">
         <div className="flex flex-col gap-2">
+          {/* The full logo, 40px tall. Light and dark files switched by the theme class on <html>
+              (no JavaScript, so no hydration mismatch or flash); sizes are the rendered ones. */}
           <Link
             href="/"
-            className="flex w-fit items-center gap-2 rounded-sm text-sm font-semibold tracking-[0.15em] text-foreground uppercase outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex w-fit rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <span aria-hidden="true" className="size-3 bg-brand" />
-            Travel Platform
+            <Image
+              src="/brand/safarny-logo-light.png"
+              alt="Safarny"
+              width={184}
+              height={40}
+              className="h-10 w-auto dark:hidden"
+            />
+            <Image
+              src="/brand/safarny-logo-dark.png"
+              alt="Safarny"
+              width={187}
+              height={40}
+              className="hidden h-10 w-auto dark:block"
+            />
           </Link>
           <p>{tHome("tagline")}</p>
         </div>
