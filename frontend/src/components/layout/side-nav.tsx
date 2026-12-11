@@ -1,11 +1,12 @@
 "use client";
 
-// App shell side navigation: an icon rail on desktop (centred on the inline-start edge) that
-// becomes a bottom tab bar on mobile. A "liquid glass" lens slides behind the active icon.
+// App shell phone navigation: the bottom tab bar below md (the file keeps its name). On md and
+// up the same items are a row in TopNav, so this bar is hidden there. A "liquid glass" lens
+// slides behind the active icon.
 // Design system exception: the glass effect is allowed ONLY in this component.
 // Links come from src/lib/navigation.ts, never hard-coded here.
 
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { useDirection } from "@/components/ui/direction";
@@ -17,23 +18,6 @@ import { WithPathname } from "./with-pathname";
 /** How far the lens extends past the 48px icon target on each side. */
 const LENS_INSET = 2;
 
-/** Tailwind's md breakpoint (48rem): rail at and above, bottom bar below. */
-const DESKTOP_QUERY = "(min-width: 48rem)";
-
-function subscribeDesktop(onChange: () => void) {
-  const media = window.matchMedia(DESKTOP_QUERY);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-
-function useIsDesktop() {
-  return useSyncExternalStore(
-    subscribeDesktop,
-    () => window.matchMedia(DESKTOP_QUERY).matches,
-    () => true,
-  );
-}
-
 type SideNavProps = {
   role?: Role;
 };
@@ -41,12 +25,10 @@ type SideNavProps = {
 export function SideNav({ role = "GUEST" }: SideNavProps) {
   const t = useTranslations("Nav");
   const dir = useDirection();
-  const isDesktop = useIsDesktop();
   const navRef = useRef<HTMLElement | null>(null);
   const lensRef = useRef<HTMLSpanElement | null>(null);
 
   const items = getNavItems(role, "side");
-  const tooltipSide = isDesktop ? (dir === "rtl" ? "left" : "right") : "top";
 
   // Measure the active link and move the lens behind it. The lens is anchored at the
   // nav's top / inline-start corner, so in RTL the x offset is measured from the right.
@@ -116,10 +98,8 @@ export function SideNav({ role = "GUEST" }: SideNavProps) {
       aria-label={t("quickNav")}
       className={cn(
         "fixed z-40 flex w-fit gap-1 rounded-full border border-sidebar-border bg-sidebar p-2 text-sidebar-foreground",
-        // Mobile: bottom tab bar, centred horizontally.
-        "start-4 end-4 bottom-4 mx-auto flex-row",
-        // Desktop: rail, vertically centred on the inline-start edge.
-        "md:end-auto md:top-1/2 md:bottom-auto md:mx-0 md:-translate-y-1/2 md:flex-col",
+        // Bottom tab bar, centred horizontally; hidden on md and up (TopNav has the links).
+        "start-4 end-4 bottom-4 mx-auto flex-row md:hidden",
       )}
     >
       <span
@@ -165,7 +145,7 @@ export function SideNav({ role = "GUEST" }: SideNavProps) {
                       />
                     </Link>
                   </TooltipTrigger>
-                  <TooltipContent side={tooltipSide}>{label}</TooltipContent>
+                  <TooltipContent side="top">{label}</TooltipContent>
                 </Tooltip>
               );
             }}
