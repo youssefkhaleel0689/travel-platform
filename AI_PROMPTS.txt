@@ -1768,3 +1768,12 @@ Add GET /api/my-hotel the same way Marawan made GET /api/my-airline in #90, on f
 How the output was used:
 Claude read #90 (my-airline controller, service and tests), the current hotels module and the shared frontend client, shell and state panels first. Backend: my-hotel.controller.ts reuses getAssignedHotelId and findById unchanged; the only edit to an existing file is registering the controller in hotels.module.ts. my-hotel.controller.spec.ts runs the real HotelsService over stand-in models: the assigned moderator gets their hotel, a DEACTIVATED hotel is still returned, no assignment gives 403 NO_HOTEL_ASSIGNED without reading any hotel, and a dangling assignment gives 404, never another hotel. Frontend: /hotels/manage with MyHotelRedirect in src/features/hotels/profile, my own keys under HotelProfile in the three message files (inserted as text so teammates' lines stay byte for byte). Claude ran backend tsc, lint (0 errors) and the full npm test on Node 24 (127 suites, 1850 tests), and frontend tsc, lint and next build, and checked the page in a browser with the API answer faked: 200 (also DEACTIVATED) opens /hotels/manage/<id>, 401 shows the sign-in prompt returning to /hotels/manage, 403 NO_HOTEL_ASSIGNED and FORBIDDEN show their messages in en and ar, and a network failure offers Try again. openapi.yaml was not regenerated.
 ================================================
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-11, GEN-01, PAY-01, PAY-03
+Prompt:
+Add the HOTEL_MODERATOR "My hotel" menu entry for /hotels/manage (with its test line and en/ar/de labels), then test checkout, the /refunds/<id> page, the notification bell and the notification center with real paid bookings.
+How the output was used:
+Claude added the menu entry, labels and tests, then paid for a real test booking (declined card, then 4242), cancelled it and followed the refund notification to /refunds/<id>, in English and Arabic at desktop and phone width. It found that on a phone the notification buttons squeezed the message into a narrow column, and moved them under the text. I reviewed the diff and the browser checks before pushing.
+================================================
