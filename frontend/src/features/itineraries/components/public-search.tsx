@@ -23,6 +23,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { FavouriteToggle } from "@/features/favourites/components/favourite-toggle";
+import { FavouritesProvider } from "@/features/favourites/components/favourites-provider";
 import { Link, useRouter } from "@/i18n/navigation";
 import { errorCodeOf, type ItineraryErrorCode } from "../lib/errors";
 import { endDateOf } from "../lib/format";
@@ -241,40 +243,51 @@ function Results({
       <h2 id="discover-results" className="text-sm text-muted-foreground" aria-live="polite">
         {t("count", { count: meta.totalItems })}
       </h2>
-      <ol className="grid gap-4 md:grid-cols-2">
-        {items.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={itineraryRoutes.publicView(item.id)}
-              className="group flex h-full flex-col gap-3 rounded-xl border border-border p-5 outline-none transition-colors hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-lg font-semibold tracking-tight group-hover:underline">
-                  <bdi>{item.title}</bdi>
-                </h3>
-                <ChevronRightIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
-              </div>
-              <p className="text-sm text-muted-foreground">
-                {item.cities.length > 0
-                  ? item.cities.map(names.city).join(" · ")
-                  : item.countries.map(names.country).join(" · ")}
-              </p>
-              <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                <span>{tList("days", { count: item.dayCount })}</span>
-                <span>
-                  <DateText date={item.startDate} />
-                  {item.dayCount > 1 ? (
-                    <>
-                      {" – "}
-                      <DateText date={endDateOf(item.startDate, item.dayCount)} />
-                    </>
-                  ) : null}
-                </span>
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {/* BON-02: one favourites list for every heart on the page (not one per card). */}
+      <FavouritesProvider>
+        <ol className="grid gap-4 md:grid-cols-2">
+          {items.map((item) => (
+            <li key={item.id} className="relative">
+              <Link
+                href={itineraryRoutes.publicView(item.id)}
+                className="group flex h-full flex-col gap-3 rounded-xl border border-border p-5 outline-none transition-colors hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold tracking-tight group-hover:underline">
+                    <bdi>{item.title}</bdi>
+                  </h3>
+                  <ChevronRightIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {item.cities.length > 0
+                    ? item.cities.map(names.city).join(" · ")
+                    : item.countries.map(names.country).join(" · ")}
+                </p>
+                {/* pe-12 keeps the dates clear of the heart, which sits over this corner. */}
+                <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pe-12 text-sm text-muted-foreground">
+                  <span>{tList("days", { count: item.dayCount })}</span>
+                  <span>
+                    <DateText date={item.startDate} />
+                    {item.dayCount > 1 ? (
+                      <>
+                        {" – "}
+                        <DateText date={endDateOf(item.startDate, item.dayCount)} />
+                      </>
+                    ) : null}
+                  </span>
+                </p>
+              </Link>
+              {/* Outside the link: a button inside a link is not allowed. */}
+              <FavouriteToggle
+                type="ITINERARY"
+                targetId={item.id}
+                name={item.title}
+                className="absolute end-4 bottom-4"
+              />
+            </li>
+          ))}
+        </ol>
+      </FavouritesProvider>
       <Pager
         meta={meta}
         label={t("pagesLabel")}

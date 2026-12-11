@@ -1,11 +1,12 @@
 "use client"
 
-// B2 Hotel moderator dashboard shell: tabbed view over Rooms, Availability, Policies, Reservations.
+// B2 Hotel moderator dashboard shell: tabbed view over Rooms, Availability, Policies, Reservations
+// and Reviews (HTL-26, bonus: reply to the guests' reviews).
 // hotelId comes from the URL ([hotelId]) and is passed to every panel, which uses it to build
 // its own API client via createHotelApi(hotelId). No mock mode, no hard-coded hotel id.
 
 import { useState } from "react"
-import { BedDouble, CalendarIcon, ShieldIcon, ClockIcon } from "lucide-react"
+import { BedDouble, CalendarIcon, ShieldIcon, ClockIcon, MessageSquareIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import {
@@ -20,16 +21,18 @@ import { RoomsPanel } from "./rooms-panel"
 import { AvailabilityPanel } from "./availability-panel"
 import { PoliciesPanel } from "./policies-panel"
 import { ReservationsPanel } from "./reservations-panel"
+import { ReviewsPanel } from "./reviews-panel"
 
-type Tab = "rooms" | "availability" | "policies" | "reservations"
+type Tab = "rooms" | "availability" | "policies" | "reservations" | "reviews"
 
-type TabLabelKey = "tabs.rooms" | "tabs.availability" | "tabs.policies" | "tabs.reservations"
+type TabLabelKey = "tabs.rooms" | "tabs.availability" | "tabs.policies" | "tabs.reservations" | "tabs.reviews"
 
 const TABS: { id: Tab; labelKey: TabLabelKey; icon: React.ComponentType<{ size?: number; className?: string }> }[] = [
   { id: "rooms", labelKey: "tabs.rooms", icon: BedDouble },
   { id: "availability", labelKey: "tabs.availability", icon: CalendarIcon },
   { id: "policies", labelKey: "tabs.policies", icon: ShieldIcon },
   { id: "reservations", labelKey: "tabs.reservations", icon: ClockIcon },
+  { id: "reviews", labelKey: "tabs.reviews", icon: MessageSquareIcon },
 ]
 
 export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
@@ -69,6 +72,7 @@ export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
               {activeTab === "availability" && <AvailabilityPanel hotelId={hotelId} />}
               {activeTab === "policies" && <PoliciesPanel hotelId={hotelId} />}
               {activeTab === "reservations" && <ReservationsPanel hotelId={hotelId} />}
+              {activeTab === "reviews" && <ReviewsPanel hotelId={hotelId} />}
             </div>
           </div>
         </CardContent>

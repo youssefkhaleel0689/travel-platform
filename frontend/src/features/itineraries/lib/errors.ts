@@ -36,6 +36,11 @@ export const ITINERARY_ERROR_CODES = [
   "CANNOT_REPORT_OWN_CONTENT",
   "ALREADY_REPORTED",
   "CONTENT_NOT_FOUND",
+  // ITN-27: linking a booking to a day.
+  "BOOKING_NOT_FOUND",
+  "BOOKING_NOT_CONFIRMED",
+  "BOOKING_ALREADY_LINKED",
+  "LINK_NOT_FOUND",
 ] as const;
 
 export type ItineraryErrorCode = (typeof ITINERARY_ERROR_CODES)[number];

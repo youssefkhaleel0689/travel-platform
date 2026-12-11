@@ -21,6 +21,8 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FavouriteToggle } from "@/features/favourites/components/favourite-toggle";
+import { FavouritesProvider } from "@/features/favourites/components/favourites-provider";
 import { Link } from "@/i18n/navigation";
 import { settle } from "@/lib/api";
 import { errorCodeOf, type HotelErrorCode } from "../lib/errors";
@@ -156,7 +158,15 @@ export async function HotelDetailsSection({ params, searchParams }: HotelDetails
               <bdi>{cityName}</bdi>
             </>
           }
-          actions={<RatingSummary hotel={hotel} />}
+          actions={
+            <>
+              <RatingSummary hotel={hotel} />
+              {/* BON-02: save the hotel (travellers), or sign in first (visitors). */}
+              <FavouritesProvider>
+                <FavouriteToggle type="HOTEL" targetId={hotel.id} name={hotel.name} />
+              </FavouritesProvider>
+            </>
+          }
         />
         {hotel.status !== "ACTIVE" ? (
           <p role="status" className="flex items-center gap-2 text-sm">
