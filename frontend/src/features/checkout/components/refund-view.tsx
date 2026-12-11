@@ -17,6 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
+import { refundReason } from "@/features/notifications/lib/backend-text";
 import { getRefund, retryRefund, type Refund } from "../lib/api";
 import { errorCodeOf, isSignInError, type CheckoutErrorCode } from "../lib/errors";
 import { bookingPageHref, refundHref, signInHref } from "../lib/routes";
@@ -160,7 +161,9 @@ export function RefundView({ refundId }: { refundId: string }) {
           {refund.reason ? (
             <div className="sm:col-span-2">
               <dt className={LABEL}>{t("reason")}</dt>
-              <dd dir="auto">{refund.reason}</dd>
+              <dd dir="auto">
+                <RefundReason reason={refund.reason} />
+              </dd>
             </div>
           ) : null}
         </dl>
@@ -185,5 +188,27 @@ export function RefundView({ refundId }: { refundId: string }) {
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+/**
+ * The refund's reason: a default the backend wrote itself ("User cancellation" and the like)
+ * as a translated label; a reason someone typed is user content and shown as written.
+ */
+function RefundReason({ reason }: { reason: string }) {
+  const t = useTranslations("Refund.reasons");
+  const known = refundReason(reason);
+  if (!known) return <>{reason}</>;
+  return (
+    <>
+      {t.rich(known.key, {
+        flight: known.values.flight ?? "",
+        m: (chunks) => (
+          <span dir="ltr" className="font-mono">
+            {chunks}
+          </span>
+        ),
+      })}
+    </>
   );
 }

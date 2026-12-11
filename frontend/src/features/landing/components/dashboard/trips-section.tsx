@@ -23,6 +23,7 @@ import { checkoutHref, hotelRoutes } from "@/features/hotels/customer/lib/routes
 import type { HotelBookingWithHotel } from "@/features/hotels/customer/lib/types";
 import { formatDate } from "@/features/itineraries/lib/format";
 import { itineraryRoutes } from "@/features/itineraries/lib/routes";
+import { NotificationBodyText } from "@/features/notifications/components/notification-body";
 import { NOTIFICATIONS_PATH, resourceHref } from "@/features/notifications/lib/routes";
 import {
   isNotificationType,
@@ -557,15 +558,23 @@ function NotificationItem({ notification, now }: { notification: AppNotification
         </time>
       </div>
       <p dir="auto" className="line-clamp-2 text-sm text-muted-foreground">
-        {splitReferences(notification.message).map((part, index) =>
-          part.reference ? (
-            <span key={index} dir="ltr" className="font-mono text-foreground">
-              {part.text}
-            </span>
-          ) : (
-            <span key={index}>{part.text}</span>
-          ),
-        )}
+        {/* Translated from the backend's fixed formats; otherwise its own sentence, with the
+            booking references in mono. */}
+        <NotificationBodyText
+          type={notification.type}
+          message={notification.message}
+          fallback={(message) =>
+            splitReferences(message).map((part, index) =>
+              part.reference ? (
+                <span key={index} dir="ltr" className="font-mono text-foreground">
+                  {part.text}
+                </span>
+              ) : (
+                <span key={index}>{part.text}</span>
+              ),
+            )
+          }
+        />
       </p>
     </li>
   );

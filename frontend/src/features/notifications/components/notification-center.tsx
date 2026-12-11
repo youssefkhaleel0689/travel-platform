@@ -43,6 +43,7 @@ import {
 } from "../lib/api";
 import { errorCodeOf, isSignInError, type NotificationErrorCode } from "../lib/errors";
 import { notificationsHref, resourceHref, signInHref } from "../lib/routes";
+import { NotificationBodyText } from "./notification-body";
 import {
   isNotificationType,
   type AppNotification,
@@ -300,7 +301,7 @@ function NotificationRow({ notification, onMarkRead }: NotificationRowProps) {
           ) : null}
         </div>
         <p dir="auto" className="text-sm text-muted-foreground">
-          {notification.message}
+          <NotificationBodyText type={notification.type} message={notification.message} />
         </p>
         <p className="text-xs text-muted-foreground">
           <time dateTime={notification.createdAt}>{when}</time>

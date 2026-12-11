@@ -1777,3 +1777,13 @@ Add the HOTEL_MODERATOR "My hotel" menu entry for /hotels/manage (with its test 
 How the output was used:
 Claude added the menu entry, labels and tests, then paid for a real test booking (declined card, then 4242), cancelled it and followed the refund notification to /refunds/<id>, in English and Arabic at desktop and phone width. It found that on a phone the notification buttons squeezed the message into a narrow column, and moved them under the text. I reviewed the diff and the browser checks before pushing.
 ================================================
+
+Date: 2026-12-11
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: GEN-01 (notifications), PAY-03 (refunds), GEN-15 (Arabic and German)
+Prompt:
+While testing a real paid hotel booking, cancellation and Stripe refund in Arabic, the refund page showed the backend's default reason "User cancellation" in English and the notification center showed English message bodies under translated titles. Fix it in the frontend only (the Milestone 2 rule allows only additions in the backend): map the backend's known default cancellation reasons to translated labels (a reason the user typed stays as typed), and add a strict formatter that matches each notification type's exact backend message format, extracts the values (booking reference, amount, percent, flight number, dates) and renders a translated template in ar and de; any message that does not match exactly is shown unchanged. Use it in the notification center and the home dashboard's notifications card, with node tests for every format.
+How the output was used:
+Claude (chat) diagnosed both causes by reading the backend (read only): notifications store only type, title, message and resource, with no separate values, and the hotel cancel stores a fixed English default reason. I chose the strict parse-with-fallback approach over a backend change and did it as team leader in a small PR after telling Taher, whose files these are, and after merging his #122 first so the same file would not conflict. Claude Code listed every notification format from the backend code and wrote one test per format plus tests for changed and unknown messages. I accepted that English keeps the backend's own sentence. Type check, lint, 104 tests and the build passed, and I checked the pages in the browser in Arabic and German before the commit.
+================================================
