@@ -3,11 +3,10 @@
 // Create a moderator (ACC-13): name, email, role and the one airline or hotel it manages, with
 // an optional temporary password (left empty, the backend generates one). The temporary
 // password is shown once; the moderator must replace it at first sign-in (ACC-07a).
-// There is no endpoint that lists airlines or hotels, so the provider is named by its id, which
-// the "New airline" and "New hotel" pages show after creating one. They can link here with
-// ?role=…&providerId=… to prefill it.
+// The provider is picked by name from the admin lists of airlines and hotels (ProviderSelect).
+// A link can still preselect one with ?role=…&providerId=….
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { Loader2Icon, UserPlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -31,16 +30,15 @@ import {
   rejectedFields,
   type AdminAccountErrorCode,
 } from "../lib/errors";
-import { isObjectId } from "../lib/query";
 import { accountsHref, adminAccountRoutes, newModeratorHref } from "../lib/routes";
 import { AccessState, FormAlert, TemporaryPasswordDialog } from "./admin-shared";
+import { ProviderSelect } from "./provider-select";
 
 type FieldName = "name" | "email" | "providerId" | "password";
 type Problem =
   | "required"
   | "tooLong"
   | "emailFormat"
-  | "idFormat"
   | "taken"
   | "providerMissing"
   | "providerDeactivated"
@@ -75,6 +73,10 @@ export function NewModeratorForm({ initialRole, initialProviderId }: NewModerato
   const [pending, setPending] = useState(false);
   const [created, setCreated] = useState<ModeratorCreated | null>(null);
   const [temporary, setTemporary] = useState<{ email: string; password: string } | null>(null);
+  const pickProvider = useCallback((providerId: string) => {
+    setValues((current) => ({ ...current, providerId }));
+    setProblems((current) => ({ ...current, providerId: undefined }));
+  }, []);
 
   if (access) {
     const here = newModeratorHref(initialRole, initialProviderId);
@@ -82,10 +84,15 @@ export function NewModeratorForm({ initialRole, initialProviderId }: NewModerato
     return <AccessState kind={access} returnTo={qs ? `${here.pathname}?${qs}` : here.pathname} />;
   }
 
-  function update(field: FieldName | "role", value: string) {
+  function update(field: Exclude<FieldName, "providerId"> | "role", value: string) {
+    if (field === "role") {
+      // Another role picks from another list, so the provider starts over.
+      setValues((current) => ({ ...current, role: value as ModeratorRole, providerId: "" }));
+      setProblems((current) => ({ ...current, providerId: undefined }));
+      return;
+    }
     setValues((current) => ({ ...current, [field]: value }));
-    if (field !== "role") setProblems((current) => ({ ...current, [field]: undefined }));
-    else setProblems((current) => ({ ...current, providerId: undefined }));
+    setProblems((current) => ({ ...current, [field]: undefined }));
   }
 
   function validate(): Partial<Record<FieldName, Problem>> {
@@ -96,9 +103,7 @@ export function NewModeratorForm({ initialRole, initialProviderId }: NewModerato
     const email = values.email.trim();
     if (!email) found.email = "required";
     else if (email.length > EMAIL_MAX || !EMAIL.test(email)) found.email = "emailFormat";
-    const providerId = values.providerId.trim();
-    if (!providerId) found.providerId = "required";
-    else if (!isObjectId(providerId)) found.providerId = "idFormat";
+    if (!values.providerId) found.providerId = "required";
     return found;
   }
 
@@ -115,7 +120,7 @@ export function NewModeratorForm({ initialRole, initialProviderId }: NewModerato
         name: values.name.trim(),
         email: values.email.trim(),
         role: values.role,
-        providerId: values.providerId.trim(),
+        providerId: values.providerId,
         password: values.password || undefined,
       });
       setCreated(result);
@@ -252,22 +257,19 @@ export function NewModeratorForm({ initialRole, initialProviderId }: NewModerato
 
               <Field data-invalid={problems.providerId ? true : undefined}>
                 <FieldLabel htmlFor="moderator-provider">
-                  {values.role === "AIRLINE_MODERATOR" ? t("airlineId") : t("hotelId")}
+                  {values.role === "AIRLINE_MODERATOR" ? t("airline") : t("hotel")}
                 </FieldLabel>
-                <Input
+                <ProviderSelect
                   id="moderator-provider"
-                  dir="ltr"
+                  role={values.role}
                   value={values.providerId}
-                  maxLength={24}
-                  autoComplete="off"
-                  spellCheck={false}
+                  onChange={pickProvider}
+                  onAccessLost={setAccess}
                   disabled={pending}
-                  className="font-mono"
-                  onChange={(event) => update("providerId", event.target.value)}
-                  {...invalid("providerId")}
+                  invalid={invalid("providerId")}
                 />
                 <FieldDescription>
-                  {values.role === "AIRLINE_MODERATOR" ? t("airlineIdHint") : t("hotelIdHint")}
+                  {values.role === "AIRLINE_MODERATOR" ? t("airlineHint") : t("hotelHint")}
                 </FieldDescription>
                 {errorOf("providerId")}
               </Field>
