@@ -1796,3 +1796,12 @@ A moderator who opens an admin page gets a 404; shouldn't it be a 403? Then: yes
 How the output was used:
 Claude found that the real admin pages already show moderators an access-denied state, and that the 404 came from /admin itself, which had no page for anyone. A redirect to Accounts failed Next.js's instant-navigation check, so Claude made /admin an admin home that links to every admin page from the menu's own list (getNavItems). The admin layout's role guard now answers /admin like any other admin page. Texts are in en, ar and de. tsc, lint, the 104 unit tests and the build pass.
 ================================================
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-04, ACC-11
+Prompt:
+When someone is signed out the navbar doesn't refresh; clicking it still says I'm signed in. Then: yes, fix it.
+How the output was used:
+Claude found that the session provider asked GET /api/auth/me only once per page load, so a sign-out in another tab, an expired session or a suspension never reached the menus until a reload. It now asks again when the tab comes back into view (at most every 5 seconds, and a failed check keeps the current state) and passes sign-ins and sign-outs to the site's other tabs with a BroadcastChannel, without making those tabs refresh the rotating cookie. tsc, lint, the 104 unit tests and the build pass.
+================================================
