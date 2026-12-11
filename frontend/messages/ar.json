@@ -25,7 +25,27 @@
       "hotel": "الفندق",
       "shopping": "التسوق",
       "pyramids": "أهرامات الجيزة"
+    },
+    "story": {
+      "title": "لماذا تحجز معنا",
+      "word": "سافر",
+      "cardLabel": "فوق السحاب",
+      "imageAlt": "طائرة ركاب فوق السحاب عند الغروب",
+      "fact1Title": "احجز في دقائق.",
+      "fact1Detail": "ذهاب فقط أو ذهاب وعودة، في حجز واحد",
+      "fact2Title": "احجز مقعدك مؤقتًا.",
+      "fact2Detail": "نحتفظ بالمقاعد ١٠ دقائق أثناء الدفع",
+      "fact3Title": "ادفع بأمان.",
+      "fact3Detail": "الدفع بالبطاقة عبر Stripe",
+      "routeFrom": "القاهرة",
+      "routeTo": "الرياض",
+      "routeLabel": "من {from} إلى {to}",
+      "routeCta": "ابحث"
     }
+  },
+  "Menu": {
+    "brandLine": "Travel Platform / {year}",
+    "location": "القاهرة، مصر"
   },
   "LocaleSwitcher": {
     "en": "English",

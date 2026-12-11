@@ -25,7 +25,27 @@
       "hotel": "Hotel",
       "shopping": "Shopping",
       "pyramids": "Giza Pyramids"
+    },
+    "story": {
+      "title": "Why book with us",
+      "word": "FLY",
+      "cardLabel": "Above the clouds",
+      "imageAlt": "An airliner above the clouds at dusk",
+      "fact1Title": "Book in minutes.",
+      "fact1Detail": "One way or round trip, one booking",
+      "fact2Title": "Hold your seat.",
+      "fact2Detail": "Seats held for 10 minutes while you pay",
+      "fact3Title": "Pay safely.",
+      "fact3Detail": "Card payments through Stripe",
+      "routeFrom": "Cairo",
+      "routeTo": "Riyadh",
+      "routeLabel": "{from} to {to}",
+      "routeCta": "Search"
     }
+  },
+  "Menu": {
+    "brandLine": "Travel Platform / {year}",
+    "location": "Cairo, Egypt"
   },
   "LocaleSwitcher": {
     "en": "English",
