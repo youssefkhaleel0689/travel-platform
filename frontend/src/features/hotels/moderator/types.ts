@@ -136,3 +136,29 @@ export interface ApiError {
   code: string
   message: string
 }
+
+// -------- Reviews (HTL-24 list, HTL-26 reply) --------
+
+/** HotelReviewItemResponseDto: one visible review, from GET /api/hotels/:id/reviews. */
+export interface ModeratorReview {
+  id: string
+  rating: number
+  comment?: string
+  reply?: { body: string; repliedAt: string }
+  createdAt: string
+  updatedAt: string
+  author: { name: string }
+}
+
+/** HotelReviewListResponseDto: newest first, 10 per page. */
+export interface ModeratorReviewsPage {
+  ratingAverage: number
+  ratingCount: number
+  items: ModeratorReview[]
+  meta: PageMeta
+}
+
+/** POST /api/reviews/:id/reply answers the saved review document; only its reply is read. */
+export interface ReviewReplyResponse {
+  reply?: { body: string; repliedAt: string }
+}

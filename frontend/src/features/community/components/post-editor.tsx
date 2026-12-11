@@ -17,6 +17,7 @@ import { communityErrorCode, type CommunityErrorCode } from "../lib/errors";
 import type { PostDetail } from "../lib/types";
 import { MediaUploadField } from "@/features/shared/media/media-upload-field";
 import type { UploadedMedia } from "@/features/shared/media/types";
+import { ItineraryAttachField } from "./itinerary-attach-field";
 
 type PostEditorProps = { postId?: string };
 
@@ -126,6 +127,10 @@ export function PostEditor({ postId }: PostEditorProps) {
         </Field>
         {postId && post ? <MediaUploadField target={{ type: "POST", id: post.id }} value={images} onChange={setImages} disabled={pending} /> : (
           <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">{t("editor.saveBeforeImages")}</p>
+        )}
+        {/* BLG-13: attaching needs the post's id, so it is offered once the post is saved. */}
+        {postId && post ? <ItineraryAttachField post={post} onChange={setPost} disabled={pending} /> : (
+          <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">{t("editor.itinerary.saveFirst")}</p>
         )}
         <Field>
           <FieldLabel htmlFor="post-status">{t("editor.statusLabel")}</FieldLabel>
