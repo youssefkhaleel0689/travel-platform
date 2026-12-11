@@ -1856,3 +1856,13 @@ Bonus UIs, part 2, frontend only on the itinerary planner (the backends already 
 How the output was used:
 I told Abdelrahman, whose planner this is, that I would build these two instead of him. Claude Code read the backend first and followed its real contract: the link endpoint includes the day, a label is required, and unlinking exists. I accepted that linked bookings show no dates (the stored link has none), that only upcoming bookings are offered, and that the frontend names the PDF file after the itinerary title. Type check, lint, 121 tests and the build passed.
 ================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-13, ACC-15, GEN-05
+Prompt:
+How am I supposed to see the airline / hotel IDs to create a new moderator account? Then: replace the ID box with a dropdown menu.
+How the output was used:
+Claude found that hotels already had an admin list (GET /api/hotels) but airlines had none, so it added GET /api/airlines (admin only, every airline by name, 10 per page, deactivated ones included) with unit tests, and regenerated openapi.yaml. On the New moderator page the ID box became a dropdown of names (airlines with their code, hotels with their address), loading every page for the chosen role. Deactivated providers are shown but cannot be picked, entries with the same name and detail show the end of their id, a ?providerId= link still preselects, and an unknown id is dropped. Tested in the browser as admin in English and Arabic; the layout was fixed for very long names and right-to-left. Backend: 1853 tests and the build pass; frontend: tsc, lint, 104 tests and the build pass.
+================================================

@@ -6,6 +6,8 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
+import { PageDto } from '../../common/pagination/dto/page.dto';
+import { paginateQuery } from '../../common/pagination/paginate';
 import { AirlineActor, forbidden } from './airline-actor';
 import { AirlineDto } from './dto/airline.dto';
 import { CreateAirlineDto } from './dto/create-airline.dto';
@@ -84,6 +86,23 @@ export class AirlinesService {
       createdBy: new Types.ObjectId(actor.userId),
     });
     return toAirlineDto(created.toObject());
+  }
+
+  /**
+   * ACC-13, ACC-15: every airline for an admin, DEACTIVATED ones included, by name, 10 per
+   * page (GEN-05). The admin picks an airline from this list when creating its moderator
+   * or changing its status, instead of typing its id.
+   */
+  async list(page: number, actor: AirlineActor): Promise<PageDto<AirlineDto>> {
+    if (actor.role !== 'ADMIN') {
+      throw forbidden('Only an admin can list every airline');
+    }
+    const result = await paginateQuery(
+      this.airlineModel,
+      {},
+      { page, sort: { name: 1 } },
+    );
+    return new PageDto(result.items.map(toAirlineDto), result.meta);
   }
 
   /**
