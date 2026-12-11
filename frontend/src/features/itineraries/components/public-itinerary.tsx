@@ -5,10 +5,11 @@
 // private copy that keeps the author's credit) and "Report".
 
 import { useEffect, useState } from "react";
-import { CopyIcon, Loader2Icon, PencilIcon } from "lucide-react";
+import { CopyIcon, FlagIcon, Loader2Icon, PencilIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ReportAction } from "@/features/shared/report/report-action";
 import { Link, useRouter } from "@/i18n/navigation";
 import { errorCodeOf, isNotFoundError, isSignInError, type ItineraryErrorCode } from "../lib/errors";
 import { endDateOf } from "../lib/format";
@@ -23,7 +24,6 @@ import { DateText } from "./bits";
 import { DayTimeline } from "./day-timeline";
 import { PageHeader, SectionHeading } from "./page-shell";
 import { PlannerSkeleton } from "./planner";
-import { ReportAction } from "./report-action";
 import { ErrorState, NotFoundState } from "./state-panels";
 
 type ViewState =
@@ -141,7 +141,17 @@ export function PublicItineraryView({ itineraryId }: { itineraryId: string }) {
           ) : (
             <>
               <CloneButton itineraryId={itinerary.id} signedIn={me !== null} returnTo={returnTo} />
-              <ReportAction targetType="ITINERARY" targetId={itinerary.id} signedIn={me !== null} returnTo={returnTo} />
+              {me === null ? (
+                // The shared ReportAction has no guest state: guests sign in first, as before.
+                <Button asChild variant="ghost">
+                  <Link href={signInHref(returnTo)}>
+                    <FlagIcon data-icon="inline-start" />
+                    {t("report.action")}
+                  </Link>
+                </Button>
+              ) : (
+                <ReportAction targetType="ITINERARY" targetId={itinerary.id} label={t("report.action")} />
+              )}
             </>
           )
         }

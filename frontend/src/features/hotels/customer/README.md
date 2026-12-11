@@ -54,6 +54,13 @@ the destination and dates are complete:
 `minAverageRating` (1 to 5), `sortBy` (`price`, `rating`), `sortOrder` (`asc`, `desc`),
 `page`. Unknown or malformed values fall back to their defaults (`lib/search-params.ts`).
 
+**Reporting a review (Fares, GEN-09).** Each review on the hotel page passes the shared
+`ReportAction` (`features/shared/report`, target `REVIEW`, the review's `id`) to
+`ReviewCard`'s `actions` through `ReviewReportSlot`: signed-in users get the shared form,
+visitors a small "Report" link to sign in and back, nothing while the session loads. The
+public list carries no author id, so the button shows on every review; the backend answers
+`CANNOT_REPORT_OWN_CONTENT` for the author's own review (shown as a translated message).
+
 **Hotel details query (search card, booking page).** `/hotels/<id>` takes the
 stay with the search's names, `checkInDate`, `checkOutDate`, `guestCount`, `roomCount`, and
 lists the rooms free for it; without a valid stay it asks for one. The reviews page is
