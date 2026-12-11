@@ -62,3 +62,32 @@ export async function getCurrencies(): Promise<string[]> {
     if (!result.meta.hasNextPage) return codes;
   }
 }
+
+/** The airline or hotel a moderator manages, as the Profile page shows it (ACC-09, ACC-11). */
+export type ManagedProvider = {
+  id: string;
+  name: string;
+  /** The airline's IATA code or the hotel's street address. */
+  detail: string;
+  active: boolean;
+};
+
+/**
+ * GET /api/my-airline or GET /api/my-hotel: the provider the moderator is assigned to, also
+ * when it is DEACTIVATED. A moderator without one gets 403 NO_AIRLINE_ASSIGNED or
+ * NO_HOTEL_ASSIGNED.
+ */
+export async function getManagedProvider(
+  role: "AIRLINE_MODERATOR" | "HOTEL_MODERATOR",
+): Promise<ManagedProvider> {
+  if (role === "AIRLINE_MODERATOR") {
+    const airline = await apiFetch<{ id: string; name: string; iataCode: string; status: string }>(
+      "/api/my-airline",
+    );
+    return { id: airline.id, name: airline.name, detail: airline.iataCode, active: airline.status === "ACTIVE" };
+  }
+  const hotel = await apiFetch<{ id: string; name: string; address: string; status: string }>(
+    "/api/my-hotel",
+  );
+  return { id: hotel.id, name: hotel.name, detail: hotel.address, active: hotel.status === "ACTIVE" };
+}
