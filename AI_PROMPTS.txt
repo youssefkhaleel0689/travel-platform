@@ -1806,3 +1806,12 @@ Rename the site from "Travel Platform" to "Safarny" and use our new logo (made b
 How the output was used:
 I made the logo in Picsart. Claude (chat) removed the white and black backgrounds, cropped and resized the files (wordmark 192px tall, mark 256px tall, plus a dark-theme mark) and placed them in frontend/public/brand; I chose to keep red as the only accent and to keep the phone tab bar. Claude Code made the code changes from a prompt Claude (chat) and I prepared: the logo switches with the theme class so there is no hydration mismatch, the nav items come from the existing navigation list so every role keeps the same links, and DESIGN.md describes the new shell. I checked the result in the browser in light and dark, English and Arabic, desktop and phone before the commit. Type check, lint, 104 tests and the build passed, and three.js stayed out of the initial JS.
 ================================================
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-13, ACC-15, GEN-05
+Prompt:
+How am I supposed to see the airline / hotel IDs to create a new moderator account? Then: replace the ID box with a dropdown menu.
+How the output was used:
+Claude found that hotels already had an admin list (GET /api/hotels) but airlines had none, so it added GET /api/airlines (admin only, every airline by name, 10 per page, deactivated ones included) with unit tests, and regenerated openapi.yaml. On the New moderator page the ID box became a dropdown of names (airlines with their code, hotels with their address), loading every page for the chosen role. Deactivated providers are shown but cannot be picked, entries with the same name and detail show the end of their id, a ?providerId= link still preselects, and an unknown id is dropped. Tested in the browser as admin in English and Arabic; the layout was fixed for very long names and right-to-left. Backend: 1853 tests and the build pass; frontend: tsc, lint, 104 tests and the build pass.
+================================================
