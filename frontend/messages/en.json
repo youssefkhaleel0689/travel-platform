@@ -3041,5 +3041,11 @@
       "UNSUPPORTED_CURRENCY": "This currency is not supported.",
       "VALIDATION_FAILED": "Check the highlighted details and try again."
     }
+  },
+  "AdminHome": {
+    "eyebrow": "Administration",
+    "title": "Admin home",
+    "description": "Accounts, providers, bookings, reports and the platform figures, in one place.",
+    "sectionsLabel": "Admin pages"
   }
 }
