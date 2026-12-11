@@ -114,7 +114,7 @@ export function AuditLogList({ page, filters }: AuditLogListProps) {
       </form>
       {loading ? <div className="flex flex-col gap-3"><Skeleton className="h-40 w-full" /><Skeleton className="h-40 w-full" /></div> : error ? <ErrorState title={t("states.errorTitle")} description={t(`errors.${error}`)} action={<Button variant="outline" onClick={() => void load()}>{t("states.retry")}</Button>} /> : data?.items.length ? <>
         <ol className="flex flex-col gap-3">
-          {data.items.map((row) => <li key={row.id}><Card className="border border-border"><CardHeader className="flex flex-wrap items-start justify-between gap-3"><div className="flex flex-col gap-1"><CardTitle className="text-base">{t(`audit.actions.${row.action}`)}</CardTitle><p className="text-sm text-muted-foreground"><bdi>{row.actorName ?? t("admin.deletedUser")}</bdi> · {t(`audit.entities.${row.entityType}`)} · <span className="font-mono" dir="ltr">{row.entityId}</span></p></div><time dateTime={row.createdAt} className="font-mono text-xs text-muted-foreground" dir="ltr">{dateLabel(row.createdAt, locale)}</time></CardHeader><CardContent className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
+          {data.items.map((row) => <li key={row.id}><Card className="border border-border"><CardHeader className="flex flex-wrap items-start justify-between gap-3"><div className="flex flex-col gap-1"><CardTitle className="text-base">{t(`audit.actions.${row.action}`)}</CardTitle><AuditSubject row={row} entityLabel={t(`audit.entities.${row.entityType}`)} goneLabel={t("audit.entityGone")} /><p className="text-sm text-muted-foreground">{t("audit.by", { name: row.actorName ?? t("admin.deletedUser") })} · <span className="font-mono text-xs" dir="ltr">{row.entityId}</span></p></div><time dateTime={row.createdAt} className="font-mono text-xs text-muted-foreground" dir="ltr">{dateLabel(row.createdAt, locale)}</time></CardHeader><CardContent className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
             <div><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("audit.before")}</h3><pre dir="ltr" className="mt-2 max-h-40 overflow-auto rounded-lg bg-muted p-3 text-xs leading-5 text-foreground">{row.before ? JSON.stringify(row.before, null, 2) : t("audit.noSnapshot")}</pre></div>
             <div><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("audit.after")}</h3><pre dir="ltr" className="mt-2 max-h-40 overflow-auto rounded-lg bg-muted p-3 text-xs leading-5 text-foreground">{row.after ? JSON.stringify(row.after, null, 2) : t("audit.noSnapshot")}</pre></div>
           </CardContent></Card></li>)}
@@ -122,5 +122,27 @@ export function AuditLogList({ page, filters }: AuditLogListProps) {
         <Pager meta={data.meta} label={t("audit.pagesLabel")} previousLabel={t("common.previous")} nextLabel={t("common.next")} pageLabel={t("common.pageOf", { page: data.meta.page, total: data.meta.totalPages })} hrefFor={(nextPage) => ({ pathname: "/admin/audit-logs", query: { page: nextPage, ...(filters.action ? { action: filters.action } : {}), ...(filters.entityType ? { entityType: filters.entityType } : {}), ...(filters.entityId ? { entityId: filters.entityId } : {}), ...(filters.actorId ? { actorId: filters.actorId } : {}), ...(filters.from ? { from: filters.from } : {}), ...(filters.to ? { to: filters.to } : {}) } })} />
       </> : <Empty className="border border-border"><EmptyHeader><EmptyMedia variant="icon"><ClipboardListIcon /></EmptyMedia><EmptyTitle>{t("audit.emptyTitle")}</EmptyTitle><EmptyDescription>{t("audit.emptyDescription")}</EmptyDescription></EmptyHeader><Button variant="outline" onClick={clearFilters}><SearchIcon />{t("audit.clearFilters")}</Button></Empty>}
     </div>
+  );
+}
+
+// GEN-07: what the row is about. Accounts, hotels and airlines come with a name and a detail that
+// tells same-named ones apart (email, address, IATA code); the backend sends null for other kinds,
+// and for one of those three kinds that no longer exists.
+const NAMED: readonly AuditLog["entityType"][] = ["ACCOUNT", "HOTEL", "AIRLINE"];
+
+function AuditSubject({ row, entityLabel, goneLabel }: { row: AuditLog; entityLabel: string; goneLabel: string }) {
+  if (!NAMED.includes(row.entityType)) return <p className="text-sm text-muted-foreground">{entityLabel}</p>;
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+      <span className="text-muted-foreground">{entityLabel}</span>
+      {row.entityName === null ? (
+        <span className="text-muted-foreground italic">{goneLabel}</span>
+      ) : (
+        <>
+          <bdi className="font-medium break-all">{row.entityName}</bdi>
+          {row.entityDetail ? <bdi className="break-all text-muted-foreground">{row.entityDetail}</bdi> : null}
+        </>
+      )}
+    </p>
   );
 }

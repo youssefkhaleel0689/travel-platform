@@ -102,6 +102,10 @@ export type AuditLog = {
   action: AuditAction;
   entityType: AuditEntity;
   entityId: string;
+  /** Account, hotel or airline name; null for other kinds or when it no longer exists. */
+  entityName: string | null;
+  /** Email, hotel address or IATA code; null whenever entityName is. */
+  entityDetail: string | null;
   before: Record<string, unknown> | null;
   after: Record<string, unknown> | null;
   createdAt: string;
