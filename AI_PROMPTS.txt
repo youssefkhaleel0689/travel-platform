@@ -1816,3 +1816,13 @@ Replace the local stand-ins with Fares's shared components from #114: the activi
 How the output was used:
 Claude Code swapped the components and reported what the shared ones cannot do. I reviewed each part: kept the planner images and the itinerary report on the shared components (same endpoints and limits; the old itinerary report stand-in was deleted), and restored the airline logo field to its own single-logo component, because the multi-image uploader made it worse ("Add image (0 left)" instead of "Replace logo", cropped logo, no alt text). For hotel reviews I asked for a follow-up so visitors see a small sign-in link instead of a form that fails on submit; signed-in users get the shared form, and the backend refuses reports on one's own review with a translated message. Claude (chat) updated the hotels README line. Type check, lint, 104 tests and the build passed, and I checked the pages in the browser before the commit.
 ================================================
+
+Date: 2026-12-11
+Student: Taher Khalaf
+Tool: Claude Code
+Related Requirement: ACC-15, ACC-16, GEN-01
+Prompt:
+What's the point of notifying an account that it is suspended when it can't open notifications? Then: email on suspension, and notify the person in notifications when they are unsuspended.
+How the output was used:
+Claude found that every notification, the suspension notice included, is already mirrored to email when SMTP_ENABLE=true, so email on suspension needs only the SMTP settings, not code. It added an ACCOUNT_REACTIVATED notification that reactivating a suspended account sends (and emails when SMTP is on); reactivating an active account stays silent. Backend: the enum, admin-accounts.service.ts, two unit tests and the regenerated openapi.yaml (one line). Frontend: the type, its icon, the translated title and body in en, ar and de, and a test for the body text. Backend: 1852 tests pass and the build passes; frontend: tsc, lint, 105 tests and the build pass.
+================================================
