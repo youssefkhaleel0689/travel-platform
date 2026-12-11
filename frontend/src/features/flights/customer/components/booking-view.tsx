@@ -28,6 +28,8 @@ import {
   TermsSummary,
 } from "./booking-parts";
 import { DataLabel, PageHeader } from "./page-shell";
+// FLT-27, FLT-28 (Ahmed): seats and flight changes of a confirmed booking.
+import { BookingChanges } from "../../booking-changes/components/booking-changes";
 import { ErrorState, SignInPrompt } from "./state-panels";
 
 /** How often a booking waiting for payment is loaded again. */
@@ -140,6 +142,10 @@ export function BookingView({ bookingId }: { bookingId: string }) {
           reload();
         }}
       />
+
+      {booking.status === "CONFIRMED" ? (
+        <BookingChanges booking={booking} onChanged={reload} />
+      ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="flex flex-col gap-6">
