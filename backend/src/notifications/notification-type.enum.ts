@@ -13,6 +13,8 @@ export enum NotificationType {
   FLIGHT_CANCELLED = 'FLIGHT_CANCELLED',
   /** ACC-16: an admin suspended the account. */
   ACCOUNT_SUSPENDED = 'ACCOUNT_SUSPENDED',
+  /** ACC-16: an admin reactivated the account, so its owner can sign in again. */
+  ACCOUNT_REACTIVATED = 'ACCOUNT_REACTIVATED',
   /** ACC-15: an admin deactivated the hotel or airline. */
   PROVIDER_SUSPENDED = 'PROVIDER_SUSPENDED',
   /** ACC-15: an admin reactivated the hotel or airline. */

@@ -1,16 +1,23 @@
-// One visible review (HTL-24): the author, the rating as stars, the date, the comment when
-// there is one, and the hotel's reply when there is one.
+"use client";
 
-import { MessageSquareReplyIcon } from "lucide-react";
+// One visible review (HTL-24): the author, the rating as stars, the date, the comment when
+// there is one, and the hotel's reply when there is one. A client module because of the report
+// slot below, which reads the session.
+
+import { FlagIcon, MessageSquareReplyIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { useSession } from "@/features/auth/components/session-provider";
+import { ReportAction } from "@/features/shared/report/report-action";
+import { Link } from "@/i18n/navigation";
+import { hotelRoutes, signInHref } from "../lib/routes";
 import type { HotelReviewItem } from "../lib/types";
 import { StarRow } from "./star-row";
 
 type ReviewCardProps = {
   review: HotelReviewItem;
   /**
-   * Actions on this review. GEN-09: Fares's ReportAction goes here later; nothing is passed
-   * yet, so nothing is rendered.
+   * Actions on this review. GEN-09: the hotel page passes the shared ReportAction.
    */
   actions?: React.ReactNode;
 };
@@ -47,6 +54,28 @@ export function ReviewCard({ review, actions }: ReviewCardProps) {
 
       {review.reply ? <HotelReplyBlock reply={review.reply} /> : null}
     </article>
+  );
+}
+
+/**
+ * GEN-09: "Report" on a review. Signed-in users get the shared ReportAction; visitors get a
+ * sign-in link back to this hotel page instead (as on a public itinerary), so they are not
+ * sent through the form first. Nothing while the session loads. An unreachable session
+ * ("error") counts as a visitor, as in the shell.
+ */
+export function ReviewReportSlot({ reviewId, hotelId }: { reviewId: string; hotelId: string }) {
+  const t = useTranslations("Community.report");
+  const { state } = useSession();
+
+  if (state.status === "loading") return null;
+  if (state.status === "user") return <ReportAction targetType="REVIEW" targetId={reviewId} />;
+  return (
+    <Button asChild variant="ghost" size="sm">
+      <Link href={signInHref(hotelRoutes.details(hotelId))}>
+        <FlagIcon />
+        {t("open")}
+      </Link>
+    </Button>
   );
 }
 

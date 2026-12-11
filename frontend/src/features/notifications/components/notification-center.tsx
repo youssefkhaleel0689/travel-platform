@@ -59,6 +59,7 @@ const TYPE_ICONS: Record<NotificationType, LucideIcon> = {
   FLIGHT_SCHEDULE_CHANGED: CalendarClockIcon,
   FLIGHT_CANCELLED: BanIcon,
   ACCOUNT_SUSPENDED: ShieldAlertIcon,
+  ACCOUNT_REACTIVATED: ShieldCheckIcon,
   PROVIDER_SUSPENDED: ShieldAlertIcon,
   PROVIDER_REACTIVATED: ShieldCheckIcon,
 };

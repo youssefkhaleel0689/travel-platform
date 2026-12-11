@@ -220,6 +220,17 @@ test("ACCOUNT_SUSPENDED (admin-accounts.service.ts): the fixed sentence only", (
   assert.equal(notificationBody("ACCOUNT_SUSPENDED", "Your account was suspended."), null);
 });
 
+test("ACCOUNT_REACTIVATED (admin-accounts.service.ts): the fixed sentence only", () => {
+  assert.deepEqual(
+    notificationBody(
+      "ACCOUNT_REACTIVATED",
+      "An administrator reactivated your account. You can sign in and use it again.",
+    ),
+    { key: "accountReactivated", values: {} },
+  );
+  assert.equal(notificationBody("ACCOUNT_REACTIVATED", "Your account is back."), null);
+});
+
 test("PROVIDER_SUSPENDED and PROVIDER_REACTIVATED, moderator and traveller (admin-providers)", () => {
   assert.deepEqual(
     notificationBody(

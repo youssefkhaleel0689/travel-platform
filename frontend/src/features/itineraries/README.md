@@ -32,8 +32,8 @@ Frontend for Milestone 2, section D1 of the Frontend Delivery Plan v2.1.
 
 ## Contracts with teammates
 
-- `components/activity-images.tsx` stands in for Fares's `MediaUploadField`, using the same props (`targetType`, `targetId`, `maxFiles`, `value`, `onChange`). When his component merges, change the import in `day-timeline.tsx` and delete this file.
-- `components/report-action.tsx` stands in for Fares's `ReportAction` (`targetType`, `targetId`). When his merges, change the import in `public-itinerary.tsx` and delete this file.
+- Activity images (ITN-12) use Fares's shared `MediaUploadField` (`features/shared/media`, target `ACTIVITY`, at most 5) in `day-timeline.tsx`; one file per pick. `components/activity-images.tsx` keeps the read-only thumbnails of the public view (the shared field has no read-only mode) and maps `ActivityImage` to the field's `UploadedMedia`.
+- The public itinerary's "Report" uses Fares's shared `ReportAction` (`features/shared/report`, target `ITINERARY`) for signed-in visitors who are not the owner. Guests get a sign-in link instead, because the shared component has no guest state.
 - Sign-in links go to Taher's `/login?returnTo=…` (`lib/routes.ts`).
 - Youssef's `/hotels` page and Khaled's `/flights` page receive the prefilled query above; no search logic is repeated here.
 - Youssef's home dashboard can read `GET /api/itineraries` (the same list this page uses).
