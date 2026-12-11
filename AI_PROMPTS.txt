@@ -1896,3 +1896,13 @@ Check API coverage against section 8 of the project description, then show the S
 How the output was used:
 Claude (chat) compared the 119 rows of section 8 with the generated openapi.yaml by parsing it: 117 matched exactly, ITN-27 exists under the day path, and the only mandatory gap was the webhook, which existed in code but was hidden from Swagger. Claude Code made the docs-only change; I confirmed that npm run openapi only added the webhook path (83 lines, none removed) and that tsc, lint, 1878 backend tests and the build passed. I reviewed the README top section and the .env.example (names only, no values) before the commit.
 ================================================
+
+Date: 2026-12-12
+Student: Youssef Hassan Khaleel
+Tool: Claude (chat) and Claude Code
+Related Requirement: GEN-15, GEN-17 (Arabic and German layout of the app shell)
+Prompt:
+In the full-screen menu, the airline moderator's long Arabic and German labels wrapped to two lines and overlapped. Keep every menu label on one line and make its size fluid so the longest label of the current menu fits the text column at 360px to 1440px, keeping the hover roll effect and the reduced-motion version.
+How the output was used:
+Claude (chat) found the cause in the code: the hover effect hides a copy of each label one line below it inside a box one line tall, so a wrapped label showed the hidden copy over its second line; English labels were short enough to stay on one line. Claude Code added whitespace-nowrap and a clamp() size computed from the current menu's longest label, so short menus keep their size. I checked the menu in the browser as an airline moderator in Arabic and German before the commit. Type check, lint, 129 tests and the build passed.
+================================================
