@@ -1,7 +1,8 @@
 "use client";
 
 // The home page hero (PR 13, part 1): a full-screen looping video of a trip to Cairo, the
-// greeting drawn like a signature, the tagline and two calls to action.
+// greeting drawn like a signature, the tagline and two calls to action. A signed-in traveller
+// sees a summary of their trips in place of the tagline (PR 14), from the dashboard's data.
 //
 // Cache Components: nothing here reads the time, cookies or headers during rendering. The
 // browser-only facts (reduced motion, Save-Data) come from useSyncExternalStore with a server
@@ -14,6 +15,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { mainNav } from "@/lib/navigation";
+import { useTripSummary } from "./dashboard/traveller-data";
 import { SignatureGreeting } from "./signature-greeting";
 
 const VIDEO_SRC = "/landing/hero.mp4";
@@ -58,6 +60,7 @@ function navHref(key: "flights" | "itineraries"): string {
 
 export function LandingHero() {
   const t = useTranslations("Landing");
+  const summary = useTripSummary();
   const videoAllowed = useSyncExternalStore(
     subscribeVideoAllowed,
     videoAllowedSnapshot,
@@ -131,7 +134,9 @@ export function LandingHero() {
 
       <div className="flex max-w-full flex-col items-center gap-6">
         <SignatureGreeting start={!showVideo || playing} />
-        <p className="text-lg text-white/70 md:text-xl">{t("tagline")}</p>
+        <p className="text-lg text-white/70 md:text-xl">
+          {summary ? t("summary", summary) : t("tagline")}
+        </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg" shape="pill">
             <Link href={navHref("flights")}>{t("ctaFlights")}</Link>
