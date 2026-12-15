@@ -1906,3 +1906,9 @@ In the full-screen menu, the airline moderator's long Arabic and German labels w
 How the output was used:
 Claude (chat) found the cause in the code: the hover effect hides a copy of each label one line below it inside a box one line tall, so a wrapped label showed the hidden copy over its second line; English labels were short enough to stay on one line. Claude Code added whitespace-nowrap and a clamp() size computed from the current menu's longest label, so short menus keep their size. I checked the menu in the browser as an airline moderator in Arabic and German before the commit. Type check, lint, 129 tests and the build passed.
 ================================================
+Date: 2026-12-16
+Student: Youssef (Team Leader)
+Tool: Claude (claude.ai) and Claude Code
+Related Requirement: GEN-12 (seed data), final evaluation Seed List
+Prompt: Build an idempotent evaluation seed that takes the evaluation date D (npm run seed:eval -- D), a reapply script for expiring data (lock, hold, inactive session) and a reset script for the safarny_eval database, using existing services and real Stripe test payments.
+How the output was used: Claude Code wrote backend/src/seed-eval/ and three package.json scripts (add-only). I reviewed the plan, replaced Luxor/LXR with Dubai/DXB (not in the official datasets), moved the password to an environment variable, ran the seed on Atlas, fixed the webhook secret (401) and changed reset to drop collections because the DB user cannot drop databases.
