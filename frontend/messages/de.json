@@ -192,6 +192,7 @@
   "HotelModerator": {
     "title": "Hotelverwaltung",
     "subtitle": "Verwalten Sie Zimmer, Verfügbarkeit, Richtlinien und Reservierungen für Ihr Hotel.",
+    "editProfile": "Hotelprofil bearbeiten",
     "demoBadge": "Demo-Daten",
     "footer": {
       "hint": "Nur der zugewiesene Moderator dieses Hotels kann es ändern. Jede Änderung wird sofort gespeichert."
