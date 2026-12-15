@@ -294,7 +294,11 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
 
           {/* Middle: the links at the start, two decorative pictures at the end (md and up). */}
           <div className="flex flex-1 items-center justify-between gap-10">
-            <ul className="flex flex-col items-start gap-2">
+            {/* One line per label at a size that fits the text column (see menuLabelEm). */}
+            <ul
+              className="flex flex-col items-start gap-2"
+              style={{ "--menu-label-em": menuLabelEm(items.map((item) => t(item.key))) } as React.CSSProperties}
+            >
               {items.map((item) => {
                 const label = t(item.key);
                 return (
@@ -309,13 +313,13 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
                             href={item.href}
                             onClick={closeIfOpen}
                             aria-current={active ? "page" : undefined}
-                            className="group/link-hover inline-flex items-center rounded-sm text-5xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-7xl"
+                            className="group/link-hover inline-flex items-center rounded-sm text-[clamp(1.5rem,calc((100vw_-_4.5rem)_/_var(--menu-label-em)),3rem)] font-semibold tracking-tight whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-[clamp(1.75rem,calc((100vw_-_28rem)_/_var(--menu-label-em)),4.5rem)] lg:text-[clamp(1.75rem,calc((min(100vw,1200px)_-_40rem)_/_var(--menu-label-em)),4.5rem)]"
                           >
                             {active ? (
                               <span aria-hidden="true" className="me-4 inline-block size-2 shrink-0 rounded-full bg-brand" />
                             ) : null}
                             {reducedMotion ? (
-                              label
+                              <span className="whitespace-nowrap">{label}</span>
                             ) : (
                               <HoverRevealLabel label={label} locale={locale} />
                             )}
@@ -364,6 +368,22 @@ export function TopNav({ role = "GUEST", notificationSlot }: TopNavProps) {
 }
 
 /**
+ * The menu's longest label as an estimated width in em, for the label font size: the size is
+ * the text column's width divided by this, capped at the old text-5xl / md:text-7xl, so a
+ * short menu keeps its size and a long one (Arabic or German moderator labels) shrinks to
+ * stay on one line. The column is the viewport minus the page padding (3rem), the active dot
+ * (1.5rem) and, from md, the two pictures and their gap (23.5rem at md, 35.5rem from lg; the
+ * container stops at 1200px). 0.55em per character plus 0.5em is wider than every long label
+ * measured at semibold (Segoe UI Semibold as a stand-in for Inter and Noto Sans Arabic), e.g.
+ * "Benachrichtigungen" 9.1em (estimate 10.4em) and "سياسات شركة الطيران" 9.1em (estimate
+ * 11.0em); short labels sit at the cap anyway.
+ */
+function menuLabelEm(labels: string[]): string {
+  const longest = Math.max(1, ...labels.map((label) => label.length));
+  return (0.55 * longest + 0.5).toFixed(2);
+}
+
+/**
  * Per-character hover reveal from the reference: each segment sits above its own
  * text-shadow copy (1.2em below) and slides up on hover/focus with a stagger.
  * Arabic is split by word, not by letter, so letters keep joining.
@@ -377,7 +397,7 @@ function HoverRevealLabel({ label, locale }: { label: string; locale: string }) 
   return (
     <>
       <span className="sr-only">{label}</span>
-      <span aria-hidden="true" className="relative inline-block overflow-hidden align-middle leading-[1.08]">
+      <span aria-hidden="true" className="relative inline-block overflow-hidden align-middle leading-[1.08] whitespace-nowrap">
         {segments.map((segment, index) => (
           <span
             key={index}
