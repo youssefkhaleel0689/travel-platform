@@ -6,8 +6,16 @@
 // its own API client via createHotelApi(hotelId). No mock mode, no hard-coded hotel id.
 
 import { useState } from "react"
-import { BedDouble, CalendarIcon, ShieldIcon, ClockIcon, MessageSquareIcon } from "lucide-react"
+import {
+  BedDouble,
+  CalendarIcon,
+  ClockIcon,
+  MessageSquareIcon,
+  PencilIcon,
+  ShieldIcon,
+} from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -22,6 +30,7 @@ import { AvailabilityPanel } from "./availability-panel"
 import { PoliciesPanel } from "./policies-panel"
 import { ReservationsPanel } from "./reservations-panel"
 import { ReviewsPanel } from "./reviews-panel"
+import { hotelProfileRoutes } from "@/features/hotels/profile/lib/routes"
 
 type Tab = "rooms" | "availability" | "policies" | "reservations" | "reviews"
 
@@ -63,6 +72,14 @@ export function HotelModeratorDashboard({ hotelId }: { hotelId: string }) {
                   </Button>
                 ))}
               </div>
+              {/* HTL-01: the profile editor lives on its own route, so the dashboard has to
+                  link to it. Without this button the page was reachable only by typing the URL. */}
+              <Button asChild variant="outline" size="sm">
+                <Link href={hotelProfileRoutes.edit(hotelId)} className="flex items-center gap-2">
+                  <PencilIcon size={14} className="shrink-0 text-muted-foreground" />
+                  {t("editProfile")}
+                </Link>
+              </Button>
             </div>
             <div className="mt-4">
               {/* Each panel is rendered as its own component, so its hooks belong to it.

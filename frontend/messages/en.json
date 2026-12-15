@@ -192,6 +192,7 @@
   "HotelModerator": {
     "title": "Hotel Management",
     "subtitle": "Manage rooms, availability, policies and reservations for your hotel.",
+    "editProfile": "Edit hotel profile",
     "demoBadge": "Demo data",
     "footer": {
       "hint": "Only the hotel's assigned moderator can change it. Every change is saved at once."
